@@ -1,5 +1,7 @@
 <script setup lang="ts">
-import { ref } from 'vue';
+import { onMounted, ref } from 'vue';
+import { dragAndDrop } from '@formkit/drag-and-drop';
+import { GripVertical } from '@lucide/vue';
 import {
   VAlert,
   VButton,
@@ -10,6 +12,7 @@ import {
   VInput,
   VPageHeader,
   VSelect,
+  VSignaturePad,
   VStepper
 } from '@/components/ui';
 import type { DateRangeValue } from '@/utils/theme';
@@ -30,6 +33,28 @@ const submitted = ref(false);
 const error = ref('');
 const launchDate = ref('2026-11-28');
 const sprintRange = ref<DateRangeValue>({ start: '2026-11-21', end: '2026-11-28' });
+const phoneMasked = ref('+62 812-3456-7890');
+const taxIdMasked = ref('01.234.567.8-901.000');
+const cardMasked = ref('4532 8910 2234 9081');
+const signatureData = ref('');
+const priorityListEl = ref<HTMLElement | null>(null);
+const priorityItems = ref([
+  { id: 'p1', label: 'Verify domain DNS & SSL certificate', tag: 'Infra' },
+  { id: 'p2', label: 'Configure RBAC roles & tenant isolation', tag: 'Security' },
+  { id: 'p3', label: 'Connect billing webhook & invoice PDF', tag: 'Billing' },
+  { id: 'p4', label: 'Invite workspace administrators', tag: 'Team' }
+]);
+
+onMounted(() => {
+  if (!priorityListEl.value) return;
+  dragAndDrop({
+    parent: priorityListEl.value,
+    getValues: () => priorityItems.value,
+    setValues: (next) => {
+      priorityItems.value = next;
+    }
+  });
+});
 
 const form = ref({
   username: '',
@@ -153,5 +178,55 @@ const finish = () => {
         </div>
       </template>
     </div>
+
+    <!-- Masked Inputs, Drag-and-Drop Priority & Digital Signature -->
+    <div class="grid grid-cols-1 gap-4 lg:grid-cols-2">
+      <VCard
+        title="Input Masks (Maska)"
+        subtitle="Auto-formatted floating inputs for phone, tax ID, and card"
+      >
+        <div class="space-y-4">
+          <VInput v-model="phoneMasked" label="Phone Number (ID)" mask="+62 ###-####-####" floating />
+          <VInput v-model="taxIdMasked" label="Tax ID / NPWP" mask="##.###.###.#-###.###" floating />
+          <VInput v-model="cardMasked" label="Corporate Card" mask="#### #### #### ####" floating />
+        </div>
+      </VCard>
+
+      <VCard
+        title="Digital Signature (Signature Pad)"
+        subtitle="HiDPI canvas with theme-adaptive ink, undo, and PNG export"
+      >
+        <VSignaturePad v-model="signatureData" label="Authorized Signatory" :height="156" />
+      </VCard>
+    </div>
+
+    <VCard
+      title="Sortable Launch Checklist (@formkit/drag-and-drop)"
+      subtitle="Drag items to reorder onboarding priority (desktop & touch)"
+    >
+      <ul ref="priorityListEl" class="space-y-2">
+        <li
+          v-for="item in priorityItems"
+          :key="item.id"
+          class="vexa-table-row flex cursor-grab items-center justify-between rounded-lg border px-3.5 py-2.5 text-xs active:cursor-grabbing"
+          style="border-color: var(--border-color); background-color: var(--bg-subtle)"
+        >
+          <span class="flex items-center gap-2.5 font-medium">
+            <GripVertical :size="14" style="color: var(--text-muted)" />
+            {{ item.label }}
+          </span>
+          <span
+            class="rounded-md border px-2 py-0.5 font-mono text-[10px]"
+            style="
+              border-color: var(--border-color);
+              color: var(--text-muted);
+              background-color: var(--bg-card);
+            "
+          >
+            {{ item.tag }}
+          </span>
+        </li>
+      </ul>
+    </VCard>
   </div>
 </template>
