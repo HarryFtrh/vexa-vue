@@ -137,3 +137,90 @@ export function parseCsvText<T extends Record<string, string>>(csvText: string):
 export function unparseCsvRows<T extends object>(rows: T[]): string {
   return Papa.unparse(rows);
 }
+
+/**
+ * Export structured rows to a native `.xlsx` workbook via `write-excel-file/browser`.
+ * Lazy-loaded so it adds 0 kB to the initial application bundle.
+ */
+export async function exportToXlsx<T extends object>(
+  filename: string,
+  rows: T[],
+  sheetName = 'Data',
+  columns?: ExportColumn<T>[]
+): Promise<void> {
+  const { default: writeXlsxFile } = await import('write-excel-file/browser');
+  const cols = resolveColumns(rows, columns);
+  const safeName = filename.endsWith('.xlsx') ? filename : `${filename.replace(/\.xlsx?$/i, '')}.xlsx`;
+
+  const headerRow = cols.map((c) => ({
+    value: c.label,
+    fontWeight: 'bold' as const,
+    backgroundColor: '#EEF2FF'
+  }));
+
+  const dataRows = rows.map((row) =>
+    cols.map((c) => {
+      const val = row[c.key];
+      if (typeof val === 'number' && Number.isFinite(val)) {
+        return { type: Number, value: val };
+      }
+      if (typeof val === 'boolean') {
+        return { type: Boolean, value: val };
+      }
+      if (val instanceof Date) {
+        return { type: Date, value: val, format: 'yyyy-mm-dd' };
+      }
+      return { type: String, value: val === null || val === undefined ? '' : String(val) };
+    })
+  );
+
+  await writeXlsxFile([headerRow, ...dataRows], {
+    sheet: sheetName.slice(0, 31) || 'Data'
+  }).toFile(safeName);
+}
+
+export interface ParsedXlsxResult {
+  headers: string[];
+  rows: Record<string, string | number | boolean | Date | null>[];
+}
+
+/**
+ * Parse a native `.xlsx` file in the browser via `read-excel-file/browser`
+ * (e.g. Accurate migration sheets, Marketplace settlements, Contract price lists).
+ * Lazy-loaded so it adds 0 kB to the initial application bundle.
+ */
+export async function parseXlsxFile(
+  file: File | Blob | ArrayBuffer,
+  sheet?: string | number
+): Promise<ParsedXlsxResult> {
+  const { readSheet } = await import('read-excel-file/browser');
+  const rawRows = await readSheet(file, sheet);
+  if (rawRows.length === 0) return { headers: [], rows: [] };
+
+  const headers = rawRows[0].map((cell, idx) => {
+    const label = cell === null || cell === undefined ? '' : String(cell).trim();
+    return label || `Column_${idx + 1}`;
+  });
+
+  const rows = rawRows.slice(1).map((row) => {
+    const record: Record<string, string | number | boolean | Date | null> = {};
+    headers.forEach((header, idx) => {
+      const val = row[idx];
+      if (
+        val === null ||
+        val === undefined ||
+        typeof val === 'string' ||
+        typeof val === 'number' ||
+        typeof val === 'boolean' ||
+        val instanceof Date
+      ) {
+        record[header] = val ?? null;
+      } else {
+        record[header] = String(val);
+      }
+    });
+    return record;
+  });
+
+  return { headers, rows };
+}

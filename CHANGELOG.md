@@ -5,6 +5,16 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.4.0] - 2026-12-01
+
+### Added
+
+- **52 Reusable UI Components**: Added `VBarcodeScanner` (lazy-loaded `@zxing/browser` camera barcode/QR scanner with USB/manual fallback for warehouse packing, stock opname, and asset tags).
+- **Native `.xlsx` Import & Export**: Added lazy-loaded `exportToXlsx()` (`write-excel-file/browser`) and `parseXlsxFile()` (`read-excel-file/browser`) in `src/sdk/export.ts` (0 kB initial bundle, 0 vulnerabilities).
+- **Zero-Float ERP Precision Math**: Added `src/utils/decimal.ts` (`decimal.js`) + unit tests (`23/23` PASS) for `NUMERIC(18,2)` money, `NUMERIC(18,4)` quantities, PPN tax, and double-entry balance checks.
+- **Client-Side Image Compression**: Added lazy-loaded `compressImageFile()` (`browser-image-compression`) in `src/utils/image.ts` for POD, QC, attendance, and ticket attachments.
+- **Vue Composables**: Added `@vueuse/core` for ERP keyboard shortcuts, debounced lookups, idle auto-lock, and network awareness.
+
 ## [2.3.0] - 2026-12-01
 
 ### Added
