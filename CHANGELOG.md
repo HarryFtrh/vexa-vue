@@ -5,6 +5,12 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.6.1] - 2026-12-01
+
+### Added
+
+- **Strict Upload Validation & Auto-Compression**: Added `src/utils/uploadValidation.ts` (`matchesAcceptRule`, `validateUploadFile`) + unit tests (`30/30` PASS) and upgraded `VFileUpload` to enforce MIME/extension validation on drag-and-drop, 0-byte rejection, duplicate detection, `maxFiles` limit, `rejected` event, and optional `autoCompressImages` via `compressImageFile()`.
+
 ## [2.6.0] - 2026-12-01
 
 ### Added
