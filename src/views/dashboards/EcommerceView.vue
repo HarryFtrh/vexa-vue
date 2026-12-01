@@ -26,7 +26,7 @@ const filteredOrders = computed(() =>
 );
 
 const volumeOption = computed<EChartsCoreOption>(() => {
-  const { primary, muted, grid, card, text } = getChartPalette(theme.mode, theme.preset);
+  const { primary, muted, grid, card, text, success } = getChartPalette(theme.mode, theme.preset);
   const report = ECOMMERCE_DATA.revenueReport;
 
   return {
@@ -71,8 +71,8 @@ const volumeOption = computed<EChartsCoreOption>(() => {
         smooth: true,
         symbol: 'circle',
         symbolSize: 6,
-        lineStyle: { width: 2, color: '#10b981' },
-        itemStyle: { color: '#10b981' },
+        lineStyle: { width: 2, color: success },
+        itemStyle: { color: success },
         data: report.map((r) => Math.max(0, r.net - r.refunds))
       }
     ]

@@ -49,9 +49,9 @@ const areaOption = computed<EChartsCoreOption>(() => {
         type: 'line',
         smooth: true,
         symbolSize: 6,
-        lineStyle: { width: 2, color: '#10b981' },
-        itemStyle: { color: '#10b981' },
-        areaStyle: { opacity: 0.12, color: '#10b981' },
+        lineStyle: { width: 2, color: palette.value.success },
+        itemStyle: { color: palette.value.success },
+        areaStyle: { opacity: 0.12, color: palette.value.success },
         data: [12, 16, 18, 22, 27, 25, 31, 36, 40, 44, 52]
       }
     ]
@@ -93,7 +93,7 @@ const barOption = computed<EChartsCoreOption>(() => {
         name: 'Refunds',
         type: 'bar',
         barMaxWidth: 26,
-        itemStyle: { color: '#ef4444', borderRadius: [4, 4, 0, 0] },
+        itemStyle: { color: palette.value.danger, borderRadius: [4, 4, 0, 0] },
         data: [24, 19, 22, 16]
       }
     ]
@@ -120,9 +120,9 @@ const donutOption = computed<EChartsCoreOption>(() => {
         label: { show: false },
         data: [
           { value: 42, name: 'Organic', itemStyle: { color: c.primary } },
-          { value: 29, name: 'Direct', itemStyle: { color: '#10b981' } },
-          { value: 18, name: 'Referral', itemStyle: { color: '#0ea5e9' } },
-          { value: 11, name: 'Partners', itemStyle: { color: '#f59e0b' } }
+          { value: 29, name: 'Direct', itemStyle: { color: palette.value.success } },
+          { value: 18, name: 'Referral', itemStyle: { color: palette.value.info } },
+          { value: 11, name: 'Partners', itemStyle: { color: palette.value.warning } }
         ]
       }
     ]
@@ -163,9 +163,9 @@ const radarOption = computed<EChartsCoreOption>(() => {
           {
             value: [74, 92, 82, 70, 78],
             name: 'Baseline',
-            lineStyle: { color: '#71717a' },
-            itemStyle: { color: '#71717a' },
-            areaStyle: { opacity: 0.1, color: '#71717a' }
+            lineStyle: { color: palette.value.muted },
+            itemStyle: { color: palette.value.muted },
+            areaStyle: { opacity: 0.1, color: palette.value.muted }
           }
         ]
       }

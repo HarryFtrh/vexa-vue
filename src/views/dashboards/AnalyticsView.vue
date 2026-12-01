@@ -90,7 +90,7 @@ const exportReport = () => {
 };
 
 const velocityOption = computed<EChartsCoreOption>(() => {
-  const { primary, muted, grid, card, text } = getChartPalette(theme.mode, theme.preset);
+  const { primary, muted, grid, card, text, success } = getChartPalette(theme.mode, theme.preset);
 
   return {
     tooltip: {
@@ -140,8 +140,8 @@ const velocityOption = computed<EChartsCoreOption>(() => {
         type: 'line',
         smooth: true,
         symbolSize: 7,
-        lineStyle: { width: 2.5, color: '#34d399', shadowBlur: 10, shadowColor: 'rgba(52, 211, 153, 0.45)' },
-        itemStyle: { color: '#34d399' },
+        lineStyle: { width: 2.5, color: success, shadowBlur: 10, shadowColor: 'rgba(52, 211, 153, 0.45)' },
+        itemStyle: { color: success },
         areaStyle: {
           color: {
             type: 'linear',

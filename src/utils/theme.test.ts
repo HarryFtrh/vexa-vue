@@ -31,7 +31,7 @@ describe('@vexa/tokens', () => {
     const dark = getChartPalette('dark', 'indigo');
     const light = getChartPalette('light', 'indigo');
 
-    expect(dark.card).toBe('#131726');
+    expect(dark.card).toBe('#2f3349');
     expect(dark.primary).toBe('#818cf8');
     expect(light.card).toBe('#ffffff');
     expect(light.primary).toBe('#6366f1');

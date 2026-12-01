@@ -22,7 +22,7 @@ const filteredTx = computed(() =>
 );
 
 const velocityOption = computed<EChartsCoreOption>(() => {
-  const { primary, muted, grid, card, text } = getChartPalette(theme.mode, theme.preset);
+  const { primary, muted, grid, card, text, info } = getChartPalette(theme.mode, theme.preset);
   const vals = CRM_DATA.earningTabs[activeTab.value];
   const maxV = Math.max(...vals);
   const avg = Math.round(vals.reduce((a, b) => a + b, 0) / vals.length);
@@ -63,7 +63,7 @@ const velocityOption = computed<EChartsCoreOption>(() => {
         type: 'line',
         smooth: true,
         symbol: 'none',
-        lineStyle: { width: 1.5, type: 'dashed', color: '#0ea5e9' },
+        lineStyle: { width: 1.5, type: 'dashed', color: info },
         data: vals.map(() => avg)
       }
     ]

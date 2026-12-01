@@ -164,7 +164,7 @@ onUnmounted(() => {
           <label class="flex cursor-pointer items-center gap-1.5">
             <input
               type="color"
-              :value="theme.customColor || '#6366f1'"
+              :value="theme.customColor || '#7367f0'"
               class="h-4 w-5 cursor-pointer border-0 bg-transparent p-0"
               @input="onCustomColor"
             />

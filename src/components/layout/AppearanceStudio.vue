@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import {
   THEME_FONTS,
+  THEME_MODE_PREVIEWS,
   THEME_PRESETS,
-  type ThemeMode,
   type ThemePreset,
   type ThemeRadius
 } from '@/utils/theme';
@@ -12,39 +12,7 @@ import { Check, Palette, RotateCcw, Sparkles } from '@lucide/vue';
 
 const { theme, resetTheme } = useTheme();
 
-const modes: Array<{
-  id: ThemeMode;
-  label: string;
-  desc: string;
-  bg: string;
-  rail: string;
-  card: string;
-}> = [
-  {
-    id: 'dark',
-    label: 'Obsidian Dark',
-    desc: 'Deep dark glass + aurora glow',
-    bg: '#090b12',
-    rail: '#0e111b',
-    card: '#181e30'
-  },
-  {
-    id: 'light',
-    label: 'Crisp Light',
-    desc: 'Frosted studio zinc canvas',
-    bg: '#f7f7f9',
-    rail: '#ffffff',
-    card: '#ffffff'
-  },
-  {
-    id: 'semi-dark',
-    label: 'Semi-Dark Rail',
-    desc: 'Dark sidebar + light canvas',
-    bg: '#f7f7f9',
-    rail: '#0e111b',
-    card: '#ffffff'
-  }
-];
+const modes = THEME_MODE_PREVIEWS;
 
 const radii: Array<{ id: ThemeRadius; label: string; px: string }> = [
   { id: 'sharp', label: 'Sharp', px: '4px' },
@@ -192,7 +160,7 @@ const handleReset = () => {
             >
               <input
                 type="color"
-                :value="theme.customColor || '#6366f1'"
+                :value="theme.customColor || '#7367f0'"
                 class="h-5 w-6 cursor-pointer border-0 bg-transparent p-0"
                 @input="onCustomColor"
               />
