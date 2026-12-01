@@ -7,7 +7,7 @@
 ![TypeScript](https://img.shields.io/badge/TypeScript-6.0-3178c6?logo=typescript&logoColor=white)
 ![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)
 
-A modern, standalone **Vue 3 + Vite 8 + Tailwind CSS v4** enterprise SaaS admin dashboard template with **48 reusable UI components**, **30+ pages**, ergonomic Light / Dark / Semi-Dark themes, and zero-bloat performance.
+A modern, standalone **Vue 3 + Vite 8 + Tailwind CSS v4** enterprise SaaS admin dashboard template with **51 reusable UI components**, **30+ pages**, ergonomic Light / Dark / Semi-Dark themes, and zero-bloat performance.
 
 > Looking for the Svelte 5 version? Check out **[Vexa-Svelte](https://github.com/HarryFtrh/Vexa-Svelte)**.
 
@@ -126,7 +126,7 @@ src/
 │   ├── layout/          # SidebarNav, CommandPalette, ThemePopover, TopbarMenus, TenantSwitcher
 │   ├── map/             # IndonesiaMapCanvas (Leaflet)
 │   ├── tables/          # MemberInspectDrawer
-│   └── ui/              # 48 reusable UI components
+│   └── ui/              # 51 reusable UI components
 │       ├── primitives/  # VButton, VInput, VBadge, VCard, VProgress, VSwitch, ...
 │       ├── navigation/  # VBreadcrumb, VPageHeader, VPagination, VSegmented, VStepper, VTabs
 │       ├── overlays/    # VModal, VDrawer, VPopover, VDropdown, VTooltip, VToaster, ...

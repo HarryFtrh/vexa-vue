@@ -5,6 +5,21 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.3.0] - 2026-12-01
+
+### Added
+
+- **51 Reusable UI Components**: Added `VSignaturePad` (`signature_pad`), `VQrCode` (`qrcode`, wired into 2FA), and `VBarcode` (`jsbarcode` Code128/EAN13/ITF14 for ERP/PBF labels).
+- **Floating Outlined Border Labels**: Added `floating` prop on `VInput` and `VTextarea` plus `mask` prop powered by `maska`.
+- **ERP & Enterprise Data Stack**: Integrated `@tanstack/vue-query` (global `VueQueryPlugin`), `@tanstack/vue-virtual` (10,000-row 60fps `VirtualEventFeed`), `@formkit/drag-and-drop`, `papaparse` RFC 4180 CSV helpers, and lazy-loaded `driver.js` onboarding tour.
+- **Zod v4 Auth Validation**: Full inline Zod validation + unit tests (`20/20`) across Login, Register, Forgot Password, Reset Password, and 2FA.
+- **Bespoke Editorial Illustrations**: Added studio illustrations for `Login`, `VAuthShell`, and `403`/`404`/`503` error pages.
+
+### Changed
+
+- Modularized `styles/tokens.css`, `utils/i18n.ts`, and `sdk/client.ts` into focused, maintainable files (`styles/{tokens,components,motion}.css`, `utils/i18n/{dictionary,lexicon}.ts`, `sdk/enterprise.ts`).
+- Upgraded `typescript` to `6.0.3`, `@vitejs/plugin-vue` to `6.1.0`, and `globals` to `17.15.0`.
+
 ## [2.2.0] - 2026-12-01
 
 ### Added
