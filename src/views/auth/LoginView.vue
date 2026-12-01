@@ -35,7 +35,7 @@ const login = async () => {
     if (res.data.user.permissions) {
       setPermissions(res.data.user.permissions, res.data.user.role);
     }
-    router.push('/dashboards/analytics');
+    router.push('/dashboard');
   } catch (err) {
     if (err instanceof VexaValidationError) {
       errorMsg.value = err.message;
@@ -57,7 +57,7 @@ const loginOAuth = (provider: 'google' | 'github') => {
   toast.success(`Signed in with ${provider === 'google' ? 'Google' : 'GitHub'}`, {
     description: 'OAuth2 PKCE authentication flow simulated.'
   });
-  router.push('/dashboards/analytics');
+  router.push('/dashboard');
 };
 
 const loginPasskey = () => {
@@ -65,7 +65,7 @@ const loginPasskey = () => {
   toast.success('Passkey assertion verified', {
     description: 'Authenticated passwordlessly via WebAuthn Passkey.'
   });
-  router.push('/dashboards/analytics');
+  router.push('/dashboard');
 };
 </script>
 
@@ -292,10 +292,7 @@ const loginPasskey = () => {
           <div class="space-y-1.5">
             <div class="flex items-center justify-between">
               <label for="login-password" class="text-xs font-semibold">Password</label>
-              <router-link
-                to="/auth/forgot-password"
-                class="text-xs font-medium"
-                style="color: var(--primary)"
+              <router-link to="/auth/login" class="text-xs font-medium" style="color: var(--primary)"
                 >Forgot password?</router-link
               >
             </div>
@@ -311,7 +308,7 @@ const loginPasskey = () => {
           <div class="flex items-center justify-between text-xs">
             <VCheckbox v-model="rememberMe" label="Remember session" />
             <router-link
-              to="/auth/two-factor"
+              to="/auth/login"
               class="inline-flex items-center gap-1 font-medium"
               style="color: var(--text-secondary)"
             >
@@ -326,7 +323,7 @@ const loginPasskey = () => {
 
         <p class="text-center text-xs" style="color: var(--text-secondary)">
           New here?
-          <router-link to="/auth/register" class="font-semibold" style="color: var(--primary)"
+          <router-link to="/auth/login" class="font-semibold" style="color: var(--primary)"
             >Create an account</router-link
           >
         </p>

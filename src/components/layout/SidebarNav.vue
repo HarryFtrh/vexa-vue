@@ -55,7 +55,7 @@ const isGroupActive = (path: string, children?: Array<{ to: string }>) =>
       class="flex h-14 shrink-0 items-center justify-between border-b px-3.5"
       style="border-color: var(--sidebar-border)"
     >
-      <router-link to="/dashboards/analytics" class="flex items-center gap-2.5 overflow-hidden">
+      <router-link to="/dashboard" class="flex items-center gap-2.5 overflow-hidden">
         <div
           class="flex h-7 w-7 shrink-0 items-center justify-center rounded-md text-xs font-bold"
           style="

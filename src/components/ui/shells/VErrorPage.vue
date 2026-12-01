@@ -15,7 +15,7 @@ const props = withDefaults(
   {
     tone: 'primary',
     actionLabel: 'Back to Dashboard',
-    actionTo: '/dashboards/analytics'
+    actionTo: '/dashboard'
   }
 );
 
