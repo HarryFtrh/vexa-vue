@@ -1,0 +1,15 @@
+{
+  "name": "Vexa Dashboard — Vue 3 Enterprise Suite",
+  "short_name": "Vexa Vue",
+  "start_url": "/dashboards/analytics",
+  "display": "standalone",
+  "background_color": "#161b26",
+  "theme_color": "#2563eb",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

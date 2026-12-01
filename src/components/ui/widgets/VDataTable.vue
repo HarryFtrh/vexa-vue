@@ -1,0 +1,635 @@
+<script setup lang="ts" generic="T extends Record<string, unknown>">
+import { computed, ref, shallowRef, watch } from 'vue';
+import {
+  columnFilteringFeature,
+  columnVisibilityFeature,
+  createFilteredRowModel,
+  createPaginatedRowModel,
+  createSortedRowModel,
+  filterFn_includesString,
+  globalFilteringFeature,
+  rowPaginationFeature,
+  rowSortingFeature,
+  sortFn_alphanumeric,
+  tableFeatures,
+  useTable,
+  type ColumnDef,
+  type ColumnVisibilityState,
+  type SortingState
+} from '@tanstack/vue-table';
+import {
+  AlignJustify,
+  ArrowDown,
+  ArrowUp,
+  ArrowUpDown,
+  Check,
+  Columns3,
+  List,
+  Minus,
+  RotateCcw,
+  Rows3,
+  X
+} from '@lucide/vue';
+import VSkeleton from '../primitives/VSkeleton.vue';
+import VEmptyState from './VEmptyState.vue';
+import VPopover from '../overlays/VPopover.vue';
+import VCheckbox from '../primitives/VCheckbox.vue';
+import VSearchInput from './VSearchInput.vue';
+import VPagination from '../navigation/VPagination.vue';
+
+interface VDataColumn {
+  key: string;
+  label: string;
+  sortable?: boolean;
+  align?: 'left' | 'center' | 'right';
+  width?: string;
+}
+
+type DensityMode = 'compact' | 'comfortable' | 'spacious';
+
+const props = withDefaults(
+  defineProps<{
+    columns: VDataColumn[];
+    rows: T[];
+    rowKey?: string;
+    loading?: boolean;
+    compact?: boolean;
+    columnToggle?: boolean;
+    searchable?: boolean;
+    searchPlaceholder?: string;
+    densityToggle?: boolean;
+    striped?: boolean;
+    selectable?: boolean;
+    selectedKeys?: string[];
+    clickableRows?: boolean;
+    pageSize?: number;
+    title?: string;
+    subtitle?: string;
+    skeletonRows?: number;
+    emptyTitle?: string;
+    emptyDescription?: string;
+  }>(),
+  {
+    rowKey: 'id',
+    loading: false,
+    compact: false,
+    columnToggle: false,
+    searchable: false,
+    searchPlaceholder: 'Search records...',
+    densityToggle: false,
+    striped: false,
+    selectable: false,
+    selectedKeys: () => [],
+    clickableRows: false,
+    pageSize: 0,
+    title: '',
+    subtitle: '',
+    skeletonRows: 5,
+    emptyTitle: 'No records found',
+    emptyDescription: 'Try adjusting your search or filter criteria.'
+  }
+);
+
+const emit = defineEmits<{
+  'update:selectedKeys': [keys: string[]];
+  rowClick: [row: T];
+}>();
+
+const features = tableFeatures({
+  columnFilteringFeature,
+  columnVisibilityFeature,
+  globalFilteringFeature,
+  rowPaginationFeature,
+  rowSortingFeature,
+  filteredRowModel: createFilteredRowModel(),
+  sortedRowModel: createSortedRowModel(),
+  paginatedRowModel: createPaginatedRowModel(),
+  filterFns: { includesString: filterFn_includesString },
+  sortFns: { alphanumeric: sortFn_alphanumeric }
+});
+
+const sorting = ref<SortingState>([]);
+const columnVisibility = ref<ColumnVisibilityState>({});
+const query = ref('');
+const density = ref<DensityMode>(props.compact ? 'compact' : 'comfortable');
+const internalSelected = ref<string[]>([...props.selectedKeys]);
+const page = ref(1);
+
+watch(
+  () => props.compact,
+  (val) => {
+    density.value = val ? 'compact' : 'comfortable';
+  }
+);
+
+watch(
+  () => props.selectedKeys,
+  (val) => {
+    internalSelected.value = [...val];
+  },
+  { deep: true }
+);
+
+const buildColumnDefs = (cols: VDataColumn[]): ColumnDef<typeof features, T>[] =>
+  cols.map((col) => ({
+    id: col.key,
+    accessorFn: (row) => row[col.key],
+    header: col.label,
+    enableSorting: Boolean(col.sortable),
+    enableGlobalFilter: true
+  }));
+
+const tableData = shallowRef<readonly T[]>(props.rows);
+const columnDefs = shallowRef<readonly ColumnDef<typeof features, T>[]>(buildColumnDefs(props.columns));
+const tableState = shallowRef({
+  sorting: sorting.value,
+  globalFilter: query.value,
+  columnVisibility: columnVisibility.value,
+  pagination: {
+    pageIndex: props.pageSize > 0 ? Math.max(0, page.value - 1) : 0,
+    pageSize: props.pageSize > 0 ? props.pageSize : Math.max(props.rows.length, 1)
+  }
+});
+
+watch(
+  () => props.rows,
+  (val) => {
+    tableData.value = val;
+  }
+);
+
+watch(
+  () => props.columns,
+  (cols) => {
+    columnDefs.value = buildColumnDefs(cols);
+  },
+  { deep: true }
+);
+
+watch(
+  [sorting, query, columnVisibility, page, () => props.pageSize, () => props.rows.length],
+  () => {
+    tableState.value = {
+      sorting: sorting.value,
+      globalFilter: query.value,
+      columnVisibility: columnVisibility.value,
+      pagination: {
+        pageIndex: props.pageSize > 0 ? Math.max(0, page.value - 1) : 0,
+        pageSize: props.pageSize > 0 ? props.pageSize : Math.max(props.rows.length, 1)
+      }
+    };
+  },
+  { flush: 'sync' }
+);
+
+const table = useTable<typeof features, T>({
+  features,
+  data: tableData,
+  columns: columnDefs,
+  getRowId: (row, idx) => String(row[props.rowKey] ?? idx),
+  state: tableState,
+  onSortingChange: (updater) => {
+    sorting.value = typeof updater === 'function' ? updater(sorting.value) : updater;
+  },
+  onGlobalFilterChange: (updater) => {
+    query.value = typeof updater === 'function' ? updater(query.value) : updater;
+  },
+  onColumnVisibilityChange: (updater) => {
+    columnVisibility.value = typeof updater === 'function' ? updater(columnVisibility.value) : updater;
+  },
+  onPaginationChange: (updater) => {
+    const prev = tableState.value.pagination;
+    const next = typeof updater === 'function' ? updater(prev) : updater;
+    page.value = next.pageIndex + 1;
+  },
+  globalFilterFn: 'includesString'
+});
+
+const colByKey = computed(() => new Map(props.columns.map((c) => [c.key, c])));
+
+const visibleColumns = computed<VDataColumn[]>(() =>
+  table
+    .getVisibleLeafColumns()
+    .map((c) => colByKey.value.get(c.id))
+    .filter((c): c is VDataColumn => Boolean(c))
+);
+
+const hiddenCount = computed(() => props.columns.length - visibleColumns.value.length);
+
+const isColumnVisible = (key: string) => columnVisibility.value[key] !== false;
+
+const toggleColumn = (key: string, visible: boolean) => {
+  if (!visible && visibleColumns.value.length <= 1) return;
+  columnVisibility.value = { ...columnVisibility.value, [key]: visible };
+};
+
+const resetColumns = () => {
+  columnVisibility.value = {};
+};
+
+const sortKey = computed(() => sorting.value[0]?.id ?? '');
+const sortDir = computed<'asc' | 'desc'>(() => (sorting.value[0]?.desc ? 'desc' : 'asc'));
+
+const toggleSort = (col: VDataColumn) => {
+  if (!col.sortable) return;
+  table.getColumn(col.key)?.toggleSorting();
+};
+
+const sortedRows = computed<T[]>(() => table.getSortedRowModel().rows.map((r) => r.original));
+
+const totalPages = computed(() => (props.pageSize > 0 ? Math.max(1, table.getPageCount()) : 1));
+
+watch([query, () => props.rows.length], () => {
+  page.value = 1;
+});
+
+const displayedRows = computed<T[]>(() =>
+  (props.pageSize > 0 ? table.getRowModel().rows : table.getSortedRowModel().rows).map((r) => r.original)
+);
+
+const getRowId = (row: T, idx: number) => String(row[props.rowKey] ?? idx);
+
+const updateSelected = (next: string[]) => {
+  internalSelected.value = next;
+  emit('update:selectedKeys', next);
+};
+
+const allVisibleSelected = computed(
+  () =>
+    displayedRows.value.length > 0 &&
+    displayedRows.value.every((r, idx) => internalSelected.value.includes(getRowId(r, idx)))
+);
+
+const someVisibleSelected = computed(
+  () =>
+    !allVisibleSelected.value &&
+    displayedRows.value.some((r, idx) => internalSelected.value.includes(getRowId(r, idx)))
+);
+
+const toggleSelectAll = () => {
+  const visibleIds = displayedRows.value.map((r, idx) => getRowId(r, idx));
+  if (allVisibleSelected.value) {
+    const set = new Set(visibleIds);
+    updateSelected(internalSelected.value.filter((id) => !set.has(id)));
+  } else {
+    updateSelected([...new Set([...internalSelected.value, ...visibleIds])]);
+  }
+};
+
+const toggleSelectRow = (id: string) => {
+  if (internalSelected.value.includes(id)) {
+    updateSelected(internalSelected.value.filter((x) => x !== id));
+  } else {
+    updateSelected([...internalSelected.value, id]);
+  }
+};
+
+const headPadClass = computed(() => {
+  if (density.value === 'compact') return 'px-3.5 py-2';
+  if (density.value === 'spacious') return 'px-4 py-3.5';
+  return 'px-4 py-2.5';
+});
+
+const cellPadClass = computed(() => {
+  if (density.value === 'compact') return 'px-3.5 py-2';
+  if (density.value === 'spacious') return 'px-4 py-4';
+  return 'px-4 py-3';
+});
+
+const alignClass = (align?: 'left' | 'center' | 'right') => {
+  if (align === 'right') return 'text-right';
+  if (align === 'center') return 'text-center';
+  return 'text-left';
+};
+
+const skeletonWidths = ['76%', '58%', '84%', '66%', '50%'];
+const colSpanCount = computed(() => visibleColumns.value.length + (props.selectable ? 1 : 0));
+
+const densityModes: { id: DensityMode; label: string; icon: typeof List }[] = [
+  { id: 'compact', label: 'Compact', icon: AlignJustify },
+  { id: 'comfortable', label: 'Default', icon: List },
+  { id: 'spacious', label: 'Relaxed', icon: Rows3 }
+];
+</script>
+
+<template>
+  <div class="vexa-table-wrap">
+    <!-- Optional Pro Header / Control Bar -->
+    <div
+      v-if="title || subtitle || searchable || densityToggle || columnToggle || $slots.toolbar"
+      class="vexa-no-print flex flex-wrap items-center justify-between gap-3 border-b px-4 py-3"
+      style="
+        border-color: var(--border-color);
+        background: color-mix(in srgb, var(--bg-subtle) 45%, transparent);
+      "
+    >
+      <div class="flex min-w-0 flex-1 flex-wrap items-center gap-2.5">
+        <div v-if="title || subtitle" class="mr-2 min-w-0">
+          <div class="flex items-center gap-2">
+            <h3 v-if="title" class="truncate text-xs font-semibold tracking-tight">{{ title }}</h3>
+            <span
+              class="font-mono-num rounded-full border px-2 py-0.5 text-[10px] font-semibold"
+              style="
+                border-color: var(--border-color);
+                background-color: var(--bg-card);
+                color: var(--text-muted);
+              "
+            >
+              {{ query ? `${sortedRows.length} / ${rows.length}` : rows.length }}
+            </span>
+          </div>
+          <p v-if="subtitle" class="mt-0.5 truncate text-[11px]" style="color: var(--text-muted)">
+            {{ subtitle }}
+          </p>
+        </div>
+
+        <div v-if="searchable" class="max-w-xs min-w-[180px] flex-1">
+          <VSearchInput v-model="query" :placeholder="searchPlaceholder" />
+        </div>
+
+        <slot name="toolbar" />
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2">
+        <!-- Density Switcher -->
+        <div
+          v-if="densityToggle"
+          class="inline-flex items-center rounded-lg border p-0.5"
+          style="border-color: var(--border-color); background-color: var(--bg-card)"
+          role="group"
+          aria-label="Row density"
+        >
+          <button
+            v-for="mode in densityModes"
+            :key="mode.id"
+            type="button"
+            :title="`${mode.label} density`"
+            class="flex h-6 w-6 cursor-pointer items-center justify-center rounded-md transition-all"
+            :style="
+              density === mode.id
+                ? {
+                    backgroundColor: 'var(--primary-soft)',
+                    color: 'var(--primary)'
+                  }
+                : { color: 'var(--text-muted)' }
+            "
+            @click="density = mode.id"
+          >
+            <component :is="mode.icon" :size="12" />
+          </button>
+        </div>
+
+        <!-- Column Visibility -->
+        <VPopover v-if="columnToggle" title="Visible Columns" width="14rem" align="right">
+          <template #trigger>
+            <button
+              type="button"
+              class="vexa-btn-press inline-flex h-7 cursor-pointer items-center gap-1.5 rounded-lg border px-2.5 text-[11px] font-medium transition hover:opacity-90"
+              style="
+                background-color: var(--bg-card);
+                border-color: var(--border-color);
+                color: var(--text-secondary);
+                box-shadow: var(--shadow-xs);
+              "
+            >
+              <Columns3 :size="12" style="color: var(--primary)" />
+              <span>Columns</span>
+              <span
+                class="font-mono-num rounded px-1 py-0.5 text-[10px]"
+                style="background-color: var(--bg-subtle); color: var(--text-muted)"
+              >
+                {{ visibleColumns.length }}/{{ columns.length }}
+              </span>
+            </button>
+          </template>
+          <div class="space-y-2">
+            <VCheckbox
+              v-for="col in columns"
+              :key="col.key"
+              :model-value="isColumnVisible(col.key)"
+              :label="col.label"
+              @update:model-value="toggleColumn(col.key, $event)"
+            />
+            <div v-if="hiddenCount > 0" class="border-t pt-2" style="border-color: var(--border-color)">
+              <button
+                type="button"
+                class="inline-flex cursor-pointer items-center gap-1 text-[11px] font-medium transition hover:opacity-80"
+                style="color: var(--primary)"
+                @click="resetColumns"
+              >
+                <RotateCcw :size="11" /> Show all columns
+              </button>
+            </div>
+          </div>
+        </VPopover>
+      </div>
+    </div>
+
+    <!-- Animated Bulk Selection Bar -->
+    <div
+      v-if="selectable && internalSelected.length > 0"
+      class="vexa-table-bulk-bar vexa-no-print flex flex-wrap items-center justify-between gap-2 px-4 py-2 text-xs"
+    >
+      <div class="flex items-center gap-2">
+        <span
+          class="font-mono-num inline-flex h-5 min-w-5 items-center justify-center rounded-full px-1.5 text-[10px] font-bold"
+          style="background: var(--primary-gradient); color: var(--primary-foreground)"
+        >
+          {{ internalSelected.length }}
+        </span>
+        <span class="font-semibold">row{{ internalSelected.length > 1 ? 's' : '' }} selected</span>
+      </div>
+      <div class="flex items-center gap-2">
+        <slot name="bulk-actions" :selected-keys="internalSelected" :clear="() => updateSelected([])" />
+        <button
+          type="button"
+          class="inline-flex cursor-pointer items-center gap-1 rounded-md px-2 py-1 text-[11px] font-medium transition hover:opacity-80"
+          style="color: var(--text-secondary)"
+          @click="updateSelected([])"
+        >
+          <X :size="12" /> Clear
+        </button>
+      </div>
+    </div>
+
+    <!-- Scrollable Table Surface -->
+    <div class="overflow-x-auto">
+      <table class="w-full text-left text-xs" :class="{ 'vexa-table-striped': striped }">
+        <thead class="vexa-table-thead sticky top-0 z-10 text-[10.5px] uppercase">
+          <tr>
+            <th v-if="selectable" class="w-11" :class="headPadClass">
+              <button
+                type="button"
+                role="checkbox"
+                :aria-checked="someVisibleSelected ? 'mixed' : allVisibleSelected"
+                aria-label="Select all visible rows"
+                class="vexa-btn-press vexa-focus-ring flex h-4 w-4 cursor-pointer items-center justify-center rounded-[5px] border"
+                :style="
+                  allVisibleSelected || someVisibleSelected
+                    ? {
+                        background: 'var(--primary-gradient)',
+                        borderColor: 'var(--primary)',
+                        color: 'var(--primary-foreground)',
+                        boxShadow: 'var(--shadow-primary)'
+                      }
+                    : {
+                        backgroundColor: 'var(--bg-input)',
+                        borderColor: 'var(--border-strong)'
+                      }
+                "
+                @click="toggleSelectAll"
+              >
+                <Check v-if="allVisibleSelected" :size="11" :stroke-width="2.75" />
+                <Minus v-else-if="someVisibleSelected" :size="11" :stroke-width="2.75" />
+              </button>
+            </th>
+            <th
+              v-for="col in visibleColumns"
+              :key="col.key"
+              :class="[
+                headPadClass,
+                alignClass(col.align),
+                col.sortable ? 'vexa-table-th-sort' : '',
+                sortKey === col.key ? 'vexa-table-th-active' : ''
+              ]"
+              :style="col.width ? { width: col.width } : undefined"
+              @click="toggleSort(col)"
+            >
+              <span
+                class="inline-flex items-center gap-1.5"
+                :class="col.align === 'right' ? 'flex-row-reverse' : ''"
+              >
+                <span>{{ col.label }}</span>
+                <template v-if="col.sortable">
+                  <span
+                    class="inline-flex h-4 w-4 items-center justify-center rounded"
+                    :style="
+                      sortKey === col.key
+                        ? { backgroundColor: 'var(--primary-soft)', color: 'var(--primary)' }
+                        : {}
+                    "
+                  >
+                    <ArrowUp v-if="sortKey === col.key && sortDir === 'asc'" :size="11" />
+                    <ArrowDown v-else-if="sortKey === col.key && sortDir === 'desc'" :size="11" />
+                    <ArrowUpDown v-else :size="11" class="opacity-45" />
+                  </span>
+                </template>
+              </span>
+            </th>
+          </tr>
+        </thead>
+        <tbody>
+          <template v-if="loading">
+            <tr v-for="n in skeletonRows" :key="`sk-${n}`" class="vexa-table-row">
+              <td v-if="selectable" :class="cellPadClass">
+                <VSkeleton height="15px" width="15px" />
+              </td>
+              <td v-for="(col, cIdx) in visibleColumns" :key="col.key" :class="cellPadClass">
+                <VSkeleton
+                  height="13px"
+                  :width="col.align === 'right' ? '52%' : skeletonWidths[(n + cIdx) % skeletonWidths.length]"
+                />
+              </td>
+            </tr>
+          </template>
+
+          <tr v-else-if="displayedRows.length === 0">
+            <td :colspan="colSpanCount">
+              <VEmptyState
+                :title="query ? `No results for &quot;${query}&quot;` : emptyTitle"
+                :description="
+                  query ? 'Try a different keyword or clear your search filter.' : emptyDescription
+                "
+              >
+                <template v-if="query" #action>
+                  <button
+                    type="button"
+                    class="vexa-btn-press inline-flex cursor-pointer items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-medium"
+                    style="
+                      border-color: var(--border-color);
+                      background-color: var(--bg-card);
+                      color: var(--text-primary);
+                    "
+                    @click="query = ''"
+                  >
+                    <RotateCcw :size="12" /> Clear Search
+                  </button>
+                </template>
+              </VEmptyState>
+            </td>
+          </tr>
+
+          <tr
+            v-for="(row, idx) in displayedRows"
+            v-else
+            :key="getRowId(row, idx)"
+            class="vexa-table-row"
+            :class="[
+              selectable && internalSelected.includes(getRowId(row, idx)) ? 'vexa-table-row-selected' : '',
+              clickableRows ? 'cursor-pointer' : ''
+            ]"
+            @click="clickableRows ? emit('rowClick', row) : undefined"
+          >
+            <td v-if="selectable" :class="cellPadClass" @click.stop>
+              <button
+                type="button"
+                role="checkbox"
+                :aria-checked="internalSelected.includes(getRowId(row, idx))"
+                aria-label="Select row"
+                class="vexa-btn-press vexa-focus-ring flex h-4 w-4 cursor-pointer items-center justify-center rounded-[5px] border"
+                :style="
+                  internalSelected.includes(getRowId(row, idx))
+                    ? {
+                        background: 'var(--primary-gradient)',
+                        borderColor: 'var(--primary)',
+                        color: 'var(--primary-foreground)',
+                        boxShadow: 'var(--shadow-xs)'
+                      }
+                    : {
+                        backgroundColor: 'var(--bg-input)',
+                        borderColor: 'var(--border-strong)'
+                      }
+                "
+                @click="toggleSelectRow(getRowId(row, idx))"
+              >
+                <Check v-if="internalSelected.includes(getRowId(row, idx))" :size="11" :stroke-width="2.75" />
+              </button>
+            </td>
+            <td v-for="col in visibleColumns" :key="col.key" :class="[cellPadClass, alignClass(col.align)]">
+              <slot :name="`cell-${col.key}`" :row="row" :value="row[col.key]">
+                {{ row[col.key] }}
+              </slot>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Built-in Pagination or Custom Footer -->
+    <div
+      v-if="pageSize > 0 && sortedRows.length > 0"
+      class="border-t px-4 py-3"
+      style="
+        border-color: var(--border-color);
+        background: color-mix(in srgb, var(--bg-subtle) 35%, transparent);
+      "
+    >
+      <VPagination
+        v-model:page="page"
+        :total-pages="totalPages"
+        :showing="displayedRows.length"
+        :total-items="sortedRows.length"
+      />
+    </div>
+    <div
+      v-else-if="$slots.footer"
+      class="border-t px-4 py-3"
+      style="
+        border-color: var(--border-color);
+        background: color-mix(in srgb, var(--bg-subtle) 35%, transparent);
+      "
+    >
+      <slot name="footer" />
+    </div>
+  </div>
+</template>
