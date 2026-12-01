@@ -1,13 +1,13 @@
 import { describe, expect, it } from 'vitest';
 import { createVexaClient, VexaValidationError, DEFAULT_TENANT_CONTEXT } from './index';
 
-describe('@vexa/sdk (mock mode)', () => {
+describe('Vexa SDK (mock mode)', () => {
   it('initializes in mock mode when baseUrl is empty', () => {
     const client = createVexaClient({ baseUrl: '' });
     expect(client.mode).toBe('mock');
   });
 
-  it('lists and creates users with Syathir pagination contract', async () => {
+  it('lists and creates users with standard pagination contract', async () => {
     const client = createVexaClient({
       baseUrl: '',
       getTenant: () => DEFAULT_TENANT_CONTEXT
@@ -19,7 +19,7 @@ describe('@vexa/sdk (mock mode)', () => {
 
     const created = await client.users.create({
       name: 'Budi Santoso',
-      email: 'budi@syathir.dev',
+      email: 'budi@vexa.dev',
       role: 'Admin',
       plan: 'Enterprise',
       status: 'Active',
@@ -49,11 +49,11 @@ describe('@vexa/sdk (mock mode)', () => {
     expect(Array.isArray(hits.data)).toBe(true);
   });
 
-  it('normalizes apiPrefix and authPrefix for Syathir, Laravel Fortify, or versioned REST APIs', () => {
-    const syathir = createVexaClient({ baseUrl: 'http://localhost:8000/' });
-    expect(syathir.baseUrl).toBe('http://localhost:8000');
-    expect(syathir.apiPrefix).toBe('/api');
-    expect(syathir.authPrefix).toBe('/auth');
+  it('normalizes apiPrefix and authPrefix for REST, Laravel Fortify, or versioned APIs', () => {
+    const restApi = createVexaClient({ baseUrl: 'http://localhost:8000/' });
+    expect(restApi.baseUrl).toBe('http://localhost:8000');
+    expect(restApi.apiPrefix).toBe('/api');
+    expect(restApi.authPrefix).toBe('/auth');
 
     const laravel = createVexaClient({
       baseUrl: 'http://localhost:8000',

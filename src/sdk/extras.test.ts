@@ -3,7 +3,7 @@ import { buildCsvContent, buildExcelXml } from './export';
 import { cachedQuery, invalidateCache } from './cache';
 import { createUserSchema, loginSchema, resetPasswordSchema, validateWithZod } from './schemas';
 
-describe('@vexa/sdk export utilities', () => {
+describe('Vexa SDK export utilities', () => {
   it('builds UTF-8 BOM CSV with proper quote escaping', () => {
     const csv = buildCsvContent(
       [{ name: 'Budi, "CEO"', role: 'Admin' }],
@@ -27,7 +27,7 @@ describe('@vexa/sdk export utilities', () => {
   });
 });
 
-describe('@vexa/sdk SWR cache', () => {
+describe('Vexa SDK SWR cache', () => {
   it('caches responses, deduplicates concurrent calls, and supports prefix invalidation', async () => {
     invalidateCache();
     let calls = 0;
@@ -54,7 +54,7 @@ describe('@vexa/sdk SWR cache', () => {
   });
 });
 
-describe('@vexa/sdk Zod validation schemas', () => {
+describe('Vexa SDK Zod validation schemas', () => {
   it('returns 422-compatible field errors on invalid input', () => {
     const bad = validateWithZod(loginSchema, { email: 'not-email', password: '12' });
     expect(bad.ok).toBe(false);

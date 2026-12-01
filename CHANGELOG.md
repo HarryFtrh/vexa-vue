@@ -5,6 +5,20 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.2.0] - 2026-12-01
+
+### Added
+
+- Added `SECURITY.md` vulnerability disclosure policy and `.github/workflows/deploy.yml` for one-click GitHub Pages live demo deployment.
+- Exported `DEFAULT_PRIMARY_COLOR`, `THEME_MODE_PREVIEWS`, and full semantic chart palette tokens (`success`, `info`, `warning`, `danger`, `violet`, `pink`) from `src/utils/theme.ts`.
+
+### Changed
+
+- Removed 16 unused primitive CSS variables from `src/styles/tokens.css` and aligned `:root` default accent tokens to `#7367f0` for zero first-paint flash.
+- Replaced all remaining hardcoded hex colors in `IndonesiaMapCanvas`, `VEChart`, `ThemePopover`, `AppearanceStudio`, `UiComponentsView`, and `sdk/client.ts` with design tokens.
+- Scrubbed all remaining internal backend and monorepo copy from views, mock datasets, and SDK tests.
+- Slimmed the `starter` branch by removing unused full-demo datasets and demo-only components.
+
 ## [2.1.0] - 2026-12-01
 
 ### Changed

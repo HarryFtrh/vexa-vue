@@ -43,7 +43,7 @@ export type ValidationResult<T> =
 
 /**
  * Validate arbitrary form data with a Zod schema and return errors in the exact
- * `Record<string, string[]>` shape used by Syathir / Laravel / Go HTTP 422 responses.
+ * `Record<string, string[]>` shape used by standard REST / Laravel / Go HTTP 422 responses.
  */
 export function validateWithZod<T>(schema: z.ZodType<T>, input: unknown): ValidationResult<T> {
   const parsed = schema.safeParse(input);

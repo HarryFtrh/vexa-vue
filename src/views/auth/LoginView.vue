@@ -139,8 +139,8 @@ const loginPasskey = () => {
             Unified workspace for modern SaaS operations.
           </h1>
           <p class="text-sm leading-relaxed" style="color: var(--text-secondary)">
-            Powered by shared <code>@vexa/tokens</code> and dual-mode <code>@vexa/sdk</code> built for
-            enterprise Multi-Tenant RLS, Passkeys, OAuth2, and TOTP 2FA.
+            Powered by semantic design tokens and a dual-mode REST/Mock SDK built for enterprise Multi-Tenant
+            RLS, Passkeys, OAuth2, and TOTP 2FA.
           </p>
         </div>
 

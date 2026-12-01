@@ -141,7 +141,7 @@ const addWebhook = async () => {
     newWebhookUrl.value = '';
     await loadDeveloperSettings();
     toast.success('Webhook endpoint registered', {
-      description: 'Payloads will be signed with HMAC-SHA256 (`X-Syathir-Signature`).'
+      description: 'Payloads will be signed with HMAC-SHA256 (`X-Vexa-Signature`).'
     });
   } catch (err) {
     toast.error('Invalid webhook URL', {
@@ -333,8 +333,8 @@ onMounted(loadDeveloperSettings);
               Outbound Webhook Endpoints (<code class="font-mono">HMAC-SHA256</code> HMAC-SHA256)
             </h2>
             <p class="text-xs" style="color: var(--text-muted)">
-              Every delivery includes <code class="font-mono">X-Syathir-Signature</code> &amp;
-              <code class="font-mono">X-Syathir-Timestamp</code> replay protection.
+              Every delivery includes <code class="font-mono">X-Vexa-Signature</code> &amp;
+              <code class="font-mono">X-Vexa-Timestamp</code> replay protection.
             </p>
           </div>
         </div>

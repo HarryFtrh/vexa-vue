@@ -89,10 +89,10 @@ const teams = [
     variant: 'primary' as const,
     members: 6,
     sprintPct: 92,
-    desc: 'Shared @vexa/tokens, Vue 3 + Svelte 5 UI primitives, and Vite 8 build pipeline.'
+    desc: 'Semantic CSS design tokens, 48 Vue 3 UI primitives, and Vite 8 build pipeline.'
   },
   {
-    name: 'Syathir Rust API & Multi-Tenant RLS',
+    name: 'Vexa Core API & Multi-Tenant RLS',
     role: 'Architect',
     variant: 'info' as const,
     members: 5,
@@ -128,7 +128,7 @@ const sessions = ref([
   },
   {
     id: 's3',
-    device: 'Syathir CLI · Bearer Token',
+    device: 'Vexa CLI · Bearer Token',
     location: 'Singapore (ap-southeast-1) · CI Runner',
     lastActive: '2 hours ago',
     current: false,
@@ -210,7 +210,7 @@ const revokeSession = (id: string) => {
 
     <!-- Contribution KPIs -->
     <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
-      <VStatCard hero label="Commits (30d)" value="148" delta="+22%" subtitle="Across 4 monorepo packages">
+      <VStatCard hero label="Commits (30d)" value="148" delta="+22%" subtitle="Across core app modules">
         <template #icon><GitCommitHorizontal :size="15" /></template>
       </VStatCard>
       <VStatCard

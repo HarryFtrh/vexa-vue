@@ -251,28 +251,28 @@ export const INITIAL_HEALTH_PROBES: HealthProbeItem[] = [
   },
   {
     name: 'Redis Cache & Limiter',
-    driver: 'syathir-cache · redis 7.4',
+    driver: 'vexa-cache · redis 7.4',
     status: 'pass',
     latencyMs: 1,
     detail: 'SWR + SingleFlight lock operational'
   },
   {
     name: 'Object Storage (S3 / Local)',
-    driver: 'syathir-storage',
+    driver: 'vexa-storage · s3',
     status: 'pass',
     latencyMs: 6,
     detail: 'Presigned PUT/GET URLs active · 8.3 short-name guard enabled'
   },
   {
     name: 'Full-Text Search Index',
-    driver: 'syathir-scout · meilisearch',
+    driver: 'vexa-search · meilisearch',
     status: 'pass',
     latencyMs: 4,
     detail: '3 indexed collections (users, invoices, kanban)'
   },
   {
     name: 'OTLP Trace Collector',
-    driver: 'syathir-telemetry · /v1/traces',
+    driver: 'vexa-telemetry · /v1/traces',
     status: 'warn',
     latencyMs: 19,
     detail: 'Batch buffer 4/64 spans · sampling 100%'
@@ -294,7 +294,7 @@ export const INITIAL_FAILED_JOBS: FailedQueueJob[] = [
     jobName: 'sync_meilisearch_documents',
     queue: 'scout',
     attempts: 3,
-    error: 'Job execution timed out after 30s (`SyathirError::Timeout`)',
+    error: 'Job execution timed out after 30s (`WorkerError::Timeout`)',
     failedAt: '2026-11-28 21:02:44 UTC',
     payload: '{"index":"invoices","batch_size":250}'
   },
@@ -331,7 +331,7 @@ export const INITIAL_API_TOKENS: ApiTokenItem[] = [
 export const INITIAL_WEBHOOKS: WebhookEndpointItem[] = [
   {
     id: 'wh-1',
-    url: 'https://erp.vexa.dev/webhooks/syathir',
+    url: 'https://erp.vexa.dev/webhooks/events',
     events: ['invoice.paid', 'user.created', 'subscription.updated'],
     secretPreview: 'whsec_7f91...e82b',
     active: true

@@ -118,7 +118,7 @@ onMounted(loadUsers);
     >
       <template #actions>
         <VBadge :variant="vexaClient.mode === 'live' ? 'success' : 'neutral'">
-          SDK: {{ vexaClient.mode === 'live' ? 'Live Syathir API' : 'Mock Mode' }}
+          SDK: {{ vexaClient.mode === 'live' ? 'Live API' : 'Mock Mode' }}
         </VBadge>
       </template>
     </VPageHeader>
@@ -223,7 +223,7 @@ onMounted(loadUsers);
     <VModal
       v-model:open="modalOpen"
       title="Add New User"
-      description="Validated via @vexa/sdk (Syathir HTTP 422 contract)."
+      description="Validated with Zod schema and HTTP 422 field error mapping."
     >
       <form class="space-y-3.5" @submit.prevent="addUser">
         <VAlert v-if="formMessage" variant="danger" :description="formMessage" />

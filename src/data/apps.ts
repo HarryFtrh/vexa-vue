@@ -190,7 +190,7 @@ export const INITIAL_INVOICES: InvoiceRecord[] = [
     items: [
       {
         name: 'Frontend Architecture Audit',
-        description: 'Monorepo migration & performance review',
+        description: 'Design system audit & performance review',
         qty: 1,
         price: 3219
       },
@@ -311,7 +311,7 @@ export const INITIAL_KANBAN: KanbanColumn[] = [
     tasks: [
       {
         id: 'k5',
-        title: 'Setup monorepo workspaces & @vexa/tokens',
+        title: 'Finalize semantic CSS design tokens',
         tag: 'App',
         tagColor: 'warning',
         dueDate: '28 Nov',
@@ -372,7 +372,7 @@ export const INITIAL_CHATS: ChatContact[] = [
         text: 'Design tokens untuk elevation card sudah final di Figma.',
         time: 'Yesterday'
       },
-      { id: 'm5', sender: 'me', text: 'Sip, langsung gue sync ke packages/tokens.', time: 'Yesterday' }
+      { id: 'm5', sender: 'me', text: 'Sip, langsung gue sync ke design tokens.', time: 'Yesterday' }
     ]
   },
   {
@@ -412,7 +412,7 @@ export const INITIAL_EMAILS: EmailItem[] = [
     avatarBg: '#2563eb',
     subject: 'Vexa Dashboard v2.0 Design Handoff Ready',
     preview: 'Hi team, all Vexa minimalist tokens, icons, and dark mode contrast ratios are finalized...',
-    body: 'Hi team,\n\nAll Vexa minimalist design tokens, typography scales (Plus Jakarta Sans & JetBrains Mono), and light/dark/semi-dark contrast ratios are now finalized in @vexa/tokens.\n\nBoth Vue 3 and SvelteKit apps consume the exact same CSS variables and preset switcher.\n\nBest,\nRaka',
+    body: 'Hi team,\n\nAll Vexa minimalist design tokens, typography scales (Public Sans & JetBrains Mono), and light/dark/semi-dark contrast ratios are now finalized in src/styles/tokens.css.\n\nEvery chart, component, and theme preset now consumes the exact same semantic CSS variables.\n\nBest,\nRaka',
     folder: 'inbox',
     labels: ['Company', 'Important'],
     starred: true,
@@ -441,8 +441,8 @@ export const INITIAL_EMAILS: EmailItem[] = [
     initials: 'GC',
     avatarBg: '#00bad1',
     subject: 'Production Deployment Succeeded (Vue & Svelte)',
-    preview: 'Build #482 completed in 18.4s with 0 warnings across both workspace packages...',
-    body: 'Deployment Summary:\n- @vexa/vue: Built cleanly (gzipped 48kB)\n- @vexa/svelte: Built cleanly (SSR + static adapter ready)\n\nNo regressions detected.',
+    preview: 'Build #482 completed in 18.4s with 0 warnings across all production chunks...',
+    body: 'Deployment Summary:\n- Production bundle: Built cleanly (gzipped 48kB)\n- Typecheck & Unit Tests: 16/16 passed\n\nNo regressions detected.',
     folder: 'inbox',
     labels: ['Company'],
     starred: true,
@@ -471,8 +471,8 @@ export const INITIAL_EMAILS: EmailItem[] = [
     initials: 'DR',
     avatarBg: '#ff9f43',
     subject: 'Release Notes v1.0 Announcement',
-    preview: 'Introducing Vexa Dashboard — a dual-framework monorepo for Vue 3 and Svelte 5...',
-    body: 'Introducing Vexa Dashboard — a dual-framework monorepo for Vue 3 and SvelteKit (Svelte 5) sharing unified design tokens.',
+    preview: 'Introducing Vexa Dashboard v2.2 — enterprise SaaS admin template...',
+    body: 'Introducing Vexa Dashboard — an enterprise-grade SaaS admin template with 48 reusable UI components and unified semantic design tokens.',
     folder: 'draft',
     labels: ['Private'],
     starred: false,
@@ -600,7 +600,7 @@ export const PRICING_PLANS = [
     features: [
       'Unlimited responses',
       'Unlimited forms and surveys',
-      'Vue 3 + SvelteKit monorepo',
+      'Full TypeScript source code',
       'Custom design tokens & themes',
       'Priority email support'
     ]

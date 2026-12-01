@@ -3,6 +3,7 @@ import { onMounted, onUnmounted, ref, watch } from 'vue';
 import L from 'leaflet';
 import 'leaflet/dist/leaflet.css';
 import { PROVINCE_COORDS } from '@/data';
+import { getChartPalette } from '@/utils/theme';
 import { useTheme } from '@/composables/useTheme';
 import VSegmented from '@/components/ui/navigation/VSegmented.vue';
 
@@ -48,7 +49,7 @@ let marker: L.Marker | null = null;
 const createPinIcon = () =>
   L.divIcon({
     className: 'vexa-map-pin',
-    html: `<div style="width:16px;height:16px;border-radius:9999px;background:var(--primary);border:3px solid #fff;box-shadow:0 0 0 4px var(--primary-ring), 0 4px 12px rgba(0,0,0,0.28);"></div>`,
+    html: `<div style="width:16px;height:16px;border-radius:9999px;background:var(--primary);border:3px solid var(--bg-card);box-shadow:0 0 0 4px var(--primary-ring), 0 4px 12px rgba(0,0,0,0.28);"></div>`,
     iconSize: [16, 16],
     iconAnchor: [8, 8]
   });
@@ -97,6 +98,7 @@ const renderHotspots = () => {
   if (hotspotLayer) hotspotLayer.remove();
   hotspotLayer = L.layerGroup().addTo(map);
 
+  const palette = getChartPalette(theme.mode, theme.preset, theme.customColor);
   for (const item of props.hotspots) {
     const pos = PROVINCE_COORDS[item.id];
     if (!pos) continue;
@@ -104,9 +106,9 @@ const renderHotspots = () => {
     const radius = Math.max(7, Math.round(item.volume / 24));
     const circle = L.circleMarker(pos, {
       radius: isSel ? radius + 3 : radius,
-      color: '#ffffff',
+      color: palette.card,
       weight: isSel ? 2.5 : 1.5,
-      fillColor: isSel ? '#10b981' : '#3b82f6',
+      fillColor: isSel ? palette.success : palette.info,
       fillOpacity: isSel ? 0.85 : 0.42
     });
     circle.bindTooltip(

@@ -1,6 +1,12 @@
 <script setup lang="ts">
 import { onMounted, onUnmounted, ref } from 'vue';
-import { THEME_FONTS, THEME_PRESETS, type ThemeMode, type ThemePreset } from '@/utils/theme';
+import {
+  DEFAULT_PRIMARY_COLOR,
+  THEME_FONTS,
+  THEME_PRESETS,
+  type ThemeMode,
+  type ThemePreset
+} from '@/utils/theme';
 import { useTheme } from '@/composables/useTheme';
 import { Check, Moon, RotateCcw, SlidersHorizontal, Sun, SunMoon } from '@lucide/vue';
 
@@ -164,7 +170,7 @@ onUnmounted(() => {
           <label class="flex cursor-pointer items-center gap-1.5">
             <input
               type="color"
-              :value="theme.customColor || '#7367f0'"
+              :value="theme.customColor || DEFAULT_PRIMARY_COLOR"
               class="h-4 w-5 cursor-pointer border-0 bg-transparent p-0"
               @input="onCustomColor"
             />

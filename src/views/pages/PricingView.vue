@@ -36,7 +36,7 @@ const selectPlan = (name: string, price: number) => {
       </div>
       <h1 class="text-2xl font-bold tracking-tight sm:text-3xl">Pricing Plans</h1>
       <p class="text-xs sm:text-sm" style="color: var(--text-secondary)">
-        All plans include Vue 3 + SvelteKit monorepo access, shared design tokens, and lifetime updates.
+        All plans include full Vue 3 + TypeScript source access, semantic design tokens, and lifetime updates.
       </p>
       <div class="flex items-center justify-center gap-3 pt-2 text-xs sm:text-sm">
         <span

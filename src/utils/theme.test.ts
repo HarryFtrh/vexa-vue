@@ -8,7 +8,7 @@ import {
   tokens
 } from './theme';
 
-describe('@vexa/tokens', () => {
+describe('theme design tokens', () => {
   it('provides 12 curated accent presets and a valid Linear Luxury default theme', () => {
     expect(THEME_PRESETS).toHaveLength(12);
     expect(DEFAULT_THEME_CONFIG.mode).toBe('dark');
