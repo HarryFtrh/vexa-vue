@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue';
+import { Mask } from 'maska';
 import { Eye, EyeOff } from '@lucide/vue';
 
 const props = withDefaults(
@@ -10,6 +11,7 @@ const props = withDefaults(
     placeholder?: string;
     hint?: string;
     error?: string | string[];
+    mask?: string;
     required?: boolean;
     disabled?: boolean;
     floating?: boolean;
@@ -21,6 +23,7 @@ const props = withDefaults(
     placeholder: '',
     hint: '',
     error: '',
+    mask: '',
     required: false,
     disabled: false,
     floating: false,
@@ -36,6 +39,14 @@ const resolvedType = computed(() =>
   props.type === 'password' ? (showPassword.value ? 'text' : 'password') : props.type
 );
 const useFloating = computed(() => props.floating && Boolean(props.label));
+const masker = computed(() => (props.mask ? new Mask({ mask: props.mask }) : null));
+
+const onInput = (event: Event) => {
+  const input = event.target as HTMLInputElement;
+  const nextVal = masker.value ? masker.value.masked(input.value) : input.value;
+  if (input.value !== nextVal) input.value = nextVal;
+  emit('update:modelValue', nextVal);
+};
 </script>
 
 <template>
@@ -65,7 +76,7 @@ const useFloating = computed(() => props.floating && Boolean(props.label));
         :style="
           errorMessage ? { borderColor: 'var(--danger)', boxShadow: '0 0 0 3px var(--danger-soft)' } : {}
         "
-        @input="emit('update:modelValue', ($event.target as HTMLInputElement).value)"
+        @input="onInput"
       />
       <label v-if="useFloating" :for="id || undefined" class="vexa-floating-label">
         {{ label }}

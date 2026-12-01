@@ -11,5 +11,6 @@ export { default as VMultiSelect } from './VMultiSelect.vue';
 export { default as VRichEditor } from './VRichEditor.vue';
 export { default as VSearchInput } from './VSearchInput.vue';
 export { default as VSelect } from './VSelect.vue';
+export { default as VSignaturePad } from './VSignaturePad.vue';
 export { default as VStatCard } from './VStatCard.vue';
 export { default as VTimeline } from './VTimeline.vue';
