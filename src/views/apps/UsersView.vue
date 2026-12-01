@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { onMounted, ref, watch } from 'vue';
-import type { UserRecord } from '@vexa/mock-data';
-import { VexaValidationError } from '@vexa/sdk';
-import { vexaClient } from '@/lib/sdk';
+import type { UserRecord } from '@/data';
+import { VexaValidationError } from '@/sdk';
+import { vexaClient } from '@/sdk/instance';
 import { useTenant } from '@/composables/useTenant';
 import { toast } from '@/composables/useToast';
 import {

@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue';
-import { INITIAL_USERS, type UserRecord } from '@vexa/mock-data';
-import { exportToCsv, exportToExcel, type ExportColumn } from '@vexa/sdk';
-import { formatDate } from '@/lib/validation';
+import { INITIAL_USERS, type UserRecord } from '@/data';
+import { exportToCsv, exportToExcel, type ExportColumn } from '@/sdk';
+import { formatDate } from '@/utils/validation';
 import { toast } from '@/composables/useToast';
 import { VAvatar, VBadge, VButton, VDataTable, VPageHeader, VSegmented } from '@/components/ui';
 import MemberInspectDrawer from '@/components/tables/MemberInspectDrawer.vue';

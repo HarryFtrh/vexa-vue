@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, onMounted, onUnmounted, ref, watch } from 'vue';
-import { INITIAL_NOTIFICATIONS, type NotificationItem } from '@vexa/mock-data';
-import { vexaClient } from '@/lib/sdk';
+import { INITIAL_NOTIFICATIONS, type NotificationItem } from '@/data';
+import { vexaClient } from '@/sdk/instance';
 import { useTenant } from '@/composables/useTenant';
 import { toast } from '@/composables/useToast';
 import { Bell, CreditCard, LogOut, Palette, Settings, User } from '@lucide/vue';

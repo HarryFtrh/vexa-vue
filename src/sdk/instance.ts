@@ -1,4 +1,4 @@
-import { createVexaClient, loadLocale } from '@vexa/sdk';
+import { createVexaClient, loadLocale } from '@/sdk';
 import { useTenant } from '@/composables/useTenant';
 import router from '@/router';
 

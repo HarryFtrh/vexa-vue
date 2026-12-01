@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue';
 import type { EChartsCoreOption } from 'echarts/core';
-import { CRM_DATA } from '@vexa/mock-data';
-import { getChartPalette } from '@vexa/tokens';
+import { CRM_DATA } from '@/data';
+import { getChartPalette } from '@/utils/theme';
 import { useTheme } from '@/composables/useTheme';
 import { VBadge, VCard, VEChart, VPageHeader, VProgress, VSegmented, VStatCard } from '@/components/ui';
 import { TrendingUp, Target, Wallet, Activity } from '@lucide/vue';

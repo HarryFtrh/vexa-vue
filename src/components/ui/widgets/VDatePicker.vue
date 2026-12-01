@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { computed, nextTick, onMounted, onUnmounted, ref, watch } from 'vue';
 import { Calendar, ChevronLeft, ChevronRight, X } from '@lucide/vue';
-import type { DateRangeValue } from '@vexa/tokens';
-import { attachFloating } from '@/lib/floating';
+import type { DateRangeValue } from '@/utils/theme';
+import { attachFloating } from '@/utils/floating';
 
 type PickerMode = 'single' | 'range' | 'month' | 'year';
 type PanelView = 'days' | 'months' | 'years';

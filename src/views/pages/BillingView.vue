@@ -7,8 +7,8 @@ import {
   INITIAL_PAYMENT_CARDS,
   type BillingInvoice,
   type PaymentCard
-} from '@vexa/mock-data';
-import { exportToCsv } from '@vexa/sdk';
+} from '@/data';
+import { exportToCsv } from '@/sdk';
 import {
   VBadge,
   VButton,

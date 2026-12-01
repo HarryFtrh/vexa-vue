@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { useRouter } from 'vue-router';
-import type { NavGroup } from '@vexa/mock-data';
+import type { NavGroup } from '@/data';
 import { useTheme } from '@/composables/useTheme';
 import Icon from '@/components/Icon.vue';
 import TenantSwitcher from '@/components/layout/TenantSwitcher.vue';

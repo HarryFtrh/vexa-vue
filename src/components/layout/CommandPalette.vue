@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, nextTick, ref, watch } from 'vue';
-import type { GlobalSearchHit } from '@vexa/sdk';
-import { vexaClient } from '@/lib/sdk';
+import type { GlobalSearchHit } from '@/sdk';
+import { vexaClient } from '@/sdk/instance';
 import { useTheme } from '@/composables/useTheme';
 import { Search, X } from '@lucide/vue';
 

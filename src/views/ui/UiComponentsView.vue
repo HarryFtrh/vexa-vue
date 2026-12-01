@@ -6,7 +6,7 @@ import {
   UI_SHOWCASE_META,
   UI_SHOWCASE_TABLE_ROWS,
   UI_SHOWCASE_TIMELINE
-} from '@vexa/mock-data';
+} from '@/data';
 import { toast } from '@/composables/useToast';
 import { dialog } from '@/composables/useDialog';
 import {

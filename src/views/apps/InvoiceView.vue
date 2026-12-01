@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue';
-import { INITIAL_INVOICES, type InvoiceRecord } from '@vexa/mock-data';
+import { INITIAL_INVOICES, type InvoiceRecord } from '@/data';
 import {
   VBadge,
   VButton,

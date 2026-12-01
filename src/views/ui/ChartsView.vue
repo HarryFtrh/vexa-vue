@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed } from 'vue';
 import type { EChartsCoreOption } from 'echarts/core';
-import { getChartPalette } from '@vexa/tokens';
+import { getChartPalette } from '@/utils/theme';
 import { useTheme } from '@/composables/useTheme';
 import VEChart from '@/components/ui/widgets/VEChart.vue';
 import VBadge from '@/components/ui/primitives/VBadge.vue';

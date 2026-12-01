@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue';
-import { PRICING_PLANS } from '@vexa/mock-data';
+import { PRICING_PLANS } from '@/data';
 import { toast } from '@/composables/useToast';
 import VBadge from '@/components/ui/primitives/VBadge.vue';
 import VButton from '@/components/ui/primitives/VButton.vue';

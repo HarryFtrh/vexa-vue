@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { onMounted, onUnmounted, ref } from 'vue';
-import { THEME_FONTS, THEME_PRESETS, type ThemeMode, type ThemePreset } from '@vexa/tokens';
+import { THEME_FONTS, THEME_PRESETS, type ThemeMode, type ThemePreset } from '@/utils/theme';
 import { useTheme } from '@/composables/useTheme';
 import { Check, Moon, RotateCcw, SlidersHorizontal, Sun, SunMoon } from '@lucide/vue';
 

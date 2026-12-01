@@ -1,5 +1,5 @@
 import { reactive, watch } from 'vue';
-import { DEFAULT_TENANTS, loadTenantContext, saveTenantContext, type TenantContext } from '@vexa/sdk';
+import { DEFAULT_TENANTS, loadTenantContext, saveTenantContext, type TenantContext } from '@/sdk';
 
 const state = reactive<TenantContext>(loadTenantContext());
 

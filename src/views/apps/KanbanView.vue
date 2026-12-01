@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { ref } from 'vue';
 import { vAutoAnimate } from '@formkit/auto-animate/vue';
-import { INITIAL_KANBAN, type KanbanColumn, type KanbanTask } from '@vexa/mock-data';
+import { INITIAL_KANBAN, type KanbanColumn, type KanbanTask } from '@/data';
 import { toast } from '@/composables/useToast';
 import { dialog } from '@/composables/useDialog';
 import { VBadge, VButton, VDrawer, VInput, VPageHeader, VSelect, VTextarea } from '@/components/ui';

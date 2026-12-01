@@ -107,6 +107,7 @@ Open `http://localhost:5173` in your browser.
 
 ```text
 src/
+├── styles/              # Design tokens (tokens.css) & Tailwind entry (main.css)
 ├── components/
 │   ├── layout/          # SidebarNav, CommandPalette, ThemePopover, TopbarMenus, TenantSwitcher
 │   ├── map/             # IndonesiaMapCanvas (Leaflet)
@@ -118,13 +119,11 @@ src/
 │       ├── widgets/     # VDataTable, VSelect, VMultiSelect, VDatePicker, VEChart, VImageGallery, ...
 │       └── shells/      # VAuthShell, VErrorPage
 ├── composables/         # useTheme, useToast, useDialog, useTenant, useAbility
-├── core/
-│   ├── tokens/          # Design tokens (tokens.css), themes, font switcher, i18n
-│   ├── mock-data/       # Navigation, dashboard metrics, SaaS & app datasets
-│   └── sdk/             # Dual-mode API client, RBAC ability, CSV/Excel export
+├── data/                # Navigation, dashboard metrics, SaaS & app datasets
 ├── layouts/             # DashboardLayout
-├── lib/                 # echarts.ts, floating.ts, focusTrap.ts, sdk.ts, validation.ts
 ├── router/              # Lazy-loaded routes with RBAC guards
+├── sdk/                 # Dual-mode API client, RBAC ability, CSV/Excel export
+├── utils/               # theme.ts, i18n.ts, echarts.ts, floating.ts, focusTrap.ts, validation.ts
 └── views/               # 30+ application views (dashboards, apps, system, ui, pages, auth, errors)
 ```
 

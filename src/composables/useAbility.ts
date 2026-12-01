@@ -1,6 +1,6 @@
 import { computed, ref } from 'vue';
-import { INITIAL_ROLES, type RoleDefinition } from '@vexa/mock-data';
-import { createAbility, permissionsFromRole } from '@vexa/sdk';
+import { INITIAL_ROLES, type RoleDefinition } from '@/data';
+import { createAbility, permissionsFromRole } from '@/sdk';
 
 const STORAGE_KEY = 'vexa-active-role-v1';
 

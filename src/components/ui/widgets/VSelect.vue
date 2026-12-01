@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue';
 import { Check, ChevronDown, Search } from '@lucide/vue';
-import { attachFloating } from '@/lib/floating';
+import { attachFloating } from '@/utils/floating';
 
 type SelectOption = string | number | { value: string | number; label: string };
 

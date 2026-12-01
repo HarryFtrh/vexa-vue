@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue';
-import { INITIAL_NOTIFICATIONS } from '@vexa/mock-data';
+import { INITIAL_NOTIFICATIONS } from '@/data';
 import { VBadge, VButton, VCard, VEmptyState, VPageHeader, VSearchInput, VTabs } from '@/components/ui';
 import { dialog } from '@/composables/useDialog';
 import { toast } from '@/composables/useToast';

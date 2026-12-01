@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { UserRecord } from '@vexa/mock-data';
+import type { UserRecord } from '@/data';
 import { VAvatar, VBadge, VButton, VDrawer } from '@/components/ui';
 import { Calendar, Crown, Feather, Globe, Mail, PenTool, Shield, User, Wrench } from '@lucide/vue';
 

@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue';
 import type { EChartsCoreOption } from 'echarts/core';
-import { ECOMMERCE_DATA } from '@vexa/mock-data';
-import { getChartPalette } from '@vexa/tokens';
+import { ECOMMERCE_DATA } from '@/data';
+import { getChartPalette } from '@/utils/theme';
 import { useTheme } from '@/composables/useTheme';
 import VBadge from '@/components/ui/primitives/VBadge.vue';
 import VCard from '@/components/ui/primitives/VCard.vue';

@@ -1,9 +1,9 @@
 <script setup lang="ts">
 import { onMounted, ref, watch } from 'vue';
 import { useRoute } from 'vue-router';
-import type { ApiTokenItem, WebhookEndpointItem } from '@vexa/mock-data';
-import { VexaValidationError } from '@vexa/sdk';
-import { vexaClient } from '@/lib/sdk';
+import type { ApiTokenItem, WebhookEndpointItem } from '@/data';
+import { VexaValidationError } from '@/sdk';
+import { vexaClient } from '@/sdk/instance';
 import { toast } from '@/composables/useToast';
 import AppearanceStudio from '@/components/layout/AppearanceStudio.vue';
 import {

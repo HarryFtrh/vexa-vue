@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue';
-import { INITIAL_STORAGE_FILES, type StorageFile } from '@vexa/mock-data';
+import { INITIAL_STORAGE_FILES, type StorageFile } from '@/data';
 import {
   VBadge,
   VButton,
@@ -16,7 +16,7 @@ import {
 } from '@/components/ui';
 import { dialog } from '@/composables/useDialog';
 import { toast } from '@/composables/useToast';
-import { vexaClient } from '@/lib/sdk';
+import { vexaClient } from '@/sdk/instance';
 import {
   FileCode2,
   FileSpreadsheet,

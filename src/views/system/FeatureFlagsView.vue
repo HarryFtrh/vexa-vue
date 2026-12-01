@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, onMounted, ref } from 'vue';
-import type { FeatureFlagItem } from '@vexa/mock-data';
-import { vexaClient } from '@/lib/sdk';
+import type { FeatureFlagItem } from '@/data';
+import { vexaClient } from '@/sdk/instance';
 import { useTenant } from '@/composables/useTenant';
 import { toast } from '@/composables/useToast';
 import { VBadge, VEmptyState, VPageHeader, VSearchInput, VSwitch } from '@/components/ui';

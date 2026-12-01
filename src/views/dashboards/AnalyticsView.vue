@@ -1,9 +1,9 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue';
 import type { EChartsCoreOption } from 'echarts/core';
-import { ANALYTICS_DATA } from '@vexa/mock-data';
-import { exportToCsv } from '@vexa/sdk';
-import { getChartPalette } from '@vexa/tokens';
+import { ANALYTICS_DATA } from '@/data';
+import { exportToCsv } from '@/sdk';
+import { getChartPalette } from '@/utils/theme';
 import { useTheme } from '@/composables/useTheme';
 import { toast } from '@/composables/useToast';
 import VBadge from '@/components/ui/primitives/VBadge.vue';

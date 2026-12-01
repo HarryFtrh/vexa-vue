@@ -19,7 +19,7 @@ import {
   type FailedQueueJob,
   type ApiTokenItem,
   type WebhookEndpointItem
-} from '@vexa/mock-data';
+} from '@/data';
 import {
   VexaValidationError,
   type ApiSingleResponse,

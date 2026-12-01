@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { ref } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
-import { VexaValidationError } from '@vexa/sdk';
-import { vexaClient } from '@/lib/sdk';
+import { VexaValidationError } from '@/sdk';
+import { vexaClient } from '@/sdk/instance';
 import { toast } from '@/composables/useToast';
 import { KeyRound } from '@lucide/vue';
 import { VAlert, VAuthShell, VButton, VInput } from '@/components/ui';

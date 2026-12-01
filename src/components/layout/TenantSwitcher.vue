@@ -2,7 +2,7 @@
 import { computed, ref } from 'vue';
 import { useTenant } from '@/composables/useTenant';
 import { useTheme } from '@/composables/useTheme';
-import { vexaClient } from '@/lib/sdk';
+import { vexaClient } from '@/sdk/instance';
 import VBadge from '@/components/ui/primitives/VBadge.vue';
 import { Building2, ChevronDown } from '@lucide/vue';
 

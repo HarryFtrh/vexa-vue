@@ -10,8 +10,8 @@ import {
   formatWilayahName,
   geocodeWilayah,
   type WilayahItem
-} from '@vexa/mock-data';
-import { getChartPalette } from '@vexa/tokens';
+} from '@/data';
+import { getChartPalette } from '@/utils/theme';
 import { useTheme } from '@/composables/useTheme';
 import {
   VBadge,

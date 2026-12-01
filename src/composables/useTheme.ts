@@ -1,5 +1,5 @@
 import { reactive, watch } from 'vue';
-import { DEFAULT_THEME_CONFIG, applyThemeConfig, loadThemeConfig, type ThemeConfig } from '@vexa/tokens';
+import { DEFAULT_THEME_CONFIG, applyThemeConfig, loadThemeConfig, type ThemeConfig } from '@/utils/theme';
 
 const state = reactive<ThemeConfig>(loadThemeConfig());
 applyThemeConfig(state);

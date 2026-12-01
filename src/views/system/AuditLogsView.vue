@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { onMounted, ref, watch } from 'vue';
-import type { AuditLogEntry } from '@vexa/mock-data';
-import { vexaClient } from '@/lib/sdk';
+import type { AuditLogEntry } from '@/data';
+import { vexaClient } from '@/sdk/instance';
 import { useTenant } from '@/composables/useTenant';
 import {
   VBadge,

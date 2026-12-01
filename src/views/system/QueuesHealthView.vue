@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { onMounted, ref } from 'vue';
-import type { FailedQueueJob, HealthProbeItem, QueueStatsSummary } from '@vexa/mock-data';
-import { vexaClient } from '@/lib/sdk';
+import type { FailedQueueJob, HealthProbeItem, QueueStatsSummary } from '@/data';
+import { vexaClient } from '@/sdk/instance';
 import { toast } from '@/composables/useToast';
 import { VBadge, VButton, VCard, VConfirmDialog, VEmptyState, VPageHeader, VStatCard } from '@/components/ui';
 import { CheckCircle2, AlertTriangle, RefreshCw, RotateCcw, Trash2, Cpu, Layers } from '@lucide/vue';

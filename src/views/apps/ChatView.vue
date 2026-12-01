@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue';
-import { INITIAL_CHATS, type ChatContact } from '@vexa/mock-data';
+import { INITIAL_CHATS, type ChatContact } from '@/data';
 import { VAvatar, VBadge, VButton, VDescriptionList, VSearchInput } from '@/components/ui';
 import { toast } from '@/composables/useToast';
 import { Info, Phone, Send, Video } from '@lucide/vue';

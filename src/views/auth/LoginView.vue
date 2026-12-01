@@ -1,9 +1,9 @@
 <script setup lang="ts">
 import { ref } from 'vue';
 import { useRouter } from 'vue-router';
-import { VexaValidationError } from '@vexa/sdk';
-import { vexaClient } from '@/lib/sdk';
-import { validateLogin } from '@/lib/validation';
+import { VexaValidationError } from '@/sdk';
+import { vexaClient } from '@/sdk/instance';
+import { validateLogin } from '@/utils/validation';
 import { useAbility } from '@/composables/useAbility';
 import { toast } from '@/composables/useToast';
 import { Command, Fingerprint, ShieldCheck, ArrowUpRight, Lock, Zap, Layers } from '@lucide/vue';

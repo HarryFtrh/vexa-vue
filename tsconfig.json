@@ -13,10 +13,7 @@
     "jsx": "preserve",
     "strict": true,
     "paths": {
-      "@/*": ["./src/*"],
-      "@vexa/tokens": ["./src/core/tokens/index.ts"],
-      "@vexa/mock-data": ["./src/core/mock-data/index.ts"],
-      "@vexa/sdk": ["./src/core/sdk/index.ts"]
+      "@/*": ["./src/*"]
     }
   },
   "include": ["src/**/*.ts", "src/**/*.d.ts", "src/**/*.vue"]

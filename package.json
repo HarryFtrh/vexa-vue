@@ -12,7 +12,7 @@
     "typecheck": "vue-tsc --noEmit",
     "lint": "eslint .",
     "format": "prettier --write .",
-    "test": "vitest run src/core"
+    "test": "vitest run src"
   },
   "dependencies": {
     "@floating-ui/dom": "^1.8.0",

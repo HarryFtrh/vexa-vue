@@ -1,9 +1,9 @@
 <script setup lang="ts">
 import { computed, onMounted, onUnmounted, ref, watch } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
-import { NAVIGATION_GROUPS } from '@vexa/mock-data';
-import { setAutoTranslateLocale } from '@vexa/tokens';
-import { loadLocale, saveLocale } from '@vexa/sdk';
+import { NAVIGATION_GROUPS } from '@/data';
+import { setAutoTranslateLocale } from '@/utils/theme';
+import { loadLocale, saveLocale } from '@/sdk';
 import { useTheme } from '@/composables/useTheme';
 import { useAbility } from '@/composables/useAbility';
 import VBreadcrumb from '@/components/ui/navigation/VBreadcrumb.vue';

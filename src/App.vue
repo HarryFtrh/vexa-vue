@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { computed, onMounted, onUnmounted } from 'vue';
 import { useRoute } from 'vue-router';
-import { startAutoTranslate } from '@vexa/tokens';
-import { loadLocale } from '@vexa/sdk';
+import { startAutoTranslate } from '@/utils/theme';
+import { loadLocale } from '@/sdk';
 import DashboardLayout from '@/layouts/DashboardLayout.vue';
 import VDialogHost from '@/components/ui/overlays/VDialogHost.vue';
 import VNetworkBanner from '@/components/ui/overlays/VNetworkBanner.vue';

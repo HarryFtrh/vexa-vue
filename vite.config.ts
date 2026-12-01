@@ -23,10 +23,7 @@ export default defineConfig({
   ],
   resolve: {
     alias: {
-      '@': fileURLToPath(new URL('./src', import.meta.url)),
-      '@vexa/tokens': fileURLToPath(new URL('./src/core/tokens/index.ts', import.meta.url)),
-      '@vexa/mock-data': fileURLToPath(new URL('./src/core/mock-data/index.ts', import.meta.url)),
-      '@vexa/sdk': fileURLToPath(new URL('./src/core/sdk/index.ts', import.meta.url))
+      '@': fileURLToPath(new URL('./src', import.meta.url))
     }
   },
   optimizeDeps: {

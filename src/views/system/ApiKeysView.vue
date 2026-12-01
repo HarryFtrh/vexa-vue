@@ -8,9 +8,9 @@ import {
   WEBHOOK_EVENT_OPTIONS,
   type ApiKeyRow,
   type WebhookEndpoint
-} from '@vexa/mock-data';
-import { VexaValidationError } from '@vexa/sdk';
-import { vexaClient } from '@/lib/sdk';
+} from '@/data';
+import { VexaValidationError } from '@/sdk';
+import { vexaClient } from '@/sdk/instance';
 import {
   VAlert,
   VBadge,

@@ -1,5 +1,5 @@
 import { createRouter, createWebHistory } from 'vue-router';
-import { ROUTE_PERMISSIONS } from '@vexa/sdk';
+import { ROUTE_PERMISSIONS } from '@/sdk';
 import { useAbility } from '@/composables/useAbility';
 
 const router = createRouter({

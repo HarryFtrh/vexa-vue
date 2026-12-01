@@ -2,7 +2,7 @@
 import { onMounted, onUnmounted, ref, watch } from 'vue';
 import L from 'leaflet';
 import 'leaflet/dist/leaflet.css';
-import { PROVINCE_COORDS } from '@vexa/mock-data';
+import { PROVINCE_COORDS } from '@/data';
 import { useTheme } from '@/composables/useTheme';
 import VSegmented from '@/components/ui/navigation/VSegmented.vue';
 

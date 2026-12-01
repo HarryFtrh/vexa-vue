@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, onMounted, ref } from 'vue';
-import type { PermissionSet, RoleDefinition } from '@vexa/mock-data';
-import { vexaClient } from '@/lib/sdk';
+import type { PermissionSet, RoleDefinition } from '@/data';
+import { vexaClient } from '@/sdk/instance';
 import { useTenant } from '@/composables/useTenant';
 import { useAbility } from '@/composables/useAbility';
 import { toast } from '@/composables/useToast';

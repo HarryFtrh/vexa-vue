@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { nextTick, onUnmounted, ref, watch } from 'vue';
-import { attachFloating } from '@/lib/floating';
+import { attachFloating } from '@/utils/floating';
 
 const props = withDefaults(
   defineProps<{

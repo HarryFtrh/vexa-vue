@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue';
-import { INITIAL_EMAILS, type EmailItem } from '@vexa/mock-data';
+import { INITIAL_EMAILS, type EmailItem } from '@/data';
 import { VAvatar, VButton, VEmptyState, VInput, VModal, VRichEditor, VSearchInput } from '@/components/ui';
 import { Inbox, Send, FileEdit, Star, Trash2, ArrowLeft, Plus } from '@lucide/vue';
 

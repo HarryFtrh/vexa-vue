@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue';
 import { MoreHorizontal } from '@lucide/vue';
-import { attachFloating } from '@/lib/floating';
+import { attachFloating } from '@/utils/floating';
 
 interface VDropdownItem {
   label: string;

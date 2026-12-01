@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, nextTick, onBeforeUnmount, ref, watch } from 'vue';
 import { X } from '@lucide/vue';
-import { trapFocus } from '@/lib/focusTrap';
+import { trapFocus } from '@/utils/focusTrap';
 
 const props = withDefaults(
   defineProps<{

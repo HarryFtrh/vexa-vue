@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue';
-import { INITIAL_CALENDAR_EVENTS, type CalendarEvent } from '@vexa/mock-data';
+import { INITIAL_CALENDAR_EVENTS, type CalendarEvent } from '@/data';
 import {
   VBadge,
   VButton,

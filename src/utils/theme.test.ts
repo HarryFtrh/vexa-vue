@@ -6,7 +6,7 @@ import {
   getChartPalette,
   registerTranslations,
   tokens
-} from './index';
+} from './theme';
 
 describe('@vexa/tokens', () => {
   it('provides 12 curated accent presets and a valid Linear Luxury default theme', () => {
