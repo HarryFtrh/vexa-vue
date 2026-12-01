@@ -78,16 +78,30 @@ Open `http://localhost:5173` in your browser.
 
 ## Available Scripts
 
-| Command             | Description                                         |
-| ------------------- | --------------------------------------------------- |
-| `npm run dev`       | Start Vite dev server on `http://localhost:5173`    |
-| `npm run build`     | Production build to `dist/`                         |
-| `npm run preview`   | Preview production build on `http://localhost:4173` |
-| `npm run analyze`   | Build with bundle visualizer (`dist/stats.html`)    |
-| `npm run typecheck` | Run strict TypeScript check (`vue-tsc --noEmit`)    |
-| `npm run lint`      | Run ESLint across the codebase                      |
-| `npm run format`    | Format files with Prettier                          |
-| `npm run test`      | Run unit tests with Vitest                          |
+| Command                | Description                                                     |
+| ---------------------- | --------------------------------------------------------------- |
+| `npm run dev`          | Start Vite dev server on `http://localhost:5173`                |
+| `npm run build`        | Production build to `dist/`                                     |
+| `npm run preview`      | Preview production build on `http://localhost:4173`             |
+| `npm run analyze`      | Build with bundle visualizer (`dist/stats.html`)                |
+| `npm run typecheck`    | Run strict TypeScript check (`vue-tsc --noEmit`)                |
+| `npm run lint`         | Run ESLint across the codebase                                  |
+| `npm run format`       | Format files with Prettier                                      |
+| `npm run format:check` | Verify Prettier formatting without writing                      |
+| `npm run test`         | Run unit tests with Vitest                                      |
+| `npm run check:all`    | Run `format:check`, `lint`, `typecheck`, and `test` in one pass |
+
+---
+
+## Environment & Live API
+
+Copy `.env.example` to `.env` to connect the SDK to your own REST backend:
+
+```bash
+cp .env.example .env
+```
+
+Leave `VITE_API_BASE_URL` empty to run in built-in **mock mode** (zero backend required), or point it to your REST/Laravel/Go/Rust API (`VITE_API_BASE_URL=https://api.example.com`).
 
 ---
 
@@ -107,7 +121,7 @@ Open `http://localhost:5173` in your browser.
 
 ```text
 src/
-├── styles/              # Design tokens (tokens.css) & Tailwind entry (main.css)
+├── styles/              # Modular CSS: tokens.css, components.css, motion.css, main.css
 ├── components/
 │   ├── layout/          # SidebarNav, CommandPalette, ThemePopover, TopbarMenus, TenantSwitcher
 │   ├── map/             # IndonesiaMapCanvas (Leaflet)
@@ -122,13 +136,16 @@ src/
 ├── data/                # Navigation, dashboard metrics, SaaS & app datasets
 ├── layouts/             # DashboardLayout
 ├── router/              # Lazy-loaded routes with RBAC guards
-├── sdk/                 # Dual-mode API client, RBAC ability, CSV/Excel export
-├── utils/               # theme.ts, i18n.ts, echarts.ts, floating.ts, focusTrap.ts, validation.ts
+├── sdk/                 # Dual-mode API client (client.ts, enterprise.ts), RBAC ability, export, schemas
+├── utils/               # theme.ts, i18n.ts (+ i18n/dictionary & lexicon), echarts, floating, focusTrap, validation
 └── views/               # 30+ application views (dashboards, apps, system, ui, pages, auth, errors)
 ```
 
 ---
 
-## License
+## Documentation & Governance
 
-MIT
+- [Changelog](CHANGELOG.md) — release history and upgrade notes
+- [Contributing Guide](CONTRIBUTING.md) — development workflow and PR checklist
+- [Security Policy](SECURITY.md) — vulnerability disclosure process
+- [License](LICENSE) — MIT License
