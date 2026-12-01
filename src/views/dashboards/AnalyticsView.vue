@@ -6,6 +6,7 @@ import { exportToCsv } from '@/sdk';
 import { getChartPalette } from '@/utils/theme';
 import { useTheme } from '@/composables/useTheme';
 import { toast } from '@/composables/useToast';
+import { startDashboardTour } from '@/utils/tour';
 import VBadge from '@/components/ui/primitives/VBadge.vue';
 import VButton from '@/components/ui/primitives/VButton.vue';
 import VCard from '@/components/ui/primitives/VCard.vue';
@@ -171,6 +172,7 @@ const velocityOption = computed<EChartsCoreOption>(() => {
           :options="['7D', '30D', '90D']"
           @update:model-value="range = $event as RangeKey"
         />
+        <VButton variant="ghost" size="sm" @click="startDashboardTour()"> Tour </VButton>
         <VButton variant="secondary" size="sm" @click="exportReport">
           <Download :size="13" /> Export CSV
         </VButton>

@@ -6,6 +6,7 @@ import { formatDate } from '@/utils/validation';
 import { toast } from '@/composables/useToast';
 import { VAvatar, VBadge, VButton, VDataTable, VPageHeader, VSegmented } from '@/components/ui';
 import MemberInspectDrawer from '@/components/tables/MemberInspectDrawer.vue';
+import VirtualEventFeed from '@/components/tables/VirtualEventFeed.vue';
 import {
   Calendar,
   Check,
@@ -406,6 +407,8 @@ const triggerSkeleton = () => {
         </div>
       </template>
     </VDataTable>
+
+    <VirtualEventFeed />
 
     <MemberInspectDrawer
       v-model:open="drawerOpen"

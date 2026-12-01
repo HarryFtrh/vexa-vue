@@ -6,7 +6,7 @@ import { vexaClient } from '@/sdk/instance';
 import { validateTwoFactor } from '@/utils/validation';
 import { toast } from '@/composables/useToast';
 import { ShieldCheck } from '@lucide/vue';
-import { VAlert, VAuthShell, VButton, VInput } from '@/components/ui';
+import { VAlert, VAuthShell, VButton, VInput, VQrCode } from '@/components/ui';
 
 const router = useRouter();
 const useRecovery = ref(false);
@@ -59,6 +59,18 @@ const verify = async () => {
     </template>
 
     <VAlert v-if="errorMsg" variant="danger" :description="errorMsg" />
+
+    <div
+      v-if="!useRecovery"
+      class="flex flex-col items-center gap-2 rounded-xl border p-4"
+      style="border-color: var(--border-color); background-color: var(--bg-subtle)"
+    >
+      <VQrCode
+        value="otpauth://totp/Vexa:harry@vexa.dev?secret=JBSWY3DPEHPK3PXP&issuer=Vexa"
+        :size="124"
+        caption="Secret: JBSW Y3DP EHPK 3PXP"
+      />
+    </div>
 
     <form class="space-y-4" novalidate @submit.prevent="verify">
       <VInput
