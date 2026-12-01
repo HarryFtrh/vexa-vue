@@ -1,19 +1,108 @@
-# Vexa Dashboard — Vue 3 Standalone
+# Vexa Dashboard — Vue 3
 
-Standalone Vue 3 + Vite 8 + Tailwind CSS v4 admin dashboard template with 48 reusable UI components, TanStack Table v9, Floating UI, AutoAnimate, ECharts, Leaflet, Zod, Dayjs, and self-hosted Public Sans variable font.
+![Vue 3](https://img.shields.io/badge/Vue-3.5-42b883?logo=vuedotjs&logoColor=white)
+![Vite 8](https://img.shields.io/badge/Vite-8-646cff?logo=vite&logoColor=white)
+![Tailwind CSS v4](https://img.shields.io/badge/Tailwind_CSS-v4-06b6d4?logo=tailwindcss&logoColor=white)
+![TypeScript](https://img.shields.io/badge/TypeScript-5.9-3178c6?logo=typescript&logoColor=white)
+
+A modern, standalone **Vue 3 + Vite 8 + Tailwind CSS v4** enterprise SaaS admin dashboard template with **48 reusable UI components**, **30+ pages**, ergonomic Light / Dark / Semi-Dark themes, and zero-bloat performance.
+
+> Looking for the Svelte 5 version? Check out **[Vexa-Svelte](https://github.com/HarryFtrh/Vexa-Svelte)**.
+
+---
+
+## Highlights
+
+- **48 Reusable UI Components (5-Layer Architecture)** — cleanly organized into `primitives`, `navigation`, `overlays`, `widgets`, and `shells` under `src/components/ui/`.
+- **Ergonomic Theme Studio** — Light, Vuexy-inspired Dark, and Semi-Dark modes with **Native View Transitions**, 12 accent presets + custom color picker, radius & skin controls, RTL support, and a **Dynamic Font Switcher** (self-hosted `Public Sans Variable` default + on-demand `Inter`, `Geist`, `Plus Jakarta Sans`, `IBM Plex Sans`).
+- **TanStack Table v9 (`VDataTable`)** — sorting, global search, column visibility, density switcher, row selection + bulk actions, CSV/Excel export, and smart ellipsis pagination.
+- **Viewport-Aware Overlays (`@floating-ui/dom`)** — `VPopover`, `VDropdown`, `VTooltip`, `VSelect`, `VMultiSelect`, and `VDatePicker` automatically flip and shift so they never clip at viewport edges.
+- **Smooth Micro-Interactions** — `@formkit/auto-animate` for Kanban cards & toast stacks, 60fps GPU-composited route transitions, hover route chunk prefetching, and focus-trapped modals/drawers.
+- **Production-Ready Pages (30+)** — Analytics, CRM, eCommerce, Users, Roles & Permissions, Kanban, Calendar, Email, Chat, Invoice, File Manager, Indonesia Map (Leaflet), Billing, Pricing, Settings, Profile, API Keys, Audit Logs, Feature Flags, Queues Health, Auth Suite (Login with Zod v4 validation, Register, Forgot/Reset Password, 2FA), and Error Pages (`403`, `404`, `503`).
+- **Dual-Mode SDK & i18n** — built-in mock/live SDK architecture, RBAC ability guards, multi-tenant switcher, and EN/ID auto-translation.
+
+---
+
+## Tech Stack
+
+| Layer | Technology |
+| --- | --- |
+| Framework | Vue 3 (`<script setup>`, Composition API) + Vue Router 5 |
+| Build & Styling | Vite 8, Tailwind CSS v4, Self-hosted `@fontsource-variable/public-sans` |
+| Data & Tables | `@tanstack/vue-table` v9, `zod` v4, `dayjs` |
+| Overlays & Motion | `@floating-ui/dom`, `@formkit/auto-animate`, Native View Transitions API |
+| Visualization | Apache ECharts 6 (tree-shaken lazy chunks), Leaflet |
+| Icons & Quality | `@lucide/vue`, TypeScript (`vue-tsc`), ESLint, Prettier, Vitest |
+
+---
 
 ## Quick Start
 
 ```bash
+git clone https://github.com/HarryFtrh/vexa-vue.git
+cd vexa-vue
 npm install
 npm run dev
 ```
 
-## Scripts
+Open `http://localhost:5173` in your browser.
 
-- `npm run dev` — Start Vite dev server on `http://localhost:5173`
-- `npm run build` — Production build to `dist/`
-- `npm run preview` — Preview production build on `http://localhost:4173`
-- `npm run typecheck` — Run `vue-tsc --noEmit`
-- `npm run lint` — Run ESLint
-- `npm run test` — Run unit tests (`vitest`)
+---
+
+## Available Scripts
+
+| Command | Description |
+| --- | --- |
+| `npm run dev` | Start Vite dev server on `http://localhost:5173` |
+| `npm run build` | Production build to `dist/` |
+| `npm run preview` | Preview production build on `http://localhost:4173` |
+| `npm run analyze` | Build with bundle visualizer (`dist/stats.html`) |
+| `npm run typecheck` | Run strict TypeScript check (`vue-tsc --noEmit`) |
+| `npm run lint` | Run ESLint across the codebase |
+| `npm run format` | Format files with Prettier |
+| `npm run test` | Run unit tests with Vitest |
+
+---
+
+## Keyboard Shortcuts
+
+| Shortcut | Action |
+| --- | --- |
+| `⌘K` / `Ctrl+K` | Open Command Palette |
+| `B` | Toggle Sidebar Collapse |
+| `T` | Cycle Theme (`Light` / `Dark` / `Semi-Dark`) |
+| `?` | Open Keyboard Shortcuts Cheatsheet |
+| `Esc` | Close active modal, drawer, or popover |
+
+---
+
+## Project Structure
+
+```text
+src/
+├── components/
+│   ├── layout/          # SidebarNav, CommandPalette, ThemePopover, TopbarMenus, TenantSwitcher
+│   ├── map/             # IndonesiaMapCanvas (Leaflet)
+│   ├── tables/          # MemberInspectDrawer
+│   └── ui/              # 48 reusable UI components
+│       ├── primitives/  # VButton, VInput, VBadge, VCard, VProgress, VSwitch, ...
+│       ├── navigation/  # VBreadcrumb, VPageHeader, VPagination, VSegmented, VStepper, VTabs
+│       ├── overlays/    # VModal, VDrawer, VPopover, VDropdown, VTooltip, VToaster, ...
+│       ├── widgets/     # VDataTable, VSelect, VMultiSelect, VDatePicker, VEChart, VImageGallery, ...
+│       └── shells/      # VAuthShell, VErrorPage
+├── composables/         # useTheme, useToast, useDialog, useTenant, useAbility
+├── core/
+│   ├── tokens/          # Design tokens (tokens.css), themes, font switcher, i18n
+│   ├── mock-data/       # Navigation, dashboard metrics, SaaS & app datasets
+│   └── sdk/             # Dual-mode API client, RBAC ability, CSV/Excel export
+├── layouts/             # DashboardLayout
+├── lib/                 # echarts.ts, floating.ts, focusTrap.ts, sdk.ts, validation.ts
+├── router/              # Lazy-loaded routes with RBAC guards
+└── views/               # 30+ application views (dashboards, apps, system, ui, pages, auth, errors)
+```
+
+---
+
+## License
+
+MIT
