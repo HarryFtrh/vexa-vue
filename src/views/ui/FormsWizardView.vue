@@ -116,13 +116,13 @@ const finish = () => {
         <VAlert v-if="error" variant="danger" :description="error" />
 
         <div v-if="step === 1" class="grid grid-cols-1 gap-4 sm:grid-cols-2">
-          <VInput v-model="form.username" label="Username" placeholder="johndoe" required />
-          <VInput v-model="form.email" label="Email" type="email" placeholder="john@vexa.dev" required />
+          <VInput v-model="form.username" label="Username" floating required />
+          <VInput v-model="form.email" label="Email" type="email" floating required />
         </div>
 
         <div v-else-if="step === 2" class="grid grid-cols-1 gap-4 sm:grid-cols-2">
-          <VInput v-model="form.firstName" label="First Name" placeholder="John" required />
-          <VInput v-model="form.lastName" label="Last Name" placeholder="Doe" required />
+          <VInput v-model="form.firstName" label="First Name" floating required />
+          <VInput v-model="form.lastName" label="Last Name" floating required />
           <VSelect
             v-model="form.country"
             label="Country"

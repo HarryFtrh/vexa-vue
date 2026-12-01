@@ -12,9 +12,20 @@ const props = withDefaults(
     error?: string | string[];
     required?: boolean;
     disabled?: boolean;
+    floating?: boolean;
     id?: string;
   }>(),
-  { label: '', type: 'text', placeholder: '', hint: '', error: '', required: false, disabled: false, id: '' }
+  {
+    label: '',
+    type: 'text',
+    placeholder: '',
+    hint: '',
+    error: '',
+    required: false,
+    disabled: false,
+    floating: false,
+    id: ''
+  }
 );
 
 const emit = defineEmits<{ (e: 'update:modelValue', val: string): void }>();
@@ -24,15 +35,20 @@ const errorMessage = computed(() => (Array.isArray(props.error) ? (props.error[0
 const resolvedType = computed(() =>
   props.type === 'password' ? (showPassword.value ? 'text' : 'password') : props.type
 );
+const useFloating = computed(() => props.floating && Boolean(props.label));
 </script>
 
 <template>
   <div>
-    <div v-if="label || $slots['label-right']" class="mb-1.5 flex items-center justify-between gap-2">
-      <label v-if="label" :for="id || undefined" class="block text-xs font-semibold">
+    <div
+      v-if="(!useFloating && label) || $slots['label-right']"
+      class="mb-1.5 flex items-center justify-between gap-2"
+    >
+      <label v-if="!useFloating && label" :for="id || undefined" class="block text-xs font-semibold">
         {{ label }}
         <span v-if="required" style="color: var(--danger)">*</span>
       </label>
+      <span v-else />
       <slot name="label-right" />
     </div>
     <div class="relative">
@@ -40,16 +56,21 @@ const resolvedType = computed(() =>
         :id="id || undefined"
         :value="modelValue"
         :type="resolvedType"
-        :placeholder="placeholder"
+        :placeholder="useFloating ? ' ' : placeholder"
         :required="required"
         :disabled="disabled"
-        class="vexa-input w-full px-3 py-2 text-xs disabled:cursor-not-allowed disabled:opacity-50"
-        :class="type === 'password' ? 'pr-9' : ''"
+        :data-error="errorMessage ? 'true' : undefined"
+        class="vexa-input w-full px-3 text-xs disabled:cursor-not-allowed disabled:opacity-50"
+        :class="[useFloating ? 'py-2.5' : 'py-2', type === 'password' ? 'pr-9' : '']"
         :style="
           errorMessage ? { borderColor: 'var(--danger)', boxShadow: '0 0 0 3px var(--danger-soft)' } : {}
         "
         @input="emit('update:modelValue', ($event.target as HTMLInputElement).value)"
       />
+      <label v-if="useFloating" :for="id || undefined" class="vexa-floating-label">
+        {{ label }}
+        <span v-if="required" style="color: var(--danger)">*</span>
+      </label>
       <button
         v-if="type === 'password'"
         type="button"

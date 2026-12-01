@@ -3,6 +3,7 @@ import { ref } from 'vue';
 import { useRouter } from 'vue-router';
 import { VexaValidationError } from '@/sdk';
 import { vexaClient } from '@/sdk/instance';
+import { validateTwoFactor } from '@/utils/validation';
 import { toast } from '@/composables/useToast';
 import { ShieldCheck } from '@lucide/vue';
 import { VAlert, VAuthShell, VButton, VInput } from '@/components/ui';
@@ -13,10 +14,22 @@ const otpCode = ref('');
 const recoveryCode = ref('');
 const loading = ref(false);
 const errorMsg = ref('');
+const fieldErrors = ref<Record<string, string[]>>({});
 
 const verify = async () => {
-  loading.value = true;
   errorMsg.value = '';
+  fieldErrors.value = {};
+  if (!useRecovery.value) {
+    const check = validateTwoFactor({ code: otpCode.value });
+    if (!check.ok) {
+      fieldErrors.value = check.errors;
+      return;
+    }
+  } else if (recoveryCode.value.trim().length < 6) {
+    fieldErrors.value = { recovery: ['Enter a valid recovery code.'] };
+    return;
+  }
+  loading.value = true;
   try {
     await vexaClient.auth.verifyTwoFactor(
       useRecovery.value ? { recovery_code: recoveryCode.value } : { code: otpCode.value }
@@ -39,28 +52,30 @@ const verify = async () => {
         ? 'Enter one of your emergency 10-character recovery codes to regain access.'
         : 'Open your authenticator app and enter the 6-digit RFC 6238 TOTP code.'
     "
-    brand-label="Vexa Auth"
+    brand-label="Vexa"
   >
     <template #logo-icon>
-      <ShieldCheck :size="19" />
+      <ShieldCheck :size="16" />
     </template>
 
     <VAlert v-if="errorMsg" variant="danger" :description="errorMsg" />
 
-    <form class="space-y-4" @submit.prevent="verify">
+    <form class="space-y-4" novalidate @submit.prevent="verify">
       <VInput
         v-if="!useRecovery"
         v-model="otpCode"
         label="6-Digit Authenticator Code"
-        placeholder="123456"
+        floating
         required
+        :error="fieldErrors.code"
       />
       <VInput
         v-else
         v-model="recoveryCode"
         label="Emergency Recovery Code"
-        placeholder="ABCD-EFGH-12"
+        floating
         required
+        :error="fieldErrors.recovery"
       />
       <VButton type="submit" variant="primary" size="lg" block :loading="loading">
         {{ loading ? 'Verifying...' : 'Verify & Continue' }}
@@ -76,6 +91,7 @@ const verify = async () => {
           @click="
             useRecovery = !useRecovery;
             errorMsg = '';
+            fieldErrors = {};
           "
         >
           {{ useRecovery ? 'Use 6-digit authenticator code' : 'Use a recovery code instead' }}

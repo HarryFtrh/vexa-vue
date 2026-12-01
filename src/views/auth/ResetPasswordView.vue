@@ -3,6 +3,7 @@ import { ref } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
 import { VexaValidationError } from '@/sdk';
 import { vexaClient } from '@/sdk/instance';
+import { validateResetPassword } from '@/utils/validation';
 import { toast } from '@/composables/useToast';
 import { KeyRound } from '@lucide/vue';
 import { VAlert, VAuthShell, VButton, VInput } from '@/components/ui';
@@ -19,15 +20,26 @@ const errorMsg = ref('');
 const fieldErrors = ref<Record<string, string[]>>({});
 
 const submitReset = async () => {
-  loading.value = true;
   errorMsg.value = '';
   fieldErrors.value = {};
+  const check = validateResetPassword({
+    password: password.value,
+    confirm: passwordConfirmation.value
+  });
+  if (!check.ok) {
+    fieldErrors.value = {
+      password: check.errors.password ?? [],
+      password_confirmation: check.errors.confirm ?? []
+    };
+    return;
+  }
+  loading.value = true;
   try {
     await vexaClient.auth.resetPassword({
       token: token.value,
       email: email.value,
-      password: password.value,
-      password_confirmation: passwordConfirmation.value
+      password: check.data.password,
+      password_confirmation: check.data.confirm
     });
     toast.success('Password updated', { description: 'You can now sign in with your new password.' });
     router.push('/auth/login');
@@ -48,22 +60,22 @@ const submitReset = async () => {
   <VAuthShell
     title="Set new password"
     subtitle="Minimum 8 characters with uppercase, number, and symbol"
-    brand-label="Vexa Auth"
+    brand-label="Vexa"
   >
     <template #logo-icon>
-      <KeyRound :size="18" />
+      <KeyRound :size="16" />
     </template>
 
     <VAlert v-if="errorMsg" variant="danger" :description="errorMsg" />
 
-    <form class="space-y-4" @submit.prevent="submitReset">
-      <VInput v-model="email" label="Account Email" type="email" required />
-      <VInput v-model="token" label="Reset Token" required />
+    <form class="space-y-4" novalidate @submit.prevent="submitReset">
+      <VInput v-model="email" label="Account Email" type="email" floating required />
+      <VInput v-model="token" label="Reset Token" floating required />
       <VInput
         v-model="password"
         label="New Password (min. 8 chars)"
         type="password"
-        placeholder="••••••••"
+        floating
         required
         :error="fieldErrors.password"
       />
@@ -71,7 +83,7 @@ const submitReset = async () => {
         v-model="passwordConfirmation"
         label="Confirm New Password"
         type="password"
-        placeholder="••••••••"
+        floating
         required
         :error="fieldErrors.password_confirmation"
       />
