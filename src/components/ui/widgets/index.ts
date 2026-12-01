@@ -2,6 +2,7 @@ export { default as VAccordion } from './VAccordion.vue';
 export { default as VBarcode } from './VBarcode.vue';
 export { default as VBarcodeScanner } from './VBarcodeScanner.vue';
 export { default as VCodeBlock } from './VCodeBlock.vue';
+export { default as VDataMatrix } from './VDataMatrix.vue';
 export { default as VDataTable } from './VDataTable.vue';
 export { default as VDatePicker } from './VDatePicker.vue';
 export { default as VDescriptionList } from './VDescriptionList.vue';

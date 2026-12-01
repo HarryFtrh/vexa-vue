@@ -5,6 +5,16 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.5.0] - 2026-12-01
+
+### Added
+
+- **53 Reusable UI Components**: Added `VDataMatrix` (lazy-loaded `bwip-js` GS1 DataMatrix 2D, GS1-128, and PDF417 generator for pharmaceutical BPOM NIE/Batch/ED and industrial 2D labels).
+- **PDF Stamping & In-App Preview**: Added lazy-loaded `stampPdfDocument()` (`pdf-lib` for `DRAFT`/`VOID`/`COPY` watermarks + digital signature embedding) and `renderPdfPageToCanvas()` (`pdfjs-dist`) in `src/utils/pdf.ts`.
+- **Audit Trail JSON/Text Diff**: Added `computeJsonAuditDiff()` and `computeTextAuditDiff()` (`diff`) in `src/utils/auditDiff.ts` + unit tests (`25/25` PASS).
+- **Offline-First Sync Queue**: Added `dexie` IndexedDB queue (`enqueueOfflineMutation`, `flushOfflineMutations`) in `src/utils/offlineQueue.ts` for field POD and warehouse stock opname.
+- **Enterprise State, Scheduling, Forms & Telemetry**: Wired `pinia` + `pinia-plugin-persistedstate` globally in `src/main.ts`, installed `vee-validate` (native Zod v4 Standard Schema), `@fullcalendar/*` (`core`, `daygrid`, `timegrid`, `interaction`, `vue3`), and lazy-loaded `@sentry/vue` via `src/utils/telemetry.ts`.
+
 ## [2.4.0] - 2026-12-01
 
 ### Added

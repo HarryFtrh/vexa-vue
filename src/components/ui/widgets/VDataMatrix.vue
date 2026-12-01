@@ -1,0 +1,54 @@
+<script setup lang="ts">
+import { onMounted, ref, watch } from 'vue';
+
+const props = withDefaults(
+  defineProps<{
+    /** Encoded value, e.g. GS1 string `(01)08991234567890(17)271231(10)BATCH01`. */
+    value: string;
+    /** Barcode symbology (`gs1datamatrix`, `datamatrix`, `gs1-128`, `pdf417`). */
+    bcid?: 'gs1datamatrix' | 'datamatrix' | 'gs1-128' | 'pdf417';
+    scale?: number;
+    includeText?: boolean;
+    label?: string;
+  }>(),
+  {
+    bcid: 'gs1datamatrix',
+    scale: 3,
+    includeText: false,
+    label: ''
+  }
+);
+
+const canvasRef = ref<HTMLCanvasElement | null>(null);
+const errorText = ref('');
+
+async function renderMatrix() {
+  if (!canvasRef.value || !props.value.trim()) return;
+  errorText.value = '';
+  try {
+    const bwipjs = await import('bwip-js/browser');
+    bwipjs.toCanvas(canvasRef.value, {
+      bcid: props.bcid,
+      text: props.value,
+      scale: props.scale,
+      includetext: props.includeText,
+      textxalign: 'center'
+    });
+  } catch (err) {
+    errorText.value = err instanceof Error ? err.message : 'Unable to render 2D barcode.';
+  }
+}
+
+onMounted(renderMatrix);
+watch(() => [props.value, props.bcid, props.scale, props.includeText], renderMatrix);
+</script>
+
+<template>
+  <div
+    class="inline-flex flex-col items-center gap-2 rounded-[var(--radius-md)] border border-[var(--border)] bg-white p-3 text-slate-900"
+  >
+    <canvas ref="canvasRef" :aria-label="label || value" />
+    <span v-if="label" class="font-mono text-[11px] font-medium text-slate-700">{{ label }}</span>
+    <span v-if="errorText" class="text-[11px] text-rose-600">{{ errorText }}</span>
+  </div>
+</template>
