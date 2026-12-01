@@ -402,7 +402,7 @@ const densityModes: { id: DensityMode; label: string; icon: typeof List }[] = [
               </span>
             </button>
           </template>
-          <div class="space-y-2">
+          <div class="flex flex-col gap-2">
             <VCheckbox
               v-for="col in columns"
               :key="col.key"

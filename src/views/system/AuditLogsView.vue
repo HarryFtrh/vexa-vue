@@ -66,7 +66,7 @@ onMounted(loadLogs);
   <div class="vexa-page-enter space-y-6">
     <VPageHeader
       title="Immutable Audit Logs"
-      subtitle="Captured automatically by syathir-audit model observers with Before/After JSON snapshots"
+      subtitle="Immutable activity ledger with Before/After JSON diff snapshots"
     >
       <template #actions>
         <VBadge :variant="vexaClient.mode === 'live' ? 'success' : 'neutral'">

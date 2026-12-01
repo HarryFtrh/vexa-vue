@@ -56,7 +56,7 @@ const current = computed(() => ANALYTICS_DATA.ranges[range.value]);
 const activityFeed = [
   {
     title: 'Production rollout #482 completed',
-    description: 'syathir-api deployed to ap-southeast-3 with zero dropped requests.',
+    description: 'core-api deployed to ap-southeast-3 with zero dropped requests.',
     time: '4m ago',
     tone: 'success' as const,
     badge: 'Deploy'

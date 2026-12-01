@@ -58,7 +58,7 @@ const timeline = [
     time: '2h ago',
     tone: 'success' as const,
     badge: 'Security',
-    meta: 'syathir-audit · #AUD-4912'
+    meta: 'Audit Trail · #AUD-4912'
   },
   {
     title: 'Rotated Production Webhook Signing Key',

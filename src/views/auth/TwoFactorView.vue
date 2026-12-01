@@ -21,7 +21,7 @@ const verify = async () => {
     await vexaClient.auth.verifyTwoFactor(
       useRecovery.value ? { recovery_code: recoveryCode.value } : { code: otpCode.value }
     );
-    toast.success('2FA verified', { description: 'TOTP challenge passed (`syathir-auth::totp`).' });
+    toast.success('2FA verified', { description: 'TOTP challenge verified successfully.' });
     router.push('/dashboards/analytics');
   } catch (err) {
     errorMsg.value = err instanceof VexaValidationError ? err.message : 'Verification failed.';
@@ -39,7 +39,7 @@ const verify = async () => {
         ? 'Enter one of your emergency 10-character recovery codes to regain access.'
         : 'Open your authenticator app and enter the 6-digit RFC 6238 TOTP code.'
     "
-    brand-label="syathir-auth"
+    brand-label="Vexa Auth"
   >
     <template #logo-icon>
       <ShieldCheck :size="19" />

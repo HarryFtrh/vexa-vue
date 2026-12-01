@@ -206,7 +206,7 @@ export const INITIAL_FEATURE_FLAGS: FeatureFlagItem[] = [
   {
     key: 'new_checkout_v2',
     name: 'One-Click QRIS & VA Checkout',
-    description: 'Streamlined payment sheet with instant webhook reconciliation (`syathir-sign`).',
+    description: 'Streamlined payment sheet with instant webhook reconciliation (`HMAC-SHA256`).',
     scope: 'percentage',
     enabled: true,
     rolloutPct: 50,
@@ -244,7 +244,7 @@ export const INITIAL_FEATURE_FLAGS: FeatureFlagItem[] = [
 export const INITIAL_HEALTH_PROBES: HealthProbeItem[] = [
   {
     name: 'PostgreSQL Primary (RLS)',
-    driver: 'syathir-orm · sea-orm 1.1',
+    driver: 'PostgreSQL 16 · RLS Pool',
     status: 'pass',
     latencyMs: 2,
     detail: 'Pool 8/20 active · FORCE ROW LEVEL SECURITY verified'

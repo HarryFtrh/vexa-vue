@@ -55,7 +55,7 @@ const loginOAuth = (provider: 'google' | 'github') => {
   }
   window.localStorage.setItem('vexa-auth-token', `mock-oauth-${provider}-token`);
   toast.success(`Signed in with ${provider === 'google' ? 'Google' : 'GitHub'}`, {
-    description: 'syathir-socialite OAuth2 PKCE callback simulated.'
+    description: 'OAuth2 PKCE authentication flow simulated.'
   });
   router.push('/dashboards/analytics');
 };
@@ -63,7 +63,7 @@ const loginOAuth = (provider: 'google' | 'github') => {
 const loginPasskey = () => {
   window.localStorage.setItem('vexa-auth-token', 'mock-webauthn-passkey-token');
   toast.success('Passkey assertion verified', {
-    description: 'Authenticated passwordlessly via syathir-webauthn.'
+    description: 'Authenticated passwordlessly via WebAuthn Passkey.'
   });
   router.push('/dashboards/analytics');
 };
@@ -139,8 +139,8 @@ const loginPasskey = () => {
             Unified workspace for modern SaaS operations.
           </h1>
           <p class="text-sm leading-relaxed" style="color: var(--text-secondary)">
-            Powered by shared <code>@vexa/tokens</code> and dual-mode <code>@vexa/sdk</code> built for Syathir
-            Multi-Tenant RLS, Passkeys, OAuth2, and TOTP 2FA.
+            Powered by shared <code>@vexa/tokens</code> and dual-mode <code>@vexa/sdk</code> built for
+            enterprise Multi-Tenant RLS, Passkeys, OAuth2, and TOTP 2FA.
           </p>
         </div>
 
@@ -238,10 +238,7 @@ const loginPasskey = () => {
           </div>
           <h2 class="text-xl font-bold tracking-tight">Sign in to Vexa</h2>
           <p class="mt-1 text-xs" style="color: var(--text-muted)">
-            SDK Mode:
-            <span class="font-mono font-semibold" style="color: var(--text-primary)">{{
-              vexaClient.mode
-            }}</span>
+            Enter your workspace credentials to continue.
           </p>
         </div>
 

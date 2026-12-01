@@ -175,7 +175,7 @@ onUnmounted(() => {
       </div>
       <p class="text-xs font-semibold">Click to upload or drag and drop</p>
       <p class="mt-0.5 text-[11px]" style="color: var(--text-muted)">
-        Any file up to {{ maxSizeMb }} MB · Supports Presigned URL (`syathir-storage`)
+        Any file up to {{ maxSizeMb }} MB · Supports direct S3 / R2 Presigned URL uploads
       </p>
     </div>
 

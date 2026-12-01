@@ -11,7 +11,7 @@ const route = useRoute();
 const router = useRouter();
 
 const email = ref((route.query.email as string) || 'harry@vexa.dev');
-const token = ref((route.query.token as string) || 'rst_syathir_demo_token');
+const token = ref((route.query.token as string) || 'rst_vexa_demo_token');
 const password = ref('');
 const passwordConfirmation = ref('');
 const loading = ref(false);
@@ -47,7 +47,7 @@ const submitReset = async () => {
 <template>
   <VAuthShell
     title="Set new password"
-    subtitle="Enforced by syathir::validation::Password"
+    subtitle="Minimum 8 characters with uppercase, number, and symbol"
     brand-label="Vexa Auth"
   >
     <template #logo-icon>

@@ -39,14 +39,14 @@ A modern, standalone **Vue 3 + Vite 8 + Tailwind CSS v4** enterprise SaaS admin 
 
 ## Tech Stack
 
-| Layer | Technology |
-| --- | --- |
-| Framework | Vue 3 (`<script setup>`, Composition API) + Vue Router 5 |
-| Build & Styling | Vite 8, Tailwind CSS v4, Self-hosted `@fontsource-variable/public-sans` |
-| Data & Tables | `@tanstack/vue-table` v9, `zod` v4, `dayjs` |
+| Layer             | Technology                                                               |
+| ----------------- | ------------------------------------------------------------------------ |
+| Framework         | Vue 3 (`<script setup>`, Composition API) + Vue Router 5                 |
+| Build & Styling   | Vite 8, Tailwind CSS v4, Self-hosted `@fontsource-variable/public-sans`  |
+| Data & Tables     | `@tanstack/vue-table` v9, `zod` v4, `dayjs`                              |
 | Overlays & Motion | `@floating-ui/dom`, `@formkit/auto-animate`, Native View Transitions API |
-| Visualization | Apache ECharts 6 (tree-shaken lazy chunks), Leaflet |
-| Icons & Quality | `@lucide/vue`, TypeScript (`vue-tsc`), ESLint, Prettier, Vitest |
+| Visualization     | Apache ECharts 6 (tree-shaken lazy chunks), Leaflet                      |
+| Icons & Quality   | `@lucide/vue`, TypeScript (`vue-tsc`), ESLint, Prettier, Vitest          |
 
 ---
 
@@ -78,28 +78,28 @@ Open `http://localhost:5173` in your browser.
 
 ## Available Scripts
 
-| Command | Description |
-| --- | --- |
-| `npm run dev` | Start Vite dev server on `http://localhost:5173` |
-| `npm run build` | Production build to `dist/` |
-| `npm run preview` | Preview production build on `http://localhost:4173` |
-| `npm run analyze` | Build with bundle visualizer (`dist/stats.html`) |
-| `npm run typecheck` | Run strict TypeScript check (`vue-tsc --noEmit`) |
-| `npm run lint` | Run ESLint across the codebase |
-| `npm run format` | Format files with Prettier |
-| `npm run test` | Run unit tests with Vitest |
+| Command             | Description                                         |
+| ------------------- | --------------------------------------------------- |
+| `npm run dev`       | Start Vite dev server on `http://localhost:5173`    |
+| `npm run build`     | Production build to `dist/`                         |
+| `npm run preview`   | Preview production build on `http://localhost:4173` |
+| `npm run analyze`   | Build with bundle visualizer (`dist/stats.html`)    |
+| `npm run typecheck` | Run strict TypeScript check (`vue-tsc --noEmit`)    |
+| `npm run lint`      | Run ESLint across the codebase                      |
+| `npm run format`    | Format files with Prettier                          |
+| `npm run test`      | Run unit tests with Vitest                          |
 
 ---
 
 ## Keyboard Shortcuts
 
-| Shortcut | Action |
-| --- | --- |
-| `⌘K` / `Ctrl+K` | Open Command Palette |
-| `B` | Toggle Sidebar Collapse |
-| `T` | Cycle Theme (`Light` / `Dark` / `Semi-Dark`) |
-| `?` | Open Keyboard Shortcuts Cheatsheet |
-| `Esc` | Close active modal, drawer, or popover |
+| Shortcut        | Action                                       |
+| --------------- | -------------------------------------------- |
+| `⌘K` / `Ctrl+K` | Open Command Palette                         |
+| `B`             | Toggle Sidebar Collapse                      |
+| `T`             | Cycle Theme (`Light` / `Dark` / `Semi-Dark`) |
+| `?`             | Open Keyboard Shortcuts Cheatsheet           |
+| `Esc`           | Close active modal, drawer, or popover       |
 
 ---
 

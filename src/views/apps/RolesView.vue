@@ -62,7 +62,7 @@ onMounted(loadRoles);
   <div class="vexa-page-enter space-y-6">
     <VPageHeader
       title="Roles & Permissions (RBAC)"
-      :subtitle="`Enforced by syathir-auth::RequirePermissionLayer for ${tenant.tenantName}`"
+      :subtitle="`Role-based access control matrix for ${tenant.tenantName}`"
     >
       <template #actions>
         <VBadge :variant="vexaClient.mode === 'live' ? 'success' : 'neutral'">

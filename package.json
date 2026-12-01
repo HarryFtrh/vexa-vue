@@ -1,9 +1,28 @@
 {
   "name": "vexa-vue",
-  "version": "2.0.0",
+  "version": "2.1.0",
   "private": true,
   "type": "module",
-  "description": "Standalone Vue 3 + Vite 8 + Tailwind CSS v4 Admin Dashboard Template",
+  "description": "Standalone Vue 3 + Vite 8 + Tailwind CSS v4 Enterprise SaaS Admin Dashboard Template",
+  "author": "Harry <harryftrh@gmail.com>",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/HarryFtrh/vexa-vue.git"
+  },
+  "homepage": "https://github.com/HarryFtrh/vexa-vue#readme",
+  "bugs": {
+    "url": "https://github.com/HarryFtrh/vexa-vue/issues"
+  },
+  "keywords": [
+    "vue3",
+    "vite",
+    "tailwindcss",
+    "admin-dashboard",
+    "typescript",
+    "tanstack-table",
+    "echarts"
+  ],
   "scripts": {
     "dev": "vite --port 5173",
     "build": "vite build",
@@ -12,7 +31,9 @@
     "typecheck": "vue-tsc --noEmit",
     "lint": "eslint .",
     "format": "prettier --write .",
-    "test": "vitest run src"
+    "format:check": "prettier --check .",
+    "test": "vitest run src",
+    "check:all": "npm run format:check && npm run lint && npm run typecheck && npm run test"
   },
   "dependencies": {
     "@floating-ui/dom": "^1.8.0",

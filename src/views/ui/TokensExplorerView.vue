@@ -79,7 +79,7 @@ const shadows = [
     <!-- Tier 2 Semantic Tokens -->
     <VCard
       title="Tier 2 · Semantic Tokens"
-      subtitle="Adaptive CSS custom properties that automatically respond to Light, Dimmed Slate Dark, and Semi-Dark"
+      subtitle="Adaptive CSS custom properties that automatically respond to Light, Ergonomic Dark, and Semi-Dark"
     >
       <div class="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
         <div

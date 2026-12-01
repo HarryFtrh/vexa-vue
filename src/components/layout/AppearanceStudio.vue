@@ -1,5 +1,11 @@
 <script setup lang="ts">
-import { THEME_FONTS, THEME_PRESETS, type ThemeMode, type ThemePreset, type ThemeRadius } from '@/utils/theme';
+import {
+  THEME_FONTS,
+  THEME_PRESETS,
+  type ThemeMode,
+  type ThemePreset,
+  type ThemeRadius
+} from '@/utils/theme';
 import { useTheme } from '@/composables/useTheme';
 import { VBadge, VButton, VCard, VProgress } from '@/components/ui';
 import { Check, Palette, RotateCcw, Sparkles } from '@lucide/vue';

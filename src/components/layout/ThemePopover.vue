@@ -77,7 +77,6 @@ onUnmounted(() => {
         background-color: var(--bg-card);
         border-color: var(--border-color);
         box-shadow: var(--shadow-dropdown);
-        backdrop-filter: blur(16px);
       "
     >
       <!-- Header -->

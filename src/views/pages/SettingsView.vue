@@ -81,7 +81,7 @@ const save = () => {
 const toggleTotp = () => {
   totpEnabled.value = !totpEnabled.value;
   toast.success(totpEnabled.value ? 'TOTP 2FA enabled' : 'TOTP 2FA disabled', {
-    description: 'Updated syathir-auth::TotpService configuration.'
+    description: 'Updated TOTP Authenticator configuration.'
   });
 };
 
@@ -93,7 +93,7 @@ const registerPasskey = () => {
   };
   passkeys.value = [item, ...passkeys.value];
   toast.success('Passkey registered', {
-    description: `${item.name} stored via syathir-webauthn.`
+    description: `${item.name} registered via WebAuthn Passkey.`
   });
 };
 
@@ -204,7 +204,7 @@ onMounted(loadDeveloperSettings);
             </VBadge>
           </div>
           <p class="text-xs" style="color: var(--text-secondary)">
-            RFC 6238 Authenticator secret (<code class="font-mono">syathir-auth::TotpService</code>):
+            RFC 6238 Authenticator secret (<code class="font-mono">RFC 6238 TOTP</code>):
           </p>
           <div
             class="flex items-center justify-between rounded-lg border px-3 py-2"
@@ -330,7 +330,7 @@ onMounted(loadDeveloperSettings);
           <Webhook :size="17" style="color: var(--primary)" />
           <div>
             <h2 class="text-sm font-semibold">
-              Outbound Webhook Endpoints (<code class="font-mono">syathir-sign</code> HMAC-SHA256)
+              Outbound Webhook Endpoints (<code class="font-mono">HMAC-SHA256</code> HMAC-SHA256)
             </h2>
             <p class="text-xs" style="color: var(--text-muted)">
               Every delivery includes <code class="font-mono">X-Syathir-Signature</code> &amp;
