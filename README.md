@@ -15,9 +15,13 @@ A modern, standalone **Vue 3 + Vite 8 + Tailwind CSS v4** enterprise SaaS admin 
 
 ## Preview
 
-| Dark Mode — Analytics Dashboard | Light Mode — Data Tables (TanStack v9) |
-| --- | --- |
-| ![Vexa Vue Dark Mode Analytics](docs/preview-dark.png) | ![Vexa Vue Light Mode Data Tables](docs/preview-light.png) |
+### Dark Mode — Analytics Dashboard
+
+![Vexa Vue Dark Mode Analytics](docs/preview-dark.png)
+
+### Light Mode — Data Tables (TanStack Table v9)
+
+![Vexa Vue Light Mode Data Tables](docs/preview-light.png)
 
 ---
 
