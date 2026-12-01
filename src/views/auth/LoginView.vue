@@ -199,26 +199,35 @@ const loginPasskey = () => {
           <div class="grow border-t" style="border-color: var(--border-color)" />
         </div>
 
-        <form class="space-y-4" @submit.prevent="login">
-          <VInput v-model="email" label="Email" type="email" required :error="fieldErrors.email" />
+        <form class="space-y-4" novalidate @submit.prevent="login">
+          <VInput
+            v-model="email"
+            label="Work Email"
+            type="email"
+            floating
+            required
+            :error="fieldErrors.email"
+          />
 
           <div class="space-y-1.5">
-            <div class="flex items-center justify-between">
-              <label for="login-password" class="text-xs font-semibold">Password</label>
-              <router-link
-                to="/auth/forgot-password"
-                class="text-xs font-medium"
-                style="color: var(--primary)"
-                >Forgot password?</router-link
-              >
-            </div>
             <VInput
               id="login-password"
               v-model="password"
+              label="Password"
               type="password"
+              floating
               required
               :error="fieldErrors.password"
-            />
+            >
+              <template #label-right>
+                <router-link
+                  to="/auth/forgot-password"
+                  class="text-[11px] font-medium"
+                  style="color: var(--primary)"
+                  >Forgot password?</router-link
+                >
+              </template>
+            </VInput>
           </div>
 
           <div class="flex items-center justify-between text-xs">
