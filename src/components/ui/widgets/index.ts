@@ -7,6 +7,7 @@ export { default as VEChart } from './VEChart.vue';
 export { default as VEmptyState } from './VEmptyState.vue';
 export { default as VFileUpload } from './VFileUpload.vue';
 export { default as VImageGallery } from './VImageGallery.vue';
+export { default as VQrCode } from './VQrCode.vue';
 export { default as VMultiSelect } from './VMultiSelect.vue';
 export { default as VRichEditor } from './VRichEditor.vue';
 export { default as VSearchInput } from './VSearchInput.vue';
