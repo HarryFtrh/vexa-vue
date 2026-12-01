@@ -52,9 +52,22 @@ A modern, standalone **Vue 3 + Vite 8 + Tailwind CSS v4** enterprise SaaS admin 
 
 ## Quick Start
 
+### Full Version (`main`)
+
 ```bash
 git clone https://github.com/HarryFtrh/vexa-vue.git
 cd vexa-vue
+npm install
+npm run dev
+```
+
+### Starter Kit (`starter` — Clean, No Demo Pages)
+
+Includes all 48 UI components, Theme Studio, TanStack Table v9, Floating UI, AutoAnimate, and Zod Login with all demo views stripped out:
+
+```bash
+git clone -b starter https://github.com/HarryFtrh/vexa-vue.git my-app
+cd my-app
 npm install
 npm run dev
 ```
