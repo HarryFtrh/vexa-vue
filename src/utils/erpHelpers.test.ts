@@ -1,0 +1,38 @@
+import { describe, expect, it } from 'vitest';
+import { daysUntil, formatErpDate, isDateExpired } from './datetime';
+import { haversineDistanceMeters, isWithinGeofence } from './geo';
+import { buildXmlString, createZipArchive, parseXmlString } from './xmlZip';
+
+describe('ERP & PBF helper utilities', () => {
+  it('computes Haversine GPS distance and geofence membership', () => {
+    const warehouse = { lat: -6.2, lng: 106.816666 };
+    const nearbyDriver = { lat: -6.2004, lng: 106.816666 };
+    const farDriver = { lat: -6.22, lng: 106.816666 };
+
+    expect(haversineDistanceMeters(warehouse, nearbyDriver)).toBeLessThan(60);
+    expect(isWithinGeofence(nearbyDriver, warehouse, 100)).toBe(true);
+    expect(isWithinGeofence(farDriver, warehouse, 100)).toBe(false);
+  });
+
+  it('formats dates in Asia/Jakarta WIB and evaluates expiry dates', () => {
+    expect(formatErpDate('2026-12-01T00:00:00Z', 'YYYY-MM-DD HH:mm')).toBe('2026-12-01 07:00');
+    expect(isDateExpired('2026-11-30', '2026-12-01T10:00:00+07:00')).toBe(true);
+    expect(isDateExpired('2026-12-31', '2026-12-01T10:00:00+07:00')).toBe(false);
+    expect(daysUntil('2026-12-31', '2026-12-01T10:00:00+07:00')).toBe(30);
+  });
+
+  it('parses/builds XML and creates valid ZIP archives', async () => {
+    const xml = await buildXmlString({ FakturPajak: { Nomor: '010.000-26.00000001', DPP: 100000 } });
+    const parsed = await parseXmlString<{ FakturPajak: { Nomor: string; DPP: number } }>(xml);
+    expect(parsed.FakturPajak.Nomor).toBe('010.000-26.00000001');
+    expect(parsed.FakturPajak.DPP).toBe(100000);
+
+    const zipBytes = await createZipArchive([
+      { filename: 'faktur-001.xml', content: xml },
+      { filename: 'readme.txt', content: 'Audit Pack' }
+    ]);
+    // PK\x03\x04 ZIP local file header magic bytes
+    expect(zipBytes[0]).toBe(0x50);
+    expect(zipBytes[1]).toBe(0x4b);
+  });
+});

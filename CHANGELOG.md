@@ -5,6 +5,14 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.6.0] - 2026-12-01
+
+### Added
+
+- **Carousel & Production Gantt**: Added `swiper` (product/artwork/document carousels) and `frappe-gantt` (manufacturing machine scheduling & project timelines).
+- **XML & Bulk ZIP Utilities**: Added lazy-loaded `parseXmlString()` / `buildXmlString()` (`fast-xml-parser` for Coretax e-Faktur & e-Report PBF XML) and `createZipArchive()` / `downloadZipArchive()` (`fflate` for batch PDF/audit ZIP downloads) in `src/utils/xmlZip.ts`.
+- **Geofencing & Canonical ERP Timezone**: Added `haversineDistanceMeters()` / `isWithinGeofence()` in `src/utils/geo.ts` and `Asia/Jakarta` WIB-aware `dayjs` helpers (`formatErpDate`, `isDateExpired`, `daysUntil`) in `src/utils/datetime.ts` + unit tests (`28/28` PASS).
+
 ## [2.5.0] - 2026-12-01
 
 ### Added
