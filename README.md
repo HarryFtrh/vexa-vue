@@ -7,7 +7,7 @@
 ![TypeScript](https://img.shields.io/badge/TypeScript-6.0-3178c6?logo=typescript&logoColor=white)
 ![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)
 
-Clean, lean **Starter Kit** branch of **Vexa Vue 3** — includes all **48 reusable UI components**, Theme Studio (Light / Dark / Semi-Dark + View Transitions + Dynamic Font Switcher), TanStack Table v9, Floating UI, AutoAnimate, Focus Trap, Command Palette (`⌘K`), Dual-Mode SDK, and Zod v4 Login validation, with all demo pages and demo datasets stripped out so you can start building immediately.
+Clean, lean **Starter Kit** branch of **Vexa Vue 3** — includes all **51 reusable UI components**, Theme Studio (Light / Dark / Semi-Dark + View Transitions + Dynamic Font Switcher), TanStack Table v9, Floating UI, AutoAnimate, Focus Trap, Command Palette (`⌘K`), Dual-Mode SDK, and Zod v4 Login validation, with all demo pages and demo datasets stripped out so you can start building immediately.
 
 > Want the full 30+ page showcase? Switch to the [`main`](https://github.com/HarryFtrh/vexa-vue) branch.
 > Looking for Svelte 5 Starter Kit? Check out [`Vexa-Svelte` (`starter`)](https://github.com/HarryFtrh/Vexa-Svelte/tree/starter).
@@ -44,7 +44,7 @@ src/
 ├── styles/              # Modular CSS: tokens.css, components.css, motion.css, main.css
 ├── components/
 │   ├── layout/          # SidebarNav, CommandPalette, ThemePopover, TopbarMenus, TenantSwitcher
-│   └── ui/              # 48 reusable UI components (primitives, navigation, overlays, widgets, shells)
+│   └── ui/              # 51 reusable UI components (primitives, navigation, overlays, widgets, shells)
 ├── composables/         # useTheme, useToast, useDialog, useTenant, useAbility
 ├── data/                # navigation.ts, types.ts, starter-seed.ts (minimal seed)
 ├── layouts/             # DashboardLayout

@@ -1,3 +1,5 @@
+import Papa from 'papaparse';
+
 export interface ExportColumn<T> {
   key: keyof T;
   label: string;
@@ -120,4 +122,18 @@ export function printCurrentPage(title?: string): void {
   if (title) document.title = title;
   window.print();
   if (title) document.title = prevTitle;
+}
+
+/** Parse RFC 4180 CSV text (e.g. Settlement reports, Bank statements, Accurate exports) via PapaParse. */
+export function parseCsvText<T extends Record<string, string>>(csvText: string): T[] {
+  const result = Papa.parse<T>(csvText.trim(), {
+    header: true,
+    skipEmptyLines: true
+  });
+  return result.data;
+}
+
+/** Serialize structured rows into RFC 4180 CSV text via PapaParse. */
+export function unparseCsvRows<T extends object>(rows: T[]): string {
+  return Papa.unparse(rows);
 }
