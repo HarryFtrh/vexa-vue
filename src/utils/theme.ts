@@ -321,6 +321,40 @@ const DARK_PRESET_COLORS: Record<ThemePreset, string> = {
   zinc: PRIMITIVE_PALETTE.zinc150
 };
 
+export const THEME_MODE_PREVIEWS: Array<{
+  id: ThemeMode;
+  label: string;
+  desc: string;
+  bg: string;
+  rail: string;
+  card: string;
+}> = [
+  {
+    id: 'dark',
+    label: 'Ergonomic Dark',
+    desc: 'Lifted slate canvas for low eye strain',
+    bg: '#25293c',
+    rail: '#2f3349',
+    card: '#363b54'
+  },
+  {
+    id: 'light',
+    label: 'Clean Light',
+    desc: 'Crisp studio neutral canvas',
+    bg: '#f4f5f7',
+    rail: '#ffffff',
+    card: '#ffffff'
+  },
+  {
+    id: 'semi-dark',
+    label: 'Semi-Dark Rail',
+    desc: 'Dark sidebar + light workspace',
+    bg: '#f4f5f7',
+    rail: '#2f3349',
+    card: '#ffffff'
+  }
+];
+
 export function getChartPalette(mode: ThemeMode, preset: ThemePreset, customColor?: string) {
   const isDark = mode === 'dark';
   const basePrimary = THEME_PRESETS.find((p) => p.id === preset)?.color ?? PRIMITIVE_PALETTE.indigo500;
@@ -332,10 +366,16 @@ export function getChartPalette(mode: ThemeMode, preset: ThemePreset, customColo
         : basePrimary;
   return {
     primary: resolvedPrimary,
-    text: isDark ? PRIMITIVE_PALETTE.slate100 : PRIMITIVE_PALETTE.zinc950,
-    muted: isDark ? PRIMITIVE_PALETTE.slate400 : PRIMITIVE_PALETTE.zinc500,
+    success: isDark ? '#34d399' : '#059669',
+    info: isDark ? '#38bdf8' : '#0ea5e9',
+    warning: isDark ? '#fbbf24' : '#d97706',
+    danger: isDark ? '#f87171' : '#ef4444',
+    violet: isDark ? '#a78bfa' : '#8b5cf6',
+    pink: isDark ? '#f472b6' : '#ec4899',
+    text: isDark ? '#d6daf0' : '#1f232e',
+    muted: isDark ? '#8c93b4' : PRIMITIVE_PALETTE.zinc500,
     grid: isDark ? 'rgba(255, 255, 255, 0.08)' : PRIMITIVE_PALETTE.zinc200,
-    card: isDark ? PRIMITIVE_PALETTE.obsidian850 : PRIMITIVE_PALETTE.white
+    card: isDark ? '#2f3349' : PRIMITIVE_PALETTE.white
   };
 }
 
