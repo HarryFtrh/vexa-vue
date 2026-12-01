@@ -1,3 +1,4 @@
+import { DEFAULT_PRIMARY_COLOR } from '../utils/theme';
 import {
   INITIAL_USERS,
   INITIAL_INVOICES,
@@ -33,7 +34,7 @@ import { DEFAULT_TENANT_CONTEXT } from './tenant';
 
 export interface VexaClientOptions {
   baseUrl?: string;
-  /** Prefix for REST resource endpoints (default: '/api', e.g. '/api/v1' for versioned Laravel/Syathir APIs). */
+  /** Prefix for REST resource endpoints (default: '/api', e.g. '/api/v1' for versioned REST/Laravel APIs). */
   apiPrefix?: string;
   /** Prefix for auth endpoints (default: '/auth'; set to '' for Laravel Fortify root '/login' or '/api' for Sanctum API routes). */
   authPrefix?: string;
@@ -141,9 +142,9 @@ export function createVexaClient(options: VexaClientOptions = {}) {
     }
     const upper = method.toUpperCase();
     if (upper === 'POST' || upper === 'PUT' || upper === 'PATCH' || upper === 'DELETE') {
-      const syathirCsrf = readCookie('_syathir_csrf') ?? readCookie('_csrf_token');
-      if (syathirCsrf) {
-        headers['X-CSRF-Token'] = syathirCsrf;
+      const csrfToken = readCookie('_csrf_token') ?? readCookie('XSRF-TOKEN');
+      if (csrfToken) {
+        headers['X-CSRF-Token'] = csrfToken;
       }
       const xsrf = readCookie('XSRF-TOKEN');
       if (xsrf) {
@@ -266,7 +267,7 @@ export function createVexaClient(options: VexaClientOptions = {}) {
             method: 'POST',
             body: JSON.stringify({ email, password, remember_me: rememberMe, remember: rememberMe })
           });
-          // Support both Syathir built-in `{ token, user }` and custom `{ data: { token, user } }`
+          // Support both standard `{ token, user }` and enveloped `{ data: { token, user } }`
           const inner = (raw.data && typeof raw.data === 'object' ? raw.data : raw) as Record<
             string,
             unknown
@@ -292,7 +293,7 @@ export function createVexaClient(options: VexaClientOptions = {}) {
         return {
           data: {
             user: { id: 'u_admin', name: 'Harry', email, role: 'Admin', permissions: ['*'] },
-            token: 'mock-syathir-session-token'
+            token: 'mock-vexa-session-token'
           }
         };
       },
@@ -455,7 +456,7 @@ export function createVexaClient(options: VexaClientOptions = {}) {
           plan: payload.plan,
           billing: 'Auto Debit',
           status: payload.status ?? 'Active',
-          avatarBg: '#2563eb',
+          avatarBg: DEFAULT_PRIMARY_COLOR,
           initials,
           country: payload.country ?? 'Indonesia',
           joinedAt: new Date().toISOString().slice(0, 10)

@@ -125,6 +125,8 @@ export interface ThemeConfig {
   sidebarCollapsed: boolean;
 }
 
+export const DEFAULT_PRIMARY_COLOR = '#7367f0';
+
 export const DEFAULT_THEME_CONFIG: ThemeConfig = {
   mode: 'dark',
   preset: 'indigo',

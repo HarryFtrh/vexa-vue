@@ -6,30 +6,13 @@
   --black: #000000;
 
   /* Neutral Zinc (Light Surfaces & Typography) */
-  --zinc-50: #f7f7f9;
-  --zinc-100: #f1f2f5;
   --zinc-150: #f4f4f5;
   --zinc-200: #e6e6ea;
   --zinc-250: #e4e4e7;
-  --zinc-300: #d4d4dc;
   --zinc-500: #71717a;
-  --zinc-600: #52525b;
   --zinc-800: #27272a;
   --zinc-900: #18181b;
   --zinc-950: #09090b;
-
-  /* Neutral Slate (Dimmed Slate Dark Surfaces) */
-  --slate-100: #f1f5f9;
-  --slate-300: #cbd5e1;
-  --slate-400: #94a3b8;
-  --slate-600: #41516e;
-  --slate-700: #2f3b52;
-  --slate-750: #2c374c;
-  --slate-800: #273144;
-  --slate-850: #1f2737;
-  --slate-900: #1b2230;
-  --slate-925: #181f2c;
-  --slate-950: #161b26;
 
   /* Accent & Status Primitives */
   --blue-400: #60a5fa;
@@ -57,10 +40,8 @@
   --amber-600: #d97706;
   --amber-700: #b45309;
 
-  --red-400: #f87171;
   --red-500: #ef4444;
 
-  --sky-400: #38bdf8;
   --sky-500: #0ea5e9;
 
   /* ==========================================================================
@@ -71,13 +52,13 @@
     'Public Sans Variable', 'Public Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
 
-  /* Primary Accent (Default: Linear Indigo-Violet) */
-  --primary: var(--indigo-600);
-  --primary-hover: var(--indigo-700);
-  --primary-gradient: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
-  --primary-soft: rgba(99, 102, 241, 0.11);
-  --primary-ring: rgba(99, 102, 241, 0.28);
-  --primary-glow: rgba(99, 102, 241, 0.32);
+  /* Primary Accent (Default: Vuexy Indigo) */
+  --primary: #7367f0;
+  --primary-hover: #6558e8;
+  --primary-gradient: linear-gradient(135deg, #7367f0 0%, #8b5cf6 100%);
+  --primary-soft: rgba(115, 103, 240, 0.12);
+  --primary-ring: rgba(115, 103, 240, 0.28);
+  --primary-glow: rgba(115, 103, 240, 0.32);
   --primary-foreground: var(--white);
 
   /* Semantic Status Colors (WCAG AA contrast on light surfaces) */
@@ -591,21 +572,23 @@ body {
   box-shadow: 0 0 0 3px var(--primary-ring);
 }
 
-/* Keycap badge */
-.vexa-kbd {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  font-family: var(--font-mono);
-  font-size: 10px;
-  font-weight: 600;
-  line-height: 1;
-  padding: 3px 5px;
-  border-radius: 5px;
-  border: 1px solid var(--border-color);
-  background-color: var(--bg-subtle);
-  color: var(--text-muted);
-  box-shadow: inset 0 -1px 0 var(--border-strong);
+/* Keycap badge (layered so Tailwind responsive utilities like `hidden sm:inline-flex` win) */
+@layer components {
+  .vexa-kbd {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    font-weight: 600;
+    line-height: 1;
+    padding: 3px 5px;
+    border-radius: 5px;
+    border: 1px solid var(--border-color);
+    background-color: var(--bg-subtle);
+    color: var(--text-muted);
+    box-shadow: inset 0 -1px 0 var(--border-strong);
+  }
 }
 
 /* Global Table System (Linear / Stripe / Raycast Luxury Polish) */

@@ -35,7 +35,7 @@ const login = async () => {
     if (res.data.user.permissions) {
       setPermissions(res.data.user.permissions, res.data.user.role);
     }
-    router.push('/dashboard');
+    router.push('/dashboards/analytics');
   } catch (err) {
     if (err instanceof VexaValidationError) {
       errorMsg.value = err.message;
@@ -57,7 +57,7 @@ const loginOAuth = (provider: 'google' | 'github') => {
   toast.success(`Signed in with ${provider === 'google' ? 'Google' : 'GitHub'}`, {
     description: 'OAuth2 PKCE authentication flow simulated.'
   });
-  router.push('/dashboard');
+  router.push('/dashboards/analytics');
 };
 
 const loginPasskey = () => {
@@ -65,7 +65,7 @@ const loginPasskey = () => {
   toast.success('Passkey assertion verified', {
     description: 'Authenticated passwordlessly via WebAuthn Passkey.'
   });
-  router.push('/dashboard');
+  router.push('/dashboards/analytics');
 };
 </script>
 
@@ -139,8 +139,8 @@ const loginPasskey = () => {
             Unified workspace for modern SaaS operations.
           </h1>
           <p class="text-sm leading-relaxed" style="color: var(--text-secondary)">
-            Powered by shared <code>@vexa/tokens</code> and dual-mode <code>@vexa/sdk</code> built for
-            enterprise Multi-Tenant RLS, Passkeys, OAuth2, and TOTP 2FA.
+            Powered by semantic design tokens and a dual-mode REST/Mock SDK built for enterprise Multi-Tenant
+            RLS, Passkeys, OAuth2, and TOTP 2FA.
           </p>
         </div>
 
@@ -292,7 +292,10 @@ const loginPasskey = () => {
           <div class="space-y-1.5">
             <div class="flex items-center justify-between">
               <label for="login-password" class="text-xs font-semibold">Password</label>
-              <router-link to="/auth/login" class="text-xs font-medium" style="color: var(--primary)"
+              <router-link
+                to="/auth/forgot-password"
+                class="text-xs font-medium"
+                style="color: var(--primary)"
                 >Forgot password?</router-link
               >
             </div>
@@ -308,7 +311,7 @@ const loginPasskey = () => {
           <div class="flex items-center justify-between text-xs">
             <VCheckbox v-model="rememberMe" label="Remember session" />
             <router-link
-              to="/auth/login"
+              to="/auth/two-factor"
               class="inline-flex items-center gap-1 font-medium"
               style="color: var(--text-secondary)"
             >
@@ -323,7 +326,7 @@ const loginPasskey = () => {
 
         <p class="text-center text-xs" style="color: var(--text-secondary)">
           New here?
-          <router-link to="/auth/login" class="font-semibold" style="color: var(--primary)"
+          <router-link to="/auth/register" class="font-semibold" style="color: var(--primary)"
             >Create an account</router-link
           >
         </p>

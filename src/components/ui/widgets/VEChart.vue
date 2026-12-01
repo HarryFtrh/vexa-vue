@@ -13,6 +13,7 @@ function loadECharts() {
 import { onMounted, onUnmounted, ref, watch } from 'vue';
 import type { ECharts, EChartsCoreOption } from 'echarts/core';
 import { Download } from '@lucide/vue';
+import { getChartPalette } from '@/utils/theme';
 
 const props = withDefaults(
   defineProps<{
@@ -33,10 +34,14 @@ let disposed = false;
 
 const getThemeAwareOption = (): EChartsCoreOption => {
   const styles = typeof window !== 'undefined' ? getComputedStyle(document.documentElement) : null;
-  const textColor = styles?.getPropertyValue('--text-secondary').trim() || '#52525b';
-  const cardBg = styles?.getPropertyValue('--bg-card').trim() || '#ffffff';
-  const borderColor = styles?.getPropertyValue('--border-color').trim() || '#e4e4e7';
-  const primaryText = styles?.getPropertyValue('--text-primary').trim() || '#09090b';
+  const fallback = getChartPalette(
+    typeof document !== 'undefined' && document.documentElement.classList.contains('dark') ? 'dark' : 'light',
+    'indigo'
+  );
+  const textColor = styles?.getPropertyValue('--text-secondary').trim() || fallback.muted;
+  const cardBg = styles?.getPropertyValue('--bg-card').trim() || fallback.card;
+  const borderColor = styles?.getPropertyValue('--border-color').trim() || fallback.grid;
+  const primaryText = styles?.getPropertyValue('--text-primary').trim() || fallback.text;
 
   const opt = props.option as Record<string, unknown>;
   return {
@@ -61,7 +66,11 @@ const renderChart = () => {
 
 const exportPng = () => {
   if (!chart) return;
-  const bg = getComputedStyle(document.documentElement).getPropertyValue('--bg-card').trim() || '#ffffff';
+  const fallback = getChartPalette(
+    document.documentElement.classList.contains('dark') ? 'dark' : 'light',
+    'indigo'
+  );
+  const bg = getComputedStyle(document.documentElement).getPropertyValue('--bg-card').trim() || fallback.card;
   const url = chart.getDataURL({ type: 'png', pixelRatio: 2, backgroundColor: bg });
   const a = document.createElement('a');
   a.href = url;

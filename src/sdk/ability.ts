@@ -2,7 +2,7 @@ export interface AbilityInstance {
   readonly permissions: readonly string[];
   /**
    * Check whether the current user has permission.
-   * Supports both CASL style `can('delete', 'users')` and Spatie/Syathir style `can('users:delete')`.
+   * Supports both CASL style `can('delete', 'users')` and Spatie/RBAC style `can('users:delete')`.
    */
   can(actionOrPerm: string, subject?: string): boolean;
   cannot(actionOrPerm: string, subject?: string): boolean;

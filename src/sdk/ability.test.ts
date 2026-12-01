@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { createAbility, permissionsFromRole } from './ability';
 
-describe('@vexa/sdk ability (CASL-style ACL)', () => {
+describe('Vexa SDK ability (CASL-style ACL)', () => {
   it('supports wildcard super-admin permissions', () => {
     const admin = createAbility(['*']);
     expect(admin.can('delete', 'users')).toBe(true);
@@ -9,7 +9,7 @@ describe('@vexa/sdk ability (CASL-style ACL)', () => {
     expect(admin.cannot('queues:delete')).toBe(false);
   });
 
-  it('checks both CASL (action, subject) and Spatie/Syathir (subject:action) syntax', () => {
+  it('checks both CASL (action, subject) and Spatie/RBAC (subject:action) syntax', () => {
     const editor = createAbility(['users:view', 'invoices:*']);
     expect(editor.can('view', 'users')).toBe(true);
     expect(editor.can('users:view')).toBe(true);
