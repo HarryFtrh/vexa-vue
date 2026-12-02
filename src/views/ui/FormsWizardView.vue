@@ -171,7 +171,7 @@ const finish = () => {
           </div>
         </div>
 
-        <div class="flex items-center justify-between pt-2">
+        <div class="flex flex-wrap items-center justify-between gap-2 pt-2">
           <VButton variant="secondary" size="md" :disabled="step === 1" @click="step--"> Previous </VButton>
           <VButton v-if="step < 3" variant="primary" size="md" @click="nextStep"> Next Step </VButton>
           <VButton v-else variant="primary" size="md" @click="finish"> Submit </VButton>
@@ -187,7 +187,7 @@ const finish = () => {
       >
         <div class="space-y-4">
           <VInput v-model="phoneMasked" label="Phone Number (ID)" mask="+62 ###-####-####" floating />
-          <VInput v-model="taxIdMasked" label="Tax ID / NPWP" mask="##.###.###.#-###.###" floating />
+          <VInput v-model="taxIdMasked" label="Tax ID / VAT Number" mask="##.###.###.#-###.###" floating />
           <VInput v-model="cardMasked" label="Corporate Card" mask="#### #### #### ####" floating />
         </div>
       </VCard>

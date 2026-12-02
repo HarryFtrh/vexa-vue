@@ -178,7 +178,10 @@ const deleteEvent = (id: string) => {
 
     <div class="vexa-card grid grid-cols-1 overflow-hidden lg:grid-cols-12">
       <!-- Left Filter Sidebar -->
-      <div class="space-y-6 border-r p-5 lg:col-span-3" style="border-color: var(--border-color)">
+      <div
+        class="space-y-6 border-b p-5 lg:col-span-3 lg:border-r lg:border-b-0"
+        style="border-color: var(--border-color)"
+      >
         <div>
           <p class="mb-3 text-[11px] font-semibold tracking-wider uppercase" style="color: var(--text-muted)">
             Event Calendars
@@ -246,45 +249,53 @@ const deleteEvent = (id: string) => {
         </div>
 
         <template v-if="viewMode === 'Month'">
-          <div
-            class="grid grid-cols-7 border-b text-center text-[11px] font-semibold tracking-wider uppercase"
-            style="border-color: var(--border-color); background: var(--bg-subtle); color: var(--text-muted)"
-          >
-            <div v-for="wd in weekdays" :key="wd" class="py-2">{{ wd }}</div>
-          </div>
-
-          <div class="grid flex-1 grid-cols-7">
-            <div
-              v-for="cell in calendarCells"
-              :key="cell.key"
-              class="min-h-[92px] cursor-pointer border-r border-b p-1.5 transition hover:bg-[var(--bg-hover)]"
-              style="border-color: var(--border-color)"
-              :style="{ opacity: cell.inMonth ? 1 : 0.45 }"
-              @click="openCreateForDate(cell.key)"
-            >
-              <div class="mb-1 flex items-center justify-between">
-                <span
-                  class="font-mono-num flex h-6 w-6 items-center justify-center rounded-full text-[11px] font-semibold"
-                  :style="
-                    cell.key === todayKey
-                      ? { backgroundColor: 'var(--primary)', color: 'var(--primary-foreground)' }
-                      : { color: 'var(--text-secondary)' }
-                  "
-                >
-                  {{ cell.day }}
-                </span>
+          <div class="overflow-x-auto">
+            <div class="min-w-[560px]">
+              <div
+                class="grid grid-cols-7 border-b text-center text-[11px] font-semibold tracking-wider uppercase"
+                style="
+                  border-color: var(--border-color);
+                  background: var(--bg-subtle);
+                  color: var(--text-muted);
+                "
+              >
+                <div v-for="wd in weekdays" :key="wd" class="py-2">{{ wd }}</div>
               </div>
-              <div class="space-y-1">
-                <button
-                  v-for="ev in eventsOnKey(cell.key)"
-                  :key="ev.id"
-                  type="button"
-                  class="block w-full cursor-pointer truncate rounded px-1.5 py-0.5 text-left text-[10px] font-semibold text-white transition hover:opacity-90"
-                  :style="{ backgroundColor: catColor(ev.category) }"
-                  @click.stop="openEventDetail(ev)"
+
+              <div class="grid flex-1 grid-cols-7">
+                <div
+                  v-for="cell in calendarCells"
+                  :key="cell.key"
+                  class="min-h-[92px] cursor-pointer border-r border-b p-1.5 transition hover:bg-[var(--bg-hover)]"
+                  style="border-color: var(--border-color)"
+                  :style="{ opacity: cell.inMonth ? 1 : 0.45 }"
+                  @click="openCreateForDate(cell.key)"
                 >
-                  {{ ev.title }}
-                </button>
+                  <div class="mb-1 flex items-center justify-between">
+                    <span
+                      class="font-mono-num flex h-6 w-6 items-center justify-center rounded-full text-[11px] font-semibold"
+                      :style="
+                        cell.key === todayKey
+                          ? { backgroundColor: 'var(--primary)', color: 'var(--primary-foreground)' }
+                          : { color: 'var(--text-secondary)' }
+                      "
+                    >
+                      {{ cell.day }}
+                    </span>
+                  </div>
+                  <div class="space-y-1">
+                    <button
+                      v-for="ev in eventsOnKey(cell.key)"
+                      :key="ev.id"
+                      type="button"
+                      class="block w-full cursor-pointer truncate rounded px-1.5 py-0.5 text-left text-[10px] font-semibold text-white transition hover:opacity-90"
+                      :style="{ backgroundColor: catColor(ev.category) }"
+                      @click.stop="openEventDetail(ev)"
+                    >
+                      {{ ev.title }}
+                    </button>
+                  </div>
+                </div>
               </div>
             </div>
           </div>

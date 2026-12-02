@@ -272,7 +272,7 @@ onMounted(loadDeveloperSettings);
         />
 
         <form class="flex flex-wrap items-end gap-3" @submit.prevent="createToken">
-          <div class="min-w-[220px] flex-1">
+          <div class="w-full flex-1 sm:w-auto sm:min-w-[220px]">
             <VInput v-model="newTokenName" label="Token Name" placeholder="e.g. Kiri Production Worker" />
           </div>
           <div class="flex flex-wrap items-center gap-2">
@@ -330,7 +330,7 @@ onMounted(loadDeveloperSettings);
           <Webhook :size="17" style="color: var(--primary)" />
           <div>
             <h2 class="text-sm font-semibold">
-              Outbound Webhook Endpoints (<code class="font-mono">HMAC-SHA256</code> HMAC-SHA256)
+              Outbound Webhook Endpoints (<code class="font-mono">HMAC-SHA256</code>)
             </h2>
             <p class="text-xs" style="color: var(--text-muted)">
               Every delivery includes <code class="font-mono">X-Vexa-Signature</code> &amp;
@@ -340,7 +340,7 @@ onMounted(loadDeveloperSettings);
         </div>
 
         <form class="flex flex-wrap items-end gap-3" @submit.prevent="addWebhook">
-          <div class="min-w-[240px] flex-1">
+          <div class="w-full flex-1 sm:w-auto sm:min-w-[240px]">
             <VInput
               v-model="newWebhookUrl"
               label="Payload URL"

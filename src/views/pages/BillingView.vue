@@ -63,9 +63,9 @@ const usageMeters = BILLING_USAGE_METERS;
 
 const billingMeta = [
   { label: 'Billing Email', value: 'finance@vexa.dev', copyable: true },
-  { label: 'Tax ID / NPWP', value: '09.421.882.4-011.000', mono: true, copyable: true },
+  { label: 'Tax ID / VAT', value: 'US-94-2188310', mono: true, copyable: true },
   { label: 'Customer ID', value: 'cus_VEXA_992104', mono: true, copyable: true },
-  { label: 'Billing Cycle', value: '1st of every month (UTC+7)' }
+  { label: 'Billing Cycle', value: '1st of every month (UTC)' }
 ];
 
 const invoiceCols = [
@@ -260,10 +260,10 @@ const downloadReceipt = (inv: BillingInvoice) => {
         </div>
 
         <div class="p-5">
-          <div class="mb-2.5 flex items-center justify-between">
+          <div class="mb-2.5 flex flex-wrap items-center justify-between gap-2">
             <span class="text-xs font-semibold">Billing Entity &amp; Tax Metadata</span>
             <span class="flex items-center gap-1 text-[11px]" style="color: var(--success)">
-              <ShieldCheck :size="13" /> Verified Tax Invoice (Faktur Pajak)
+              <ShieldCheck :size="13" /> Verified Tax Invoice
             </span>
           </div>
           <VDescriptionList :items="billingMeta" :columns="2" />

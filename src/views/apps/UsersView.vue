@@ -145,7 +145,7 @@ onMounted(loadUsers);
     <div class="vexa-card p-5">
       <div class="mb-5 flex flex-wrap items-center justify-between gap-3">
         <div class="flex flex-1 flex-wrap items-center gap-2.5">
-          <div class="max-w-xs min-w-[200px] flex-1">
+          <div class="w-full max-w-xs flex-1 sm:w-auto sm:min-w-[200px]">
             <VSearchInput v-model="search" placeholder="Search user..." />
           </div>
           <VSelect v-model="roleFilter" :options="[{ value: 'All', label: 'All Roles' }, ...roleOptions]" />

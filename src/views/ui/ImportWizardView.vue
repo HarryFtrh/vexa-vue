@@ -197,7 +197,7 @@ const outputJson = computed(() => JSON.stringify(formState.value, null, 2));
           <VSelect v-model="mapEmail" label="Email Field" :options="parsedRaw.headers" />
           <VSelect v-model="mapRole" label="Role Field" :options="parsedRaw.headers" />
         </div>
-        <div class="mt-5 flex justify-between">
+        <div class="mt-5 flex flex-wrap items-center justify-between gap-2">
           <VButton variant="secondary" size="sm" @click="step = 1">Back</VButton>
           <VButton variant="primary" size="sm" @click="step = 3">Validate Rows</VButton>
         </div>
@@ -239,7 +239,7 @@ const outputJson = computed(() => JSON.stringify(formState.value, null, 2));
             :description="`${validCount} user records were committed to workspace storage.`"
           />
 
-          <div class="flex justify-between">
+          <div class="flex flex-wrap items-center justify-between gap-2">
             <VButton variant="secondary" size="sm" @click="step = 2">Back to Mapping</VButton>
             <VButton variant="primary" size="sm" :disabled="importing" @click="runBatchImport">
               <CheckCircle2 v-if="importDone" :size="14" />
