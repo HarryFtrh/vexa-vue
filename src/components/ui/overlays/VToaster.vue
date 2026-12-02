@@ -24,13 +24,8 @@ const colorOf = (v: ToastVariant) => {
       :key="item.id"
       role="status"
       aria-live="polite"
-      class="vexa-toast-in pointer-events-auto flex items-start gap-2.5 rounded-xl border px-3.5 py-3 text-xs"
-      style="
-        background-color: var(--bg-card);
-        color: var(--text-primary);
-        border-color: var(--border-color);
-        box-shadow: 0 8px 24px -4px rgba(0, 0, 0, 0.22);
-      "
+      class="vexa-toast-in bg-card text-foreground border-border pointer-events-auto flex items-start gap-2.5 rounded-xl border px-3.5 py-3 text-xs"
+      style="box-shadow: 0 8px 24px -4px rgba(0, 0, 0, 0.22)"
     >
       <span class="mt-0.5 shrink-0" :style="{ color: colorOf(item.variant) }">
         <CheckCircle2 v-if="item.variant === 'success'" :size="16" :stroke-width="2" />
@@ -42,18 +37,13 @@ const colorOf = (v: ToastVariant) => {
 
       <div class="min-w-0 flex-1">
         <p class="text-[13px] leading-snug font-medium">{{ item.title }}</p>
-        <p
-          v-if="item.description"
-          class="mt-0.5 text-[12px] leading-relaxed"
-          style="color: var(--text-secondary)"
-        >
+        <p v-if="item.description" class="text-secondary mt-0.5 text-[12px] leading-relaxed">
           {{ item.description }}
         </p>
         <button
           v-if="item.action"
           type="button"
-          class="mt-2 inline-flex cursor-pointer rounded-md border px-2 py-0.5 text-[11px] font-medium transition hover:opacity-80"
-          style="border-color: var(--border-color); background-color: var(--bg-subtle)"
+          class="border-border bg-subtle mt-2 inline-flex cursor-pointer rounded-md border px-2 py-0.5 text-[11px] font-medium transition hover:opacity-80"
           @click="
             item.action.onClick();
             toast.dismiss(item.id);
@@ -66,8 +56,7 @@ const colorOf = (v: ToastVariant) => {
       <button
         type="button"
         aria-label="Dismiss"
-        class="-mr-1 shrink-0 cursor-pointer rounded-md p-1 opacity-50 transition hover:opacity-100"
-        style="color: var(--text-secondary)"
+        class="text-secondary -mr-1 shrink-0 cursor-pointer rounded-md p-1 opacity-50 transition hover:opacity-100"
         @click="toast.dismiss(item.id)"
       >
         <X :size="14" />

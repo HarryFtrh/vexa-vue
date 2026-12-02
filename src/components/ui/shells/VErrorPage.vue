@@ -35,33 +35,26 @@ const toneStyle = computed(() => {
 </script>
 
 <template>
-  <div
-    class="flex min-h-screen flex-col items-center justify-center p-6 sm:p-10"
-    style="background-color: var(--bg-body); color: var(--text-primary)"
-  >
+  <div class="bg-body text-foreground flex min-h-screen flex-col items-center justify-center p-6 sm:p-10">
     <div class="vexa-page-enter w-full max-w-4xl space-y-5">
       <!-- Quiet Top Brand Bar -->
       <div class="flex items-center justify-between px-1">
         <router-link to="/dashboards/analytics" class="inline-flex items-center gap-2">
           <span
-            class="flex h-7 w-7 items-center justify-center rounded-lg"
-            style="background-color: var(--primary); color: var(--primary-foreground)"
+            class="bg-primary text-primary-foreground flex h-7 w-7 items-center justify-center rounded-lg"
           >
             <Command :size="14" />
           </span>
           <span class="text-sm font-bold tracking-tight">Vexa</span>
         </router-link>
-        <span class="font-mono text-[11px]" style="color: var(--text-muted)">
-          HTTP {{ code }} &middot; {{ badge }}
-        </span>
+        <span class="text-muted font-mono text-[11px]"> HTTP {{ code }} &middot; {{ badge }} </span>
       </div>
 
       <!-- Editorial 2-Column Studio Card -->
       <div class="vexa-card grid grid-cols-1 overflow-hidden md:grid-cols-12">
         <!-- Left Artwork Panel -->
         <div
-          class="relative flex items-center justify-center border-b md:col-span-6 md:border-r md:border-b-0"
-          style="border-color: var(--border-color); background-color: var(--bg-subtle)"
+          class="border-border bg-subtle relative flex items-center justify-center border-b md:col-span-6 md:border-r md:border-b-0"
         >
           <img
             v-if="illustration"
@@ -90,7 +83,7 @@ const toneStyle = computed(() => {
             {{ code }}
           </p>
           <h1 class="mt-3 text-xl font-bold tracking-tight">{{ title }}</h1>
-          <p class="mt-2 text-sm leading-relaxed" style="color: var(--text-secondary)">
+          <p class="text-secondary mt-2 text-sm leading-relaxed">
             {{ description }}
           </p>
 

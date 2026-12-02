@@ -51,26 +51,18 @@ const isGroupActive = (path: string, children?: Array<{ to: string }>) =>
     }"
   >
     <!-- Workspace Header -->
-    <div
-      class="flex h-14 shrink-0 items-center justify-between border-b px-3.5"
-      style="border-color: var(--sidebar-border)"
-    >
-      <router-link to="/dashboard" class="flex items-center gap-2.5 overflow-hidden">
+    <div class="border-sidebar-border flex h-14 shrink-0 items-center justify-between border-b px-3.5">
+      <router-link to="/dashboards/analytics" class="flex items-center gap-2.5 overflow-hidden">
         <div
-          class="flex h-7 w-7 shrink-0 items-center justify-center rounded-md text-xs font-bold"
-          style="
-            background: var(--primary-gradient);
-            color: var(--primary-foreground);
-            box-shadow: var(--shadow-primary);
-          "
+          class="text-primary-foreground shadow-brand flex h-7 w-7 shrink-0 items-center justify-center rounded-md text-xs font-bold"
+          style="background: var(--primary-gradient)"
         >
           <Command :size="14" />
         </div>
         <div v-if="!theme.sidebarCollapsed" class="flex items-center gap-2 truncate">
           <span class="text-sm font-bold tracking-tight">Vexa</span>
           <span
-            class="rounded border px-1.5 py-0.5 font-mono text-[10px] font-medium"
-            style="border-color: var(--sidebar-border); color: var(--sidebar-muted)"
+            class="border-sidebar-border text-sidebar-muted rounded border px-1.5 py-0.5 font-mono text-[10px] font-medium"
           >
             VUE
           </span>
@@ -78,8 +70,7 @@ const isGroupActive = (path: string, children?: Array<{ to: string }>) =>
       </router-link>
       <button
         type="button"
-        class="hidden h-7 w-7 cursor-pointer items-center justify-center rounded-md transition hover:opacity-80 lg:flex"
-        style="color: var(--sidebar-muted)"
+        class="text-sidebar-muted hidden h-7 w-7 cursor-pointer items-center justify-center rounded-md transition hover:opacity-80 lg:flex"
         :title="theme.sidebarCollapsed ? 'Expand sidebar' : 'Collapse sidebar'"
         @click="toggleSidebar"
       >
@@ -95,15 +86,13 @@ const isGroupActive = (path: string, children?: Array<{ to: string }>) =>
       <div v-for="(group, gIdx) in groups" :key="gIdx" class="space-y-0.5">
         <div
           v-if="group.heading && !theme.sidebarCollapsed"
-          class="px-2.5 pt-2 pb-1 text-[10px] font-semibold tracking-widest uppercase"
-          style="color: var(--sidebar-muted)"
+          class="text-sidebar-muted px-2.5 pt-2 pb-1 text-[10px] font-semibold tracking-widest uppercase"
         >
           {{ group.heading }}
         </div>
         <div
           v-else-if="group.heading && theme.sidebarCollapsed"
-          class="my-2 border-t"
-          style="border-color: var(--sidebar-border)"
+          class="border-sidebar-border my-2 border-t"
         />
 
         <template v-for="item in group.items" :key="item.title">
@@ -189,8 +178,7 @@ const isGroupActive = (path: string, children?: Array<{ to: string }>) =>
 
     <div
       v-if="!theme.sidebarCollapsed"
-      class="flex items-center justify-between border-t px-4 py-2.5 text-[11px]"
-      style="border-color: var(--sidebar-border); color: var(--sidebar-muted)"
+      class="border-sidebar-border text-sidebar-muted flex items-center justify-between border-t px-4 py-2.5 text-[11px]"
     >
       <span>Vexa Workspace</span>
       <span class="font-mono text-[10px]">v2.0</span>

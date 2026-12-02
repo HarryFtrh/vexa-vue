@@ -21,9 +21,8 @@ const emit = defineEmits<{ 'update:modelValue': [value: string] }>();
 <template>
   <div
     role="tablist"
-    class="flex flex-wrap items-center gap-1"
+    class="border-border flex flex-wrap items-center gap-1"
     :class="variant === 'underline' ? 'border-b' : 'border-b pb-2'"
-    style="border-color: var(--border-color)"
   >
     <button
       v-for="item in items"

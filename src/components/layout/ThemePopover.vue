@@ -78,25 +78,16 @@ onUnmounted(() => {
 
     <div
       v-if="open"
-      class="vexa-dropdown-in absolute -right-16 z-50 mt-2 w-72 max-w-[calc(100vw-1.5rem)] overflow-hidden rounded-xl border sm:right-0"
-      style="
-        background-color: var(--bg-card);
-        border-color: var(--border-color);
-        box-shadow: var(--shadow-dropdown);
-      "
+      class="vexa-dropdown-in bg-card border-border shadow-popover absolute -right-16 z-50 mt-2 w-72 max-w-[calc(100vw-1.5rem)] overflow-hidden rounded-xl border sm:right-0"
     >
       <!-- Header -->
-      <div
-        class="flex items-center justify-between border-b px-3.5 py-2.5"
-        style="border-color: var(--border-color)"
-      >
-        <span class="text-[11px] font-semibold tracking-wider uppercase" style="color: var(--text-muted)">
+      <div class="border-border flex items-center justify-between border-b px-3.5 py-2.5">
+        <span class="text-muted text-[11px] font-semibold tracking-wider uppercase">
           Theme &amp; Palette
         </span>
         <button
           type="button"
-          class="flex cursor-pointer items-center gap-1 rounded px-1.5 py-0.5 text-[11px] transition hover:opacity-80"
-          style="color: var(--text-muted)"
+          class="text-muted flex cursor-pointer items-center gap-1 rounded px-1.5 py-0.5 text-[11px] transition hover:opacity-80"
           title="Reset defaults"
           @click="resetTheme"
         >
@@ -106,10 +97,7 @@ onUnmounted(() => {
 
       <div class="space-y-4 p-3.5">
         <!-- Surface Mode -->
-        <div
-          class="grid grid-cols-3 gap-1 rounded-lg border p-1"
-          style="border-color: var(--border-color); background-color: var(--bg-subtle)"
-        >
+        <div class="border-border bg-subtle grid grid-cols-3 gap-1 rounded-lg border p-1">
           <button
             v-for="m in modes"
             :key="m.id"
@@ -134,8 +122,7 @@ onUnmounted(() => {
         <!-- 12 Curated Palettes -->
         <div>
           <div
-            class="mb-2 flex items-center justify-between text-[10px] font-semibold tracking-wider uppercase"
-            style="color: var(--text-muted)"
+            class="text-muted mb-2 flex items-center justify-between text-[10px] font-semibold tracking-wider uppercase"
           >
             <span>Accent Palette</span>
             <span class="font-mono normal-case">{{ theme.customColor || theme.preset }}</span>
@@ -163,10 +150,9 @@ onUnmounted(() => {
 
         <!-- Custom Brand Hex -->
         <div
-          class="flex items-center justify-between rounded-lg border px-2.5 py-1.5 text-xs"
-          style="border-color: var(--border-color); background-color: var(--bg-subtle)"
+          class="border-border bg-subtle flex items-center justify-between rounded-lg border px-2.5 py-1.5 text-xs"
         >
-          <span class="text-[11px] font-medium" style="color: var(--text-secondary)">Custom Hex</span>
+          <span class="text-secondary text-[11px] font-medium">Custom Hex</span>
           <label class="flex cursor-pointer items-center gap-1.5">
             <input
               type="color"
@@ -174,7 +160,7 @@ onUnmounted(() => {
               class="h-4 w-5 cursor-pointer border-0 bg-transparent p-0"
               @input="onCustomColor"
             />
-            <span class="font-mono text-[10px] uppercase" style="color: var(--text-muted)">
+            <span class="text-muted font-mono text-[10px] uppercase">
               {{ theme.customColor || 'Pick' }}
             </span>
           </label>
@@ -182,8 +168,7 @@ onUnmounted(() => {
         <!-- Font Family -->
         <div>
           <div
-            class="mb-2 flex items-center justify-between text-[10px] font-semibold tracking-wider uppercase"
-            style="color: var(--text-muted)"
+            class="text-muted mb-2 flex items-center justify-between text-[10px] font-semibold tracking-wider uppercase"
           >
             <span>Font Family</span>
             <span class="font-mono normal-case">
@@ -221,14 +206,10 @@ onUnmounted(() => {
       </div>
 
       <!-- Footer to Full Appearance Studio -->
-      <div
-        class="border-t px-3.5 py-2"
-        style="border-color: var(--border-color); background-color: var(--bg-subtle)"
-      >
+      <div class="border-border bg-subtle border-t px-3.5 py-2">
         <button
           type="button"
-          class="flex w-full cursor-pointer items-center justify-between text-[11px] font-medium transition hover:opacity-80"
-          style="color: var(--primary)"
+          class="text-primary flex w-full cursor-pointer items-center justify-between text-[11px] font-medium transition hover:opacity-80"
           @click="openFullSettings"
         >
           <span class="flex items-center gap-1.5">

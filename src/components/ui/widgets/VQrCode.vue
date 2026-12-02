@@ -31,10 +31,10 @@ watch(() => [props.value, props.size], renderQr);
 
 <template>
   <div class="inline-flex flex-col items-center gap-1.5">
-    <div class="inline-flex rounded-xl border bg-white p-2.5" style="border-color: var(--border-color)">
+    <div class="border-border inline-flex rounded-xl border bg-white p-2.5">
       <canvas ref="canvasEl" :width="size" :height="size" class="block rounded" />
     </div>
-    <span v-if="caption" class="font-mono text-[10px]" style="color: var(--text-muted)">
+    <span v-if="caption" class="text-muted font-mono text-[10px]">
       {{ caption }}
     </span>
   </div>

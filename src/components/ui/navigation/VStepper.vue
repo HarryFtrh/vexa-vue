@@ -54,7 +54,7 @@ const handleSelect = (n: number) => {
       </div>
       <div class="min-w-0">
         <p class="truncate text-xs font-semibold">{{ s.title }}</p>
-        <p v-if="s.description" class="truncate text-[11px]" style="color: var(--text-muted)">
+        <p v-if="s.description" class="text-muted truncate text-[11px]">
           {{ s.description }}
         </p>
       </div>

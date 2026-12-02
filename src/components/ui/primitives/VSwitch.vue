@@ -41,6 +41,6 @@ const emit = defineEmits<{ (e: 'update:modelValue', val: boolean): void }>();
         :class="modelValue ? 'translate-x-4' : 'translate-x-0'"
       />
     </span>
-    <span v-if="label" class="text-xs font-medium" style="color: var(--text-primary)">{{ label }}</span>
+    <span v-if="label" class="text-foreground text-xs font-medium">{{ label }}</span>
   </button>
 </template>

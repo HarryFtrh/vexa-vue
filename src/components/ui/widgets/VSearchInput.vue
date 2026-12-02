@@ -17,8 +17,7 @@ const emit = defineEmits<{ (e: 'update:modelValue', val: string): void }>();
     <Search
       :size="14"
       :stroke-width="1.75"
-      class="pointer-events-none absolute top-1/2 left-3 -translate-y-1/2"
-      style="color: var(--text-muted)"
+      class="text-muted pointer-events-none absolute top-1/2 left-3 -translate-y-1/2"
     />
     <input
       :value="modelValue"
@@ -31,8 +30,7 @@ const emit = defineEmits<{ (e: 'update:modelValue', val: string): void }>();
       v-if="modelValue"
       type="button"
       aria-label="Clear search"
-      class="vexa-table-row vexa-focus-ring absolute top-1/2 right-2 -translate-y-1/2 cursor-pointer rounded p-1"
-      style="color: var(--text-muted)"
+      class="vexa-table-row vexa-focus-ring text-muted absolute top-1/2 right-2 -translate-y-1/2 cursor-pointer rounded p-1"
       @click="emit('update:modelValue', '')"
     >
       <X :size="12" />

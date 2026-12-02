@@ -43,23 +43,16 @@ onUnmounted(() => window.removeEventListener('keydown', handleKeydown));
   <VModal v-model:open="open" title="Keyboard Shortcuts" size="md">
     <div class="space-y-5">
       <div v-for="group in groups" :key="group.title" class="space-y-2">
-        <div
-          class="flex items-center gap-1.5 text-[11px] font-semibold tracking-wider uppercase"
-          style="color: var(--text-muted)"
-        >
+        <div class="text-muted flex items-center gap-1.5 text-[11px] font-semibold tracking-wider uppercase">
           <Keyboard :size="12" /> {{ group.title }}
         </div>
-        <div
-          class="divide-y rounded-lg border"
-          style="border-color: var(--border-color); background-color: var(--bg-subtle)"
-        >
+        <div class="border-border bg-subtle divide-y rounded-lg border">
           <div
             v-for="item in group.items"
             :key="item.label"
-            class="flex items-center justify-between gap-3 px-3 py-2 text-xs"
-            style="border-color: var(--border-color)"
+            class="border-border flex items-center justify-between gap-3 px-3 py-2 text-xs"
           >
-            <span style="color: var(--text-secondary)">{{ item.label }}</span>
+            <span class="text-secondary">{{ item.label }}</span>
             <div class="flex items-center gap-1">
               <kbd v-for="k in item.keys" :key="k" class="vexa-kbd">{{ k }}</kbd>
             </div>

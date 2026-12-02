@@ -1,6 +1,6 @@
 {
   "name": "vexa-vue",
-  "version": "2.11.0",
+  "version": "2.12.0",
   "private": true,
   "type": "module",
   "description": "Standalone Vue 3 + Vite 8 + Tailwind CSS v4 Enterprise SaaS Admin Dashboard Template",
@@ -33,6 +33,7 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "test": "vitest run src",
+    "test:e2e": "playwright test",
     "check:all": "npm run format:check && npm run lint && npm run typecheck && npm run test"
   },
   "dependencies": {
@@ -84,6 +85,7 @@
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
+    "@playwright/test": "^1.65.2",
     "@tailwindcss/vite": "^4.3.5",
     "@types/leaflet": "^1.9.23",
     "@types/papaparse": "^5.5.2",

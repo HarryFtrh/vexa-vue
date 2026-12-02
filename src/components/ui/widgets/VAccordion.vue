@@ -42,8 +42,7 @@ const toggle = (idx: number) => {
     <div
       v-for="(item, idx) in items"
       :key="item.id ?? item.title"
-      class="overflow-hidden rounded-lg border transition-colors"
-      style="border-color: var(--border-color); background-color: var(--bg-card)"
+      class="border-border bg-card overflow-hidden rounded-lg border transition-colors"
     >
       <button
         type="button"
@@ -54,17 +53,13 @@ const toggle = (idx: number) => {
         <span>{{ item.title }}</span>
         <ChevronDown
           :size="15"
-          class="shrink-0 transition-transform duration-200"
+          class="text-muted shrink-0 transition-transform duration-200"
           :class="isOpen(idx) ? 'rotate-180' : ''"
-          style="color: var(--text-muted)"
         />
       </button>
       <div class="vexa-nav-accordion" :data-open="isOpen(idx) ? 'true' : 'false'">
         <div>
-          <div
-            class="border-t px-3.5 py-2.5 text-xs leading-relaxed"
-            style="border-color: var(--border-color); color: var(--text-secondary)"
-          >
+          <div class="border-border text-secondary border-t px-3.5 py-2.5 text-xs leading-relaxed">
             {{ item.content }}
           </div>
         </div>

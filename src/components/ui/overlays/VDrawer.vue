@@ -65,28 +65,19 @@ onBeforeUnmount(() => {
       <div class="vexa-backdrop-in fixed inset-0 bg-black/45 backdrop-blur-[2px]" @click="close" />
       <aside
         ref="panelEl"
-        class="relative z-10 flex h-full w-full flex-col shadow-2xl"
+        class="bg-card border-border text-foreground relative z-10 flex h-full w-full flex-col shadow-2xl"
         :class="[widthClass, side === 'left' ? 'vexa-drawer-in-left border-r' : 'vexa-drawer-in border-l']"
-        style="
-          background-color: var(--bg-card);
-          border-color: var(--border-color);
-          color: var(--text-primary);
-        "
       >
-        <div
-          class="flex items-start justify-between gap-3 border-b px-5 py-4"
-          style="border-color: var(--border-color)"
-        >
+        <div class="border-border flex items-start justify-between gap-3 border-b px-5 py-4">
           <div class="min-w-0">
             <h3 class="text-sm font-semibold tracking-tight">{{ title }}</h3>
-            <p v-if="description" class="mt-0.5 text-xs" style="color: var(--text-muted)">
+            <p v-if="description" class="text-muted mt-0.5 text-xs">
               {{ description }}
             </p>
           </div>
           <button
             type="button"
-            class="vexa-table-row flex h-7 w-7 shrink-0 cursor-pointer items-center justify-center rounded-md"
-            style="color: var(--text-muted)"
+            class="vexa-table-row text-muted flex h-7 w-7 shrink-0 cursor-pointer items-center justify-center rounded-md"
             aria-label="Close drawer"
             @click="close"
           >
@@ -100,8 +91,7 @@ onBeforeUnmount(() => {
 
         <div
           v-if="$slots.footer"
-          class="flex items-center justify-end gap-2 border-t px-5 py-3.5"
-          style="border-color: var(--border-color); background-color: var(--bg-subtle)"
+          class="border-border bg-subtle flex items-center justify-end gap-2 border-t px-5 py-3.5"
         >
           <slot name="footer" />
         </div>

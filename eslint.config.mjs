@@ -5,7 +5,13 @@ import pluginVue from 'eslint-plugin-vue';
 
 export default [
   {
-    ignores: ['**/node_modules/**', '**/dist/**', '**/*.min.js']
+    ignores: [
+      '**/node_modules/**',
+      '**/dist/**',
+      '**/playwright-report/**',
+      '**/test-results/**',
+      '**/*.min.js'
+    ]
   },
   js.configs.recommended,
   ...tseslint.configs.recommended,

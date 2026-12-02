@@ -39,25 +39,21 @@ const onInput = (e: Event) => {
 
 <template>
   <div class="space-y-1.5">
-    <label v-if="label" class="block text-xs font-medium" style="color: var(--text-secondary)">
+    <label v-if="label" class="text-secondary block text-xs font-medium">
       {{ label }}
     </label>
-    <div
-      class="flex items-center overflow-hidden rounded-lg border"
-      style="border-color: var(--border-color); background-color: var(--bg-card)"
-    >
+    <div class="border-border bg-card flex items-center overflow-hidden rounded-lg border">
       <button
         type="button"
         :disabled="disabled || modelValue <= min"
-        class="flex h-9 w-8 shrink-0 cursor-pointer items-center justify-center border-r transition hover:opacity-75 disabled:cursor-not-allowed disabled:opacity-35"
-        style="border-color: var(--border-color); color: var(--text-secondary)"
+        class="border-border text-secondary flex h-9 w-8 shrink-0 cursor-pointer items-center justify-center border-r transition hover:opacity-75 disabled:cursor-not-allowed disabled:opacity-35"
         aria-label="Decrease"
         @click="dec"
       >
         <Minus :size="13" />
       </button>
       <div class="flex flex-1 items-center gap-1 px-2.5">
-        <span v-if="prefix" class="font-mono text-xs" style="color: var(--text-muted)">{{ prefix }}</span>
+        <span v-if="prefix" class="text-muted font-mono text-xs">{{ prefix }}</span>
         <input
           type="number"
           :value="modelValue"
@@ -65,17 +61,15 @@ const onInput = (e: Event) => {
           :max="max"
           :step="step"
           :disabled="disabled"
-          class="font-mono-num w-full bg-transparent text-center text-xs font-semibold outline-none"
-          style="color: var(--text-primary)"
+          class="font-mono-num text-foreground w-full bg-transparent text-center text-xs font-semibold outline-none"
           @input="onInput"
         />
-        <span v-if="suffix" class="font-mono text-xs" style="color: var(--text-muted)">{{ suffix }}</span>
+        <span v-if="suffix" class="text-muted font-mono text-xs">{{ suffix }}</span>
       </div>
       <button
         type="button"
         :disabled="disabled || modelValue >= max"
-        class="flex h-9 w-8 shrink-0 cursor-pointer items-center justify-center border-l transition hover:opacity-75 disabled:cursor-not-allowed disabled:opacity-35"
-        style="border-color: var(--border-color); color: var(--text-secondary)"
+        class="border-border text-secondary flex h-9 w-8 shrink-0 cursor-pointer items-center justify-center border-l transition hover:opacity-75 disabled:cursor-not-allowed disabled:opacity-35"
         aria-label="Increase"
         @click="inc"
       >

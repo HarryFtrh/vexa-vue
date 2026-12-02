@@ -22,9 +22,8 @@ const normalized = computed(() =>
 
 <template>
   <div
-    class="inline-flex max-w-full flex-wrap rounded-lg border p-0.5"
+    class="border-border bg-subtle inline-flex max-w-full flex-wrap rounded-lg border p-0.5"
     :class="size === 'xs' ? 'text-[11px]' : 'text-xs'"
-    style="border-color: var(--border-color); background-color: var(--bg-subtle)"
   >
     <button
       v-for="opt in normalized"

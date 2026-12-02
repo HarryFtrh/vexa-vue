@@ -43,10 +43,7 @@ watch(() => [props.value, props.format, props.height, props.width, props.display
 </script>
 
 <template>
-  <div
-    class="inline-flex items-center justify-center rounded-lg border bg-white px-2 py-1.5"
-    style="border-color: var(--border-color)"
-  >
+  <div class="border-border inline-flex items-center justify-center rounded-lg border bg-white px-2 py-1.5">
     <svg ref="svgEl" class="max-w-full" />
   </div>
 </template>

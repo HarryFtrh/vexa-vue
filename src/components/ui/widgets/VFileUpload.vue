@@ -204,13 +204,13 @@ onUnmounted(() => {
         @change="onInputChange"
       />
       <div
-        class="mb-2 flex h-10 w-10 items-center justify-center rounded-lg"
-        style="background: var(--bg-card); color: var(--primary); border: 1px solid var(--border-color)"
+        class="bg-card text-primary mb-2 flex h-10 w-10 items-center justify-center rounded-lg"
+        style="border: 1px solid var(--border-color)"
       >
         <UploadCloud :size="18" />
       </div>
       <p class="text-xs font-semibold">Click to upload or drag and drop</p>
-      <p class="mt-0.5 text-[11px]" style="color: var(--text-muted)">
+      <p class="text-muted mt-0.5 text-[11px]">
         Any file up to {{ maxSizeMb }} MB · Supports direct S3 / R2 Presigned URL uploads
       </p>
     </div>
@@ -220,21 +220,18 @@ onUnmounted(() => {
       <div
         v-for="item in entries"
         :key="item.id"
-        class="space-y-2 rounded-lg border p-3 text-xs"
-        style="border-color: var(--border-color); background-color: var(--bg-card)"
+        class="border-border bg-card space-y-2 rounded-lg border p-3 text-xs"
       >
         <div class="flex items-center gap-3">
           <img
             v-if="item.preview"
             :src="item.preview"
             :alt="item.name"
-            class="h-9 w-9 shrink-0 rounded-md border object-cover"
-            style="border-color: var(--border-color)"
+            class="border-border h-9 w-9 shrink-0 rounded-md border object-cover"
           />
           <div
             v-else
-            class="flex h-9 w-9 shrink-0 items-center justify-center rounded-md"
-            style="background: var(--bg-subtle); color: var(--text-secondary)"
+            class="bg-subtle text-secondary flex h-9 w-9 shrink-0 items-center justify-center rounded-md"
           >
             <FileText :size="16" />
           </div>
@@ -242,7 +239,7 @@ onUnmounted(() => {
           <div class="min-w-0 flex-1">
             <div class="flex items-center justify-between gap-2">
               <p class="truncate font-semibold">{{ item.name }}</p>
-              <span class="shrink-0 font-mono text-[11px]" style="color: var(--text-muted)">
+              <span class="text-muted shrink-0 font-mono text-[11px]">
                 <template v-if="item.status === 'uploading'">{{ item.progress }}%</template>
                 <template v-else-if="item.status === 'done'">Done</template>
                 <template v-else>Failed</template>
@@ -257,20 +254,14 @@ onUnmounted(() => {
           </div>
 
           <div class="flex shrink-0 items-center gap-1">
-            <Loader2
-              v-if="item.status === 'uploading'"
-              :size="14"
-              class="animate-spin"
-              style="color: var(--primary)"
-            />
-            <CheckCircle2 v-else-if="item.status === 'done'" :size="15" style="color: var(--success)" />
-            <AlertCircle v-else :size="15" style="color: var(--danger)" />
+            <Loader2 v-if="item.status === 'uploading'" :size="14" class="text-primary animate-spin" />
+            <CheckCircle2 class="text-success" v-else-if="item.status === 'done'" :size="15" />
+            <AlertCircle class="text-danger" v-else :size="15" />
 
             <button
               v-if="item.status === 'error'"
               type="button"
-              class="rounded p-1 hover:opacity-80"
-              style="color: var(--primary)"
+              class="text-primary rounded p-1 hover:opacity-80"
               title="Retry"
               @click="startUpload(item)"
             >
@@ -278,8 +269,7 @@ onUnmounted(() => {
             </button>
             <button
               type="button"
-              class="rounded p-1 hover:opacity-80"
-              style="color: var(--text-muted)"
+              class="text-muted rounded p-1 hover:opacity-80"
               title="Cancel / Remove"
               @click="removeEntry(item.id)"
             >
@@ -289,7 +279,7 @@ onUnmounted(() => {
         </div>
 
         <!-- Progress Bar -->
-        <div class="h-1.5 w-full overflow-hidden rounded-full" style="background-color: var(--bg-subtle)">
+        <div class="bg-subtle h-1.5 w-full overflow-hidden rounded-full">
           <div
             class="h-full rounded-full transition-all duration-150"
             :style="{
