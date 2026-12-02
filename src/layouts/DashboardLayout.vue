@@ -176,6 +176,7 @@ onUnmounted(() => window.removeEventListener('keydown', handleKeydown));
     <!-- Main Column -->
     <div class="flex min-w-0 flex-1 flex-col">
       <header
+        data-vexa-topbar
         class="sticky top-0 z-30 border-b"
         style="background-color: var(--bg-card); border-color: var(--border-color)"
       >

@@ -5,3 +5,4 @@ export * from './export';
 export * from './cache';
 export * from './schemas';
 export * from './client';
+export * from './httpError';

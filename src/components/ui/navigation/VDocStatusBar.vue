@@ -43,12 +43,15 @@ function stepState(index: number): 'done' | 'current' | 'upcoming' {
       </span>
       <span
         v-if="lockedPeriod"
-        class="inline-flex items-center gap-1 rounded bg-amber-500/15 px-2 py-0.5 text-[11px] font-semibold text-amber-500"
+        class="inline-flex items-center gap-1 rounded bg-[var(--warning-soft)] px-2 py-0.5 text-[11px] font-semibold text-[var(--warning)]"
       >
         <Lock class="h-3 w-3" />
         Period Locked
       </span>
-      <span v-if="voided" class="rounded bg-rose-500/15 px-2 py-0.5 text-[11px] font-semibold text-rose-500">
+      <span
+        v-if="voided"
+        class="rounded bg-[var(--danger-soft)] px-2 py-0.5 text-[11px] font-semibold text-[var(--danger)]"
+      >
         VOID
       </span>
 
@@ -57,8 +60,8 @@ function stepState(index: number): 'done' | 'current' | 'upcoming' {
           <span
             class="inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 font-medium transition-colors"
             :class="{
-              'bg-emerald-500/15 text-emerald-500': stepState(idx) === 'done',
-              'bg-[var(--primary)] text-white': stepState(idx) === 'current' && !voided,
+              'bg-[var(--success-soft)] text-[var(--success)]': stepState(idx) === 'done',
+              'bg-[var(--primary)] text-[var(--primary-foreground)]': stepState(idx) === 'current' && !voided,
               'bg-[var(--bg-subtle)] text-[var(--text-muted)]': stepState(idx) === 'upcoming' || voided
             }"
           >

@@ -49,6 +49,6 @@ watch(() => [props.value, props.bcid, props.scale, props.includeText], renderMat
   >
     <canvas ref="canvasRef" class="max-w-full" :aria-label="label || value" />
     <span v-if="label" class="font-mono text-[11px] font-medium text-slate-700">{{ label }}</span>
-    <span v-if="errorText" class="text-[11px] text-rose-600">{{ errorText }}</span>
+    <span v-if="errorText" class="text-[11px] text-[var(--danger)]">{{ errorText }}</span>
   </div>
 </template>

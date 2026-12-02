@@ -164,7 +164,7 @@ const grandTotal = computed(() => subtotal.value.plus(taxAmount.value));
               <button
                 type="button"
                 aria-label="Remove row"
-                class="rounded p-1 text-[var(--text-muted)] hover:bg-rose-500/10 hover:text-rose-500"
+                class="rounded p-1 text-[var(--text-muted)] hover:bg-[var(--danger-soft)] hover:text-[var(--danger)]"
                 @click="removeRow(idx)"
               >
                 <Trash2 class="h-3.5 w-3.5" />

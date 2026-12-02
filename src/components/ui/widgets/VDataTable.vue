@@ -1,5 +1,5 @@
 <script setup lang="ts" generic="T extends Record<string, unknown>">
-import { computed, ref, shallowRef, watch } from 'vue';
+import { computed, onBeforeUnmount, ref, shallowRef, watch } from 'vue';
 import {
   columnFilteringFeature,
   columnVisibilityFeature,
@@ -160,6 +160,10 @@ watch([page, sorting, query], () => {
       query: query.value
     });
   }, 200);
+});
+
+onBeforeUnmount(() => {
+  if (queryTimer) clearTimeout(queryTimer);
 });
 
 watch(

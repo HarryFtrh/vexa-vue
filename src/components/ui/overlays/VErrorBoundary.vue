@@ -26,9 +26,9 @@ function reset() {
 <template>
   <div
     v-if="capturedError"
-    class="flex flex-col items-start gap-2 rounded-[var(--radius-md)] border border-rose-500/30 bg-rose-500/5 p-4"
+    class="flex flex-col items-start gap-2 rounded-[var(--radius-md)] border border-[var(--danger)]/30 bg-[var(--danger-soft)] p-4"
   >
-    <div class="flex items-center gap-2 text-sm font-semibold text-rose-500">
+    <div class="flex items-center gap-2 text-sm font-semibold text-[var(--danger)]">
       <AlertTriangle class="h-4 w-4" />
       <span>{{ fallbackTitle }}</span>
     </div>
