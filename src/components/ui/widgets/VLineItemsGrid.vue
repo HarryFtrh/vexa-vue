@@ -21,8 +21,8 @@ const props = withDefaults(
     readonly?: boolean;
   }>(),
   {
-    taxRatePct: 11,
-    currency: 'IDR',
+    taxRatePct: 10,
+    currency: 'USD',
     readonly: false
   }
 );
@@ -44,7 +44,7 @@ function addRow() {
       sku: '',
       description: '',
       qty: '1',
-      unit: 'Roll',
+      unit: 'Unit',
       unitPrice: '0',
       discountPct: '0'
     }
@@ -158,7 +158,7 @@ const grandTotal = computed(() => subtotal.value.plus(taxAmount.value));
               />
             </td>
             <td class="px-3 py-1.5 text-right font-mono font-semibold text-[var(--text-primary)]">
-              {{ formatCurrency(lineTotals[idx] ?? 0, 'id-ID', currency) }}
+              {{ formatCurrency(lineTotals[idx] ?? 0, 'en-US', currency) }}
             </td>
             <td v-if="!readonly" class="px-2 py-1.5 text-center">
               <button
@@ -193,19 +193,19 @@ const grandTotal = computed(() => subtotal.value.plus(taxAmount.value));
         <div>
           <span class="text-[var(--text-muted)]">Subtotal: </span>
           <span class="font-mono font-semibold text-[var(--text-primary)]">
-            {{ formatCurrency(subtotal, 'id-ID', currency) }}
+            {{ formatCurrency(subtotal, 'en-US', currency) }}
           </span>
         </div>
         <div>
-          <span class="text-[var(--text-muted)]">PPN {{ taxRatePct }}%: </span>
+          <span class="text-[var(--text-muted)]">Tax {{ taxRatePct }}%: </span>
           <span class="font-mono font-semibold text-[var(--text-primary)]">
-            {{ formatCurrency(taxAmount, 'id-ID', currency) }}
+            {{ formatCurrency(taxAmount, 'en-US', currency) }}
           </span>
         </div>
         <div class="text-sm">
           <span class="font-medium text-[var(--text-muted)]">Grand Total: </span>
           <span class="font-mono font-bold text-[var(--primary)]">
-            {{ formatCurrency(grandTotal, 'id-ID', currency) }}
+            {{ formatCurrency(grandTotal, 'en-US', currency) }}
           </span>
         </div>
       </div>

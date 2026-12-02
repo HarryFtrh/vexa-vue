@@ -1,6 +1,6 @@
 /**
  * Parse XML text into a typed JS object via `fast-xml-parser`
- * (e.g. Coretax / e-Faktur XML or e-Report PBF Kemenkes XML).
+ * (e.g. tax, regulatory, or EDI XML documents).
  * Lazy-loaded so it adds 0 kB to the initial bundle.
  */
 export async function parseXmlString<T = Record<string, unknown>>(xmlText: string): Promise<T> {
@@ -32,7 +32,7 @@ export interface ZipFileEntry {
 }
 
 /**
- * Bundle multiple files (e.g. batch Faktur Pajak PDFs, Slip Gaji, or CDOB audit packs)
+ * Bundle multiple files (e.g. batch PDF exports, reports, or audit archives)
  * into a single `.zip` Uint8Array via `fflate`.
  */
 export async function createZipArchive(entries: ZipFileEntry[]): Promise<Uint8Array> {

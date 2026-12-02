@@ -21,7 +21,7 @@ export function formatErpDate(
   return dayjs(input).tz(tz).format(pattern);
 }
 
-/** Check whether an expiry date (e.g. PBF pharmaceutical batch ED or Vault contract) is expired. */
+/** Check whether an expiry date (e.g. batch expiry or contract date) is expired. */
 export function isDateExpired(
   expiryDate: dayjs.ConfigType,
   referenceDate: dayjs.ConfigType = new Date(),

@@ -55,11 +55,11 @@ function applyPreset(preset: 'today' | '7d' | 'this_month' | 'last_month' | 'qua
 }
 
 const presets: { key: 'today' | '7d' | 'this_month' | 'last_month' | 'quarter' | 'ytd'; label: string }[] = [
-  { key: 'today', label: 'Hari Ini' },
-  { key: '7d', label: '7 Hari' },
-  { key: 'this_month', label: 'Bulan Ini' },
-  { key: 'last_month', label: 'Bulan Lalu' },
-  { key: 'quarter', label: 'Kuartal' },
+  { key: 'today', label: 'Today' },
+  { key: '7d', label: '7 Days' },
+  { key: 'this_month', label: 'This Month' },
+  { key: 'last_month', label: 'Last Month' },
+  { key: 'quarter', label: 'Quarter' },
   { key: 'ytd', label: 'YTD' }
 ];
 </script>
