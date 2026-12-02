@@ -426,14 +426,7 @@ const densityModes: { id: DensityMode; label: string; icon: typeof List }[] = [
             type="button"
             :title="`${mode.label} density`"
             class="flex h-6 w-6 cursor-pointer items-center justify-center rounded-md transition-all"
-            :style="
-              density === mode.id
-                ? {
-                    backgroundColor: 'var(--primary-soft)',
-                    color: 'var(--primary)'
-                  }
-                : { color: 'var(--text-muted)' }
-            "
+            :class="density === mode.id ? 'bg-primary-soft text-primary' : 'text-muted'"
             @click="density = mode.id"
           >
             <component :is="mode.icon" :size="12" />
@@ -513,18 +506,10 @@ const densityModes: { id: DensityMode; label: string; icon: typeof List }[] = [
                 :aria-checked="someVisibleSelected ? 'mixed' : allVisibleSelected"
                 aria-label="Select all visible rows"
                 class="vexa-btn-press vexa-focus-ring flex h-4 w-4 cursor-pointer items-center justify-center rounded-[5px] border"
-                :style="
+                :class="
                   allVisibleSelected || someVisibleSelected
-                    ? {
-                        background: 'var(--primary-gradient)',
-                        borderColor: 'var(--primary)',
-                        color: 'var(--primary-foreground)',
-                        boxShadow: 'var(--shadow-primary)'
-                      }
-                    : {
-                        backgroundColor: 'var(--bg-input)',
-                        borderColor: 'var(--border-strong)'
-                      }
+                    ? 'bg-primary-gradient border-primary text-primary-foreground shadow-brand'
+                    : 'bg-input border-border-strong'
                 "
                 @click="toggleSelectAll"
               >
@@ -552,11 +537,7 @@ const densityModes: { id: DensityMode; label: string; icon: typeof List }[] = [
                 <template v-if="col.sortable">
                   <span
                     class="inline-flex h-4 w-4 items-center justify-center rounded"
-                    :style="
-                      sortKey === col.key
-                        ? { backgroundColor: 'var(--primary-soft)', color: 'var(--primary)' }
-                        : {}
-                    "
+                    :class="sortKey === col.key ? 'bg-primary-soft text-primary' : ''"
                   >
                     <ArrowUp v-if="sortKey === col.key && sortDir === 'asc'" :size="11" />
                     <ArrowDown v-else-if="sortKey === col.key && sortDir === 'desc'" :size="11" />
@@ -621,18 +602,10 @@ const densityModes: { id: DensityMode; label: string; icon: typeof List }[] = [
                 :aria-checked="internalSelected.includes(getRowId(row, idx))"
                 aria-label="Select row"
                 class="vexa-btn-press vexa-focus-ring flex h-4 w-4 cursor-pointer items-center justify-center rounded-[5px] border"
-                :style="
+                :class="
                   internalSelected.includes(getRowId(row, idx))
-                    ? {
-                        background: 'var(--primary-gradient)',
-                        borderColor: 'var(--primary)',
-                        color: 'var(--primary-foreground)',
-                        boxShadow: 'var(--shadow-xs)'
-                      }
-                    : {
-                        backgroundColor: 'var(--bg-input)',
-                        borderColor: 'var(--border-strong)'
-                      }
+                    ? 'bg-primary-gradient border-primary text-primary-foreground shadow-subtle'
+                    : 'bg-input border-border-strong'
                 "
                 @click="toggleSelectRow(getRowId(row, idx))"
               >

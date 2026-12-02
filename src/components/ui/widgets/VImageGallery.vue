@@ -222,10 +222,7 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKeydown));
               :key="`thumb-${thumb.id}`"
               type="button"
               class="h-11 w-16 shrink-0 cursor-pointer overflow-hidden rounded-md border-2 transition"
-              :style="{
-                borderColor: idx === activeIndex ? 'var(--primary)' : 'transparent',
-                opacity: idx === activeIndex ? 1 : 0.55
-              }"
+              :class="idx === activeIndex ? 'border-primary opacity-100' : 'border-transparent opacity-55'"
               @click="openAt(idx)"
             >
               <img :src="thumb.src" :alt="thumb.alt" class="h-full w-full object-cover" />

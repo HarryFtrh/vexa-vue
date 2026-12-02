@@ -134,12 +134,8 @@ onUnmounted(() => {
       :disabled="disabled"
       :aria-expanded="open"
       aria-haspopup="listbox"
-      class="vexa-focus-ring flex min-h-[36px] w-full cursor-pointer items-center justify-between gap-2 rounded-lg border px-2.5 py-1.5 text-left text-xs transition disabled:cursor-not-allowed disabled:opacity-50"
-      :style="{
-        backgroundColor: 'var(--bg-card)',
-        borderColor: error ? 'var(--danger)' : open ? 'var(--primary)' : 'var(--border-color)',
-        color: 'var(--text-primary)'
-      }"
+      class="vexa-focus-ring bg-card text-foreground flex min-h-[36px] w-full cursor-pointer items-center justify-between gap-2 rounded-lg border px-2.5 py-1.5 text-left text-xs transition disabled:cursor-not-allowed disabled:opacity-50"
+      :class="error ? 'border-danger' : open ? 'border-primary' : 'border-border'"
       @click="open = !open"
     >
       <div class="flex flex-1 flex-wrap items-center gap-1">
@@ -225,14 +221,10 @@ onUnmounted(() => {
           </div>
           <span
             class="flex h-4 w-4 shrink-0 items-center justify-center rounded border transition"
-            :style="
+            :class="
               modelValue.includes(opt.value)
-                ? {
-                    backgroundColor: 'var(--primary)',
-                    borderColor: 'var(--primary)',
-                    color: 'var(--primary-foreground)'
-                  }
-                : { borderColor: 'var(--border-strong)' }
+                ? 'bg-primary border-primary text-primary-foreground'
+                : 'border-border-strong'
             "
           >
             <Check v-if="modelValue.includes(opt.value)" :size="11" :stroke-width="2.5" />

@@ -60,21 +60,17 @@ const handleReset = () => {
           :key="m.id"
           type="button"
           class="group cursor-pointer overflow-hidden rounded-xl border p-3 text-left transition-all"
-          :style="
+          :class="
             theme.mode === m.id
-              ? {
-                  borderColor: 'var(--primary)',
-                  backgroundColor: 'var(--primary-soft)',
-                  boxShadow: '0 0 0 1px var(--primary-ring)'
-                }
-              : { borderColor: 'var(--border-color)', backgroundColor: 'var(--bg-subtle)' }
+              ? 'border-primary bg-primary-soft ring-primary/30 ring-1'
+              : 'border-border bg-subtle'
           "
           @click="theme.mode = m.id"
         >
           <!-- Mini App Wireframe Preview -->
           <div
-            class="mb-3 flex h-20 overflow-hidden rounded-lg border p-1.5"
-            :style="{ backgroundColor: m.bg, borderColor: 'rgba(148, 163, 184, 0.22)' }"
+            class="mb-3 flex h-20 overflow-hidden rounded-lg border border-slate-400/20 p-1.5"
+            :style="{ backgroundColor: m.bg }"
           >
             <div class="mr-1.5 w-6 shrink-0 rounded" :style="{ backgroundColor: m.rail }" />
             <div class="flex flex-1 flex-col gap-1.5">
@@ -110,14 +106,10 @@ const handleReset = () => {
             :key="p.id"
             type="button"
             class="flex cursor-pointer items-center gap-3 rounded-xl border p-2.5 text-left transition-all hover:-translate-y-0.5"
-            :style="
+            :class="
               !theme.customColor && theme.preset === p.id
-                ? {
-                    borderColor: 'var(--primary)',
-                    backgroundColor: 'var(--primary-soft)',
-                    boxShadow: '0 0 0 1px var(--primary-ring)'
-                  }
-                : { borderColor: 'var(--border-color)', backgroundColor: 'var(--bg-subtle)' }
+                ? 'border-primary bg-primary-soft ring-primary/30 ring-1'
+                : 'border-border bg-subtle'
             "
             @click="selectPreset(p.id)"
           >
@@ -185,13 +177,10 @@ const handleReset = () => {
           :key="f.id"
           type="button"
           class="flex cursor-pointer flex-col items-start rounded-xl border p-3 text-left transition"
-          :style="
+          :class="
             (theme.font ?? 'public-sans') === f.id
-              ? {
-                  borderColor: 'var(--primary)',
-                  backgroundColor: 'var(--primary-soft)'
-                }
-              : { borderColor: 'var(--border-color)', backgroundColor: 'var(--bg-card)' }
+              ? 'border-primary bg-primary-soft'
+              : 'border-border bg-card'
           "
           @click="theme.font = f.id"
         >
@@ -221,18 +210,14 @@ const handleReset = () => {
                 :key="r.id"
                 type="button"
                 class="flex cursor-pointer flex-col items-center gap-1.5 rounded-lg border p-2.5 transition"
-                :style="
+                :class="
                   theme.radius === r.id
-                    ? {
-                        borderColor: 'var(--primary)',
-                        backgroundColor: 'var(--primary-soft)',
-                        color: 'var(--primary)'
-                      }
-                    : { borderColor: 'var(--border-color)', color: 'var(--text-secondary)' }
+                    ? 'border-primary bg-primary-soft text-primary'
+                    : 'border-border text-secondary'
                 "
                 @click="theme.radius = r.id"
               >
-                <span class="h-5 w-8 border-2" :style="{ borderRadius: r.px, borderColor: 'currentColor' }" />
+                <span class="h-5 w-8 border-2 border-current" :style="{ borderRadius: r.px }" />
                 <span class="font-semibold">{{ r.label }}</span>
               </button>
             </div>
@@ -247,14 +232,10 @@ const handleReset = () => {
                   :key="s"
                   type="button"
                   class="cursor-pointer rounded-lg border px-3 py-2 font-medium capitalize transition"
-                  :style="
+                  :class="
                     theme.skin === s
-                      ? {
-                          borderColor: 'var(--primary)',
-                          backgroundColor: 'var(--primary-soft)',
-                          color: 'var(--primary)'
-                        }
-                      : { borderColor: 'var(--border-color)', color: 'var(--text-secondary)' }
+                      ? 'border-primary bg-primary-soft text-primary'
+                      : 'border-border text-secondary'
                   "
                   @click="theme.skin = s"
                 >
@@ -273,14 +254,10 @@ const handleReset = () => {
                   :key="l"
                   type="button"
                   class="cursor-pointer rounded-lg border px-3 py-2 font-medium capitalize transition"
-                  :style="
+                  :class="
                     theme.layout === l
-                      ? {
-                          borderColor: 'var(--primary)',
-                          backgroundColor: 'var(--primary-soft)',
-                          color: 'var(--primary)'
-                        }
-                      : { borderColor: 'var(--border-color)', color: 'var(--text-secondary)' }
+                      ? 'border-primary bg-primary-soft text-primary'
+                      : 'border-border text-secondary'
                   "
                   @click="theme.layout = l"
                 >
@@ -299,14 +276,10 @@ const handleReset = () => {
                   :key="w"
                   type="button"
                   class="cursor-pointer rounded-lg border px-3 py-2 font-medium capitalize transition"
-                  :style="
+                  :class="
                     theme.contentWidth === w
-                      ? {
-                          borderColor: 'var(--primary)',
-                          backgroundColor: 'var(--primary-soft)',
-                          color: 'var(--primary)'
-                        }
-                      : { borderColor: 'var(--border-color)', color: 'var(--text-secondary)' }
+                      ? 'border-primary bg-primary-soft text-primary'
+                      : 'border-border text-secondary'
                   "
                   @click="theme.contentWidth = w"
                 >
@@ -323,14 +296,10 @@ const handleReset = () => {
                   :key="d"
                   type="button"
                   class="cursor-pointer rounded-lg border px-3 py-2 font-medium uppercase transition"
-                  :style="
+                  :class="
                     theme.direction === d
-                      ? {
-                          borderColor: 'var(--primary)',
-                          backgroundColor: 'var(--primary-soft)',
-                          color: 'var(--primary)'
-                        }
-                      : { borderColor: 'var(--border-color)', color: 'var(--text-secondary)' }
+                      ? 'border-primary bg-primary-soft text-primary'
+                      : 'border-border text-secondary'
                   "
                   @click="theme.direction = d"
                 >

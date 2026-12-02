@@ -179,43 +179,26 @@ const isInRange = (iso: string) => {
 
 const getDayClass = (iso: string) => {
   if (!iso) return 'invisible';
-  if (props.mode !== 'range') return 'rounded-md';
+  if (props.mode !== 'range') {
+    return props.modelValue === iso
+      ? 'rounded-md bg-primary text-primary-foreground font-bold'
+      : 'rounded-md text-foreground';
+  }
   const s = isRangeStart(iso);
   const e = isRangeEnd(iso);
   const mid = isInRange(iso);
-  if (s && e) return 'rounded-md';
-  if (s && visualRange.value.end) return 'rounded-l-md rounded-r-none';
-  if (e && visualRange.value.start) return 'rounded-r-md rounded-l-none';
-  if (mid) return 'rounded-none';
-  return 'rounded-md';
-};
+  let shape = 'rounded-md';
+  if (s && e) shape = 'rounded-md';
+  else if (s && visualRange.value.end) shape = 'rounded-l-md rounded-r-none';
+  else if (e && visualRange.value.start) shape = 'rounded-r-md rounded-l-none';
+  else if (mid) shape = 'rounded-none';
 
-const getDayStyle = (iso: string) => {
-  if (!iso) return {};
-  if (props.mode !== 'range') {
-    if (props.modelValue === iso) {
-      return { backgroundColor: 'var(--primary)', color: 'var(--primary-foreground)', fontWeight: 700 };
-    }
-    return { color: 'var(--text-primary)' };
-  }
-  const s = isRangeStart(iso);
-  const e = isRangeEnd(iso);
   if (s || e) {
-    return {
-      backgroundColor: 'var(--primary)',
-      color: 'var(--primary-foreground)',
-      fontWeight: 700,
-      opacity: visualRange.value.isPreview && hoverIso.value === iso ? 0.85 : 1
-    };
+    const preview = visualRange.value.isPreview && hoverIso.value === iso ? ' opacity-85' : '';
+    return `${shape} bg-primary text-primary-foreground font-bold${preview}`;
   }
-  if (isInRange(iso)) {
-    return {
-      backgroundColor: 'var(--primary-soft)',
-      color: 'var(--primary)',
-      fontWeight: 600
-    };
-  }
-  return { color: 'var(--text-primary)' };
+  if (mid) return `${shape} bg-primary-soft text-primary font-semibold`;
+  return `${shape} text-foreground`;
 };
 
 const pickDay = (iso: string) => {
@@ -402,11 +385,11 @@ onUnmounted(() => {
           v-for="yr in yearGrid"
           :key="yr"
           type="button"
-          class="cursor-pointer rounded-md py-2 font-mono text-xs font-medium transition"
-          :style="
+          class="cursor-pointer rounded-md py-2 font-mono text-xs transition"
+          :class="
             (mode === 'year' && modelValue === String(yr)) || viewYear === yr
-              ? { backgroundColor: 'var(--primary)', color: 'var(--primary-foreground)', fontWeight: 700 }
-              : { backgroundColor: 'var(--bg-subtle)', color: 'var(--text-primary)' }
+              ? 'bg-primary text-primary-foreground font-bold'
+              : 'bg-subtle text-foreground font-medium'
           "
           @click="pickYear(yr)"
         >
@@ -420,12 +403,12 @@ onUnmounted(() => {
           v-for="(mName, mIdx) in monthNames"
           :key="mName"
           type="button"
-          class="cursor-pointer rounded-md py-2 text-xs font-medium transition"
-          :style="
+          class="cursor-pointer rounded-md py-2 text-xs transition"
+          :class="
             (mode === 'month' && modelValue === `${viewYear}-${String(mIdx + 1).padStart(2, '0')}`) ||
             (mode !== 'month' && viewMonth === mIdx)
-              ? { backgroundColor: 'var(--primary)', color: 'var(--primary-foreground)', fontWeight: 700 }
-              : { backgroundColor: 'var(--bg-subtle)', color: 'var(--text-primary)' }
+              ? 'bg-primary text-primary-foreground font-bold'
+              : 'bg-subtle text-foreground font-medium'
           "
           @click="pickMonth(mIdx)"
         >
@@ -446,7 +429,6 @@ onUnmounted(() => {
             :disabled="!cell.day"
             class="hover:bg-subtle relative flex h-8 w-full cursor-pointer items-center justify-center font-mono text-xs transition-colors duration-100 disabled:cursor-default"
             :class="getDayClass(cell.iso)"
-            :style="getDayStyle(cell.iso)"
             @mouseenter="mode === 'range' && cell.iso && (hoverIso = cell.iso)"
             @click="pickDay(cell.iso)"
           >

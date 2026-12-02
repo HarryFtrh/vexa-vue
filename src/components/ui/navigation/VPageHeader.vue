@@ -18,11 +18,7 @@ withDefaults(
         <span
           v-if="badge"
           class="inline-flex items-center gap-1.5 rounded-full px-2 py-0.5 text-[10px] font-medium"
-          :style="
-            live
-              ? { backgroundColor: 'var(--success-soft)', color: 'var(--success)' }
-              : { backgroundColor: 'var(--primary-soft)', color: 'var(--primary)' }
-          "
+          :class="live ? 'bg-success-soft text-success' : 'bg-primary-soft text-primary'"
         >
           <span v-if="live" class="vexa-pulse-dot h-1.5 w-1.5" />
           {{ badge }}

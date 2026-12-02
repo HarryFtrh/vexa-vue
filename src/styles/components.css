@@ -22,10 +22,6 @@
 }
 
 @layer components {
-  .tabular-nums {
-    font-variant-numeric: tabular-nums;
-  }
-
   .font-mono-num {
     font-family: var(--font-mono);
     font-variant-numeric: tabular-nums;
@@ -265,20 +261,22 @@
   }
 }
 
-/* Subtle Scrollbar */
-::-webkit-scrollbar {
-  width: 6px;
-  height: 6px;
-}
-::-webkit-scrollbar-track {
-  background: transparent;
-}
-::-webkit-scrollbar-thumb {
-  background: var(--border-strong);
-  border-radius: 9999px;
-}
-::-webkit-scrollbar-thumb:hover {
-  background: var(--text-muted);
+@layer base {
+  /* Subtle Scrollbar */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--border-strong);
+    border-radius: 9999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--text-muted);
+  }
 }
 
 /* Leaflet Dark & Light Studio Controls */

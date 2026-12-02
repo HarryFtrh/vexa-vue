@@ -5,12 +5,12 @@ import { CheckCircle2, Info, AlertTriangle, XCircle, Bell, X } from '@lucide/vue
 
 const { toasts, toast } = useToast();
 
-const colorOf = (v: ToastVariant) => {
-  if (v === 'success') return 'var(--success)';
-  if (v === 'info') return 'var(--info)';
-  if (v === 'warning') return 'var(--warning)';
-  if (v === 'error') return 'var(--danger)';
-  return 'var(--text-primary)';
+const variantTextClass: Record<ToastVariant, string> = {
+  success: 'text-success',
+  info: 'text-info',
+  warning: 'text-warning',
+  error: 'text-danger',
+  default: 'text-foreground'
 };
 </script>
 
@@ -24,10 +24,9 @@ const colorOf = (v: ToastVariant) => {
       :key="item.id"
       role="status"
       aria-live="polite"
-      class="vexa-toast-in bg-card text-foreground border-border pointer-events-auto flex items-start gap-2.5 rounded-xl border px-3.5 py-3 text-xs"
-      style="box-shadow: 0 8px 24px -4px rgba(0, 0, 0, 0.22)"
+      class="vexa-toast-in bg-card text-foreground border-border shadow-popover pointer-events-auto flex items-start gap-2.5 rounded-xl border px-3.5 py-3 text-xs"
     >
-      <span class="mt-0.5 shrink-0" :style="{ color: colorOf(item.variant) }">
+      <span class="mt-0.5 shrink-0" :class="variantTextClass[item.variant] ?? 'text-foreground'">
         <CheckCircle2 v-if="item.variant === 'success'" :size="16" :stroke-width="2" />
         <Info v-else-if="item.variant === 'info'" :size="16" :stroke-width="2" />
         <AlertTriangle v-else-if="item.variant === 'warning'" :size="16" :stroke-width="2" />

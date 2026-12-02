@@ -35,10 +35,7 @@ const pct = computed(() => {
     </div>
     <div class="relative flex items-center py-1">
       <div class="bg-subtle h-1.5 w-full overflow-hidden rounded-full">
-        <div
-          class="h-full rounded-full transition-all"
-          :style="{ width: `${pct}%`, backgroundColor: 'var(--primary)' }"
-        />
+        <div class="bg-primary h-full rounded-full transition-all" :style="{ width: `${pct}%` }" />
       </div>
       <input
         type="range"
@@ -51,12 +48,8 @@ const pct = computed(() => {
         @input="emit('update:modelValue', Number(($event.target as HTMLInputElement).value))"
       />
       <span
-        class="pointer-events-none absolute h-3.5 w-3.5 -translate-x-1/2 rounded-full border-2 shadow-sm transition-all"
-        :style="{
-          left: `${pct}%`,
-          backgroundColor: 'var(--bg-card)',
-          borderColor: 'var(--primary)'
-        }"
+        class="bg-card border-primary pointer-events-none absolute h-3.5 w-3.5 -translate-x-1/2 rounded-full border-2 shadow-sm transition-all"
+        :style="{ left: `${pct}%` }"
       />
     </div>
   </div>

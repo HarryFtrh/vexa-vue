@@ -23,14 +23,10 @@ const props = withDefaults(
   }
 );
 
-const toneStyle = computed(() => {
-  if (props.tone === 'danger') {
-    return { background: 'var(--danger-soft)', color: 'var(--danger)' };
-  }
-  if (props.tone === 'warning') {
-    return { background: 'var(--warning-soft)', color: 'var(--warning)' };
-  }
-  return { background: 'var(--primary-soft)', color: 'var(--primary)' };
+const toneClass = computed(() => {
+  if (props.tone === 'danger') return 'bg-danger-soft text-danger';
+  if (props.tone === 'warning') return 'bg-warning-soft text-warning';
+  return 'bg-primary-soft text-primary';
 });
 </script>
 
@@ -63,7 +59,7 @@ const toneStyle = computed(() => {
             class="aspect-[4/3] h-full w-full object-cover"
           />
           <div v-else class="flex flex-col items-center justify-center p-12">
-            <div class="flex h-16 w-16 items-center justify-center rounded-2xl" :style="toneStyle">
+            <div class="flex h-16 w-16 items-center justify-center rounded-2xl" :class="toneClass">
               <slot name="icon" />
             </div>
           </div>
@@ -73,7 +69,7 @@ const toneStyle = computed(() => {
         <div class="flex flex-col justify-center p-8 sm:p-10 md:col-span-6">
           <div
             class="inline-flex w-fit items-center gap-1.5 rounded-full px-2.5 py-1 text-[11px] font-semibold"
-            :style="toneStyle"
+            :class="toneClass"
           >
             <slot name="icon" />
             <span>{{ badge }}</span>

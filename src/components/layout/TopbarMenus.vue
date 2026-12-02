@@ -60,6 +60,14 @@ const connectNotifications = () => {
 
 watch([() => tenant.tenantId, () => tenant.locationId], connectNotifications);
 
+const notifToneClass: Record<NotificationItem['color'], string> = {
+  primary: 'bg-primary-soft text-primary',
+  success: 'bg-success-soft text-success',
+  warning: 'bg-warning-soft text-warning',
+  danger: 'bg-danger-soft text-danger',
+  info: 'bg-info-soft text-info'
+};
+
 onMounted(() => {
   window.addEventListener('keydown', onKeydown);
   connectNotifications();
@@ -102,12 +110,12 @@ onUnmounted(() => {
           v-for="n in notifications"
           :key="n.id"
           class="flex cursor-pointer items-start gap-3 px-4 py-3 text-xs"
-          :style="{ backgroundColor: n.read ? 'transparent' : 'var(--bg-subtle)' }"
+          :class="n.read ? 'bg-transparent' : 'bg-subtle'"
           @click="n.read = true"
         >
           <div
             class="flex h-7 w-7 shrink-0 items-center justify-center rounded-md font-mono text-[10px] font-bold"
-            :style="{ backgroundColor: `var(--${n.color}-soft)`, color: `var(--${n.color})` }"
+            :class="notifToneClass[n.color] ?? 'bg-primary-soft text-primary'"
           >
             {{ n.initials }}
           </div>

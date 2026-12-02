@@ -85,6 +85,17 @@
   }
 }
 
+@keyframes vexaAccordionIn {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
 @keyframes vexaToastIn {
   from {
     opacity: 0;
@@ -114,289 +125,276 @@
   }
 }
 
-@keyframes vexaPulseRing {
-  0% {
-    transform: scale(0.9);
-    opacity: 0.75;
-  }
-  70% {
-    transform: scale(2.2);
-    opacity: 0;
-  }
-  100% {
-    transform: scale(2.2);
-    opacity: 0;
-  }
-}
-
-.vexa-page-enter,
-.vexa-route-enter {
-  animation: vexaFadeUp 0.2s cubic-bezier(0.22, 1, 0.36, 1) both;
-  will-change: opacity, transform;
-}
-/* Prevent double-nested fade animations inside DashboardLayout / DashboardShell */
-.vexa-route-enter .vexa-page-enter {
-  animation: none;
-  will-change: auto;
-}
-
-/* Smooth Sidebar Navigation, Accordion & Route Progress Bar */
-.vexa-nav-item {
-  transition:
-    background-color 0.16s cubic-bezier(0.22, 1, 0.36, 1),
-    color 0.16s cubic-bezier(0.22, 1, 0.36, 1),
-    transform 0.14s cubic-bezier(0.22, 1, 0.36, 1);
-}
-.vexa-nav-item:hover:not(.vexa-nav-active) {
-  background-color: var(--sidebar-hover);
-  color: var(--sidebar-text) !important;
-}
-.vexa-nav-item:active {
-  transform: scale(0.985);
-}
-
-.vexa-nav-accordion {
-  display: grid;
-  grid-template-rows: 0fr;
-  opacity: 0;
-  transition:
-    grid-template-rows 0.22s cubic-bezier(0.22, 1, 0.36, 1),
-    opacity 0.18s ease;
-}
-.vexa-nav-accordion[data-open='true'] {
-  grid-template-rows: 1fr;
-  opacity: 1;
-}
-.vexa-nav-accordion > div {
-  overflow: hidden;
-}
-
-/* Curved Tree Branch Connectors for Nested Sidebar Children (├ / ╰) */
-.vexa-nav-tree {
-  position: relative;
-  margin-top: 2px;
-  padding-left: 18px;
-}
-.vexa-nav-branch {
-  position: relative;
-  padding-left: 10px;
-}
-/* Continuous vertical trunk for non-last children */
-.vexa-nav-branch:not(:last-child)::before {
-  content: '';
-  position: absolute;
-  left: 0;
-  top: 0;
-  bottom: 0;
-  width: 1.5px;
-  background-color: var(--sidebar-border);
-}
-/* Curved L-elbow branching cleanly into each child */
-.vexa-nav-branch::after {
-  content: '';
-  position: absolute;
-  left: 0;
-  top: 0;
-  width: 11px;
-  height: 50%;
-  border-left: 1.5px solid var(--sidebar-border);
-  border-bottom: 1.5px solid var(--sidebar-border);
-  border-bottom-left-radius: 7px;
-  pointer-events: none;
-  transition: border-color 0.16s ease;
-}
-.vexa-nav-branch:hover::after {
-  border-color: var(--sidebar-muted);
-}
-.vexa-nav-branch[data-active='true']::after {
-  border-color: var(--primary);
-}
-
-@keyframes vexaRouteBar {
-  0% {
-    transform: scaleX(0);
-    opacity: 1;
-  }
-  70% {
-    transform: scaleX(1);
-    opacity: 1;
-  }
-  100% {
-    transform: scaleX(1);
-    opacity: 0;
-  }
-}
-
-.vexa-route-bar {
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 2px;
-  z-index: 60;
-  background-color: var(--primary);
-  transform-origin: left center;
-  pointer-events: none;
-  animation: vexaRouteBar 0.36s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-}
-
-/* Staggered Grid / List Entrance Choreography */
-.vexa-stagger > * {
-  animation: vexaStaggerIn 0.38s cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-.vexa-stagger > *:nth-child(1) {
-  animation-delay: 20ms;
-}
-.vexa-stagger > *:nth-child(2) {
-  animation-delay: 65ms;
-}
-.vexa-stagger > *:nth-child(3) {
-  animation-delay: 110ms;
-}
-.vexa-stagger > *:nth-child(4) {
-  animation-delay: 155ms;
-}
-.vexa-stagger > *:nth-child(5) {
-  animation-delay: 200ms;
-}
-.vexa-stagger > *:nth-child(6) {
-  animation-delay: 245ms;
-}
-.vexa-stagger > *:nth-child(7) {
-  animation-delay: 290ms;
-}
-.vexa-stagger > *:nth-child(8) {
-  animation-delay: 335ms;
-}
-
-.vexa-modal-in {
-  animation: vexaModalIn 0.26s cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-
-.vexa-drawer-in {
-  animation: vexaDrawerIn 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-
-.vexa-drawer-in-left {
-  animation: vexaDrawerInLeft 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-
-.vexa-dropdown-in {
-  transform-origin: top center;
-  animation: vexaDropdownIn 0.18s cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-
-.vexa-backdrop-in {
-  animation: vexaBackdropIn 0.2s ease-out both;
-}
-
-.vexa-toast-in {
-  animation: vexaToastIn 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-
-/* Clean Progress Fill & Indeterminate Slide */
-@keyframes vexaProgressSlide {
-  0% {
-    transform: translateX(-100%);
-  }
-  100% {
-    transform: translateX(300%);
-  }
-}
-.vexa-progress-fill {
-  background-color: var(--primary);
-  transition: width 0.3s cubic-bezier(0.22, 1, 0.36, 1);
-}
-.vexa-progress-indeterminate {
-  width: 38%;
-  animation: vexaProgressSlide 1.35s cubic-bezier(0.4, 0, 0.2, 1) infinite;
-}
-
-/* Active Nav State */
-.vexa-nav-active {
-  background-color: var(--primary-soft);
-  color: var(--primary);
-  font-weight: 600;
-}
-.vexa-nav-indicator {
-  background-color: var(--primary);
-  animation: vexaIndicatorIn 0.16s cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-
-@media (prefers-reduced-motion: reduce) {
+@layer components {
   .vexa-page-enter,
-  .vexa-route-enter,
-  .vexa-nav-indicator,
-  .vexa-nav-accordion,
-  .vexa-stagger > *,
-  .vexa-modal-in,
-  .vexa-drawer-in,
-  .vexa-drawer-in-left,
-  .vexa-dropdown-in,
-  .vexa-toast-in,
-  .vexa-progress-fill::after {
-    animation: none !important;
-    transition: none !important;
+  .vexa-route-enter {
+    animation: vexaFadeUp 0.2s cubic-bezier(0.22, 1, 0.36, 1) both;
+    will-change: opacity, transform;
   }
-}
+  /* Prevent double-nested fade animations inside DashboardLayout / DashboardShell */
+  .vexa-route-enter .vexa-page-enter {
+    animation: none;
+    will-change: auto;
+  }
 
-.vexa-skeleton {
-  background: linear-gradient(90deg, var(--bg-subtle) 25%, var(--bg-hover) 50%, var(--bg-subtle) 75%);
-  background-size: 200% 100%;
-  animation: vexaShimmer 1.4s ease-in-out infinite;
-  border-radius: var(--radius-sm);
-}
+  /* Smooth Sidebar Navigation, Accordion & Route Progress Bar */
+  .vexa-nav-item {
+    transition:
+      background-color 0.16s cubic-bezier(0.22, 1, 0.36, 1),
+      color 0.16s cubic-bezier(0.22, 1, 0.36, 1),
+      transform 0.14s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .vexa-nav-item:hover:not(.vexa-nav-active) {
+    background-color: var(--sidebar-hover);
+    color: var(--sidebar-text);
+  }
+  .vexa-nav-item:active {
+    transform: scale(0.985);
+  }
 
-.vexa-pulse-dot {
-  display: inline-flex;
-  width: 7px;
-  height: 7px;
-  border-radius: 9999px;
-  background-color: var(--success);
-}
-
-/* Table Row & Interactive Surface Micro-interactions */
-.vexa-table-row {
-  transition:
-    background-color 0.16s cubic-bezier(0.22, 1, 0.36, 1),
-    box-shadow 0.16s cubic-bezier(0.22, 1, 0.36, 1);
-}
-.vexa-table-row:hover {
-  background-color: color-mix(in srgb, var(--bg-subtle) 75%, transparent);
-}
-tr.vexa-table-row {
-  position: relative;
-}
-tr.vexa-table-row td {
-  border-bottom: 1px solid color-mix(in srgb, var(--border-color) 75%, transparent);
-}
-tr.vexa-table-row:last-child td {
-  border-bottom: none;
-}
-tr.vexa-table-row:hover {
-  background-color: var(--bg-hover);
-}
-tr.vexa-table-row-selected {
-  background-color: color-mix(in srgb, var(--primary-soft) 55%, transparent) !important;
-}
-tr.vexa-table-row-selected td:first-child {
-  box-shadow: inset 2.5px 0 0 var(--primary);
-}
-.vexa-row-actions {
-  opacity: 0;
-  transform: translateX(4px);
-  transition:
-    opacity 0.16s ease,
-    transform 0.16s cubic-bezier(0.22, 1, 0.36, 1);
-}
-tr.vexa-table-row:hover .vexa-row-actions,
-tr.vexa-table-row:focus-within .vexa-row-actions {
-  opacity: 1;
-  transform: translateX(0);
-}
-@media (hover: none) {
-  .vexa-row-actions {
+  .vexa-nav-accordion {
+    display: grid;
+    grid-template-rows: 0fr;
+    opacity: 0;
+    transition:
+      grid-template-rows 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 0.18s ease;
+  }
+  .vexa-nav-accordion[data-open='true'] {
+    grid-template-rows: 1fr;
     opacity: 1;
-    transform: none;
+  }
+  .vexa-nav-accordion > div {
+    overflow: hidden;
+  }
+
+  /* Curved Tree Branch Connectors for Nested Sidebar Children (├ / ╰) */
+  .vexa-nav-tree {
+    position: relative;
+    margin-top: 2px;
+    padding-left: 18px;
+  }
+  .vexa-nav-branch {
+    position: relative;
+    padding-left: 10px;
+  }
+  /* Continuous vertical trunk for non-last children */
+  .vexa-nav-branch:not(:last-child)::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 1.5px;
+    background-color: var(--sidebar-border);
+  }
+  /* Curved L-elbow branching cleanly into each child */
+  .vexa-nav-branch::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 11px;
+    height: 50%;
+    border-left: 1.5px solid var(--sidebar-border);
+    border-bottom: 1.5px solid var(--sidebar-border);
+    border-bottom-left-radius: 7px;
+    pointer-events: none;
+    transition: border-color 0.16s ease;
+  }
+  .vexa-nav-branch:hover::after {
+    border-color: var(--sidebar-muted);
+  }
+  .vexa-nav-branch[data-active='true']::after {
+    border-color: var(--primary);
+  }
+
+  @keyframes vexaRouteBar {
+    0% {
+      transform: scaleX(0);
+      opacity: 1;
+    }
+    70% {
+      transform: scaleX(1);
+      opacity: 1;
+    }
+    100% {
+      transform: scaleX(1);
+      opacity: 0;
+    }
+  }
+
+  .vexa-route-bar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    z-index: 60;
+    background-color: var(--primary);
+    transform-origin: left center;
+    pointer-events: none;
+    animation: vexaRouteBar 0.36s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+
+  /* Staggered Grid / List Entrance Choreography */
+  .vexa-stagger > * {
+    animation: vexaStaggerIn 0.38s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  .vexa-stagger > *:nth-child(1) {
+    animation-delay: 20ms;
+  }
+  .vexa-stagger > *:nth-child(2) {
+    animation-delay: 65ms;
+  }
+  .vexa-stagger > *:nth-child(3) {
+    animation-delay: 110ms;
+  }
+  .vexa-stagger > *:nth-child(4) {
+    animation-delay: 155ms;
+  }
+  .vexa-stagger > *:nth-child(5) {
+    animation-delay: 200ms;
+  }
+  .vexa-stagger > *:nth-child(6) {
+    animation-delay: 245ms;
+  }
+  .vexa-stagger > *:nth-child(7) {
+    animation-delay: 290ms;
+  }
+  .vexa-stagger > *:nth-child(8) {
+    animation-delay: 335ms;
+  }
+
+  .vexa-modal-in {
+    animation: vexaModalIn 0.26s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .vexa-drawer-in {
+    animation: vexaDrawerIn 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .vexa-drawer-in-left {
+    animation: vexaDrawerInLeft 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .vexa-dropdown-in {
+    transform-origin: top center;
+    animation: vexaDropdownIn 0.18s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .vexa-backdrop-in {
+    animation: vexaBackdropIn 0.2s ease-out both;
+  }
+
+  .vexa-toast-in {
+    animation: vexaToastIn 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  /* Clean Progress Fill & Indeterminate Slide */
+  @keyframes vexaProgressSlide {
+    0% {
+      transform: translateX(-100%);
+    }
+    100% {
+      transform: translateX(300%);
+    }
+  }
+  .vexa-progress-fill {
+    background-color: var(--primary);
+    transition: width 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .vexa-progress-indeterminate {
+    width: 38%;
+    animation: vexaProgressSlide 1.35s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  }
+
+  /* Active Nav State */
+  .vexa-nav-active {
+    background-color: var(--primary-soft);
+    color: var(--primary);
+    font-weight: 600;
+  }
+  .vexa-nav-indicator {
+    background-color: var(--primary);
+    animation: vexaIndicatorIn 0.16s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .vexa-page-enter,
+    .vexa-route-enter,
+    .vexa-nav-indicator,
+    .vexa-nav-accordion,
+    .vexa-stagger > *,
+    .vexa-modal-in,
+    .vexa-drawer-in,
+    .vexa-drawer-in-left,
+    .vexa-dropdown-in,
+    .vexa-toast-in,
+    .vexa-progress-fill::after {
+      animation: none !important;
+      transition: none !important;
+    }
+  }
+
+  .vexa-skeleton {
+    background: linear-gradient(90deg, var(--bg-subtle) 25%, var(--bg-hover) 50%, var(--bg-subtle) 75%);
+    background-size: 200% 100%;
+    animation: vexaShimmer 1.4s ease-in-out infinite;
+    border-radius: var(--radius-sm);
+  }
+
+  .vexa-pulse-dot {
+    display: inline-flex;
+    width: 7px;
+    height: 7px;
+    border-radius: 9999px;
+    background-color: var(--success);
+  }
+
+  /* Table Row & Interactive Surface Micro-interactions */
+  .vexa-table-row {
+    transition:
+      background-color 0.16s cubic-bezier(0.22, 1, 0.36, 1),
+      box-shadow 0.16s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .vexa-table-row:hover {
+    background-color: color-mix(in srgb, var(--bg-subtle) 75%, transparent);
+  }
+  tr.vexa-table-row {
+    position: relative;
+  }
+  tr.vexa-table-row td {
+    border-bottom: 1px solid color-mix(in srgb, var(--border-color) 75%, transparent);
+  }
+  tr.vexa-table-row:last-child td {
+    border-bottom: none;
+  }
+  tr.vexa-table-row:hover {
+    background-color: var(--bg-hover);
+  }
+  tr.vexa-table-row-selected {
+    background-color: color-mix(in srgb, var(--primary-soft) 55%, transparent) !important;
+  }
+  tr.vexa-table-row-selected td:first-child {
+    box-shadow: inset 2.5px 0 0 var(--primary);
+  }
+  .vexa-row-actions {
+    opacity: 0;
+    transform: translateX(4px);
+    transition:
+      opacity 0.16s ease,
+      transform 0.16s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  tr.vexa-table-row:hover .vexa-row-actions,
+  tr.vexa-table-row:focus-within .vexa-row-actions {
+    opacity: 1;
+    transform: translateX(0);
+  }
+  @media (hover: none) {
+    .vexa-row-actions {
+      opacity: 1;
+      transform: none;
+    }
   }
 }

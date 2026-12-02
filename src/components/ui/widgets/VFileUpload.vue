@@ -184,11 +184,7 @@ onUnmounted(() => {
       role="button"
       tabindex="0"
       class="flex cursor-pointer flex-col items-center justify-center rounded-lg border border-dashed px-4 py-7 text-center transition"
-      :style="
-        dragging
-          ? { borderColor: 'var(--primary)', backgroundColor: 'var(--primary-soft)' }
-          : { borderColor: 'var(--border-strong)', backgroundColor: 'var(--bg-subtle)' }
-      "
+      :class="dragging ? 'border-primary bg-primary-soft' : 'border-border-strong bg-subtle'"
       @click="inputEl?.click()"
       @keydown.enter.prevent="inputEl?.click()"
       @dragover.prevent="dragging = true"
@@ -244,10 +240,7 @@ onUnmounted(() => {
                 <template v-else>Failed</template>
               </span>
             </div>
-            <p
-              class="text-[11px]"
-              :style="{ color: item.status === 'error' ? 'var(--danger)' : 'var(--text-muted)' }"
-            >
+            <p class="text-[11px]" :class="item.status === 'error' ? 'text-danger' : 'text-muted'">
               {{ item.error ?? formatBytes(item.size) }}
             </p>
           </div>
@@ -281,15 +274,10 @@ onUnmounted(() => {
         <div class="bg-subtle h-1.5 w-full overflow-hidden rounded-full">
           <div
             class="h-full rounded-full transition-all duration-150"
-            :style="{
-              width: `${item.progress}%`,
-              backgroundColor:
-                item.status === 'done'
-                  ? 'var(--success)'
-                  : item.status === 'error'
-                    ? 'var(--danger)'
-                    : 'var(--primary)'
-            }"
+            :class="
+              item.status === 'done' ? 'bg-success' : item.status === 'error' ? 'bg-danger' : 'bg-primary'
+            "
+            :style="{ width: `${item.progress}%` }"
           />
         </div>
       </div>
