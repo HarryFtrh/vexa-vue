@@ -30,9 +30,8 @@ const currentTenantObj = computed(() => tenants.find((t) => t.id === tenant.tena
     <button
       type="button"
       v-if="variant === 'sidebar'"
-      class="border-sidebar-border flex w-full cursor-pointer items-center rounded-lg border transition hover:opacity-90"
+      class="border-sidebar-border bg-sidebar-hover flex w-full cursor-pointer items-center rounded-lg border transition hover:opacity-90"
       :class="collapsed ? 'h-9 justify-center px-0' : 'justify-between gap-2 px-2.5 py-2 text-left'"
-      style="background-color: var(--sidebar-hover)"
       :title="`${tenant.tenantName} / ${tenant.locationName} (X-Tenant-Id / X-Location-Id)`"
       @click="open = !open"
     >
@@ -79,7 +78,7 @@ const currentTenantObj = computed(() => tenants.find((t) => t.id === tenant.tena
     <!-- Shared Tenant & Branch Popover -->
     <div
       v-if="open"
-      class="vexa-modal-in bg-card shadow-popover text-foreground absolute z-50 w-64 space-y-2 rounded-lg p-2"
+      class="vexa-modal-in bg-card shadow-popover text-foreground border-border absolute z-50 w-64 space-y-2 rounded-lg border p-2"
       :class="
         variant === 'topbar'
           ? 'right-0 mt-2'
@@ -89,7 +88,6 @@ const currentTenantObj = computed(() => tenants.find((t) => t.id === tenant.tena
               : 'top-2 left-full ml-2'
             : 'top-full left-2.5 mt-1.5'
       "
-      style="border: 1px solid var(--border-color)"
     >
       <div class="border-border flex items-center justify-between border-b px-2 py-1">
         <span class="text-muted text-[10px] font-semibold tracking-wider uppercase"

@@ -139,7 +139,7 @@ onMounted(loadFlags);
             step="5"
             :value="flag.rolloutPct"
             :disabled="!flag.enabled"
-            class="w-full cursor-pointer accent-[var(--primary)] disabled:opacity-40"
+            class="accent-primary w-full cursor-pointer disabled:opacity-40"
             @change="updateRollout(flag, ($event.target as HTMLInputElement).value)"
           />
         </div>

@@ -195,8 +195,7 @@ onUnmounted(() => window.removeEventListener('keydown', handleKeydown));
               class="mr-2 flex items-center gap-2 text-sm font-bold"
             >
               <span
-                class="text-primary-foreground flex h-7 w-7 items-center justify-center rounded-md"
-                style="background: var(--primary-gradient)"
+                class="text-primary-foreground bg-primary-gradient flex h-7 w-7 items-center justify-center rounded-md"
               >
                 <Command :size="14" />
               </span>

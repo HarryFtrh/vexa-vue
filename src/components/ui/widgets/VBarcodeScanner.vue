@@ -81,7 +81,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <div class="border-border bg-card rounded-[var(--radius-md)] border p-4">
+  <div class="border-border bg-card rounded-panel border p-4">
     <div class="mb-3 flex items-center justify-between gap-2">
       <div class="flex items-center gap-2">
         <ScanLine class="text-primary h-4 w-4" />
@@ -89,7 +89,7 @@ onBeforeUnmount(() => {
       </div>
       <button
         type="button"
-        class="border-border bg-subtle text-foreground hover:border-primary inline-flex items-center gap-1.5 rounded-[var(--radius-sm)] border px-3 py-1.5 text-xs font-medium transition-colors"
+        class="border-border bg-subtle text-foreground hover:border-primary rounded-control inline-flex items-center gap-1.5 border px-3 py-1.5 text-xs font-medium transition-colors"
         @click="scanning ? stopScanner() : startScanner()"
       >
         <CameraOff v-if="scanning" class="text-danger h-3.5 w-3.5" />
@@ -98,7 +98,7 @@ onBeforeUnmount(() => {
       </button>
     </div>
 
-    <div class="border-border bg-input relative mb-3 overflow-hidden rounded-[var(--radius-sm)] border">
+    <div class="border-border bg-input rounded-control relative mb-3 overflow-hidden border">
       <video
         ref="videoRef"
         class="h-48 w-full object-cover"
@@ -120,11 +120,11 @@ onBeforeUnmount(() => {
         v-model="manualInput"
         type="text"
         :placeholder="placeholder"
-        class="border-border bg-input text-foreground focus:border-primary w-full rounded-[var(--radius-sm)] border px-3 py-2 text-xs transition-colors outline-none"
+        class="border-border bg-input text-foreground focus:border-primary rounded-control w-full border px-3 py-2 text-xs transition-colors outline-none"
       />
       <button
         type="submit"
-        class="bg-primary text-primary-foreground shrink-0 rounded-[var(--radius-sm)] px-3 py-2 text-xs font-semibold transition-opacity hover:opacity-90"
+        class="bg-primary text-primary-foreground rounded-control shrink-0 px-3 py-2 text-xs font-semibold transition-opacity hover:opacity-90"
       >
         Submit
       </button>

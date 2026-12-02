@@ -133,8 +133,7 @@ const onKeydown = (e: KeyboardEvent) => {
     @click.self="emit('update:open', false)"
   >
     <div
-      class="vexa-modal-in bg-card shadow-popover w-full max-w-xl overflow-hidden rounded-2xl"
-      style="backdrop-filter: blur(24px); border: 1px solid var(--border-strong)"
+      class="vexa-modal-in bg-card shadow-popover border-border-strong w-full max-w-xl overflow-hidden rounded-2xl border backdrop-blur-xl"
     >
       <div class="border-border flex items-center gap-3 border-b px-4 py-3.5">
         <Search class="text-primary" :size="18" />

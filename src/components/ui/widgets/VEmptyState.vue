@@ -13,8 +13,7 @@ withDefaults(
 <template>
   <div class="flex flex-col items-center justify-center px-4 py-10 text-center">
     <div
-      class="bg-subtle border-border text-muted mb-3 flex h-11 w-11 items-center justify-center rounded-xl border"
-      style="box-shadow: var(--shadow-xs)"
+      class="bg-subtle border-border text-muted shadow-subtle mb-3 flex h-11 w-11 items-center justify-center rounded-xl border"
     >
       <slot name="icon">
         <Inbox :size="20" :stroke-width="1.75" />

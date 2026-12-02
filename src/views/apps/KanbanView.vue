@@ -194,8 +194,7 @@ const onDropColumn = (targetColIdx: number) => {
                 <span
                   v-for="a in task.assignees"
                   :key="a"
-                  class="bg-primary flex h-5 w-5 items-center justify-center rounded-full font-mono text-[9px] font-bold text-white ring-2"
-                  style="--tw-ring-color: var(--bg-card)"
+                  class="bg-primary ring-card flex h-5 w-5 items-center justify-center rounded-full font-mono text-[9px] font-bold text-white ring-2"
                 >
                   {{ a }}
                 </span>

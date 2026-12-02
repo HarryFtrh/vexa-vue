@@ -24,7 +24,7 @@ withDefaults(
               : { backgroundColor: 'var(--primary-soft)', color: 'var(--primary)' }
           "
         >
-          <span v-if="live" class="vexa-pulse-dot" style="width: 6px; height: 6px" />
+          <span v-if="live" class="vexa-pulse-dot h-1.5 w-1.5" />
           {{ badge }}
         </span>
       </div>

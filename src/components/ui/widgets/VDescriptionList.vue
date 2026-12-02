@@ -19,7 +19,7 @@ withDefaults(
 
 <template>
   <dl
-    class="border-border grid gap-px overflow-hidden rounded-lg border"
+    class="border-border bg-border grid gap-px overflow-hidden rounded-lg border"
     :class="
       columns === 1
         ? 'grid-cols-1'
@@ -27,7 +27,6 @@ withDefaults(
           ? 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-3'
           : 'grid-cols-1 sm:grid-cols-2'
     "
-    style="background-color: var(--border-color)"
   >
     <div
       v-for="item in items"

@@ -32,11 +32,7 @@ const dotColor = (tone?: TimelineEntry['tone']) => {
             '--tw-ring-color': 'var(--bg-card)'
           }"
         />
-        <span
-          v-if="idx < items.length - 1"
-          class="mt-1 w-px flex-1"
-          style="background-color: var(--border-color)"
-        />
+        <span v-if="idx < items.length - 1" class="bg-border mt-1 w-px flex-1" />
       </div>
       <div class="min-w-0 flex-1 pb-1">
         <div class="flex flex-wrap items-center justify-between gap-2">

@@ -171,7 +171,7 @@ const revokeSession = (id: string) => {
       <div class="px-6 pb-6">
         <div class="-mt-9 flex flex-wrap items-end justify-between gap-4">
           <div class="flex items-end gap-4">
-            <div class="bg-card rounded-2xl border-4 shadow-md" style="border-color: var(--bg-card)">
+            <div class="bg-card border-card rounded-2xl border-4 shadow-md">
               <VAvatar initials="HA" size="lg" shape="rounded" />
             </div>
             <div class="pb-0.5">

@@ -78,7 +78,7 @@ const handleReset = () => {
           >
             <div class="mr-1.5 w-6 shrink-0 rounded" :style="{ backgroundColor: m.rail }" />
             <div class="flex flex-1 flex-col gap-1.5">
-              <div class="h-3 w-2/3 rounded" style="background: var(--primary-gradient)" />
+              <div class="bg-primary-gradient h-3 w-2/3 rounded" />
               <div class="grid flex-1 grid-cols-2 gap-1.5">
                 <div class="rounded" :style="{ backgroundColor: m.card }" />
                 <div class="rounded" :style="{ backgroundColor: m.card }" />
@@ -140,8 +140,7 @@ const handleReset = () => {
         >
           <div class="flex items-center gap-3">
             <span
-              class="text-primary-foreground flex h-9 w-9 items-center justify-center rounded-lg"
-              style="background: var(--primary-gradient)"
+              class="text-primary-foreground bg-primary-gradient flex h-9 w-9 items-center justify-center rounded-lg"
             >
               <Palette :size="16" />
             </span>

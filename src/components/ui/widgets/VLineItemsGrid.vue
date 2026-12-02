@@ -85,10 +85,7 @@ const grandTotal = computed(() => subtotal.value.plus(taxAmount.value));
 </script>
 
 <template>
-  <div
-    class="border-border bg-card overflow-hidden rounded-[var(--radius-md)] border"
-    @keydown="onGridKeydown"
-  >
+  <div class="border-border bg-card rounded-panel overflow-hidden border" @keydown="onGridKeydown">
     <div class="overflow-x-auto">
       <table class="w-full border-collapse text-xs">
         <thead>
@@ -105,7 +102,7 @@ const grandTotal = computed(() => subtotal.value.plus(taxAmount.value));
             <th v-if="!readonly" class="w-10 px-2 py-2.5"></th>
           </tr>
         </thead>
-        <tbody class="divide-y divide-[var(--border-color)]">
+        <tbody class="divide-border divide-y">
           <tr v-for="(row, idx) in modelValue" :key="row.id" class="hover:bg-subtle/30">
             <td class="px-2 py-1.5">
               <input
@@ -184,7 +181,7 @@ const grandTotal = computed(() => subtotal.value.plus(taxAmount.value));
       <button
         v-if="!readonly"
         type="button"
-        class="border-border bg-card text-foreground hover:border-primary hover:text-primary inline-flex items-center gap-1.5 rounded-[var(--radius-sm)] border px-3 py-1.5 text-xs font-medium"
+        class="border-border bg-card text-foreground hover:border-primary hover:text-primary rounded-control inline-flex items-center gap-1.5 border px-3 py-1.5 text-xs font-medium"
         @click="addRow"
       >
         <Plus class="h-3.5 w-3.5" />

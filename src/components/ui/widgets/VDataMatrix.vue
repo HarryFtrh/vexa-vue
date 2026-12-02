@@ -45,7 +45,7 @@ watch(() => [props.value, props.bcid, props.scale, props.includeText], renderMat
 
 <template>
   <div
-    class="border-border inline-flex max-w-full flex-col items-center gap-2 rounded-[var(--radius-md)] border bg-[var(--white)] p-3 text-[var(--zinc-900)]"
+    class="border-border rounded-panel inline-flex max-w-full flex-col items-center gap-2 border bg-[var(--white)] p-3 text-[var(--zinc-900)]"
   >
     <canvas ref="canvasRef" class="max-w-full" :aria-label="label || value" />
     <span v-if="label" class="font-mono text-[11px] font-medium text-[var(--zinc-800)]">{{ label }}</span>

@@ -332,7 +332,7 @@ onMounted(async () => {
     <!-- Main Split Layout -->
     <div class="grid grid-cols-1 gap-4 lg:grid-cols-12">
       <!-- Left 4-Level Cascading Selector -->
-      <div class="vexa-card flex flex-col gap-4 p-4 lg:col-span-4" style="max-height: 620px">
+      <div class="vexa-card flex max-h-[620px] flex-col gap-4 p-4 lg:col-span-4">
         <div class="grid grid-cols-1 gap-2.5">
           <div>
             <label class="text-muted mb-1 block text-[11px] font-semibold tracking-wider uppercase">

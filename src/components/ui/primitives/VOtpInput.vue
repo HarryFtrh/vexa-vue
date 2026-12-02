@@ -95,7 +95,7 @@ function onPaste(e: ClipboardEvent) {
         autocomplete="one-time-code"
         :disabled="disabled"
         :aria-label="`Digit ${idx + 1}`"
-        class="bg-input text-foreground h-10 w-9 rounded-[var(--radius-sm)] border text-center font-mono text-base font-semibold transition-colors outline-none disabled:opacity-50 sm:h-11 sm:w-10"
+        class="bg-input text-foreground rounded-control h-10 w-9 border text-center font-mono text-base font-semibold transition-colors outline-none disabled:opacity-50 sm:h-11 sm:w-10"
         :class="error ? 'border-danger' : 'border-border focus:border-primary'"
         @input="updateAt(idx, ($event.target as HTMLInputElement).value)"
         @keydown="onKeydown(idx, $event)"

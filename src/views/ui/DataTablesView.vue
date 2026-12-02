@@ -301,8 +301,7 @@ const triggerSkeleton = () => {
       <template #cell-plan="{ row }">
         <span
           v-if="row.plan === 'Enterprise'"
-          class="bg-warning-soft text-warning inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-[11px] font-semibold"
-          style="border-color: color-mix(in srgb, var(--warning) 35%, transparent)"
+          class="bg-warning-soft text-warning border-warning/35 inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-[11px] font-semibold"
         >
           <Crown :size="11" /> Enterprise
         </span>

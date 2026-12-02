@@ -128,8 +128,7 @@ const velocityOption = computed<EChartsCoreOption>(() => {
           <div
             v-for="deal in CRM_DATA.deals"
             :key="deal.account"
-            class="hover:border-border-strong border-border rounded-lg border p-3 transition"
-            style="background-color: color-mix(in srgb, var(--bg-subtle) 45%, transparent)"
+            class="hover:border-border-strong border-border bg-subtle/45 rounded-lg border p-3 transition"
           >
             <div class="flex items-center justify-between text-xs">
               <div class="min-w-0">

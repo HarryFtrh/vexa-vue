@@ -54,8 +54,7 @@ const isGroupActive = (path: string, children?: Array<{ to: string }>) =>
     <div class="border-sidebar-border flex h-14 shrink-0 items-center justify-between border-b px-3.5">
       <router-link to="/dashboards/analytics" class="flex items-center gap-2.5 overflow-hidden">
         <div
-          class="text-primary-foreground shadow-brand flex h-7 w-7 shrink-0 items-center justify-center rounded-md text-xs font-bold"
-          style="background: var(--primary-gradient)"
+          class="text-primary-foreground shadow-brand bg-primary-gradient flex h-7 w-7 shrink-0 items-center justify-center rounded-md text-xs font-bold"
         >
           <Command :size="14" />
         </div>
