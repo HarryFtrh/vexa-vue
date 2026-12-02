@@ -35,7 +35,7 @@ const login = async () => {
     if (res.data.user.permissions) {
       setPermissions(res.data.user.permissions, res.data.user.role);
     }
-    router.push('/dashboards/analytics');
+    router.push('/dashboard');
   } catch (err) {
     if (err instanceof VexaValidationError) {
       errorMsg.value = err.message;
@@ -57,7 +57,7 @@ const loginOAuth = (provider: 'google' | 'github') => {
   toast.success(`Signed in with ${provider === 'google' ? 'Google' : 'GitHub'}`, {
     description: 'OAuth2 PKCE authentication flow simulated.'
   });
-  router.push('/dashboards/analytics');
+  router.push('/dashboard');
 };
 
 const loginPasskey = () => {
@@ -65,7 +65,7 @@ const loginPasskey = () => {
   toast.success('Passkey assertion verified', {
     description: 'Authenticated passwordlessly via WebAuthn Passkey.'
   });
-  router.push('/dashboards/analytics');
+  router.push('/dashboard');
 };
 </script>
 

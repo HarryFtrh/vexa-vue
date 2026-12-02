@@ -21,6 +21,42 @@ const routes: RouteRecordRaw[] = [
     meta: { layout: 'blank', title: 'Sign In' }
   },
   {
+    path: '/auth/register',
+    name: 'register',
+    component: () => import('@/views/auth/RegisterView.vue'),
+    meta: { layout: 'blank', title: 'Create Account' }
+  },
+  {
+    path: '/auth/forgot-password',
+    name: 'forgot-password',
+    component: () => import('@/views/auth/ForgotPasswordView.vue'),
+    meta: { layout: 'blank', title: 'Forgot Password' }
+  },
+  {
+    path: '/auth/reset-password',
+    name: 'reset-password',
+    component: () => import('@/views/auth/ResetPasswordView.vue'),
+    meta: { layout: 'blank', title: 'Reset Password' }
+  },
+  {
+    path: '/auth/two-factor',
+    name: 'two-factor',
+    component: () => import('@/views/auth/TwoFactorView.vue'),
+    meta: { layout: 'blank', title: 'Two-Factor Auth' }
+  },
+  {
+    path: '/errors/403',
+    name: 'forbidden',
+    component: () => import('@/views/errors/ForbiddenView.vue'),
+    meta: { layout: 'blank', title: '403 Forbidden' }
+  },
+  {
+    path: '/errors/503',
+    name: 'maintenance',
+    component: () => import('@/views/errors/MaintenanceView.vue'),
+    meta: { layout: 'blank', title: '503 Maintenance' }
+  },
+  {
     path: '/:pathMatch(.*)*',
     name: 'not-found',
     component: () => import('@/views/errors/NotFoundView.vue'),

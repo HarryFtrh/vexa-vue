@@ -5,6 +5,13 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.7.2] - 2026-12-02
+
+### Fixed
+
+- **Starter Branch Zero-404 Audit**: Fixed `starter` login/2FA/register post-auth redirects (`/dashboards/analytics` → `/dashboard`), included full Auth suite (`forgot-password`, `reset-password`, `register`, `two-factor`) and `403`/`503` error routes on `starter`, and updated `DashboardView` count (`48` → `64 UI Components`).
+- **Zero Build Warnings & Env Parity**: Configured `build.chunkSizeWarningLimit: 1000` in `vite.config.ts` for lazy-loaded `bwip-js` and aligned `.env.example` with `sdk/instance.ts` (`VITE_API_URL`, `VITE_API_PREFIX`, `VITE_AUTH_PREFIX`, `VITE_SENTRY_DSN`).
+
 ## [2.7.1] - 2026-12-02
 
 ### Fixed

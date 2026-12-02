@@ -4,7 +4,7 @@ import { toast } from '@/composables/useToast';
 import { Layers, Palette, ShieldCheck, Sparkles } from '@lucide/vue';
 
 const stats = [
-  { label: 'UI Components', value: '48', delta: '5 Layers', trend: 'up' as const, icon: Layers },
+  { label: 'UI Components', value: '64', delta: '5 Layers', trend: 'up' as const, icon: Layers },
   { label: 'Theme Modes', value: '3', delta: 'Light · Dark · Semi', trend: 'up' as const, icon: Palette },
   { label: 'Auth & RBAC', value: 'Ready', delta: 'Zod v4 + SDK', trend: 'up' as const, icon: ShieldCheck }
 ];
@@ -20,7 +20,7 @@ const showHello = () => {
   <div class="space-y-6">
     <VPageHeader
       title="Dashboard"
-      subtitle="Clean Vue 3 starter workspace with 48 UI components, themes, and routing ready to build on."
+      subtitle="Clean Vue 3 starter workspace with 64 UI components, ERP utilities, themes, and routing ready to build on."
     >
       <template #actions>
         <VButton variant="primary" size="sm" @click="showHello"> <Sparkles :size="14" /> Test Toast </VButton>
