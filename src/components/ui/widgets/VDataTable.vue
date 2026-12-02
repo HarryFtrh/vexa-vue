@@ -388,8 +388,7 @@ const densityModes: { id: DensityMode; label: string; icon: typeof List }[] = [
     <!-- Optional Pro Header / Control Bar -->
     <div
       v-if="title || subtitle || searchable || densityToggle || columnToggle || $slots.toolbar"
-      class="vexa-no-print border-border flex flex-wrap items-center justify-between gap-3 border-b px-4 py-3"
-      style="background: color-mix(in srgb, var(--bg-subtle) 45%, transparent)"
+      class="vexa-no-print border-border bg-subtle/45 flex flex-wrap items-center justify-between gap-3 border-b px-4 py-3"
     >
       <div class="flex min-w-0 flex-1 flex-wrap items-center gap-2.5">
         <div v-if="title || subtitle" class="mr-2 min-w-0">
@@ -446,8 +445,7 @@ const densityModes: { id: DensityMode; label: string; icon: typeof List }[] = [
           <template #trigger>
             <button
               type="button"
-              class="vexa-btn-press bg-card border-border text-secondary inline-flex h-7 cursor-pointer items-center gap-1.5 rounded-lg border px-2.5 text-[11px] font-medium transition hover:opacity-90"
-              style="box-shadow: var(--shadow-xs)"
+              class="vexa-btn-press bg-card border-border text-secondary shadow-subtle inline-flex h-7 cursor-pointer items-center gap-1.5 rounded-lg border px-2.5 text-[11px] font-medium transition hover:opacity-90"
             >
               <Columns3 class="text-primary" :size="12" />
               <span>Columns</span>
@@ -485,8 +483,7 @@ const densityModes: { id: DensityMode; label: string; icon: typeof List }[] = [
     >
       <div class="flex items-center gap-2">
         <span
-          class="font-mono-num text-primary-foreground inline-flex h-5 min-w-5 items-center justify-center rounded-full px-1.5 text-[10px] font-bold"
-          style="background: var(--primary-gradient)"
+          class="font-mono-num text-primary-foreground bg-primary-gradient inline-flex h-5 min-w-5 items-center justify-center rounded-full px-1.5 text-[10px] font-bold"
         >
           {{ internalSelected.length }}
         </span>
@@ -653,11 +650,7 @@ const densityModes: { id: DensityMode; label: string; icon: typeof List }[] = [
     </div>
 
     <!-- Built-in Pagination or Custom Footer -->
-    <div
-      v-if="pageSize > 0 && sortedRows.length > 0"
-      class="border-border border-t px-4 py-3"
-      style="background: color-mix(in srgb, var(--bg-subtle) 35%, transparent)"
-    >
+    <div v-if="pageSize > 0 && sortedRows.length > 0" class="border-border bg-subtle/35 border-t px-4 py-3">
       <VPagination
         v-model:page="page"
         :total-pages="totalPages"
@@ -665,11 +658,7 @@ const densityModes: { id: DensityMode; label: string; icon: typeof List }[] = [
         :total-items="sortedRows.length"
       />
     </div>
-    <div
-      v-else-if="$slots.footer"
-      class="border-border border-t px-4 py-3"
-      style="background: color-mix(in srgb, var(--bg-subtle) 35%, transparent)"
-    >
+    <div v-else-if="$slots.footer" class="border-border bg-subtle/35 border-t px-4 py-3">
       <slot name="footer" />
     </div>
   </div>

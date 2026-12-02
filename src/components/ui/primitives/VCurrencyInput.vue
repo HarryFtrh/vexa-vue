@@ -100,7 +100,7 @@ function onFocus() {
   <div class="flex flex-col gap-1.5">
     <label v-if="label" class="text-foreground text-xs font-medium">{{ label }}</label>
     <div
-      class="bg-input flex items-center overflow-hidden rounded-[var(--radius-sm)] border transition-colors"
+      class="bg-input rounded-control flex items-center overflow-hidden border transition-colors"
       :class="error ? 'border-danger' : 'border-border focus-within:border-primary'"
     >
       <span

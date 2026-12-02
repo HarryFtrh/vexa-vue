@@ -45,7 +45,7 @@ watch(() => [props.source, page.value, scale.value], renderCurrent);
 </script>
 
 <template>
-  <div class="border-border bg-card overflow-hidden rounded-[var(--radius-md)] border">
+  <div class="border-border bg-card rounded-panel overflow-hidden border">
     <div
       class="no-print border-border flex flex-wrap items-center justify-between gap-2 border-b px-3.5 py-2"
     >

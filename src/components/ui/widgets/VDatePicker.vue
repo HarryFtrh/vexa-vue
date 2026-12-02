@@ -323,8 +323,7 @@ onUnmounted(() => {
     <div
       v-if="open"
       ref="panelEl"
-      class="vexa-modal-in bg-card shadow-popover fixed z-50 w-72 max-w-[calc(100vw-1rem)] space-y-3 rounded-xl p-3"
-      style="border: 1px solid var(--border-color)"
+      class="vexa-modal-in bg-card shadow-popover border-border fixed z-50 w-72 max-w-[calc(100vw-1rem)] space-y-3 rounded-xl border p-3"
     >
       <!-- Presets -->
       <div class="border-border flex flex-wrap gap-1 border-b pb-2.5">

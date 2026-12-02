@@ -89,8 +89,7 @@ onUnmounted(() => {
     <div v-if="notifOpen" class="fixed inset-0 z-40" @click="notifOpen = false" />
     <div
       v-if="notifOpen"
-      class="vexa-dropdown-in bg-card shadow-popover absolute -right-10 z-50 mt-2 w-80 max-w-[calc(100vw-1.5rem)] overflow-hidden rounded-lg shadow-2xl sm:right-0"
-      style="border: 1px solid var(--border-color)"
+      class="vexa-dropdown-in bg-card shadow-popover border-border absolute -right-10 z-50 mt-2 w-80 max-w-[calc(100vw-1.5rem)] overflow-hidden rounded-lg border shadow-2xl sm:right-0"
     >
       <div class="border-border flex items-center justify-between border-b px-4 py-2.5">
         <span class="text-muted text-xs font-semibold tracking-wider uppercase"> Notifications </span>
@@ -152,8 +151,7 @@ onUnmounted(() => {
     <div v-if="profileOpen" class="fixed inset-0 z-40" @click="profileOpen = false" />
     <div
       v-if="profileOpen"
-      class="vexa-dropdown-in bg-card shadow-popover absolute right-0 z-50 mt-2 w-52 rounded-lg p-1.5"
-      style="border: 1px solid var(--border-color)"
+      class="vexa-dropdown-in bg-card shadow-popover border-border absolute right-0 z-50 mt-2 w-52 rounded-lg border p-1.5"
     >
       <div class="border-border mb-1 border-b px-2.5 py-2">
         <p class="text-xs font-semibold">Harry</p>

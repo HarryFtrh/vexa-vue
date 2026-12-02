@@ -204,8 +204,7 @@ onUnmounted(() => {
         @change="onInputChange"
       />
       <div
-        class="bg-card text-primary mb-2 flex h-10 w-10 items-center justify-center rounded-lg"
-        style="border: 1px solid var(--border-color)"
+        class="bg-card text-primary border-border mb-2 flex h-10 w-10 items-center justify-center rounded-lg border"
       >
         <UploadCloud :size="18" />
       </div>

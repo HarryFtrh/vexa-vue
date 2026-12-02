@@ -69,7 +69,7 @@ const presets: { key: 'today' | '7d' | 'this_month' | 'last_month' | 'quarter' |
     <label v-if="label" class="text-foreground text-xs font-medium">{{ label }}</label>
     <div class="flex flex-wrap items-center gap-2">
       <div
-        class="border-border bg-input flex max-w-full flex-wrap items-center gap-2 rounded-[var(--radius-sm)] border px-2.5 py-1.5 text-xs"
+        class="border-border bg-input rounded-control flex max-w-full flex-wrap items-center gap-2 border px-2.5 py-1.5 text-xs"
       >
         <Calendar class="text-muted h-3.5 w-3.5 shrink-0" />
         <input
@@ -104,7 +104,7 @@ const presets: { key: 'today' | '7d' | 'this_month' | 'last_month' | 'quarter' |
           v-for="p in presets"
           :key="p.key"
           type="button"
-          class="border-border bg-subtle text-foreground hover:border-primary hover:text-primary rounded-[var(--radius-sm)] border px-2 py-1 text-[11px] font-medium transition-colors"
+          class="border-border bg-subtle text-foreground hover:border-primary hover:text-primary rounded-control border px-2 py-1 text-[11px] font-medium transition-colors"
           @click="applyPreset(p.key)"
         >
           {{ p.label }}

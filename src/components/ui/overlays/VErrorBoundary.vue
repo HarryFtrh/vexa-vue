@@ -26,7 +26,7 @@ function reset() {
 <template>
   <div
     v-if="capturedError"
-    class="border-danger/30 bg-danger-soft flex flex-col items-start gap-2 rounded-[var(--radius-md)] border p-4"
+    class="border-danger/30 bg-danger-soft rounded-panel flex flex-col items-start gap-2 border p-4"
   >
     <div class="text-danger flex items-center gap-2 text-sm font-semibold">
       <AlertTriangle class="h-4 w-4" />
@@ -37,7 +37,7 @@ function reset() {
     </p>
     <button
       type="button"
-      class="border-border bg-card text-foreground hover:border-primary inline-flex items-center gap-1.5 rounded-[var(--radius-sm)] border px-3 py-1.5 text-xs font-medium"
+      class="border-border bg-card text-foreground hover:border-primary rounded-control inline-flex items-center gap-1.5 border px-3 py-1.5 text-xs font-medium"
       @click="reset"
     >
       <RotateCcw class="h-3.5 w-3.5" />

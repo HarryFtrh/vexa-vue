@@ -69,10 +69,10 @@ const flattened = computed<FlatRow[]>(() => {
 </script>
 
 <template>
-  <div class="border-border bg-card rounded-[var(--radius-md)] border p-3">
+  <div class="border-border bg-card rounded-panel border p-3">
     <div
       v-if="searchable"
-      class="border-border bg-input mb-2.5 flex items-center gap-2 rounded-[var(--radius-sm)] border px-2.5 py-1.5"
+      class="border-border bg-input rounded-control mb-2.5 flex items-center gap-2 border px-2.5 py-1.5"
     >
       <Search class="text-muted h-3.5 w-3.5" />
       <input
@@ -87,7 +87,7 @@ const flattened = computed<FlatRow[]>(() => {
       <div
         v-for="row in flattened"
         :key="row.node.id"
-        class="flex items-center gap-1.5 rounded-[var(--radius-sm)] px-2 py-1.5 text-xs transition-colors"
+        class="rounded-control flex items-center gap-1.5 px-2 py-1.5 text-xs transition-colors"
         :style="{ paddingLeft: `${row.depth * 18 + 8}px` }"
         :class="
           selectedId === row.node.id

@@ -48,8 +48,7 @@ onUnmounted(() => {
       v-if="visible && !disabled && text"
       ref="tipEl"
       role="tooltip"
-      class="vexa-dropdown-in pointer-events-none fixed z-50 rounded-md px-2.5 py-1 text-[11px] font-medium whitespace-nowrap shadow-lg"
-      style="background-color: var(--text-primary); color: var(--bg-card)"
+      class="vexa-dropdown-in bg-foreground text-card pointer-events-none fixed z-50 rounded-md px-2.5 py-1 text-[11px] font-medium whitespace-nowrap shadow-lg"
     >
       {{ text }}
     </span>

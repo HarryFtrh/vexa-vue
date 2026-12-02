@@ -29,8 +29,7 @@ const padClass = computed(() => {
   <div :class="[surfaceClass, padClass]">
     <div
       v-if="title || $slots.actions"
-      class="mb-4 flex flex-wrap items-center justify-between gap-2 border-b pb-3.5"
-      style="border-color: color-mix(in srgb, var(--border-color) 85%, transparent)"
+      class="border-border/85 mb-4 flex flex-wrap items-center justify-between gap-2 border-b pb-3.5"
     >
       <div>
         <h2 v-if="title" class="text-sm font-semibold tracking-tight">{{ title }}</h2>

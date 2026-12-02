@@ -83,12 +83,12 @@ const dashOffset = computed(() => circumference.value * (1 - pct.value / 100));
         :class="indeterminate ? 'animate-spin' : ''"
       >
         <circle
+          class="stroke-subtle"
           :cx="ringSize / 2"
           :cy="ringSize / 2"
           :r="radius"
           fill="none"
           :stroke-width="strokeWidth"
-          style="stroke: var(--bg-subtle)"
         />
         <circle
           :cx="ringSize / 2"

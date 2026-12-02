@@ -485,8 +485,12 @@
   --color-border: var(--border-color);
   --color-border-strong: var(--border-strong);
 
-  /* Elevation */
+  /* Elevation, Gradients & Radii */
+  --shadow-subtle: var(--shadow-xs);
   --shadow-surface: var(--shadow-card);
   --shadow-popover: var(--shadow-dropdown);
   --shadow-brand: var(--shadow-primary);
+  --background-image-primary-gradient: var(--primary-gradient);
+  --radius-control: var(--radius-sm);
+  --radius-panel: var(--radius-md);
 }

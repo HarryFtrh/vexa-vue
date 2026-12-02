@@ -158,8 +158,7 @@ onUnmounted(() => window.removeEventListener('keydown', handleKeydown));
           <!-- Async Error Banner -->
           <div
             v-if="state.error"
-            class="bg-danger-soft text-danger mt-3.5 rounded-lg border px-3 py-2 text-xs"
-            style="border-color: color-mix(in srgb, var(--danger) 30%, transparent)"
+            class="bg-danger-soft text-danger border-danger/30 mt-3.5 rounded-lg border px-3 py-2 text-xs"
           >
             {{ state.error }}
           </div>

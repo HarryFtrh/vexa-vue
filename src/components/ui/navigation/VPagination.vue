@@ -43,8 +43,7 @@ const pageItems = computed<(number | '...')[]>(() => {
       <button
         type="button"
         aria-label="Previous page"
-        class="vexa-btn-press vexa-focus-ring hover:border-border-strong border-border bg-card flex h-7 w-7 cursor-pointer items-center justify-center rounded-lg border transition-colors disabled:cursor-not-allowed disabled:opacity-35"
-        style="box-shadow: var(--shadow-xs)"
+        class="vexa-btn-press vexa-focus-ring hover:border-border-strong border-border bg-card shadow-subtle flex h-7 w-7 cursor-pointer items-center justify-center rounded-lg border transition-colors disabled:cursor-not-allowed disabled:opacity-35"
         :disabled="page <= 1"
         @click="emit('update:page', page - 1)"
       >
@@ -79,8 +78,7 @@ const pageItems = computed<(number | '...')[]>(() => {
       <button
         type="button"
         aria-label="Next page"
-        class="vexa-btn-press vexa-focus-ring hover:border-border-strong border-border bg-card flex h-7 w-7 cursor-pointer items-center justify-center rounded-lg border transition-colors disabled:cursor-not-allowed disabled:opacity-35"
-        style="box-shadow: var(--shadow-xs)"
+        class="vexa-btn-press vexa-focus-ring hover:border-border-strong border-border bg-card shadow-subtle flex h-7 w-7 cursor-pointer items-center justify-center rounded-lg border transition-colors disabled:cursor-not-allowed disabled:opacity-35"
         :disabled="page >= totalPages"
         @click="emit('update:page', page + 1)"
       >
