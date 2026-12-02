@@ -85,17 +85,6 @@
   }
 }
 
-@keyframes vexaAccordionIn {
-  from {
-    opacity: 0;
-    transform: translateY(-4px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
 @keyframes vexaToastIn {
   from {
     opacity: 0;
@@ -299,10 +288,6 @@
 
 .vexa-backdrop-in {
   animation: vexaBackdropIn 0.2s ease-out both;
-}
-
-.vexa-accordion-in {
-  animation: vexaAccordionIn 0.2s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 .vexa-toast-in {

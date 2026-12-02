@@ -38,20 +38,8 @@ onUnmounted(() => {
   <div
     v-if="isOffline || reconnected"
     role="status"
-    class="vexa-no-print fixed bottom-4 left-1/2 z-[65] flex -translate-x-1/2 items-center gap-2 rounded-full border px-4 py-1.5 text-xs font-medium shadow-lg"
-    :style="
-      isOffline
-        ? {
-            backgroundColor: 'var(--bg-card)',
-            borderColor: 'var(--warning)',
-            color: 'var(--warning)'
-          }
-        : {
-            backgroundColor: 'var(--bg-card)',
-            borderColor: 'var(--success)',
-            color: 'var(--success)'
-          }
-    "
+    class="vexa-no-print bg-card fixed bottom-4 left-1/2 z-[65] flex -translate-x-1/2 items-center gap-2 rounded-full border px-4 py-1.5 text-xs font-medium shadow-lg"
+    :class="isOffline ? 'border-warning text-warning' : 'border-success text-success'"
   >
     <WifiOff v-if="isOffline" :size="14" />
     <Wifi v-else :size="14" />

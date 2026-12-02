@@ -32,30 +32,29 @@ const emit = defineEmits<{ 'update:modelValue': [value: string] }>();
       :aria-selected="modelValue === item.value"
       :disabled="item.disabled"
       class="vexa-btn-press vexa-focus-ring inline-flex cursor-pointer items-center gap-1.5 text-xs font-semibold disabled:cursor-not-allowed disabled:opacity-45"
-      :class="variant === 'underline' ? '-mb-px border-b-2 px-3 py-2' : 'rounded-md px-3 py-1.5'"
-      :style="
+      :class="[
         variant === 'underline'
-          ? modelValue === item.value
-            ? { borderColor: 'var(--primary)', color: 'var(--primary)' }
-            : { borderColor: 'transparent', color: 'var(--text-secondary)' }
-          : modelValue === item.value
-            ? {
-                background: 'var(--primary-gradient)',
-                color: 'var(--primary-foreground)',
-                boxShadow: 'var(--shadow-primary)'
-              }
-            : { color: 'var(--text-secondary)' }
-      "
+          ? [
+              '-mb-px border-b-2 px-3 py-2',
+              modelValue === item.value ? 'border-primary text-primary' : 'text-secondary border-transparent'
+            ]
+          : [
+              'rounded-md px-3 py-1.5',
+              modelValue === item.value
+                ? 'bg-primary-gradient text-primary-foreground shadow-brand'
+                : 'text-secondary'
+            ]
+      ]"
       @click="emit('update:modelValue', item.value)"
     >
       <span>{{ item.label }}</span>
       <span
         v-if="item.badge !== undefined"
         class="font-mono-num rounded-full px-1.5 py-0.5 text-[10px] font-semibold"
-        :style="
+        :class="
           variant === 'pill' && modelValue === item.value
-            ? { backgroundColor: 'rgba(255,255,255,0.2)', color: 'var(--primary-foreground)' }
-            : { backgroundColor: 'var(--bg-subtle)', color: 'var(--text-muted)' }
+            ? 'text-primary-foreground bg-white/20'
+            : 'bg-subtle text-muted'
         "
       >
         {{ item.badge }}

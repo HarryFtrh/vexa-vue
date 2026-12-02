@@ -24,16 +24,10 @@ const emit = defineEmits<{ (e: 'update:modelValue', val: boolean): void }>();
   >
     <span
       class="relative inline-flex h-5 w-9 shrink-0 rounded-full p-0.5 transition-all duration-200"
-      :style="
+      :class="
         modelValue
-          ? {
-              background: 'var(--primary-gradient)',
-              boxShadow: 'var(--shadow-primary)'
-            }
-          : {
-              backgroundColor: 'var(--border-strong)',
-              boxShadow: 'inset 0 1px 2px rgba(0, 0, 0, 0.14)'
-            }
+          ? 'bg-primary-gradient shadow-brand'
+          : 'bg-border-strong shadow-[inset_0_1px_2px_rgba(0,0,0,0.14)]'
       "
     >
       <span
