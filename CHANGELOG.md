@@ -5,6 +5,18 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.9.0] - 2026-12-02
+
+### Fixed
+
+- **Single-Source Print Stylesheet**: Removed the duplicate `@media print` block from `src/styles/components.css` (which still hid global `<header>` tags) and consolidated `.vexa-no-print`, `main`, and `.vexa-card` print overrides into `src/styles/print.css`.
+- **Toast Timer Leak Cleanup**: Tracked `setTimeout` handles in `src/composables/useToast.ts` and cleared them on manual `dismiss(id)`, `clear()`, and queue overflow eviction.
+- **Explicit Button Types & Listener Hygiene**: Added `type="button"` to all 19 non-submit `<button>` elements across layout and widget components (`TopbarMenus`, `TenantSwitcher`, `CommandPalette`, `VImageGallery`), removed `endStroke` listener on unmount in `VSignaturePad`, and added an SSR guard to `utils/focusTrap.ts`.
+
+### Changed
+
+- **International Template Defaults**: Normalized `utils/decimal.ts` `formatCurrency` default to `en-US` / `USD`, added generic `DEFAULT_TIMEZONE = 'UTC'` & `formatInTimezone` in `utils/datetime.ts` (preserving `DEFAULT_ERP_TIMEZONE` / `formatErpDate` aliases), exported generic `LineItem` alongside `ErpLineItem`, normalized `useSessionGuard` channel name to `'vexa-session'`, and replaced raw Tailwind `slate-*` classes in `VDataMatrix` with Vexa tokens.
+
 ## [2.8.0] - 2026-12-02
 
 ### Changed

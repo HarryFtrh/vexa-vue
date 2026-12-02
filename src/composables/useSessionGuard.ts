@@ -20,7 +20,7 @@ const ACTIVITY_EVENTS = ['mousemove', 'mousedown', 'keydown', 'scroll', 'touchst
  */
 export function useSessionGuard(options: SessionGuardOptions = {}) {
   const idleTimeoutMs = options.idleTimeoutMs ?? 15 * 60 * 1000;
-  const channelName = options.channelName ?? 'vexa-erp-session';
+  const channelName = options.channelName ?? 'vexa-session';
   const isLocked = ref(false);
   const lastActivityAt = ref(Date.now());
 

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { daysUntil, formatErpDate, isDateExpired } from './datetime';
+import { daysUntil, formatErpDate, formatInTimezone, isDateExpired } from './datetime';
 import { haversineDistanceMeters, isWithinGeofence } from './geo';
 import { buildXmlString, createZipArchive, parseXmlString } from './xmlZip';
 
@@ -14,11 +14,15 @@ describe('Enterprise helper utilities', () => {
     expect(isWithinGeofence(farDriver, warehouse, 100)).toBe(false);
   });
 
-  it('formats dates in Asia/Jakarta WIB and evaluates expiry dates', () => {
+  it('formats dates in UTC default and explicit IANA timezones, and evaluates expiry dates', () => {
+    expect(formatInTimezone('2026-12-01T00:00:00Z', 'YYYY-MM-DD HH:mm')).toBe('2026-12-01 00:00');
+    expect(formatInTimezone('2026-12-01T00:00:00Z', 'YYYY-MM-DD HH:mm', 'Asia/Jakarta')).toBe(
+      '2026-12-01 07:00'
+    );
     expect(formatErpDate('2026-12-01T00:00:00Z', 'YYYY-MM-DD HH:mm')).toBe('2026-12-01 07:00');
-    expect(isDateExpired('2026-11-30', '2026-12-01T10:00:00+07:00')).toBe(true);
-    expect(isDateExpired('2026-12-31', '2026-12-01T10:00:00+07:00')).toBe(false);
-    expect(daysUntil('2026-12-31', '2026-12-01T10:00:00+07:00')).toBe(30);
+    expect(isDateExpired('2026-11-30', '2026-12-01T10:00:00Z')).toBe(true);
+    expect(isDateExpired('2026-12-31', '2026-12-01T10:00:00Z')).toBe(false);
+    expect(daysUntil('2026-12-31', '2026-12-01T10:00:00Z')).toBe(30);
   });
 
   it('parses/builds XML and creates valid ZIP archives', async () => {

@@ -20,10 +20,23 @@
   }
 
   .no-print,
+  .vexa-no-print,
   aside,
   nav,
   [data-vexa-topbar] {
     display: none !important;
+  }
+
+  main {
+    padding: 0 !important;
+  }
+
+  .vexa-card,
+  .vexa-card-interactive,
+  .vexa-card-hero {
+    box-shadow: none !important;
+    border-color: var(--border-strong) !important;
+    break-inside: avoid;
   }
 
   .print-only {

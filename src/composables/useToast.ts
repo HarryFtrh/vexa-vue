@@ -18,8 +18,18 @@ export interface ToastOptions {
 }
 
 const toasts = reactive<ToastItem[]>([]);
+const timers = new Map<string, ReturnType<typeof setTimeout>>();
+
+function clearTimer(id: string) {
+  const timer = timers.get(id);
+  if (timer) {
+    clearTimeout(timer);
+    timers.delete(id);
+  }
+}
 
 function dismiss(id: string) {
+  clearTimer(id);
   const idx = toasts.findIndex((t) => t.id === id);
   if (idx !== -1) toasts.splice(idx, 1);
 }
@@ -35,11 +45,23 @@ function push(title: string, variant: ToastVariant = 'default', opts: ToastOptio
     duration,
     action: opts.action
   });
-  if (toasts.length > 5) toasts.shift();
+  if (toasts.length > 5) {
+    const evicted = toasts.shift();
+    if (evicted) clearTimer(evicted.id);
+  }
   if (duration > 0) {
-    setTimeout(() => dismiss(id), duration);
+    timers.set(
+      id,
+      setTimeout(() => dismiss(id), duration)
+    );
   }
   return id;
+}
+
+function clear() {
+  timers.forEach((timer) => clearTimeout(timer));
+  timers.clear();
+  toasts.splice(0, toasts.length);
 }
 
 export const toast = {
@@ -49,7 +71,7 @@ export const toast = {
   warning: (title: string, opts?: ToastOptions) => push(title, 'warning', opts),
   error: (title: string, opts?: ToastOptions) => push(title, 'error', opts),
   dismiss,
-  clear: () => toasts.splice(0, toasts.length)
+  clear
 };
 
 export function useToast() {
