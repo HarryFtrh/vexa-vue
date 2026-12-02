@@ -23,8 +23,7 @@ const currentTenantObj = computed(() => tenants.find((t) => t.id === tenant.tena
 <template>
   <div
     class="relative"
-    :class="variant === 'sidebar' ? 'shrink-0 border-b px-2.5 py-2.5' : ''"
-    :style="variant === 'sidebar' ? { borderColor: 'var(--sidebar-border)' } : {}"
+    :class="variant === 'sidebar' ? 'border-sidebar-border shrink-0 border-b px-2.5 py-2.5' : ''"
   >
     <!-- Sidebar Trigger -->
     <button
@@ -104,11 +103,7 @@ const currentTenantObj = computed(() => tenants.find((t) => t.id === tenant.tena
           v-for="t in tenants"
           :key="t.id"
           class="flex w-full cursor-pointer items-center justify-between rounded-md px-2.5 py-1.5 text-xs transition"
-          :style="
-            tenant.tenantId === t.id
-              ? { backgroundColor: 'var(--primary-soft)', color: 'var(--primary)', fontWeight: 600 }
-              : {}
-          "
+          :class="tenant.tenantId === t.id ? 'bg-primary-soft text-primary font-semibold' : ''"
           @click="selectTenant(t.id)"
         >
           <span class="truncate">{{ t.name }}</span>
@@ -122,11 +117,7 @@ const currentTenantObj = computed(() => tenants.find((t) => t.id === tenant.tena
           v-for="b in currentTenantObj.branches"
           :key="b.id"
           class="flex w-full cursor-pointer items-center justify-between rounded-md px-2.5 py-1.5 text-xs transition"
-          :style="
-            tenant.locationId === b.id
-              ? { backgroundColor: 'var(--bg-subtle)', color: 'var(--text-primary)', fontWeight: 600 }
-              : { color: 'var(--text-secondary)' }
-          "
+          :class="tenant.locationId === b.id ? 'bg-subtle text-foreground font-semibold' : 'text-secondary'"
           @click="
             selectBranch(b.id);
             open = false;

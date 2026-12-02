@@ -62,12 +62,12 @@ const roleIcon = (role: UserRecord['role']) => {
   return User;
 };
 
-const roleAccent = (role: UserRecord['role']) => {
-  if (role === 'Admin') return 'var(--primary)';
-  if (role === 'Editor') return 'var(--info)';
-  if (role === 'Author') return 'var(--warning)';
-  if (role === 'Maintainer') return 'var(--success)';
-  return 'var(--text-muted)';
+const roleAccentClass: Record<UserRecord['role'], string> = {
+  Admin: 'text-primary',
+  Editor: 'text-info',
+  Author: 'text-warning',
+  Maintainer: 'text-success',
+  Subscriber: 'text-muted'
 };
 
 const activeCount = computed(() => users.value.filter((u) => u.status === 'Active').length);
@@ -245,18 +245,8 @@ const triggerSkeleton = () => {
         <button
           type="button"
           class="vexa-btn-press inline-flex h-7 cursor-pointer items-center gap-1.5 rounded-lg border px-2.5 text-[11px] font-medium"
-          :style="
-            striped
-              ? {
-                  borderColor: 'var(--primary)',
-                  backgroundColor: 'var(--primary-soft)',
-                  color: 'var(--primary)'
-                }
-              : {
-                  borderColor: 'var(--border-color)',
-                  backgroundColor: 'var(--bg-card)',
-                  color: 'var(--text-secondary)'
-                }
+          :class="
+            striped ? 'border-primary bg-primary-soft text-primary' : 'border-border bg-card text-secondary'
           "
           @click="striped = !striped"
         >
@@ -293,7 +283,7 @@ const triggerSkeleton = () => {
         <span
           class="border-border bg-subtle inline-flex items-center gap-1.5 rounded-lg border px-2 py-0.5 text-[11px] font-medium"
         >
-          <component :is="roleIcon(row.role)" :size="12" :style="{ color: roleAccent(row.role) }" />
+          <component :is="roleIcon(row.role)" :size="12" :class="roleAccentClass[row.role] ?? 'text-muted'" />
           {{ row.role }}
         </span>
       </template>
@@ -343,18 +333,10 @@ const triggerSkeleton = () => {
             type="button"
             title="Copy email"
             class="flex h-7 w-7 cursor-pointer items-center justify-center rounded-lg border"
-            :style="
+            :class="
               copiedId === row.id
-                ? {
-                    borderColor: 'var(--success)',
-                    backgroundColor: 'var(--success-soft)',
-                    color: 'var(--success)'
-                  }
-                : {
-                    borderColor: 'var(--border-color)',
-                    backgroundColor: 'var(--bg-card)',
-                    color: 'var(--text-secondary)'
-                  }
+                ? 'border-success bg-success-soft text-success'
+                : 'border-border bg-card text-secondary'
             "
             @click="copyEmail(row)"
           >

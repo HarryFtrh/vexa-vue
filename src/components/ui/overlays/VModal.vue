@@ -57,14 +57,8 @@ onUnmounted(() => {
     >
       <div
         ref="panelEl"
-        class="vexa-modal-in w-[92vw] overflow-hidden rounded-xl focus:outline-none"
-        :style="{
-          maxWidth: resolvedWidth,
-          backgroundColor: 'var(--bg-card)',
-          color: 'var(--text-primary)',
-          border: '1px solid var(--border-color)',
-          boxShadow: 'var(--shadow-dropdown)'
-        }"
+        class="vexa-modal-in bg-card text-foreground border-border shadow-popover w-[92vw] overflow-hidden rounded-xl border focus:outline-none"
+        :style="{ maxWidth: resolvedWidth }"
       >
         <div class="border-border flex items-start justify-between gap-4 border-b px-5 py-4">
           <div>

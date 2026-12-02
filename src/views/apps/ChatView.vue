@@ -38,11 +38,11 @@ const sendMessage = (override?: string) => {
   if (!override) draft.value = '';
 };
 
-const statusColor = (status: ChatContact['status']) => {
-  if (status === 'online') return 'var(--success)';
-  if (status === 'busy') return 'var(--danger)';
-  if (status === 'away') return 'var(--warning)';
-  return 'var(--text-muted)';
+const statusDotClass: Record<ChatContact['status'], string> = {
+  online: 'bg-success',
+  busy: 'bg-danger',
+  away: 'bg-warning',
+  offline: 'bg-muted'
 };
 </script>
 
@@ -62,23 +62,15 @@ const statusColor = (status: ChatContact['status']) => {
           v-for="c in filteredContacts"
           :key="c.id"
           type="button"
-          class="vexa-btn-press flex w-full cursor-pointer items-center gap-3 rounded-lg border p-2.5 text-left"
-          :style="
-            c.id === activeChat.id
-              ? {
-                  backgroundColor: 'var(--primary-soft)',
-                  borderColor: 'color-mix(in srgb, var(--primary) 30%, transparent)',
-                  color: 'var(--text-primary)'
-                }
-              : { borderColor: 'transparent', color: 'var(--text-primary)' }
-          "
+          class="vexa-btn-press text-foreground flex w-full cursor-pointer items-center gap-3 rounded-lg border p-2.5 text-left"
+          :class="c.id === activeChat.id ? 'bg-primary-soft border-primary/30' : 'border-transparent'"
           @click="selectContact(c)"
         >
           <div class="relative shrink-0">
             <VAvatar :initials="c.initials" :color="c.avatarBg" size="md" />
             <span
-              class="absolute right-0 bottom-0 h-2.5 w-2.5 rounded-full border-2"
-              :style="{ backgroundColor: statusColor(c.status), borderColor: 'var(--bg-card)' }"
+              class="border-card absolute right-0 bottom-0 h-2.5 w-2.5 rounded-full border-2"
+              :class="statusDotClass[c.status] ?? 'bg-muted'"
             />
           </div>
           <div class="min-w-0 flex-1">
@@ -130,10 +122,7 @@ const statusColor = (status: ChatContact['status']) => {
         </div>
       </div>
 
-      <div
-        class="flex-1 space-y-3 overflow-y-auto p-5"
-        style="background-color: color-mix(in srgb, var(--bg-subtle) 55%, var(--bg-card))"
-      >
+      <div class="bg-subtle/55 flex-1 space-y-3 overflow-y-auto p-5">
         <div
           v-for="m in activeChat.messages"
           :key="m.id"
@@ -142,20 +131,10 @@ const statusColor = (status: ChatContact['status']) => {
         >
           <div
             class="max-w-[76%] rounded-xl border px-3.5 py-2.5 text-xs leading-relaxed"
-            :style="
+            :class="
               m.sender === 'me'
-                ? {
-                    backgroundColor: 'var(--primary)',
-                    borderColor: 'var(--primary)',
-                    color: 'var(--primary-foreground)',
-                    boxShadow: 'var(--shadow-primary)'
-                  }
-                : {
-                    backgroundColor: 'var(--bg-card)',
-                    borderColor: 'var(--border-color)',
-                    color: 'var(--text-primary)',
-                    boxShadow: 'var(--shadow-xs)'
-                  }
+                ? 'bg-primary border-primary text-primary-foreground shadow-brand'
+                : 'bg-card border-border text-foreground shadow-subtle'
             "
           >
             <p>{{ m.text }}</p>

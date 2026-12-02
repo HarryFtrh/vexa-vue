@@ -219,7 +219,7 @@ const outputJson = computed(() => JSON.stringify(formState.value, null, 2));
               <VBadge :variant="value === 'Valid' ? 'success' : 'danger'">{{ value }}</VBadge>
             </template>
             <template #cell-issue="{ value }">
-              <span class="text-xs" :style="{ color: value === '—' ? 'var(--text-muted)' : 'var(--danger)' }">
+              <span class="text-xs" :class="value === '—' ? 'text-muted' : 'text-danger'">
                 {{ value }}
               </span>
             </template>

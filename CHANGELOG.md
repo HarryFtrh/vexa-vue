@@ -5,6 +5,13 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.14.0] - 2026-12-02
+
+### Changed
+
+- **Zero-Manual-CSS Enterprise Architecture (50 Components & Views)**: Eliminated all remaining theme-token inline style bindings across 24 UI components, 9 layout/shell/table components, and 17 views — migrating them to native Tailwind CSS v4 semantic utilities (`bg-card`, `bg-primary-soft`, `bg-sidebar`, `border-primary`, `ring-card`, `shadow-popover`, etc.). Replaced remaining arbitrary CSS variable brackets in `VDataMatrix` with standard utility classes.
+- **Tailwind CSS v4 Cascade & Layering (`src/styles/motion.css`, `src/styles/components.css`)**: Wrapped all `.vexa-*` motion & interaction classes in `@layer components` (making them 100% overridable by Tailwind utilities), wrapped scrollbar styles in `@layer base`, removed redundant `.tabular-nums` and dead `@keyframes vexaPulseRing`, and restored `@keyframes vexaAccordionIn` referenced by `.vexa-table-bulk-bar`.
+
 ## [2.13.0] - 2026-12-02
 
 ### Changed

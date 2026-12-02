@@ -34,17 +34,9 @@ const selectPlan = (name: string, price: number) => {
         All plans include full Vue 3 + TypeScript source access, semantic design tokens, and lifetime updates.
       </p>
       <div class="flex items-center justify-center gap-3 pt-2 text-xs sm:text-sm">
-        <span
-          :class="!annual ? 'font-semibold' : ''"
-          :style="{ color: !annual ? 'var(--text-primary)' : 'var(--text-muted)' }"
-          >Monthly</span
-        >
+        <span :class="!annual ? 'text-foreground font-semibold' : 'text-muted'">Monthly</span>
         <VSwitch v-model="annual" aria-label="Toggle billing period" />
-        <span
-          :class="annual ? 'font-semibold' : ''"
-          :style="{ color: annual ? 'var(--text-primary)' : 'var(--text-muted)' }"
-          >Annually</span
-        >
+        <span :class="annual ? 'text-foreground font-semibold' : 'text-muted'">Annually</span>
         <VBadge variant="primary">Save 20%</VBadge>
       </div>
     </div>
@@ -66,7 +58,7 @@ const selectPlan = (name: string, price: number) => {
           <div class="border-border my-6 flex items-baseline gap-1.5 border-b pb-6">
             <span
               class="font-mono-num text-4xl font-bold tracking-tight"
-              :style="plan.popular ? { color: 'var(--primary)' } : {}"
+              :class="plan.popular ? 'text-primary' : ''"
             >
               ${{ annual ? plan.yearly : plan.monthly }}
             </span>

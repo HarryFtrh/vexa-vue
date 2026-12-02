@@ -115,16 +115,16 @@ onBeforeUnmount(() => {
       aria-haspopup="listbox"
       :disabled="disabled"
       class="vexa-input vexa-focus-ring flex w-full cursor-pointer items-center justify-between gap-2 px-3 py-2 text-left text-xs disabled:cursor-not-allowed disabled:opacity-50"
-      :style="
+      :class="
         errorMessage
-          ? { borderColor: 'var(--danger)', boxShadow: '0 0 0 3px var(--danger-soft)' }
+          ? 'border-danger ring-danger-soft ring-3'
           : open
-            ? { borderColor: 'var(--primary)', boxShadow: '0 0 0 3px var(--primary-ring)' }
-            : {}
+            ? 'border-primary ring-primary/30 ring-3'
+            : ''
       "
       @click="toggle"
     >
-      <span class="truncate" :style="{ color: selectedOption ? 'var(--text-primary)' : 'var(--text-muted)' }">
+      <span class="truncate" :class="selectedOption ? 'text-foreground' : 'text-muted'">
         {{ selectedOption ? selectedOption.label : placeholder }}
       </span>
       <ChevronDown
@@ -158,10 +158,10 @@ onBeforeUnmount(() => {
           role="option"
           :aria-selected="String(opt.value) === String(modelValue)"
           class="vexa-table-row flex w-full cursor-pointer items-center justify-between gap-2 rounded-md px-2.5 py-1.5 text-left text-xs transition"
-          :style="
+          :class="
             String(opt.value) === String(modelValue)
-              ? { backgroundColor: 'var(--primary-soft)', color: 'var(--primary)', fontWeight: 600 }
-              : { color: 'var(--text-primary)' }
+              ? 'bg-primary-soft text-primary font-semibold'
+              : 'text-foreground'
           "
           @click="selectOpt(opt.value)"
         >

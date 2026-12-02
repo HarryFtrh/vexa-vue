@@ -136,11 +136,7 @@ const previewBlocks = computed(() =>
           <button
             type="button"
             class="flex cursor-pointer items-center gap-1 rounded px-2 py-0.5 font-medium transition"
-            :style="
-              mode === 'write'
-                ? { backgroundColor: 'var(--primary-soft)', color: 'var(--primary)' }
-                : { color: 'var(--text-muted)' }
-            "
+            :class="mode === 'write' ? 'bg-primary-soft text-primary' : 'text-muted'"
             @click="mode = 'write'"
           >
             <PenLine :size="11" /> Write
@@ -148,11 +144,7 @@ const previewBlocks = computed(() =>
           <button
             type="button"
             class="flex cursor-pointer items-center gap-1 rounded px-2 py-0.5 font-medium transition"
-            :style="
-              mode === 'preview'
-                ? { backgroundColor: 'var(--primary-soft)', color: 'var(--primary)' }
-                : { color: 'var(--text-muted)' }
-            "
+            :class="mode === 'preview' ? 'bg-primary-soft text-primary' : 'text-muted'"
             @click="mode = 'preview'"
           >
             <Eye :size="11" /> Preview

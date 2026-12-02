@@ -13,7 +13,7 @@ const columns = ref<KanbanColumn[]>(
 const newTaskTitle = ref<Record<string, string>>({});
 const dragging = ref<{ fromColIdx: number; taskId: string } | null>(null);
 const dragOverColIdx = ref<number | null>(null);
-const laneDots = ['var(--warning)', 'var(--primary)', 'var(--success)'];
+const laneDotClasses = ['bg-warning', 'bg-primary', 'bg-success'];
 const detailOpen = ref(false);
 const activeTask = ref<{ colIdx: number; task: KanbanTask } | null>(null);
 
@@ -115,23 +115,14 @@ const onDropColumn = (targetColIdx: number) => {
         v-for="(col, colIdx) in columns"
         :key="col.id"
         class="flex flex-col space-y-3 rounded-xl border p-3.5 transition-colors"
-        :style="{
-          borderColor: dragOverColIdx === colIdx ? 'var(--primary)' : 'var(--border-color)',
-          backgroundColor:
-            dragOverColIdx === colIdx
-              ? 'color-mix(in srgb, var(--primary-soft) 45%, transparent)'
-              : 'color-mix(in srgb, var(--bg-subtle) 60%, transparent)'
-        }"
+        :class="dragOverColIdx === colIdx ? 'border-primary bg-primary-soft' : 'border-border bg-subtle/60'"
         @dragover.prevent="dragOverColIdx = colIdx"
         @dragleave="dragOverColIdx = dragOverColIdx === colIdx ? null : dragOverColIdx"
         @drop.prevent="onDropColumn(colIdx)"
       >
         <div class="flex items-center justify-between px-1">
           <div class="flex items-center gap-2">
-            <span
-              class="h-2 w-2 rounded-full"
-              :style="{ backgroundColor: laneDots[colIdx % laneDots.length] }"
-            />
+            <span class="h-2 w-2 rounded-full" :class="laneDotClasses[colIdx % laneDotClasses.length]" />
             <h2 class="text-xs font-semibold tracking-wider uppercase">{{ col.title }}</h2>
           </div>
           <VBadge variant="neutral">{{ col.tasks.length }}</VBadge>

@@ -38,8 +38,7 @@ withDefaults(
       <span
         v-else
         class="truncate"
-        :class="idx === items.length - 1 ? 'font-semibold' : 'font-medium'"
-        :style="{ color: idx === items.length - 1 ? 'var(--text-primary)' : 'var(--text-muted)' }"
+        :class="idx === items.length - 1 ? 'text-foreground font-semibold' : 'text-muted font-medium'"
       >
         {{ item.label }}
       </span>

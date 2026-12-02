@@ -16,20 +16,17 @@ const props = withDefaults(
   { subtitle: '', delta: '', trend: 'up', hero: false, tone: 'primary' }
 );
 
-const iconStyle = computed(() => {
-  if (props.hero) {
-    return {
-      background: 'var(--primary-gradient)',
-      color: 'var(--primary-foreground)',
-      boxShadow: 'var(--shadow-primary)'
-    };
-  }
-  return {
-    backgroundColor: `var(--${props.tone}-soft)`,
-    color: `var(--${props.tone})`,
-    border: `1px solid color-mix(in srgb, var(--${props.tone}) 26%, transparent)`
-  };
-});
+const toneClassMap: Record<'primary' | 'success' | 'warning' | 'danger' | 'info', string> = {
+  primary: 'bg-primary-soft text-primary border border-primary/25',
+  success: 'bg-success-soft text-success border border-success/25',
+  warning: 'bg-warning-soft text-warning border border-warning/25',
+  danger: 'bg-danger-soft text-danger border border-danger/25',
+  info: 'bg-info-soft text-info border border-info/25'
+};
+
+const iconClass = computed(() =>
+  props.hero ? 'bg-primary-gradient text-primary-foreground shadow-brand' : toneClassMap[props.tone]
+);
 
 const onMove = (e: MouseEvent) => {
   const el = e.currentTarget as HTMLElement;
@@ -46,7 +43,7 @@ const onMove = (e: MouseEvent) => {
         <span
           v-if="$slots.icon"
           class="flex h-7 w-7 shrink-0 items-center justify-center rounded-md"
-          :style="iconStyle"
+          :class="iconClass"
         >
           <slot name="icon" />
         </span>

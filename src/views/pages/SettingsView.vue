@@ -278,10 +278,10 @@ onMounted(loadDeveloperSettings);
               :key="sc"
               type="button"
               class="vexa-btn-press cursor-pointer rounded-md border px-2.5 py-1.5 font-mono text-[11px]"
-              :style="
+              :class="
                 selectedScopes.includes(sc)
-                  ? 'border-color: var(--primary); background: var(--primary-soft); color: var(--primary)'
-                  : 'border-color: var(--border-color); color: var(--text-muted)'
+                  ? 'border-primary bg-primary-soft text-primary'
+                  : 'border-border text-muted'
               "
               @click="toggleScope(sc)"
             >
@@ -345,10 +345,10 @@ onMounted(loadDeveloperSettings);
               :key="ev"
               type="button"
               class="vexa-btn-press cursor-pointer rounded-md border px-2.5 py-1.5 font-mono text-[11px]"
-              :style="
+              :class="
                 webhookEvents.includes(ev)
-                  ? 'border-color: var(--primary); background: var(--primary-soft); color: var(--primary)'
-                  : 'border-color: var(--border-color); color: var(--text-muted)'
+                  ? 'border-primary bg-primary-soft text-primary'
+                  : 'border-border text-muted'
               "
               @click="toggleEvent(ev)"
             >

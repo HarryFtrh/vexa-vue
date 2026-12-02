@@ -284,10 +284,7 @@ const downloadReceipt = (inv: BillingInvoice) => {
             v-for="card in cards"
             :key="card.id"
             class="flex items-center justify-between gap-3 rounded-lg border p-3.5 transition"
-            :style="{
-              borderColor: card.isDefault ? 'var(--primary)' : 'var(--border-color)',
-              backgroundColor: card.isDefault ? 'var(--primary-soft)' : 'var(--bg-subtle)'
-            }"
+            :class="card.isDefault ? 'border-primary bg-primary-soft' : 'border-border bg-subtle'"
           >
             <div class="flex min-w-0 items-center gap-3">
               <div

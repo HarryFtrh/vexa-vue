@@ -40,14 +40,13 @@ const isGroupActive = (path: string, children?: Array<{ to: string }>) =>
 
 <template>
   <aside
-    class="fixed inset-y-0 left-0 z-50 flex flex-col transition-all duration-200 lg:sticky lg:top-0 lg:h-screen"
-    :class="mobileOpen ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'"
+    class="bg-sidebar text-sidebar-text border-sidebar-border fixed inset-y-0 left-0 z-50 flex flex-col transition-all duration-200 lg:sticky lg:top-0 lg:h-screen"
+    :class="[
+      mobileOpen ? 'translate-x-0' : '-translate-x-full lg:translate-x-0',
+      theme.direction === 'rtl' ? 'border-l' : 'border-r'
+    ]"
     :style="{
-      width: theme.sidebarCollapsed ? 'var(--sidebar-collapsed-width)' : 'var(--sidebar-width)',
-      backgroundColor: 'var(--sidebar-bg)',
-      color: 'var(--sidebar-text)',
-      borderRight: theme.direction === 'ltr' ? '1px solid var(--sidebar-border)' : 'none',
-      borderLeft: theme.direction === 'rtl' ? '1px solid var(--sidebar-border)' : 'none'
+      width: theme.sidebarCollapsed ? 'var(--sidebar-collapsed-width)' : 'var(--sidebar-width)'
     }"
   >
     <!-- Workspace Header -->
@@ -99,10 +98,10 @@ const isGroupActive = (path: string, children?: Array<{ to: string }>) =>
             <button
               type="button"
               class="vexa-nav-item flex w-full cursor-pointer items-center justify-between rounded-md px-2.5 py-1.5 text-[13px] font-medium"
-              :style="
+              :class="
                 isGroupActive(currentPath, item.children)
-                  ? { backgroundColor: 'var(--sidebar-hover)', color: 'var(--sidebar-text)' }
-                  : { color: 'var(--sidebar-muted)' }
+                  ? 'bg-sidebar-hover text-sidebar-text'
+                  : 'text-sidebar-muted'
               "
               @click="emit('toggleGroup', item.title)"
             >
@@ -134,10 +133,7 @@ const isGroupActive = (path: string, children?: Array<{ to: string }>) =>
                     <router-link
                       :to="child.to"
                       class="vexa-nav-item relative flex items-center gap-2 rounded-md px-2.5 py-1.5 text-[13px]"
-                      :class="isRouteActive(currentPath, child.to) ? 'vexa-nav-active' : ''"
-                      :style="
-                        !isRouteActive(currentPath, child.to) ? { color: 'var(--sidebar-muted)' } : undefined
-                      "
+                      :class="isRouteActive(currentPath, child.to) ? 'vexa-nav-active' : 'text-sidebar-muted'"
                       @mouseenter="prefetchRoute(child.to)"
                       @focus="prefetchRoute(child.to)"
                       @click="emit('closeMobile')"
@@ -155,8 +151,7 @@ const isGroupActive = (path: string, children?: Array<{ to: string }>) =>
             v-else-if="item.to"
             :to="item.to"
             class="vexa-nav-item relative flex items-center justify-between rounded-md px-2.5 py-1.5 text-[13px] font-medium"
-            :class="isRouteActive(currentPath, item.to) ? 'vexa-nav-active' : ''"
-            :style="!isRouteActive(currentPath, item.to) ? { color: 'var(--sidebar-muted)' } : undefined"
+            :class="isRouteActive(currentPath, item.to) ? 'vexa-nav-active' : 'text-sidebar-muted'"
             :title="theme.sidebarCollapsed ? item.title : undefined"
             @mouseenter="prefetchRoute(item.to)"
             @focus="prefetchRoute(item.to)"

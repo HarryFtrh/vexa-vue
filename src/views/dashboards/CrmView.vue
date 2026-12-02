@@ -14,6 +14,13 @@ const activeTab = ref<TabKey>('Pipeline');
 const tabs: TabKey[] = ['Pipeline', 'Closed', 'Expansion', 'Churn'];
 const txFilter = ref<'All' | 'Settled' | 'Pending' | 'Failed'>('All');
 const kpiIcons = [Wallet, TrendingUp, Target, Activity];
+const timelineDotClass: Record<string, string> = {
+  primary: 'bg-primary',
+  success: 'bg-success',
+  warning: 'bg-warning',
+  danger: 'bg-danger',
+  info: 'bg-info'
+};
 
 const filteredTx = computed(() =>
   txFilter.value === 'All'
@@ -190,8 +197,8 @@ const velocityOption = computed<EChartsCoreOption>(() => {
         <ol class="border-border relative ml-2 space-y-5 border-l">
           <li v-for="item in CRM_DATA.timeline" :key="item.title" class="relative pl-5">
             <span
-              class="absolute top-1.5 -left-[5px] h-2.5 w-2.5 rounded-full ring-4"
-              :style="{ backgroundColor: `var(--${item.color})`, '--tw-ring-color': 'var(--bg-card)' }"
+              class="ring-card absolute top-1.5 -left-[5px] h-2.5 w-2.5 rounded-full ring-4"
+              :class="timelineDotClass[item.color] ?? 'bg-primary'"
             />
             <div class="flex items-center justify-between gap-2 text-xs">
               <p class="font-semibold">{{ item.title }}</p>

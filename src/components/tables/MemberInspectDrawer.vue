@@ -22,12 +22,12 @@ const roleIcon = (role: UserRecord['role']) => {
   return User;
 };
 
-const roleAccent = (role: UserRecord['role']) => {
-  if (role === 'Admin') return 'var(--primary)';
-  if (role === 'Editor') return 'var(--info)';
-  if (role === 'Author') return 'var(--warning)';
-  if (role === 'Maintainer') return 'var(--success)';
-  return 'var(--text-muted)';
+const roleAccentClass: Record<UserRecord['role'], string> = {
+  Admin: 'text-primary',
+  Editor: 'text-info',
+  Author: 'text-warning',
+  Maintainer: 'text-success',
+  Subscriber: 'text-muted'
 };
 
 const statusOptions: UserRecord['status'][] = ['Active', 'Pending', 'Inactive'];
@@ -63,7 +63,11 @@ const statusOptions: UserRecord['status'][] = ['Active', 'Pending', 'Inactive'];
         <div class="border-border bg-card rounded-xl border p-3">
           <p class="text-muted text-[10.5px] uppercase">Role</p>
           <p class="mt-1 flex items-center gap-1.5 font-semibold">
-            <component :is="roleIcon(user.role)" :size="13" :style="{ color: roleAccent(user.role) }" />
+            <component
+              :is="roleIcon(user.role)"
+              :size="13"
+              :class="roleAccentClass[user.role] ?? 'text-muted'"
+            />
             {{ user.role }}
           </p>
         </div>
@@ -98,18 +102,10 @@ const statusOptions: UserRecord['status'][] = ['Active', 'Pending', 'Inactive'];
             :key="st"
             type="button"
             class="vexa-btn-press cursor-pointer rounded-lg border px-2.5 py-2 text-xs font-medium transition"
-            :style="
+            :class="
               user.status === st
-                ? {
-                    borderColor: 'var(--primary)',
-                    backgroundColor: 'var(--primary-soft)',
-                    color: 'var(--primary)'
-                  }
-                : {
-                    borderColor: 'var(--border-color)',
-                    backgroundColor: 'var(--bg-card)',
-                    color: 'var(--text-secondary)'
-                  }
+                ? 'border-primary bg-primary-soft text-primary'
+                : 'border-border bg-card text-secondary'
             "
             @click="emit('setStatus', st)"
           >

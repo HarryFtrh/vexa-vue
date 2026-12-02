@@ -251,11 +251,7 @@ onUnmounted(() => window.removeEventListener('keydown', handleKeydown));
               :key="r.to"
               :to="r.to"
               class="shrink-0 rounded-md px-2.5 py-1 text-xs font-medium transition"
-              :style="
-                isRouteActive(r.to)
-                  ? { backgroundColor: 'var(--primary-soft)', color: 'var(--primary)', fontWeight: 600 }
-                  : { color: 'var(--text-secondary)' }
-              "
+              :class="isRouteActive(r.to) ? 'bg-primary-soft text-primary font-semibold' : 'text-secondary'"
             >
               {{ r.title }}
             </router-link>

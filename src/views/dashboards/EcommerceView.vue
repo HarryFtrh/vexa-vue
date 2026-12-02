@@ -139,11 +139,7 @@ const volumeOption = computed<EChartsCoreOption>(() => {
             <div class="flex min-w-0 items-center gap-2.5">
               <span
                 class="flex h-6 w-6 shrink-0 items-center justify-center rounded font-mono text-[10px] font-bold"
-                :style="
-                  idx === 0
-                    ? { backgroundColor: 'var(--primary-soft)', color: 'var(--primary)' }
-                    : { backgroundColor: 'var(--bg-subtle)', color: 'var(--text-muted)' }
-                "
+                :class="idx === 0 ? 'bg-primary-soft text-primary' : 'bg-subtle text-muted'"
               >
                 0{{ idx + 1 }}
               </span>

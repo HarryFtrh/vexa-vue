@@ -78,11 +78,7 @@ onMounted(loadRoles);
         :key="role.id"
         type="button"
         class="vexa-card cursor-pointer p-5 text-left transition-all"
-        :style="
-          selectedRole?.id === role.id
-            ? 'border-color: var(--primary); box-shadow: 0 0 0 1px var(--primary)'
-            : ''
-        "
+        :class="selectedRole?.id === role.id ? 'border-primary ring-primary ring-1' : ''"
         @click="selectedRoleId = role.id"
       >
         <div class="flex items-center justify-between gap-2">
@@ -161,10 +157,10 @@ onMounted(loadRoles);
                   :aria-checked="row[perm]"
                   :aria-label="`${row.module} ${perm}`"
                   class="inline-flex h-6 w-6 cursor-pointer items-center justify-center rounded-md border transition-colors"
-                  :style="
+                  :class="
                     row[perm]
-                      ? 'background: var(--primary); border-color: var(--primary); color: var(--primary-foreground)'
-                      : 'background: var(--bg-subtle); border-color: var(--border-color); color: transparent'
+                      ? 'bg-primary border-primary text-primary-foreground'
+                      : 'bg-subtle border-border text-transparent'
                   "
                   @click="handleToggle(selectedRole.id, row, perm)"
                 >

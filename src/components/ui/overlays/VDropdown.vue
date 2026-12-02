@@ -97,7 +97,7 @@ const triggerItem = (item: VDropdownItem) => {
           role="menuitem"
           :disabled="item.disabled"
           class="vexa-table-row flex w-full cursor-pointer flex-col rounded-md px-2.5 py-1.5 text-left text-xs transition disabled:cursor-not-allowed disabled:opacity-45"
-          :style="item.danger ? { color: 'var(--danger)' } : { color: 'var(--text-primary)' }"
+          :class="item.danger ? 'text-danger' : 'text-foreground'"
           @click="triggerItem(item)"
         >
           <span class="font-medium">{{ item.label }}</span>

@@ -116,11 +116,7 @@ const handleUpload = async (file: File, onProgress: (pct: number) => void) => {
               :key="folder"
               type="button"
               class="flex w-full cursor-pointer items-center justify-between rounded-lg px-3 py-2 text-xs font-medium transition"
-              :style="
-                activeFolder === folder
-                  ? { backgroundColor: 'var(--primary-soft)', color: 'var(--primary)' }
-                  : { color: 'var(--text-secondary)' }
-              "
+              :class="activeFolder === folder ? 'bg-primary-soft text-primary' : 'text-secondary'"
               @click="activeFolder = folder"
             >
               <span class="flex items-center gap-2"> <Folder :size="14" /> {{ folder }} </span>
@@ -158,20 +154,13 @@ const handleUpload = async (file: File, onProgress: (pct: number) => void) => {
             <div class="flex items-start justify-between gap-2">
               <div
                 class="flex h-10 w-10 items-center justify-center rounded-lg"
-                :style="{
-                  backgroundColor:
-                    file.kind === 'image'
-                      ? 'var(--primary-soft)'
-                      : file.kind === 'csv'
-                        ? 'var(--success-soft)'
-                        : 'var(--warning-soft)',
-                  color:
-                    file.kind === 'image'
-                      ? 'var(--primary)'
-                      : file.kind === 'csv'
-                        ? 'var(--success)'
-                        : 'var(--warning)'
-                }"
+                :class="
+                  file.kind === 'image'
+                    ? 'bg-primary-soft text-primary'
+                    : file.kind === 'csv'
+                      ? 'bg-success-soft text-success'
+                      : 'bg-warning-soft text-warning'
+                "
               >
                 <ImageIcon v-if="file.kind === 'image'" :size="18" />
                 <FileSpreadsheet v-else-if="file.kind === 'csv'" :size="18" />

@@ -25,8 +25,8 @@ withDefaults(
       <VCopyButton v-if="copyable" :value="code" size="xs" variant="ghost" />
     </div>
     <pre
-      class="overflow-auto p-3 font-mono text-[11px] leading-relaxed"
-      :style="{ maxHeight, color: 'var(--text-primary)' }"
+      class="text-foreground overflow-auto p-3 font-mono text-[11px] leading-relaxed"
+      :style="{ maxHeight }"
     ><code>{{ code }}</code></pre>
   </div>
 </template>

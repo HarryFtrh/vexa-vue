@@ -62,11 +62,9 @@ onUnmounted(() => {
     <button
       type="button"
       class="flex cursor-pointer items-center gap-1.5 rounded-md border p-1.5 transition hover:opacity-85"
-      :style="{
-        borderColor: open ? 'var(--primary)' : 'var(--border-color)',
-        color: open ? 'var(--primary)' : 'var(--text-secondary)',
-        backgroundColor: open ? 'var(--primary-soft)' : 'transparent'
-      }"
+      :class="
+        open ? 'border-primary text-primary bg-primary-soft' : 'border-border text-secondary bg-transparent'
+      "
       aria-label="Theme & Palette"
       :aria-expanded="open"
       @click="open = !open"
@@ -103,14 +101,10 @@ onUnmounted(() => {
             :key="m.id"
             type="button"
             class="flex cursor-pointer items-center justify-center gap-1.5 rounded-md py-1.5 text-[11px] font-semibold transition"
-            :style="
+            :class="
               theme.mode === m.id
-                ? {
-                    background: 'var(--primary-gradient)',
-                    color: 'var(--primary-foreground)',
-                    boxShadow: 'var(--shadow-primary)'
-                  }
-                : { color: 'var(--text-secondary)' }
+                ? 'bg-primary-gradient text-primary-foreground shadow-brand'
+                : 'text-secondary'
             "
             @click="theme.mode = m.id"
           >
@@ -133,13 +127,12 @@ onUnmounted(() => {
               :key="p.id"
               type="button"
               class="flex h-8 w-8 cursor-pointer items-center justify-center rounded-lg text-white transition-transform hover:scale-110"
-              :style="{
-                background: p.gradient,
-                boxShadow:
-                  !theme.customColor && theme.preset === p.id
-                    ? '0 0 0 2px var(--bg-card), 0 0 0 4px var(--primary)'
-                    : 'none'
-              }"
+              :class="
+                !theme.customColor && theme.preset === p.id
+                  ? 'ring-primary ring-offset-card ring-2 ring-offset-2'
+                  : ''
+              "
+              :style="{ background: p.gradient }"
               :title="`${p.label} — ${p.tagline}`"
               @click="pickPreset(p.id)"
             >
@@ -181,21 +174,12 @@ onUnmounted(() => {
               :key="f.id"
               type="button"
               class="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border px-2.5 py-1 text-[11px] font-medium transition"
-              :style="
+              :class="
                 (theme.font ?? 'public-sans') === f.id
-                  ? {
-                      borderColor: 'var(--primary)',
-                      backgroundColor: 'var(--primary-soft)',
-                      color: 'var(--primary)',
-                      fontFamily: f.family
-                    }
-                  : {
-                      borderColor: 'var(--border-color)',
-                      backgroundColor: 'var(--bg-subtle)',
-                      color: 'var(--text-secondary)',
-                      fontFamily: f.family
-                    }
+                  ? 'border-primary bg-primary-soft text-primary'
+                  : 'border-border bg-subtle text-secondary'
               "
+              :style="{ fontFamily: f.family }"
               @click="theme.font = f.id"
             >
               <Check v-if="(theme.font ?? 'public-sans') === f.id" :size="11" :stroke-width="2.5" />

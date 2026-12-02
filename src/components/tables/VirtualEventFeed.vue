@@ -53,11 +53,10 @@ const virtualizer = useVirtualizer({
         <div
           v-for="vRow in virtualizer.getVirtualItems()"
           :key="String(vRow.key)"
-          class="vexa-table-row absolute top-0 left-0 flex w-full items-center justify-between border-b px-3.5 text-xs"
+          class="vexa-table-row border-border absolute top-0 left-0 flex w-full items-center justify-between border-b px-3.5 text-xs"
           :style="{
             height: `${vRow.size}px`,
-            transform: `translateY(${vRow.start}px)`,
-            borderColor: 'var(--border-color)'
+            transform: `translateY(${vRow.start}px)`
           }"
         >
           <div class="flex min-w-0 items-center gap-3">

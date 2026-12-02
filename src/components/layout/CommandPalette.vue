@@ -163,11 +163,7 @@ const onKeydown = (e: KeyboardEvent) => {
             v-for="(act, idx) in quickActions"
             :key="act.id"
             class="flex w-full cursor-pointer items-center justify-between rounded-md px-3 py-2 text-left text-xs transition"
-            :style="
-              paletteIndex === idx
-                ? { backgroundColor: 'var(--primary-soft)', color: 'var(--primary)', fontWeight: 600 }
-                : {}
-            "
+            :class="paletteIndex === idx ? 'bg-primary-soft text-primary font-semibold' : ''"
             @mouseenter="paletteIndex = idx"
             @click="act.run()"
           >
@@ -187,10 +183,8 @@ const onKeydown = (e: KeyboardEvent) => {
             v-for="(hit, idx) in searchHits"
             :key="`${hit.type}-${hit.id}`"
             class="flex w-full cursor-pointer items-center justify-between rounded-md px-3 py-2 text-left text-xs transition"
-            :style="
-              paletteIndex === quickActions.length + idx
-                ? { backgroundColor: 'var(--primary-soft)', color: 'var(--primary)', fontWeight: 600 }
-                : {}
+            :class="
+              paletteIndex === quickActions.length + idx ? 'bg-primary-soft text-primary font-semibold' : ''
             "
             @mouseenter="paletteIndex = quickActions.length + idx"
             @click="emit('navigate', hit.to)"
@@ -210,10 +204,10 @@ const onKeydown = (e: KeyboardEvent) => {
             v-for="(item, idx) in filteredRoutes"
             :key="item.to"
             class="flex w-full cursor-pointer items-center justify-between rounded-md px-3 py-2 text-left text-xs transition"
-            :style="
+            :class="
               paletteIndex === quickActions.length + searchHits.length + idx
-                ? { backgroundColor: 'var(--primary-soft)', color: 'var(--primary)', fontWeight: 600 }
-                : {}
+                ? 'bg-primary-soft text-primary font-semibold'
+                : ''
             "
             @mouseenter="paletteIndex = quickActions.length + searchHits.length + idx"
             @click="emit('navigate', item.to)"

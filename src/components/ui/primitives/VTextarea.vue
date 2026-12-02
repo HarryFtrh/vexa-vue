@@ -58,10 +58,7 @@ const useFloating = computed(() => props.floating && Boolean(props.label));
         :required="required"
         :data-error="errorText ? 'true' : undefined"
         class="vexa-input w-full resize-y px-3 text-xs leading-relaxed disabled:cursor-not-allowed disabled:opacity-55"
-        :class="useFloating ? 'py-2.5' : 'py-2'"
-        :style="
-          errorText ? { borderColor: 'var(--danger)', boxShadow: '0 0 0 3px var(--danger-soft)' } : undefined
-        "
+        :class="[useFloating ? 'py-2.5' : 'py-2', errorText ? 'border-danger ring-danger-soft ring-3' : '']"
         @input="emit('update:modelValue', ($event.target as HTMLTextAreaElement).value)"
       />
       <label v-if="useFloating" :for="id" class="vexa-floating-label vexa-floating-label--textarea">

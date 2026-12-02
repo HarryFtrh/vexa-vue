@@ -71,11 +71,7 @@ const deleteEmail = (id: string) => {
           :key="f.id"
           type="button"
           class="vexa-btn-press flex w-full cursor-pointer items-center gap-2.5 rounded-lg px-3 py-2 font-medium"
-          :style="
-            folder === f.id
-              ? { backgroundColor: 'var(--primary-soft)', color: 'var(--primary)' }
-              : { color: 'var(--text-secondary)' }
-          "
+          :class="folder === f.id ? 'bg-primary-soft text-primary' : 'text-secondary'"
           @click="
             folder = f.id as typeof folder;
             selected = null;
@@ -119,7 +115,7 @@ const deleteEmail = (id: string) => {
             v-for="e in filtered"
             :key="e.id"
             class="vexa-table-row flex cursor-pointer items-center gap-3 px-4 py-3.5"
-            :style="{ backgroundColor: e.read ? 'transparent' : 'var(--bg-subtle)' }"
+            :class="e.read ? 'bg-transparent' : 'bg-subtle'"
             @click="openEmail(e)"
           >
             <button type="button" class="cursor-pointer" @click.stop="e.starred = !e.starred">

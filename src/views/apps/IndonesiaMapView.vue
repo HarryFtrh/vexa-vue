@@ -437,11 +437,7 @@ onMounted(async () => {
               v-for="item in activeList"
               :key="item.id"
               class="vexa-table-row flex w-full cursor-pointer items-center justify-between rounded px-2 py-2 text-left text-xs"
-              :style="
-                selectedVill?.id === item.id
-                  ? { backgroundColor: 'var(--primary-soft)', color: 'var(--primary)', fontWeight: 600 }
-                  : {}
-              "
+              :class="selectedVill?.id === item.id ? 'bg-primary-soft text-primary font-semibold' : ''"
               @click="handleListClick(item)"
             >
               <span class="truncate">{{ formatWilayahName(item.name) }}</span>

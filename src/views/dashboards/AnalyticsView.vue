@@ -238,11 +238,7 @@ const velocityOption = computed<EChartsCoreOption>(() => {
           <div class="flex items-center gap-2">
             <span
               class="flex h-7 w-7 items-center justify-center rounded-md"
-              :style="
-                kIdx === 0
-                  ? { backgroundColor: 'var(--primary)', color: 'var(--primary-foreground)' }
-                  : { backgroundColor: 'var(--primary-soft)', color: 'var(--primary)' }
-              "
+              :class="kIdx === 0 ? 'bg-primary text-primary-foreground' : 'bg-primary-soft text-primary'"
             >
               <component :is="kpiIcons[kIdx]" :size="14" />
             </span>
@@ -341,7 +337,7 @@ const velocityOption = computed<EChartsCoreOption>(() => {
               <p class="font-mono-num text-xs font-semibold">{{ r.volume }}</p>
               <span
                 class="inline-flex items-center font-mono text-[10px]"
-                :style="{ color: r.positive ? 'var(--success)' : 'var(--danger)' }"
+                :class="r.positive ? 'text-success' : 'text-danger'"
               >
                 <ArrowUpRight v-if="r.positive" :size="11" />
                 <ArrowDownRight v-else :size="11" />

@@ -48,6 +48,14 @@ const items = ref<InboxNotification[]>([
 const activeTab = ref('all');
 const query = ref('');
 
+const notifToneClass: Record<string, string> = {
+  primary: 'bg-primary-soft text-primary',
+  success: 'bg-success-soft text-success',
+  warning: 'bg-warning-soft text-warning',
+  danger: 'bg-danger-soft text-danger',
+  info: 'bg-info-soft text-info'
+};
+
 const unreadCount = computed(() => items.value.filter((i) => !i.read).length);
 
 const tabs = computed(() => [
@@ -123,12 +131,12 @@ const clearRead = async () => {
           v-for="item in filtered"
           :key="item.id"
           class="flex items-start justify-between gap-4 px-5 py-4 transition"
-          :style="{ backgroundColor: item.read ? 'transparent' : 'var(--bg-subtle)' }"
+          :class="item.read ? 'bg-transparent' : 'bg-subtle'"
         >
           <div class="flex min-w-0 items-start gap-3.5">
             <div
               class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg font-mono text-[11px] font-bold"
-              :style="{ backgroundColor: `var(--${item.color}-soft)`, color: `var(--${item.color})` }"
+              :class="notifToneClass[item.color] ?? 'bg-primary-soft text-primary'"
             >
               {{ item.initials }}
             </div>

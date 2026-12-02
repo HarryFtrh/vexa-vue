@@ -65,13 +65,8 @@ onUnmounted(() => {
     <div
       v-if="open"
       ref="panelEl"
-      class="vexa-dropdown-in fixed z-50 overflow-hidden rounded-xl border"
-      :style="{
-        width,
-        backgroundColor: 'var(--bg-card)',
-        borderColor: 'var(--border-color)',
-        boxShadow: 'var(--shadow-dropdown)'
-      }"
+      class="vexa-dropdown-in bg-card border-border shadow-popover fixed z-50 overflow-hidden rounded-xl border"
+      :style="{ width }"
     >
       <div
         v-if="title"

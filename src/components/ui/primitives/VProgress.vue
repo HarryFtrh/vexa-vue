@@ -62,6 +62,30 @@ const normalizedSegments = computed(() => {
 const radius = computed(() => (props.ringSize - props.strokeWidth) / 2);
 const circumference = computed(() => 2 * Math.PI * radius.value);
 const dashOffset = computed(() => circumference.value * (1 - pct.value / 100));
+
+const toneStrokeClass: Record<ProgressTone, string> = {
+  primary: 'stroke-primary',
+  success: 'stroke-success',
+  warning: 'stroke-warning',
+  danger: 'stroke-danger',
+  info: 'stroke-info'
+};
+
+const toneTextClass: Record<ProgressTone, string> = {
+  primary: 'text-primary',
+  success: 'text-success',
+  warning: 'text-warning',
+  danger: 'text-danger',
+  info: 'text-info'
+};
+
+const toneBgClass: Record<ProgressTone, string> = {
+  primary: 'bg-primary',
+  success: 'bg-success',
+  warning: 'bg-warning',
+  danger: 'bg-danger',
+  info: 'bg-info'
+};
 </script>
 
 <template>
@@ -100,7 +124,7 @@ const dashOffset = computed(() => circumference.value * (1 - pct.value / 100));
           :stroke-dasharray="circumference"
           :stroke-dashoffset="indeterminate ? circumference * 0.72 : dashOffset"
           class="transition-[stroke-dashoffset] duration-300"
-          :style="{ stroke: `var(--${tone})` }"
+          :class="toneStrokeClass[tone]"
         />
       </svg>
       <span
@@ -125,7 +149,7 @@ const dashOffset = computed(() => circumference.value * (1 - pct.value / 100));
       <span
         v-if="showValue && !indeterminate && !normalizedSegments.length"
         class="font-mono-num text-[11px] font-semibold"
-        :style="{ color: `var(--${tone})` }"
+        :class="toneTextClass[tone]"
       >
         {{ pct }}%
       </span>
@@ -145,7 +169,8 @@ const dashOffset = computed(() => circumference.value * (1 - pct.value / 100));
           v-for="(seg, idx) in normalizedSegments"
           :key="`${seg.label ?? seg.tone}-${idx}`"
           class="h-full transition-all duration-300 first:rounded-l-full last:rounded-r-full"
-          :style="{ width: `${seg.widthPct}%`, backgroundColor: `var(--${seg.tone})` }"
+          :class="toneBgClass[seg.tone]"
+          :style="{ width: `${seg.widthPct}%` }"
           :title="seg.label ? `${seg.label}: ${seg.value}%` : undefined"
         />
       </div>
@@ -154,18 +179,15 @@ const dashOffset = computed(() => circumference.value * (1 - pct.value / 100));
       <div
         v-else-if="indeterminate"
         class="vexa-progress-indeterminate h-full rounded-full"
-        :style="{ backgroundColor: `var(--${tone})` }"
+        :class="toneBgClass[tone]"
       />
 
       <!-- Standard Linear Fill -->
       <div
         v-else
         class="h-full rounded-full transition-all duration-300"
-        :class="tone === 'primary' ? 'vexa-progress-fill' : ''"
-        :style="{
-          width: `${pct}%`,
-          ...(tone !== 'primary' ? { backgroundColor: `var(--${tone})` } : {})
-        }"
+        :class="tone === 'primary' ? 'vexa-progress-fill' : toneBgClass[tone]"
+        :style="{ width: `${pct}%` }"
       />
     </div>
 
@@ -179,7 +201,7 @@ const dashOffset = computed(() => circumference.value * (1 - pct.value / 100));
         :key="`leg-${idx}`"
         class="inline-flex items-center gap-1.5"
       >
-        <span class="h-2 w-2 rounded-full" :style="{ backgroundColor: `var(--${seg.tone})` }" />
+        <span class="h-2 w-2 rounded-full" :class="toneBgClass[seg.tone]" />
         <span>{{ seg.label }}</span>
         <span class="font-mono-num text-secondary font-medium">{{ seg.value }}%</span>
       </span>

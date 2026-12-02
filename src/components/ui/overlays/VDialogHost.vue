@@ -39,18 +39,26 @@ const isConfirmDisabled = computed(() => {
 const iconMeta = computed(() => {
   const tone = active.value?.tone ?? 'primary';
   if (tone === 'success') {
-    return { icon: CheckCircle2, bg: 'var(--success-soft)', color: 'var(--success)' };
+    return {
+      icon: CheckCircle2,
+      barClass: 'bg-success',
+      badgeClass: 'bg-success-soft text-success'
+    };
   }
   if (tone === 'danger') {
-    return { icon: ShieldAlert, bg: 'var(--danger-soft)', color: 'var(--danger)' };
+    return { icon: ShieldAlert, barClass: 'bg-danger', badgeClass: 'bg-danger-soft text-danger' };
   }
   if (tone === 'warning') {
-    return { icon: AlertTriangle, bg: 'var(--warning-soft)', color: 'var(--warning)' };
+    return {
+      icon: AlertTriangle,
+      barClass: 'bg-warning',
+      badgeClass: 'bg-warning-soft text-warning'
+    };
   }
   if (tone === 'info') {
-    return { icon: Info, bg: 'var(--info-soft)', color: 'var(--info)' };
+    return { icon: Info, barClass: 'bg-info', badgeClass: 'bg-info-soft text-info' };
   }
-  return { icon: HelpCircle, bg: 'var(--primary-soft)', color: 'var(--primary)' };
+  return { icon: HelpCircle, barClass: 'bg-primary', badgeClass: 'bg-primary-soft text-primary' };
 });
 
 const handleSubmit = () => {
@@ -84,13 +92,13 @@ onUnmounted(() => window.removeEventListener('keydown', handleKeydown));
         class="vexa-modal-in bg-card border-border shadow-popover w-full max-w-md overflow-hidden rounded-xl border"
       >
         <!-- Subtle top semantic accent line -->
-        <div class="h-[2px] w-full" :style="{ backgroundColor: iconMeta.color }" />
+        <div class="h-[2px] w-full" :class="iconMeta.barClass" />
 
         <div class="p-5">
           <div class="flex items-start gap-3.5">
             <div
               class="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg"
-              :style="{ backgroundColor: iconMeta.bg, color: iconMeta.color }"
+              :class="iconMeta.badgeClass"
             >
               <component :is="iconMeta.icon" :size="20" :stroke-width="1.9" />
             </div>

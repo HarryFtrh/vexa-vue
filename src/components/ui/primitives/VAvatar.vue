@@ -23,11 +23,8 @@ const sizeClass = computed(() => {
 <template>
   <span
     class="inline-flex shrink-0 items-center justify-center font-mono font-bold text-white shadow-xs"
-    :class="[sizeClass, shape === 'circle' ? 'rounded-full' : 'rounded-md', ring ? 'ring-2' : '']"
-    :style="{
-      backgroundColor: color,
-      ...(ring ? { '--tw-ring-color': 'var(--bg-card)' } : {})
-    }"
+    :class="[sizeClass, shape === 'circle' ? 'rounded-full' : 'rounded-md', ring ? 'ring-card ring-2' : '']"
+    :style="{ backgroundColor: color }"
   >
     {{ initials }}
   </span>

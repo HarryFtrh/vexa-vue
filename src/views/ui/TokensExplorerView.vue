@@ -56,10 +56,10 @@ const shadows = [
           :key="p.id"
           type="button"
           class="flex cursor-pointer items-center gap-2.5 rounded-xl border p-3 text-left transition hover:-translate-y-0.5"
-          :style="
+          :class="
             !theme.customColor && theme.preset === p.id
-              ? { borderColor: 'var(--primary)', backgroundColor: 'var(--primary-soft)' }
-              : { borderColor: 'var(--border-color)', backgroundColor: 'var(--bg-card)' }
+              ? 'border-primary bg-primary-soft'
+              : 'border-border bg-card'
           "
           @click="
             theme.customColor = '';
@@ -89,8 +89,8 @@ const shadows = [
         >
           <div class="flex min-w-0 items-center gap-2.5">
             <span
-              class="h-8 w-8 shrink-0 rounded-md border"
-              :style="{ backgroundColor: s.cssVar, borderColor: 'var(--border-strong)' }"
+              class="border-border-strong h-8 w-8 shrink-0 rounded-md border"
+              :style="{ backgroundColor: s.cssVar }"
             />
             <div class="min-w-0">
               <p class="truncate text-xs font-semibold">{{ s.name }}</p>
@@ -116,10 +116,7 @@ const shadows = [
           class="border-border bg-card flex items-center justify-between gap-2 rounded-lg border p-2"
         >
           <div class="flex min-w-0 items-center gap-2">
-            <span
-              class="h-7 w-7 shrink-0 rounded border"
-              :style="{ backgroundColor: p.hex, borderColor: 'var(--border-color)' }"
-            />
+            <span class="border-border h-7 w-7 shrink-0 rounded border" :style="{ backgroundColor: p.hex }" />
             <div class="min-w-0">
               <p class="truncate text-[11px] font-semibold">{{ p.name }}</p>
               <code class="text-muted font-mono text-[10px]">{{ p.hex }}</code>
@@ -161,12 +158,8 @@ const shadows = [
             <div
               v-for="r in radii"
               :key="r.label"
-              class="flex h-16 items-center justify-center border text-center font-mono text-[11px]"
-              :style="{
-                borderRadius: r.css,
-                borderColor: 'var(--border-strong)',
-                backgroundColor: 'var(--bg-subtle)'
-              }"
+              class="border-border-strong bg-subtle flex h-16 items-center justify-center border text-center font-mono text-[11px]"
+              :style="{ borderRadius: r.css }"
             >
               {{ r.label }}
             </div>
@@ -175,12 +168,8 @@ const shadows = [
             <div
               v-for="sh in shadows"
               :key="sh.label"
-              class="flex h-14 items-center justify-center rounded-lg border font-mono text-[11px]"
-              :style="{
-                boxShadow: sh.css,
-                borderColor: 'var(--border-color)',
-                backgroundColor: 'var(--bg-card)'
-              }"
+              class="border-border bg-card flex h-14 items-center justify-center rounded-lg border font-mono text-[11px]"
+              :style="{ boxShadow: sh.css }"
             >
               {{ sh.label }}
             </div>

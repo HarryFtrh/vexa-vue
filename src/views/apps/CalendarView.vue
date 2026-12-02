@@ -101,7 +101,13 @@ const catVariant = (cat: CalendarEvent['category']) => {
   return 'info';
 };
 
-const catColor = (cat: CalendarEvent['category']) => `var(--${catVariant(cat)})`;
+const catBgClass: Record<CalendarEvent['category'], string> = {
+  Business: 'bg-primary',
+  Personal: 'bg-danger',
+  Family: 'bg-warning',
+  Holiday: 'bg-success',
+  ETC: 'bg-info'
+};
 
 const visibleEvents = computed(() =>
   events.value
@@ -188,7 +194,7 @@ const deleteEvent = (id: string) => {
                 :label="cat"
                 @update:model-value="toggleCat(cat)"
               />
-              <span class="h-2.5 w-2.5 rounded-full" :style="{ backgroundColor: catColor(cat) }" />
+              <span class="h-2.5 w-2.5 rounded-full" :class="catBgClass[cat]" />
             </div>
           </div>
         </div>
@@ -209,10 +215,7 @@ const deleteEvent = (id: string) => {
                 <p class="truncate font-semibold">{{ ev.title }}</p>
                 <p class="font-mono-num text-muted text-[11px]">{{ ev.date }} · {{ ev.time }}</p>
               </div>
-              <span
-                class="h-2 w-2 shrink-0 rounded-full"
-                :style="{ backgroundColor: catColor(ev.category) }"
-              />
+              <span class="h-2 w-2 shrink-0 rounded-full" :class="catBgClass[ev.category]" />
             </button>
           </div>
         </div>
@@ -248,17 +251,13 @@ const deleteEvent = (id: string) => {
                   v-for="cell in calendarCells"
                   :key="cell.key"
                   class="hover:bg-hover border-border min-h-[92px] cursor-pointer border-r border-b p-1.5 transition"
-                  :style="{ opacity: cell.inMonth ? 1 : 0.45 }"
+                  :class="cell.inMonth ? 'opacity-100' : 'opacity-45'"
                   @click="openCreateForDate(cell.key)"
                 >
                   <div class="mb-1 flex items-center justify-between">
                     <span
                       class="font-mono-num flex h-6 w-6 items-center justify-center rounded-full text-[11px] font-semibold"
-                      :style="
-                        cell.key === todayKey
-                          ? { backgroundColor: 'var(--primary)', color: 'var(--primary-foreground)' }
-                          : { color: 'var(--text-secondary)' }
-                      "
+                      :class="cell.key === todayKey ? 'bg-primary text-primary-foreground' : 'text-secondary'"
                     >
                       {{ cell.day }}
                     </span>
@@ -269,7 +268,7 @@ const deleteEvent = (id: string) => {
                       :key="ev.id"
                       type="button"
                       class="block w-full cursor-pointer truncate rounded px-1.5 py-0.5 text-left text-[10px] font-semibold text-white transition hover:opacity-90"
-                      :style="{ backgroundColor: catColor(ev.category) }"
+                      :class="catBgClass[ev.category]"
                       @click.stop="openEventDetail(ev)"
                     >
                       {{ ev.title }}
@@ -294,7 +293,7 @@ const deleteEvent = (id: string) => {
             @click="openEventDetail(ev)"
           >
             <div class="flex items-center gap-3">
-              <span class="h-2.5 w-2.5 rounded-full" :style="{ backgroundColor: catColor(ev.category) }" />
+              <span class="h-2.5 w-2.5 rounded-full" :class="catBgClass[ev.category]" />
               <div>
                 <p class="text-xs font-semibold">{{ ev.title }}</p>
                 <p class="font-mono-num text-muted text-[11px]">
