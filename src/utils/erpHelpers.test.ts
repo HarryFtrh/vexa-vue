@@ -3,7 +3,7 @@ import { daysUntil, formatErpDate, isDateExpired } from './datetime';
 import { haversineDistanceMeters, isWithinGeofence } from './geo';
 import { buildXmlString, createZipArchive, parseXmlString } from './xmlZip';
 
-describe('ERP & PBF helper utilities', () => {
+describe('Enterprise helper utilities', () => {
   it('computes Haversine GPS distance and geofence membership', () => {
     const warehouse = { lat: -6.2, lng: 106.816666 };
     const nearbyDriver = { lat: -6.2004, lng: 106.816666 };
@@ -22,13 +22,13 @@ describe('ERP & PBF helper utilities', () => {
   });
 
   it('parses/builds XML and creates valid ZIP archives', async () => {
-    const xml = await buildXmlString({ FakturPajak: { Nomor: '010.000-26.00000001', DPP: 100000 } });
-    const parsed = await parseXmlString<{ FakturPajak: { Nomor: string; DPP: number } }>(xml);
-    expect(parsed.FakturPajak.Nomor).toBe('010.000-26.00000001');
-    expect(parsed.FakturPajak.DPP).toBe(100000);
+    const xml = await buildXmlString({ TaxDocument: { Number: '010.000-26.00000001', Subtotal: 100000 } });
+    const parsed = await parseXmlString<{ TaxDocument: { Number: string; Subtotal: number } }>(xml);
+    expect(parsed.TaxDocument.Number).toBe('010.000-26.00000001');
+    expect(parsed.TaxDocument.Subtotal).toBe(100000);
 
     const zipBytes = await createZipArchive([
-      { filename: 'faktur-001.xml', content: xml },
+      { filename: 'invoice-001.xml', content: xml },
       { filename: 'readme.txt', content: 'Audit Pack' }
     ]);
     // PK\x03\x04 ZIP local file header magic bytes

@@ -34,7 +34,7 @@ export function calcLineTotal(
   return roundMoney(gross.times(discountFactor));
 }
 
-/** Calculate tax amount (e.g. PPN 11% or 12%) from a subtotal, rounded to 2 decimals. */
+/** Calculate tax amount (e.g. VAT/GST/sales tax) from a subtotal, rounded to 2 decimals. */
 export function calcTax(subtotal: DecimalInput, ratePct: DecimalInput): Decimal {
   return roundMoney(d(subtotal).times(d(ratePct)).dividedBy(100));
 }
