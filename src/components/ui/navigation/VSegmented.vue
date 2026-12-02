@@ -30,23 +30,14 @@ const normalized = computed(() =>
       :key="opt.value"
       type="button"
       class="vexa-btn-press vexa-focus-ring cursor-pointer rounded-md font-medium"
-      :class="size === 'xs' ? 'px-2.5 py-1' : 'px-3 py-1.5'"
-      :style="
+      :class="[
+        size === 'xs' ? 'px-2.5 py-1' : 'px-3 py-1.5',
         modelValue === opt.value
           ? accent
-            ? {
-                background: 'var(--primary-gradient)',
-                color: 'var(--primary-foreground)',
-                boxShadow: 'var(--shadow-primary)'
-              }
-            : {
-                backgroundColor: 'var(--bg-card)',
-                color: 'var(--text-primary)',
-                boxShadow:
-                  '0 2px 6px rgba(0, 0, 0, 0.14), 0 0 0 1px var(--border-strong), var(--card-specular)'
-              }
-          : { color: 'var(--text-muted)' }
-      "
+            ? 'bg-primary-gradient text-primary-foreground shadow-brand'
+            : 'bg-card text-foreground ring-border-strong shadow-xs ring-1'
+          : 'text-muted'
+      ]"
       @click="emit('update:modelValue', opt.value)"
     >
       {{ opt.label }}

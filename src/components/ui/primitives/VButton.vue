@@ -23,31 +23,13 @@ const sizeClass = computed(() => {
 
 const variantClass = computed(() => {
   if (props.variant === 'primary') return 'vexa-btn-primary';
-  if (props.variant === 'secondary') return 'vexa-table-row border';
-  if (props.variant === 'danger') return 'border hover:opacity-85';
-  return 'vexa-table-row';
-});
-
-const variantStyle = computed(() => {
   if (props.variant === 'secondary') {
-    return {
-      borderColor: 'var(--border-color)',
-      backgroundColor: 'var(--bg-card)',
-      color: 'var(--text-primary)',
-      boxShadow: 'var(--shadow-xs)'
-    };
+    return 'vexa-table-row border border-border bg-card text-foreground shadow-subtle';
   }
   if (props.variant === 'danger') {
-    return {
-      borderColor: 'color-mix(in srgb, var(--danger) 28%, transparent)',
-      backgroundColor: 'var(--danger-soft)',
-      color: 'var(--danger)'
-    };
+    return 'border border-danger/30 bg-danger-soft text-danger hover:opacity-85';
   }
-  if (props.variant === 'ghost') {
-    return { color: 'var(--text-secondary)' };
-  }
-  return {};
+  return 'vexa-table-row text-secondary';
 });
 </script>
 
@@ -57,7 +39,6 @@ const variantStyle = computed(() => {
     :disabled="disabled || loading"
     class="vexa-btn-press vexa-focus-ring inline-flex cursor-pointer items-center justify-center rounded-md font-semibold disabled:cursor-not-allowed disabled:opacity-50"
     :class="[sizeClass, variantClass, block ? 'w-full' : '']"
-    :style="variantStyle"
   >
     <Loader2 v-if="loading" :size="13" class="animate-spin" />
     <slot />

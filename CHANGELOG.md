@@ -5,6 +5,13 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.13.0] - 2026-12-02
+
+### Changed
+
+- **Overridable Enterprise UI Component Architecture (12 Core Components)**: Refactored `VButton`, `VBadge`, `VAlert`, `VPagination`, `VSwitch`, `VCheckbox`, `VRadioGroup`, `VNetworkBanner`, `VCopyButton`, `VTabs`, `VSegmented`, and `VStepper` from inline style bindings to Tailwind CSS v4 semantic utility classes (`bg-card`, `bg-primary-gradient`, `border-danger/28`, `text-foreground`, `shadow-brand`, etc.), eliminating specificity `1000` lock-in so consumers can customize components cleanly via standard Tailwind classes.
+- **Dead CSS Removal**: Removed unused `.vexa-accordion-in` animation & keyframe from `src/styles/motion.css`, and removed unused `--black` and `--navbar-height` variables from `src/styles/tokens.css`.
+
 ## [2.12.1] - 2026-12-02
 
 ### Changed

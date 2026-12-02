@@ -42,9 +42,7 @@ const emit = defineEmits<{
       >
         <span
           class="flex h-4 w-4 items-center justify-center rounded-full border transition"
-          :style="{
-            borderColor: modelValue === opt.value ? 'var(--primary)' : 'var(--border-strong)'
-          }"
+          :class="modelValue === opt.value ? 'border-primary' : 'border-border-strong'"
         >
           <span v-if="modelValue === opt.value" class="bg-primary h-2 w-2 rounded-full" />
         </span>
@@ -70,24 +68,12 @@ const emit = defineEmits<{
         role="radio"
         :aria-checked="modelValue === opt.value"
         class="flex cursor-pointer items-start gap-3 rounded-lg border p-3 text-left transition"
-        :style="
-          modelValue === opt.value
-            ? {
-                borderColor: 'var(--primary)',
-                backgroundColor: 'var(--primary-soft)'
-              }
-            : {
-                borderColor: 'var(--border-color)',
-                backgroundColor: 'var(--bg-card)'
-              }
-        "
+        :class="modelValue === opt.value ? 'border-primary bg-primary-soft' : 'border-border bg-card'"
         @click="emit('update:modelValue', opt.value)"
       >
         <span
           class="mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center rounded-full border transition"
-          :style="{
-            borderColor: modelValue === opt.value ? 'var(--primary)' : 'var(--border-strong)'
-          }"
+          :class="modelValue === opt.value ? 'border-primary' : 'border-border-strong'"
         >
           <span v-if="modelValue === opt.value" class="bg-primary h-2 w-2 rounded-full" />
         </span>

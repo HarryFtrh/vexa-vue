@@ -26,11 +26,8 @@ const handleSelect = (n: number) => {
 
 <template>
   <div
-    class="grid grid-cols-1 gap-4 border-b pb-5 sm:grid-cols-2 md:grid-cols-[repeat(var(--stepper-cols),minmax(0,1fr))]"
-    :style="{
-      borderColor: 'var(--border-color)',
-      '--stepper-cols': Math.max(1, steps.length)
-    }"
+    class="border-border grid grid-cols-1 gap-4 border-b pb-5 sm:grid-cols-2 md:grid-cols-[repeat(var(--stepper-cols),minmax(0,1fr))]"
+    :style="{ '--stepper-cols': Math.max(1, steps.length) }"
   >
     <component
       :is="clickable ? 'button' : 'div'"
@@ -43,10 +40,8 @@ const handleSelect = (n: number) => {
     >
       <div
         class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-sm font-bold transition-colors"
-        :style="
-          current >= idx + 1 || completed
-            ? { backgroundColor: 'var(--primary)', color: 'var(--primary-foreground)' }
-            : { backgroundColor: 'var(--bg-subtle)', color: 'var(--text-secondary)' }
+        :class="
+          current >= idx + 1 || completed ? 'bg-primary text-primary-foreground' : 'bg-subtle text-secondary'
         "
       >
         <Check v-if="current > idx + 1 || completed" :size="16" />

@@ -29,20 +29,9 @@ const toggle = () => {
       role="checkbox"
       :aria-checked="modelValue"
       :disabled="disabled"
-      class="vexa-btn-press vexa-focus-ring mt-0.5 flex h-4 w-4 shrink-0 cursor-pointer items-center justify-center rounded-[5px] border disabled:cursor-not-allowed"
-      :style="
-        modelValue
-          ? {
-              backgroundColor: 'var(--primary)',
-              borderColor: 'var(--primary)',
-              color: 'var(--primary-foreground)',
-              boxShadow: 'var(--shadow-xs)'
-            }
-          : {
-              backgroundColor: 'var(--bg-input)',
-              borderColor: 'var(--border-strong)',
-              boxShadow: 'var(--shadow-xs)'
-            }
+      class="vexa-btn-press vexa-focus-ring shadow-subtle mt-0.5 flex h-4 w-4 shrink-0 cursor-pointer items-center justify-center rounded-[5px] border disabled:cursor-not-allowed"
+      :class="
+        modelValue ? 'border-primary bg-primary text-primary-foreground' : 'border-border-strong bg-input'
       "
       @click="toggle"
     >

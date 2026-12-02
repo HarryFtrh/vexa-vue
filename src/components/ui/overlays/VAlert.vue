@@ -1,10 +1,12 @@
 <script setup lang="ts">
-import { ref } from 'vue';
+import { computed, ref } from 'vue';
 import { CheckCircle2, Info, AlertTriangle, XCircle, X } from '@lucide/vue';
 
-withDefaults(
+type AlertVariant = 'info' | 'success' | 'warning' | 'danger';
+
+const props = withDefaults(
   defineProps<{
-    variant?: 'info' | 'success' | 'warning' | 'danger';
+    variant?: AlertVariant;
     title?: string;
     description?: string;
     dismissible?: boolean;
@@ -12,6 +14,14 @@ withDefaults(
   { variant: 'info', title: '', description: '', dismissible: false }
 );
 
+const VARIANT_CLASSES: Record<AlertVariant, string> = {
+  info: 'border-info/30 bg-info-soft text-info',
+  success: 'border-success/30 bg-success-soft text-success',
+  warning: 'border-warning/30 bg-warning-soft text-warning',
+  danger: 'border-danger/30 bg-danger-soft text-danger'
+};
+
+const variantClass = computed(() => VARIANT_CLASSES[props.variant]);
 const dismissed = ref(false);
 </script>
 
@@ -20,11 +30,7 @@ const dismissed = ref(false);
     v-if="!dismissed"
     role="alert"
     class="flex items-start gap-2.5 rounded-lg border px-3.5 py-2.5 text-xs"
-    :style="{
-      backgroundColor: `var(--${variant}-soft)`,
-      borderColor: `color-mix(in srgb, var(--${variant}) 28%, transparent)`,
-      color: `var(--${variant})`
-    }"
+    :class="variantClass"
   >
     <span class="mt-0.5 shrink-0">
       <CheckCircle2 v-if="variant === 'success'" :size="15" />
