@@ -3,7 +3,7 @@ import { matchesAcceptRule, validateUploadFile } from './uploadValidation';
 
 describe('uploadValidation', () => {
   it('enforces extension, wildcard MIME, and exact MIME accept rules', () => {
-    const pdf = { name: 'faktur.pdf', size: 1024, type: 'application/pdf' };
+    const pdf = { name: 'invoice.pdf', size: 1024, type: 'application/pdf' };
     const exe = { name: 'malware.exe', size: 1024, type: 'application/x-msdownload' };
     const jpg = { name: 'pod.jpg', size: 2048, type: 'image/jpeg' };
 

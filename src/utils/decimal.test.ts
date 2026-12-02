@@ -8,7 +8,7 @@ describe('decimal ERP precision utilities', () => {
     expect(roundQty('72.12345').toFixed(4)).toBe('72.1235');
   });
 
-  it('computes line totals with discounts and PPN accurately', () => {
+  it('computes line totals with discounts and tax accurately', () => {
     const subtotal = calcLineTotal('72', '12500', '5');
     expect(subtotal.toFixed(2)).toBe('855000.00');
     expect(calcTax(subtotal, 11).toFixed(2)).toBe('94050.00');

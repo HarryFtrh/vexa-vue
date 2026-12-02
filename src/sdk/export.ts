@@ -124,7 +124,7 @@ export function printCurrentPage(title?: string): void {
   if (title) document.title = prevTitle;
 }
 
-/** Parse RFC 4180 CSV text (e.g. Settlement reports, Bank statements, Accurate exports) via PapaParse. */
+/** Parse RFC 4180 CSV text (e.g. settlement reports, bank statements, ledger exports) via PapaParse. */
 export function parseCsvText<T extends Record<string, string>>(csvText: string): T[] {
   const result = Papa.parse<T>(csvText.trim(), {
     header: true,
@@ -186,7 +186,7 @@ export interface ParsedXlsxResult {
 
 /**
  * Parse a native `.xlsx` file in the browser via `read-excel-file/browser`
- * (e.g. Accurate migration sheets, Marketplace settlements, Contract price lists).
+ * (e.g. migration sheets, settlement reports, price lists).
  * Lazy-loaded so it adds 0 kB to the initial application bundle.
  */
 export async function parseXlsxFile(
