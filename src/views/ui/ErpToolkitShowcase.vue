@@ -156,15 +156,15 @@ const lineItems = ref<ErpLineItem[]>([
 
       <div class="grid grid-cols-1 gap-4 lg:grid-cols-3">
         <div
-          class="flex flex-col items-center justify-center gap-3 rounded-[var(--radius-md)] border border-[var(--border-color)] bg-[var(--bg-subtle)] p-4"
+          class="border-border bg-subtle flex flex-col items-center justify-center gap-3 rounded-[var(--radius-md)] border p-4"
         >
-          <span class="text-xs font-semibold text-[var(--text-primary)]">1D Shipping / SKU Barcode</span>
+          <span class="text-foreground text-xs font-semibold">1D Shipping / SKU Barcode</span>
           <VBarcode value="VXA-2026-00418" format="CODE128" />
         </div>
         <div
-          class="flex flex-col items-center justify-center gap-3 rounded-[var(--radius-md)] border border-[var(--border-color)] bg-[var(--bg-subtle)] p-4"
+          class="border-border bg-subtle flex flex-col items-center justify-center gap-3 rounded-[var(--radius-md)] border p-4"
         >
-          <span class="text-xs font-semibold text-[var(--text-primary)]">GS1 DataMatrix 2D</span>
+          <span class="text-foreground text-xs font-semibold">GS1 DataMatrix 2D</span>
           <VDataMatrix value="(01)08991234567891(17)271231(10)B2608" label="GTIN · EXP 2027-12 · LOT B2608" />
         </div>
         <VBarcodeScanner

@@ -388,28 +388,20 @@ const densityModes: { id: DensityMode; label: string; icon: typeof List }[] = [
     <!-- Optional Pro Header / Control Bar -->
     <div
       v-if="title || subtitle || searchable || densityToggle || columnToggle || $slots.toolbar"
-      class="vexa-no-print flex flex-wrap items-center justify-between gap-3 border-b px-4 py-3"
-      style="
-        border-color: var(--border-color);
-        background: color-mix(in srgb, var(--bg-subtle) 45%, transparent);
-      "
+      class="vexa-no-print border-border flex flex-wrap items-center justify-between gap-3 border-b px-4 py-3"
+      style="background: color-mix(in srgb, var(--bg-subtle) 45%, transparent)"
     >
       <div class="flex min-w-0 flex-1 flex-wrap items-center gap-2.5">
         <div v-if="title || subtitle" class="mr-2 min-w-0">
           <div class="flex items-center gap-2">
             <h3 v-if="title" class="truncate text-xs font-semibold tracking-tight">{{ title }}</h3>
             <span
-              class="font-mono-num rounded-full border px-2 py-0.5 text-[10px] font-semibold"
-              style="
-                border-color: var(--border-color);
-                background-color: var(--bg-card);
-                color: var(--text-muted);
-              "
+              class="font-mono-num border-border bg-card text-muted rounded-full border px-2 py-0.5 text-[10px] font-semibold"
             >
               {{ query ? `${sortedRows.length} / ${rows.length}` : rows.length }}
             </span>
           </div>
-          <p v-if="subtitle" class="mt-0.5 truncate text-[11px]" style="color: var(--text-muted)">
+          <p v-if="subtitle" class="text-muted mt-0.5 truncate text-[11px]">
             {{ subtitle }}
           </p>
         </div>
@@ -425,8 +417,7 @@ const densityModes: { id: DensityMode; label: string; icon: typeof List }[] = [
         <!-- Density Switcher -->
         <div
           v-if="densityToggle"
-          class="inline-flex items-center rounded-lg border p-0.5"
-          style="border-color: var(--border-color); background-color: var(--bg-card)"
+          class="border-border bg-card inline-flex items-center rounded-lg border p-0.5"
           role="group"
           aria-label="Row density"
         >
@@ -455,20 +446,12 @@ const densityModes: { id: DensityMode; label: string; icon: typeof List }[] = [
           <template #trigger>
             <button
               type="button"
-              class="vexa-btn-press inline-flex h-7 cursor-pointer items-center gap-1.5 rounded-lg border px-2.5 text-[11px] font-medium transition hover:opacity-90"
-              style="
-                background-color: var(--bg-card);
-                border-color: var(--border-color);
-                color: var(--text-secondary);
-                box-shadow: var(--shadow-xs);
-              "
+              class="vexa-btn-press bg-card border-border text-secondary inline-flex h-7 cursor-pointer items-center gap-1.5 rounded-lg border px-2.5 text-[11px] font-medium transition hover:opacity-90"
+              style="box-shadow: var(--shadow-xs)"
             >
-              <Columns3 :size="12" style="color: var(--primary)" />
+              <Columns3 class="text-primary" :size="12" />
               <span>Columns</span>
-              <span
-                class="font-mono-num rounded px-1 py-0.5 text-[10px]"
-                style="background-color: var(--bg-subtle); color: var(--text-muted)"
-              >
+              <span class="font-mono-num bg-subtle text-muted rounded px-1 py-0.5 text-[10px]">
                 {{ visibleColumns.length }}/{{ columns.length }}
               </span>
             </button>
@@ -481,11 +464,10 @@ const densityModes: { id: DensityMode; label: string; icon: typeof List }[] = [
               :label="col.label"
               @update:model-value="toggleColumn(col.key, $event)"
             />
-            <div v-if="hiddenCount > 0" class="border-t pt-2" style="border-color: var(--border-color)">
+            <div v-if="hiddenCount > 0" class="border-border border-t pt-2">
               <button
                 type="button"
-                class="inline-flex cursor-pointer items-center gap-1 text-[11px] font-medium transition hover:opacity-80"
-                style="color: var(--primary)"
+                class="text-primary inline-flex cursor-pointer items-center gap-1 text-[11px] font-medium transition hover:opacity-80"
                 @click="resetColumns"
               >
                 <RotateCcw :size="11" /> Show all columns
@@ -503,8 +485,8 @@ const densityModes: { id: DensityMode; label: string; icon: typeof List }[] = [
     >
       <div class="flex items-center gap-2">
         <span
-          class="font-mono-num inline-flex h-5 min-w-5 items-center justify-center rounded-full px-1.5 text-[10px] font-bold"
-          style="background: var(--primary-gradient); color: var(--primary-foreground)"
+          class="font-mono-num text-primary-foreground inline-flex h-5 min-w-5 items-center justify-center rounded-full px-1.5 text-[10px] font-bold"
+          style="background: var(--primary-gradient)"
         >
           {{ internalSelected.length }}
         </span>
@@ -514,8 +496,7 @@ const densityModes: { id: DensityMode; label: string; icon: typeof List }[] = [
         <slot name="bulk-actions" :selected-keys="internalSelected" :clear="() => updateSelected([])" />
         <button
           type="button"
-          class="inline-flex cursor-pointer items-center gap-1 rounded-md px-2 py-1 text-[11px] font-medium transition hover:opacity-80"
-          style="color: var(--text-secondary)"
+          class="text-secondary inline-flex cursor-pointer items-center gap-1 rounded-md px-2 py-1 text-[11px] font-medium transition hover:opacity-80"
           @click="updateSelected([])"
         >
           <X :size="12" /> Clear
@@ -615,12 +596,7 @@ const densityModes: { id: DensityMode; label: string; icon: typeof List }[] = [
                 <template v-if="query" #action>
                   <button
                     type="button"
-                    class="vexa-btn-press inline-flex cursor-pointer items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-medium"
-                    style="
-                      border-color: var(--border-color);
-                      background-color: var(--bg-card);
-                      color: var(--text-primary);
-                    "
+                    class="vexa-btn-press border-border bg-card text-foreground inline-flex cursor-pointer items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-medium"
                     @click="query = ''"
                   >
                     <RotateCcw :size="12" /> Clear Search
@@ -679,11 +655,8 @@ const densityModes: { id: DensityMode; label: string; icon: typeof List }[] = [
     <!-- Built-in Pagination or Custom Footer -->
     <div
       v-if="pageSize > 0 && sortedRows.length > 0"
-      class="border-t px-4 py-3"
-      style="
-        border-color: var(--border-color);
-        background: color-mix(in srgb, var(--bg-subtle) 35%, transparent);
-      "
+      class="border-border border-t px-4 py-3"
+      style="background: color-mix(in srgb, var(--bg-subtle) 35%, transparent)"
     >
       <VPagination
         v-model:page="page"
@@ -694,11 +667,8 @@ const densityModes: { id: DensityMode; label: string; icon: typeof List }[] = [
     </div>
     <div
       v-else-if="$slots.footer"
-      class="border-t px-4 py-3"
-      style="
-        border-color: var(--border-color);
-        background: color-mix(in srgb, var(--bg-subtle) 35%, transparent);
-      "
+      class="border-border border-t px-4 py-3"
+      style="background: color-mix(in srgb, var(--bg-subtle) 35%, transparent)"
     >
       <slot name="footer" />
     </div>

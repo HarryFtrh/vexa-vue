@@ -93,9 +93,7 @@ const submitReset = async () => {
     </form>
 
     <template #footer>
-      <router-link to="/auth/login" class="font-semibold" style="color: var(--primary)">
-        Back to sign in
-      </router-link>
+      <router-link to="/auth/login" class="text-primary font-semibold"> Back to sign in </router-link>
     </template>
   </VAuthShell>
 </template>

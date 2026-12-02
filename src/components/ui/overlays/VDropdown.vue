@@ -74,8 +74,7 @@ const triggerItem = (item: VDropdownItem) => {
       <slot name="trigger" :open="open">
         <button
           type="button"
-          class="vexa-table-row inline-flex cursor-pointer items-center gap-1.5 rounded-md border px-2.5 py-1.5 text-xs font-semibold"
-          style="border-color: var(--border-color); background-color: var(--bg-card)"
+          class="vexa-table-row border-border bg-card inline-flex cursor-pointer items-center gap-1.5 rounded-md border px-2.5 py-1.5 text-xs font-semibold"
           :aria-expanded="open"
           aria-haspopup="menu"
         >
@@ -89,11 +88,10 @@ const triggerItem = (item: VDropdownItem) => {
       v-if="open"
       ref="menuRef"
       role="menu"
-      class="vexa-dropdown-in fixed z-50 min-w-[190px] overflow-hidden rounded-lg p-1"
-      style="background-color: var(--bg-card); box-shadow: var(--shadow-dropdown)"
+      class="vexa-dropdown-in bg-card shadow-popover fixed z-50 min-w-[190px] overflow-hidden rounded-lg p-1"
     >
       <template v-for="(item, idx) in items" :key="`${item.label}-${idx}`">
-        <div v-if="item.divider" class="my-1 border-t" style="border-color: var(--border-color)" />
+        <div v-if="item.divider" class="border-border my-1 border-t" />
         <button
           type="button"
           role="menuitem"
@@ -103,7 +101,7 @@ const triggerItem = (item: VDropdownItem) => {
           @click="triggerItem(item)"
         >
           <span class="font-medium">{{ item.label }}</span>
-          <span v-if="item.description" class="text-[11px]" style="color: var(--text-muted)">
+          <span v-if="item.description" class="text-muted text-[11px]">
             {{ item.description }}
           </span>
         </button>

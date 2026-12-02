@@ -113,15 +113,13 @@ const volumeOption = computed<EChartsCoreOption>(() => {
         subtitle="Interactive ECharts monthly settlement & net margin ($k)"
       >
         <template #actions>
-          <div class="flex items-center gap-3 text-[11px]" style="color: var(--text-muted)">
+          <div class="text-muted flex items-center gap-3 text-[11px]">
+            <span class="flex items-center gap-1.5"><span class="bg-primary h-2 w-2 rounded-sm" /> Net</span>
             <span class="flex items-center gap-1.5"
-              ><span class="h-2 w-2 rounded-sm" style="background: var(--primary)" /> Net</span
+              ><span class="bg-danger h-2 w-2 rounded-sm" /> Refunds</span
             >
             <span class="flex items-center gap-1.5"
-              ><span class="h-2 w-2 rounded-sm" style="background: var(--danger)" /> Refunds</span
-            >
-            <span class="flex items-center gap-1.5"
-              ><span class="h-2 w-2 rounded-full" style="background: var(--success)" /> Margin</span
+              ><span class="bg-success h-2 w-2 rounded-full" /> Margin</span
             >
           </div>
         </template>
@@ -132,7 +130,7 @@ const volumeOption = computed<EChartsCoreOption>(() => {
         <template #actions>
           <VBadge variant="neutral">Top {{ ECOMMERCE_DATA.topProducts.length }}</VBadge>
         </template>
-        <div class="divide-y" style="border-color: var(--border-color)">
+        <div class="border-border divide-y">
           <div
             v-for="(p, idx) in ECOMMERCE_DATA.topProducts"
             :key="p.sku"
@@ -151,14 +149,12 @@ const volumeOption = computed<EChartsCoreOption>(() => {
               </span>
               <div class="min-w-0">
                 <p class="truncate text-xs font-semibold">{{ p.name }}</p>
-                <p class="font-mono text-[10px]" style="color: var(--text-muted)">
-                  {{ p.sku }} · {{ p.stock }}
-                </p>
+                <p class="text-muted font-mono text-[10px]">{{ p.sku }} · {{ p.stock }}</p>
               </div>
             </div>
             <div class="shrink-0 text-right">
               <p class="font-mono-num text-xs font-semibold">{{ p.price }}</p>
-              <p class="text-[10px]" style="color: var(--text-muted)">{{ p.sales }}</p>
+              <p class="text-muted text-[10px]">{{ p.sales }}</p>
             </div>
           </div>
         </div>
@@ -172,10 +168,7 @@ const volumeOption = computed<EChartsCoreOption>(() => {
       </template>
       <table class="w-full text-left text-xs">
         <thead>
-          <tr
-            class="border-b text-[10px] tracking-wider uppercase"
-            style="border-color: var(--border-color); color: var(--text-muted)"
-          >
+          <tr class="border-border text-muted border-b text-[10px] tracking-wider uppercase">
             <th class="pb-2.5 pl-2">Order</th>
             <th class="pb-2.5">Customer</th>
             <th class="pb-2.5">Item</th>
@@ -184,12 +177,12 @@ const volumeOption = computed<EChartsCoreOption>(() => {
             <th class="pr-2 pb-2.5 text-right">Status</th>
           </tr>
         </thead>
-        <tbody class="divide-y" style="border-color: var(--border-color)">
+        <tbody class="border-border divide-y">
           <tr v-for="o in filteredOrders" :key="o.id" class="vexa-table-row">
-            <td class="py-3 pl-2 font-mono font-semibold" style="color: var(--primary)">{{ o.id }}</td>
+            <td class="text-primary py-3 pl-2 font-mono font-semibold">{{ o.id }}</td>
             <td class="py-3 font-medium">{{ o.customer }}</td>
             <td class="py-3">{{ o.product }}</td>
-            <td class="py-3" style="color: var(--text-secondary)">{{ o.date }}</td>
+            <td class="text-secondary py-3">{{ o.date }}</td>
             <td class="font-mono-num py-3 font-semibold">{{ o.amount }}</td>
             <td class="py-3 pr-2 text-right">
               <VBadge

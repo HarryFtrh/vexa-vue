@@ -107,10 +107,7 @@ const clearRead = async () => {
     </VPageHeader>
 
     <VCard padding="none">
-      <div
-        class="flex flex-wrap items-center justify-between gap-3 border-b p-4"
-        style="border-color: var(--border-color)"
-      >
+      <div class="border-border flex flex-wrap items-center justify-between gap-3 border-b p-4">
         <VTabs v-model="activeTab" :items="tabs" />
         <div class="w-full sm:w-64">
           <VSearchInput v-model="query" placeholder="Filter alerts..." />
@@ -121,7 +118,7 @@ const clearRead = async () => {
         <VEmptyState title="You're all caught up" description="No notifications match the active filter." />
       </div>
 
-      <div v-else class="divide-y" style="border-color: var(--border-color)">
+      <div v-else class="border-border divide-y">
         <div
           v-for="item in filtered"
           :key="item.id"
@@ -137,21 +134,14 @@ const clearRead = async () => {
             </div>
             <div class="min-w-0">
               <div class="flex flex-wrap items-center gap-2">
-                <span class="text-xs font-semibold" style="color: var(--text-primary)">
+                <span class="text-foreground text-xs font-semibold">
                   {{ item.title }}
                 </span>
                 <VBadge variant="neutral">{{ item.category }}</VBadge>
-                <span
-                  v-if="!item.read"
-                  class="h-2 w-2 rounded-full"
-                  style="background-color: var(--primary)"
-                />
+                <span v-if="!item.read" class="bg-primary h-2 w-2 rounded-full" />
               </div>
-              <p class="mt-0.5 text-xs" style="color: var(--text-secondary)">{{ item.subtitle }}</p>
-              <p
-                class="mt-1 flex items-center gap-1.5 font-mono text-[11px]"
-                style="color: var(--text-muted)"
-              >
+              <p class="text-secondary mt-0.5 text-xs">{{ item.subtitle }}</p>
+              <p class="text-muted mt-1 flex items-center gap-1.5 font-mono text-[11px]">
                 <Bell :size="11" /> {{ item.time }}
               </p>
             </div>

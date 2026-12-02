@@ -57,7 +57,7 @@ const onInput = (event: Event) => {
     >
       <label v-if="!useFloating && label" :for="id || undefined" class="block text-xs font-semibold">
         {{ label }}
-        <span v-if="required" style="color: var(--danger)">*</span>
+        <span class="text-danger" v-if="required">*</span>
       </label>
       <span v-else />
       <slot name="label-right" />
@@ -80,13 +80,12 @@ const onInput = (event: Event) => {
       />
       <label v-if="useFloating" :for="id || undefined" class="vexa-floating-label">
         {{ label }}
-        <span v-if="required" style="color: var(--danger)">*</span>
+        <span class="text-danger" v-if="required">*</span>
       </label>
       <button
         v-if="type === 'password'"
         type="button"
-        class="vexa-table-row vexa-focus-ring absolute top-1/2 right-2 -translate-y-1/2 cursor-pointer rounded p-1"
-        style="color: var(--text-muted)"
+        class="vexa-table-row vexa-focus-ring text-muted absolute top-1/2 right-2 -translate-y-1/2 cursor-pointer rounded p-1"
         :title="showPassword ? 'Hide password' : 'Show password'"
         @click="showPassword = !showPassword"
       >
@@ -94,9 +93,9 @@ const onInput = (event: Event) => {
         <Eye v-else :size="14" />
       </button>
     </div>
-    <p v-if="errorMessage" class="mt-1 text-[11px] font-medium" style="color: var(--danger)">
+    <p v-if="errorMessage" class="text-danger mt-1 text-[11px] font-medium">
       {{ errorMessage }}
     </p>
-    <p v-else-if="hint" class="mt-1 text-[11px]" style="color: var(--text-muted)">{{ hint }}</p>
+    <p v-else-if="hint" class="text-muted mt-1 text-[11px]">{{ hint }}</p>
   </div>
 </template>

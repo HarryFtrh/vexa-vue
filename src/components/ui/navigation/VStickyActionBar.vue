@@ -43,11 +43,11 @@ onBeforeUnmount(() => {
 
 <template>
   <div
-    class="no-print sticky bottom-0 z-30 flex flex-wrap items-center justify-between gap-3 rounded-[var(--radius-md)] border border-[var(--border-color)] bg-[var(--bg-card)]/95 px-4 py-3 shadow-lg backdrop-blur"
+    class="no-print border-border bg-card/95 sticky bottom-0 z-30 flex flex-wrap items-center justify-between gap-3 rounded-[var(--radius-md)] border px-4 py-3 shadow-lg backdrop-blur"
   >
     <div class="flex items-center gap-2 text-xs">
-      <span class="h-2 w-2 rounded-full" :class="dirty ? 'bg-[var(--warning)]' : 'bg-[var(--success)]'" />
-      <span class="text-[var(--text-muted)]">
+      <span class="h-2 w-2 rounded-full" :class="dirty ? 'bg-warning' : 'bg-success'" />
+      <span class="text-muted">
         {{ statusText || (dirty ? 'Unsaved changes — press Ctrl+S to save' : 'All changes saved') }}
       </span>
     </div>
@@ -56,7 +56,7 @@ onBeforeUnmount(() => {
       <slot name="left" />
       <button
         type="button"
-        class="rounded-[var(--radius-sm)] border border-[var(--border-color)] bg-[var(--bg-input)] px-3 py-1.5 text-xs font-medium text-[var(--text-primary)] transition-colors hover:bg-[var(--bg-subtle)]"
+        class="border-border bg-input text-foreground hover:bg-subtle rounded-[var(--radius-sm)] border px-3 py-1.5 text-xs font-medium transition-colors"
         @click="emit('cancel')"
       >
         Cancel
@@ -65,7 +65,7 @@ onBeforeUnmount(() => {
         <button
           type="button"
           :disabled="saving"
-          class="inline-flex items-center gap-1.5 rounded-[var(--radius-sm)] bg-[var(--primary)] px-3.5 py-1.5 text-xs font-semibold text-[var(--primary-foreground)] transition-opacity hover:opacity-90 disabled:opacity-50"
+          class="bg-primary text-primary-foreground inline-flex items-center gap-1.5 rounded-[var(--radius-sm)] px-3.5 py-1.5 text-xs font-semibold transition-opacity hover:opacity-90 disabled:opacity-50"
           @click="emit('save')"
         >
           <Save class="h-3.5 w-3.5" />

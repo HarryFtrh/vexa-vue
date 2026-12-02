@@ -209,11 +209,8 @@ const downloadReceipt = (inv: BillingInvoice) => {
     <div class="grid grid-cols-1 gap-5 lg:grid-cols-12">
       <VCard class="lg:col-span-7" padding="none">
         <div
-          class="border-b p-5"
-          style="
-            border-color: var(--border-color);
-            background: radial-gradient(circle at top right, var(--primary-soft), transparent 60%);
-          "
+          class="border-border border-b p-5"
+          style="background: radial-gradient(circle at top right, var(--primary-soft), transparent 60%)"
         >
           <div class="flex flex-wrap items-start justify-between gap-4">
             <div class="space-y-1.5">
@@ -224,14 +221,14 @@ const downloadReceipt = (inv: BillingInvoice) => {
                 <VBadge variant="success">SLA 99.99%</VBadge>
               </div>
               <h2 class="text-lg font-bold tracking-tight">Vexa Cloud Enterprise Workspace</h2>
-              <p class="max-w-lg text-xs leading-relaxed" style="color: var(--text-secondary)">
+              <p class="text-secondary max-w-lg text-xs leading-relaxed">
                 Includes unlimited PostgreSQL RLS tenants, SAML SSO, dedicated Jakarta region storage, and
                 priority 24/7 engineering support.
               </p>
             </div>
             <div class="text-right">
               <div class="font-mono-num text-3xl font-bold tracking-tight">$299</div>
-              <p class="text-[11px]" style="color: var(--text-muted)">per month · billed monthly</p>
+              <p class="text-muted text-[11px]">per month · billed monthly</p>
             </div>
           </div>
 
@@ -262,7 +259,7 @@ const downloadReceipt = (inv: BillingInvoice) => {
         <div class="p-5">
           <div class="mb-2.5 flex flex-wrap items-center justify-between gap-2">
             <span class="text-xs font-semibold">Billing Entity &amp; Tax Metadata</span>
-            <span class="flex items-center gap-1 text-[11px]" style="color: var(--success)">
+            <span class="text-success flex items-center gap-1 text-[11px]">
               <ShieldCheck :size="13" /> Verified Tax Invoice
             </span>
           </div>
@@ -294,8 +291,7 @@ const downloadReceipt = (inv: BillingInvoice) => {
           >
             <div class="flex min-w-0 items-center gap-3">
               <div
-                class="flex h-10 w-12 shrink-0 items-center justify-center rounded-md border font-mono text-[11px] font-bold"
-                style="background-color: var(--bg-card); border-color: var(--border-color)"
+                class="bg-card border-border flex h-10 w-12 shrink-0 items-center justify-center rounded-md border font-mono text-[11px] font-bold"
               >
                 <CreditCard :size="15" />
               </div>
@@ -304,9 +300,7 @@ const downloadReceipt = (inv: BillingInvoice) => {
                   <span class="text-xs font-semibold">{{ card.brand }} •••• {{ card.last4 }}</span>
                   <VBadge v-if="card.isDefault" variant="primary">Default</VBadge>
                 </div>
-                <p class="truncate text-[11px]" style="color: var(--text-muted)">
-                  {{ card.holder }} · Exp {{ card.expiry }}
-                </p>
+                <p class="text-muted truncate text-[11px]">{{ card.holder }} · Exp {{ card.expiry }}</p>
               </div>
             </div>
 
@@ -315,17 +309,14 @@ const downloadReceipt = (inv: BillingInvoice) => {
                 Set Default
               </VButton>
               <VButton variant="ghost" size="xs" @click="removeCard(card.id)">
-                <Trash2 :size="13" style="color: var(--danger)" />
+                <Trash2 class="text-danger" :size="13" />
               </VButton>
             </div>
           </div>
 
-          <div
-            class="flex items-start gap-2.5 rounded-lg border p-3 text-xs"
-            style="border-color: var(--border-color); background-color: var(--bg-subtle)"
-          >
-            <CheckCircle2 :size="15" class="mt-0.5 shrink-0" style="color: var(--success)" />
-            <p style="color: var(--text-secondary)">
+          <div class="border-border bg-subtle flex items-start gap-2.5 rounded-lg border p-3 text-xs">
+            <CheckCircle2 :size="15" class="text-success mt-0.5 shrink-0" />
+            <p class="text-secondary">
               Automatic fallback billing is enabled. If your primary card fails, Vexa retries on your backup
               card before pausing webhooks.
             </p>
@@ -343,17 +334,16 @@ const downloadReceipt = (inv: BillingInvoice) => {
         <div
           v-for="m in usageMeters"
           :key="m.label"
-          class="space-y-2 rounded-lg border p-4"
-          style="border-color: var(--border-color); background-color: var(--bg-subtle)"
+          class="border-border bg-subtle space-y-2 rounded-lg border p-4"
         >
           <div class="flex items-center justify-between text-xs">
             <span class="font-semibold">{{ m.label }}</span>
-            <span class="font-mono-num text-[11px] font-semibold" style="color: var(--text-secondary)">
+            <span class="font-mono-num text-secondary text-[11px] font-semibold">
               {{ m.detail }}
             </span>
           </div>
           <VProgress :value="m.value" :tone="m.tone" size="sm" />
-          <p class="text-[11px]" style="color: var(--text-muted)">{{ m.note }}</p>
+          <p class="text-muted text-[11px]">{{ m.note }}</p>
         </div>
       </div>
     </VCard>
@@ -380,7 +370,7 @@ const downloadReceipt = (inv: BillingInvoice) => {
       <VDataTable :columns="invoiceCols" :rows="filteredInvoices" column-toggle>
         <template #cell-id="{ value }">
           <span class="flex items-center gap-1.5 font-mono text-xs font-semibold">
-            <Receipt :size="13" style="color: var(--primary)" /> {{ value }}
+            <Receipt class="text-primary" :size="13" /> {{ value }}
           </span>
         </template>
         <template #cell-amount="{ value }">

@@ -80,8 +80,7 @@ const velocityOption = computed<EChartsCoreOption>(() => {
       <template #actions>
         <router-link
           to="/apps/invoice"
-          class="vexa-table-row rounded-md border px-3 py-1.5 text-xs font-medium"
-          style="border-color: var(--border-color); background-color: var(--bg-card)"
+          class="vexa-table-row border-border bg-card rounded-md border px-3 py-1.5 text-xs font-medium"
         >
           Billing Ledger
         </router-link>
@@ -129,22 +128,17 @@ const velocityOption = computed<EChartsCoreOption>(() => {
           <div
             v-for="deal in CRM_DATA.deals"
             :key="deal.account"
-            class="rounded-lg border p-3 transition hover:border-[var(--border-strong)]"
-            style="
-              border-color: var(--border-color);
-              background-color: color-mix(in srgb, var(--bg-subtle) 45%, transparent);
-            "
+            class="hover:border-border-strong border-border rounded-lg border p-3 transition"
+            style="background-color: color-mix(in srgb, var(--bg-subtle) 45%, transparent)"
           >
             <div class="flex items-center justify-between text-xs">
               <div class="min-w-0">
                 <p class="truncate font-semibold">{{ deal.account }}</p>
-                <p class="mt-0.5 text-[11px]" style="color: var(--text-muted)">
-                  {{ deal.stage }} · {{ deal.owner }}
-                </p>
+                <p class="text-muted mt-0.5 text-[11px]">{{ deal.stage }} · {{ deal.owner }}</p>
               </div>
               <div class="ml-3 shrink-0 text-right">
                 <p class="font-mono-num font-semibold">{{ deal.value }}</p>
-                <p class="font-mono text-[10px]" style="color: var(--primary)">{{ deal.probability }}%</p>
+                <p class="text-primary font-mono text-[10px]">{{ deal.probability }}%</p>
               </div>
             </div>
             <div class="mt-2.5">
@@ -162,10 +156,7 @@ const velocityOption = computed<EChartsCoreOption>(() => {
         </template>
         <table class="w-full text-left text-xs">
           <thead>
-            <tr
-              class="border-b text-[10px] tracking-wider uppercase"
-              style="border-color: var(--border-color); color: var(--text-muted)"
-            >
+            <tr class="border-border text-muted border-b text-[10px] tracking-wider uppercase">
               <th class="pb-2.5 pl-2">Ref</th>
               <th class="pb-2.5">Account</th>
               <th class="pb-2.5">Date</th>
@@ -173,14 +164,14 @@ const velocityOption = computed<EChartsCoreOption>(() => {
               <th class="pr-2 pb-2.5 text-right">Amount</th>
             </tr>
           </thead>
-          <tbody class="divide-y" style="border-color: var(--border-color)">
+          <tbody class="border-border divide-y">
             <tr v-for="tx in filteredTx" :key="tx.id" class="vexa-table-row">
-              <td class="py-3 pl-2 font-mono text-[11px]" style="color: var(--text-muted)">{{ tx.id }}</td>
+              <td class="text-muted py-3 pl-2 font-mono text-[11px]">{{ tx.id }}</td>
               <td class="py-3">
                 <p class="font-semibold">{{ tx.account }}</p>
-                <p class="text-[11px]" style="color: var(--text-muted)">{{ tx.method }}</p>
+                <p class="text-muted text-[11px]">{{ tx.method }}</p>
               </td>
-              <td class="py-3" style="color: var(--text-secondary)">{{ tx.date }}</td>
+              <td class="text-secondary py-3">{{ tx.date }}</td>
               <td class="py-3">
                 <VBadge
                   :variant="
@@ -197,7 +188,7 @@ const velocityOption = computed<EChartsCoreOption>(() => {
       </VCard>
 
       <VCard class="xl:col-span-5" title="Activity Feed">
-        <ol class="relative ml-2 space-y-5 border-l" style="border-color: var(--border-color)">
+        <ol class="border-border relative ml-2 space-y-5 border-l">
           <li v-for="item in CRM_DATA.timeline" :key="item.title" class="relative pl-5">
             <span
               class="absolute top-1.5 -left-[5px] h-2.5 w-2.5 rounded-full ring-4"
@@ -205,11 +196,9 @@ const velocityOption = computed<EChartsCoreOption>(() => {
             />
             <div class="flex items-center justify-between gap-2 text-xs">
               <p class="font-semibold">{{ item.title }}</p>
-              <span class="shrink-0 font-mono text-[10px]" style="color: var(--text-muted)">{{
-                item.time
-              }}</span>
+              <span class="text-muted shrink-0 font-mono text-[10px]">{{ item.time }}</span>
             </div>
-            <p class="mt-0.5 text-xs leading-relaxed" style="color: var(--text-secondary)">{{ item.desc }}</p>
+            <p class="text-secondary mt-0.5 text-xs leading-relaxed">{{ item.desc }}</p>
           </li>
         </ol>
       </VCard>

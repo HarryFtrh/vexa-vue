@@ -50,7 +50,7 @@ const onMove = (e: MouseEvent) => {
         >
           <slot name="icon" />
         </span>
-        <span class="truncate text-xs font-medium" style="color: var(--text-secondary)">{{ label }}</span>
+        <span class="text-secondary truncate text-xs font-medium">{{ label }}</span>
       </div>
       <VBadge v-if="delta" :variant="trend === 'down' ? 'danger' : 'success'">
         <span class="inline-flex items-center gap-0.5">
@@ -61,6 +61,6 @@ const onMove = (e: MouseEvent) => {
       </VBadge>
     </div>
     <p class="font-mono-num mt-3.5 text-2xl font-bold tracking-tight">{{ value }}</p>
-    <p v-if="subtitle" class="mt-1 text-[11px]" style="color: var(--text-muted)">{{ subtitle }}</p>
+    <p v-if="subtitle" class="text-muted mt-1 text-[11px]">{{ subtitle }}</p>
   </div>
 </template>

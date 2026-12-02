@@ -24,18 +24,13 @@ const selectPlan = (name: string, price: number) => {
   <div class="vexa-page-enter space-y-8">
     <div class="mx-auto max-w-xl space-y-3 pt-2 text-center">
       <div
-        class="inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-[11px] font-medium"
-        style="
-          border-color: var(--border-color);
-          background-color: var(--bg-card);
-          color: var(--text-secondary);
-        "
+        class="border-border bg-card text-secondary inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-[11px] font-medium"
       >
-        <Sparkles :size="12" style="color: var(--primary)" />
+        <Sparkles class="text-primary" :size="12" />
         Transparent SaaS Licensing
       </div>
       <h1 class="text-2xl font-bold tracking-tight sm:text-3xl">Pricing Plans</h1>
-      <p class="text-xs sm:text-sm" style="color: var(--text-secondary)">
+      <p class="text-secondary text-xs sm:text-sm">
         All plans include full Vue 3 + TypeScript source access, semantic design tokens, and lifetime updates.
       </p>
       <div class="flex items-center justify-center gap-3 pt-2 text-xs sm:text-sm">
@@ -66,30 +61,26 @@ const selectPlan = (name: string, price: number) => {
             <h2 class="text-base font-bold tracking-tight">{{ plan.name }}</h2>
             <VBadge v-if="plan.popular" variant="primary">Most Popular</VBadge>
           </div>
-          <p class="mt-1 text-xs" style="color: var(--text-secondary)">{{ plan.subtitle }}</p>
+          <p class="text-secondary mt-1 text-xs">{{ plan.subtitle }}</p>
 
-          <div
-            class="my-6 flex items-baseline gap-1.5 border-b pb-6"
-            style="border-color: var(--border-color)"
-          >
+          <div class="border-border my-6 flex items-baseline gap-1.5 border-b pb-6">
             <span
               class="font-mono-num text-4xl font-bold tracking-tight"
               :style="plan.popular ? { color: 'var(--primary)' } : {}"
             >
               ${{ annual ? plan.yearly : plan.monthly }}
             </span>
-            <span class="text-xs" style="color: var(--text-muted)">/month</span>
+            <span class="text-muted text-xs">/month</span>
           </div>
 
           <ul class="space-y-3 text-xs">
             <li v-for="f in plan.features" :key="f" class="flex items-center gap-2.5">
               <span
-                class="flex h-4 w-4 shrink-0 items-center justify-center rounded-full"
-                style="background-color: var(--primary-soft); color: var(--primary)"
+                class="bg-primary-soft text-primary flex h-4 w-4 shrink-0 items-center justify-center rounded-full"
               >
                 <Check :size="11" />
               </span>
-              <span style="color: var(--text-secondary)">{{ f }}</span>
+              <span class="text-secondary">{{ f }}</span>
             </li>
           </ul>
         </div>

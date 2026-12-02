@@ -28,7 +28,7 @@ withDefaults(
           {{ badge }}
         </span>
       </div>
-      <p v-if="subtitle" class="mt-0.5 text-xs" style="color: var(--text-muted)">
+      <p v-if="subtitle" class="text-muted mt-0.5 text-xs">
         {{ subtitle }}
       </p>
     </div>

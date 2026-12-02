@@ -70,45 +70,30 @@ const loginPasskey = () => {
 </script>
 
 <template>
-  <div
-    class="grid min-h-screen grid-cols-1 lg:grid-cols-12"
-    style="background-color: var(--bg-body); color: var(--text-primary)"
-  >
+  <div class="bg-body text-foreground grid min-h-screen grid-cols-1 lg:grid-cols-12">
     <!-- Editorial Showcase Left Panel -->
     <div
-      class="hidden flex-col justify-between border-r p-10 lg:col-span-7 lg:flex xl:p-14"
-      style="background-color: var(--bg-body); border-color: var(--border-color)"
+      class="bg-body border-border hidden flex-col justify-between border-r p-10 lg:col-span-7 lg:flex xl:p-14"
     >
       <!-- Top Brand Mark -->
       <div class="flex items-center justify-between">
         <div class="flex items-center gap-2.5">
-          <div
-            class="flex h-8 w-8 items-center justify-center rounded-lg"
-            style="background-color: var(--primary); color: var(--primary-foreground)"
-          >
+          <div class="bg-primary text-primary-foreground flex h-8 w-8 items-center justify-center rounded-lg">
             <Command :size="16" />
           </div>
           <span class="text-sm font-bold tracking-tight">Vexa</span>
           <span
-            class="rounded border px-1.5 py-0.5 font-mono text-[10px] font-medium"
-            style="
-              border-color: var(--border-color);
-              color: var(--text-muted);
-              background-color: var(--bg-card);
-            "
+            class="border-border text-muted bg-card rounded border px-1.5 py-0.5 font-mono text-[10px] font-medium"
           >
             v2.2
           </span>
         </div>
-        <span class="font-mono text-[11px]" style="color: var(--text-muted)"> Enterprise Console </span>
+        <span class="text-muted font-mono text-[11px]"> Enterprise Console </span>
       </div>
 
       <!-- Center Framed Artwork + Editorial Copy -->
       <div class="mx-auto my-auto w-full max-w-lg space-y-6 py-8">
-        <div
-          class="overflow-hidden rounded-2xl border"
-          style="border-color: var(--border-color); background-color: var(--bg-card)"
-        >
+        <div class="border-border bg-card overflow-hidden rounded-2xl border">
           <img
             src="/illustrations/auth-showcase.jpg"
             alt="Vexa architectural workspace sculpture"
@@ -119,7 +104,7 @@ const loginPasskey = () => {
           <h1 class="text-2xl leading-snug font-bold tracking-tight xl:text-3xl">
             Calm control for complex operations.
           </h1>
-          <p class="text-sm leading-relaxed" style="color: var(--text-secondary)">
+          <p class="text-secondary text-sm leading-relaxed">
             Multi-tenant RBAC, live analytics, and unified billing built for teams that value clarity over
             clutter.
           </p>
@@ -127,32 +112,26 @@ const loginPasskey = () => {
       </div>
 
       <!-- Quiet Footer -->
-      <div class="flex items-center justify-between text-[11px]" style="color: var(--text-muted)">
+      <div class="text-muted flex items-center justify-between text-[11px]">
         <span>&copy; 2026 Vexa Systems</span>
         <span class="font-mono">SOC 2 Type II &middot; SSO Ready</span>
       </div>
     </div>
 
     <!-- Right Auth Form Panel -->
-    <div
-      class="flex items-center justify-center p-6 sm:p-12 lg:col-span-5"
-      style="background-color: var(--bg-card)"
-    >
+    <div class="bg-card flex items-center justify-center p-6 sm:p-12 lg:col-span-5">
       <div class="vexa-page-enter w-full max-w-sm space-y-5">
         <div>
           <div class="mb-4 flex items-center gap-2 lg:hidden">
             <span
-              class="flex h-8 w-8 items-center justify-center rounded-lg"
-              style="background-color: var(--primary); color: var(--primary-foreground)"
+              class="bg-primary text-primary-foreground flex h-8 w-8 items-center justify-center rounded-lg"
             >
               <Command :size="16" />
             </span>
             <span class="text-sm font-bold tracking-tight">Vexa</span>
           </div>
           <h2 class="text-xl font-bold tracking-tight">Sign in to Vexa</h2>
-          <p class="mt-1 text-xs" style="color: var(--text-muted)">
-            Enter your workspace credentials to continue.
-          </p>
+          <p class="text-muted mt-1 text-xs">Enter your workspace credentials to continue.</p>
         </div>
 
         <VAlert v-if="errorMsg" variant="danger" :description="errorMsg" />
@@ -162,16 +141,14 @@ const loginPasskey = () => {
           <div class="grid grid-cols-2 gap-2.5">
             <button
               type="button"
-              class="vexa-table-row flex cursor-pointer items-center justify-center gap-2 rounded-md border px-3 py-2 text-xs font-semibold"
-              style="border-color: var(--border-color); background: var(--bg-subtle)"
+              class="vexa-table-row border-border bg-subtle flex cursor-pointer items-center justify-center gap-2 rounded-md border px-3 py-2 text-xs font-semibold"
               @click="loginOAuth('google')"
             >
               Google OAuth
             </button>
             <button
               type="button"
-              class="vexa-table-row flex cursor-pointer items-center justify-center gap-2 rounded-md border px-3 py-2 text-xs font-semibold"
-              style="border-color: var(--border-color); background: var(--bg-subtle)"
+              class="vexa-table-row border-border bg-subtle flex cursor-pointer items-center justify-center gap-2 rounded-md border px-3 py-2 text-xs font-semibold"
               @click="loginOAuth('github')"
             >
               GitHub OAuth
@@ -179,24 +156,17 @@ const loginPasskey = () => {
           </div>
           <button
             type="button"
-            class="vexa-table-row flex w-full cursor-pointer items-center justify-center gap-2 rounded-md border px-3 py-2 text-xs font-semibold"
-            style="
-              border-color: var(--border-color);
-              background: var(--bg-subtle);
-              color: var(--text-primary);
-            "
+            class="vexa-table-row border-border bg-subtle text-foreground flex w-full cursor-pointer items-center justify-center gap-2 rounded-md border px-3 py-2 text-xs font-semibold"
             @click="loginPasskey"
           >
-            <Fingerprint :size="15" style="color: var(--primary)" /> Sign in with Passkey (WebAuthn)
+            <Fingerprint class="text-primary" :size="15" /> Sign in with Passkey (WebAuthn)
           </button>
         </div>
 
         <div class="relative flex items-center py-1">
-          <div class="grow border-t" style="border-color: var(--border-color)" />
-          <span class="mx-3 shrink text-[11px] tracking-wider uppercase" style="color: var(--text-muted)"
-            >or email</span
-          >
-          <div class="grow border-t" style="border-color: var(--border-color)" />
+          <div class="border-border grow border-t" />
+          <span class="text-muted mx-3 shrink text-[11px] tracking-wider uppercase">or email</span>
+          <div class="border-border grow border-t" />
         </div>
 
         <form class="space-y-4" novalidate @submit.prevent="login">
@@ -220,10 +190,7 @@ const loginPasskey = () => {
               :error="fieldErrors.password"
             >
               <template #label-right>
-                <router-link
-                  to="/auth/forgot-password"
-                  class="text-[11px] font-medium"
-                  style="color: var(--primary)"
+                <router-link to="/auth/forgot-password" class="text-primary text-[11px] font-medium"
                   >Forgot password?</router-link
                 >
               </template>
@@ -234,10 +201,9 @@ const loginPasskey = () => {
             <VCheckbox v-model="rememberMe" label="Remember session" />
             <router-link
               to="/auth/two-factor"
-              class="inline-flex items-center gap-1 font-medium"
-              style="color: var(--text-secondary)"
+              class="text-secondary inline-flex items-center gap-1 font-medium"
             >
-              <ShieldCheck :size="13" style="color: var(--primary)" /> 2FA Challenge
+              <ShieldCheck class="text-primary" :size="13" /> 2FA Challenge
             </router-link>
           </div>
 
@@ -246,11 +212,9 @@ const loginPasskey = () => {
           </VButton>
         </form>
 
-        <p class="text-center text-xs" style="color: var(--text-secondary)">
+        <p class="text-secondary text-center text-xs">
           New here?
-          <router-link to="/auth/register" class="font-semibold" style="color: var(--primary)"
-            >Create an account</router-link
-          >
+          <router-link to="/auth/register" class="text-primary font-semibold">Create an account</router-link>
         </p>
       </div>
     </div>

@@ -32,26 +32,23 @@ function stepState(index: number): 'done' | 'current' | 'upcoming' {
 
 <template>
   <div
-    class="flex flex-wrap items-center justify-between gap-3 rounded-[var(--radius-md)] border border-[var(--border-color)] bg-[var(--bg-card)] px-4 py-3"
+    class="border-border bg-card flex flex-wrap items-center justify-between gap-3 rounded-[var(--radius-md)] border px-4 py-3"
   >
     <div class="flex flex-wrap items-center gap-2">
       <span
         v-if="docNumber"
-        class="mr-1 rounded bg-[var(--bg-subtle)] px-2 py-0.5 font-mono text-xs font-semibold text-[var(--text-primary)]"
+        class="bg-subtle text-foreground mr-1 rounded px-2 py-0.5 font-mono text-xs font-semibold"
       >
         {{ docNumber }}
       </span>
       <span
         v-if="lockedPeriod"
-        class="inline-flex items-center gap-1 rounded bg-[var(--warning-soft)] px-2 py-0.5 text-[11px] font-semibold text-[var(--warning)]"
+        class="bg-warning-soft text-warning inline-flex items-center gap-1 rounded px-2 py-0.5 text-[11px] font-semibold"
       >
         <Lock class="h-3 w-3" />
         Period Locked
       </span>
-      <span
-        v-if="voided"
-        class="rounded bg-[var(--danger-soft)] px-2 py-0.5 text-[11px] font-semibold text-[var(--danger)]"
-      >
+      <span v-if="voided" class="bg-danger-soft text-danger rounded px-2 py-0.5 text-[11px] font-semibold">
         VOID
       </span>
 
@@ -60,15 +57,15 @@ function stepState(index: number): 'done' | 'current' | 'upcoming' {
           <span
             class="inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 font-medium transition-colors"
             :class="{
-              'bg-[var(--success-soft)] text-[var(--success)]': stepState(idx) === 'done',
-              'bg-[var(--primary)] text-[var(--primary-foreground)]': stepState(idx) === 'current' && !voided,
-              'bg-[var(--bg-subtle)] text-[var(--text-muted)]': stepState(idx) === 'upcoming' || voided
+              'bg-success-soft text-success': stepState(idx) === 'done',
+              'bg-primary text-primary-foreground': stepState(idx) === 'current' && !voided,
+              'bg-subtle text-muted': stepState(idx) === 'upcoming' || voided
             }"
           >
             <Check v-if="stepState(idx) === 'done'" class="h-3 w-3" />
             {{ step.label }}
           </span>
-          <span v-if="idx < steps.length - 1" class="text-[var(--text-muted)]">/</span>
+          <span v-if="idx < steps.length - 1" class="text-muted">/</span>
         </li>
       </ol>
     </div>

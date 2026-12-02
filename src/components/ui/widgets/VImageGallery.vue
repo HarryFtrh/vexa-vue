@@ -87,16 +87,14 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKeydown));
         v-for="(item, idx) in items"
         :key="item.id"
         type="button"
-        class="group relative overflow-hidden rounded-xl border text-left transition focus:outline-none"
-        style="border-color: var(--border-color); background-color: var(--bg-subtle)"
+        class="group border-border bg-subtle relative overflow-hidden rounded-xl border text-left transition focus:outline-none"
         @click="openAt(idx)"
       >
         <div class="relative w-full overflow-hidden" :class="aspectClass">
           <div v-if="!loadedMap[item.id] && !failedMap[item.id]" class="vexa-skeleton absolute inset-0" />
           <div
             v-if="failedMap[item.id]"
-            class="flex h-full w-full flex-col items-center justify-center gap-1.5 text-xs"
-            style="color: var(--text-muted)"
+            class="text-muted flex h-full w-full flex-col items-center justify-center gap-1.5 text-xs"
           >
             <ImageOff :size="20" />
             <span>Image unavailable</span>

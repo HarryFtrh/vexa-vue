@@ -335,10 +335,7 @@ onMounted(async () => {
       <div class="vexa-card flex flex-col gap-4 p-4 lg:col-span-4" style="max-height: 620px">
         <div class="grid grid-cols-1 gap-2.5">
           <div>
-            <label
-              class="mb-1 block text-[11px] font-semibold tracking-wider uppercase"
-              style="color: var(--text-muted)"
-            >
+            <label class="text-muted mb-1 block text-[11px] font-semibold tracking-wider uppercase">
               1. Provinsi ({{ provinces.length }})
             </label>
             <select
@@ -360,10 +357,7 @@ onMounted(async () => {
           </div>
 
           <div>
-            <label
-              class="mb-1 block text-[11px] font-semibold tracking-wider uppercase"
-              style="color: var(--text-muted)"
-            >
+            <label class="text-muted mb-1 block text-[11px] font-semibold tracking-wider uppercase">
               2. Kabupaten / Kota ({{ regencies.length }})
             </label>
             <select
@@ -385,10 +379,7 @@ onMounted(async () => {
           </div>
 
           <div>
-            <label
-              class="mb-1 block text-[11px] font-semibold tracking-wider uppercase"
-              style="color: var(--text-muted)"
-            >
+            <label class="text-muted mb-1 block text-[11px] font-semibold tracking-wider uppercase">
               3. Kecamatan ({{ districts.length }})
             </label>
             <select
@@ -410,10 +401,7 @@ onMounted(async () => {
           </div>
 
           <div>
-            <label
-              class="mb-1 block text-[11px] font-semibold tracking-wider uppercase"
-              style="color: var(--text-muted)"
-            >
+            <label class="text-muted mb-1 block text-[11px] font-semibold tracking-wider uppercase">
               4. Kelurahan / Desa ({{ villages.length }})
             </label>
             <select
@@ -433,17 +421,17 @@ onMounted(async () => {
           </div>
         </div>
 
-        <div class="flex min-h-0 flex-1 flex-col border-t pt-3" style="border-color: var(--border-color)">
+        <div class="border-border flex min-h-0 flex-1 flex-col border-t pt-3">
           <div class="mb-2 flex items-center justify-between">
-            <span class="text-[11px] font-semibold tracking-wider uppercase" style="color: var(--text-muted)">
+            <span class="text-muted text-[11px] font-semibold tracking-wider uppercase">
               Daftar {{ activeLevelLabel }}
             </span>
-            <Loader2 v-if="loadingLevel" :size="13" class="animate-spin" style="color: var(--primary)" />
+            <Loader2 v-if="loadingLevel" :size="13" class="text-primary animate-spin" />
           </div>
           <div class="mb-2">
             <VSearchInput v-model="searchTerm" :placeholder="`Cari ${activeLevelLabel.toLowerCase()}...`" />
           </div>
-          <div class="flex-1 divide-y overflow-y-auto pr-1" style="border-color: var(--border-color)">
+          <div class="border-border flex-1 divide-y overflow-y-auto pr-1">
             <button
               type="button"
               v-for="item in activeList"
@@ -457,9 +445,7 @@ onMounted(async () => {
               @click="handleListClick(item)"
             >
               <span class="truncate">{{ formatWilayahName(item.name) }}</span>
-              <span class="ml-2 shrink-0 font-mono text-[10px]" style="color: var(--text-muted)">{{
-                item.id
-              }}</span>
+              <span class="text-muted ml-2 shrink-0 font-mono text-[10px]">{{ item.id }}</span>
             </button>
           </div>
         </div>
@@ -470,14 +456,13 @@ onMounted(async () => {
         <div class="vexa-card flex flex-wrap items-center justify-between gap-3 p-4">
           <div class="flex min-w-0 items-center gap-3">
             <div
-              class="flex h-9 w-9 shrink-0 items-center justify-center rounded-md"
-              style="background: var(--primary-soft); color: var(--primary)"
+              class="bg-primary-soft text-primary flex h-9 w-9 shrink-0 items-center justify-center rounded-md"
             >
               <MapPin :size="17" />
             </div>
             <div class="min-w-0">
               <p class="truncate text-xs font-semibold">{{ fullPath }}</p>
-              <p class="mt-0.5 font-mono text-[11px]" style="color: var(--text-muted)">
+              <p class="text-muted mt-0.5 font-mono text-[11px]">
                 Kode: {{ selectedCode }} · {{ coords[0].toFixed(4) }}, {{ coords[1].toFixed(4) }}
               </p>
             </div>

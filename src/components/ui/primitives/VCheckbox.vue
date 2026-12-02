@@ -49,10 +49,10 @@ const toggle = () => {
       <Check v-if="modelValue" :size="11" :stroke-width="2.75" />
     </button>
     <span v-if="label || description" class="min-w-0 leading-tight">
-      <span v-if="label" class="block text-xs font-medium" style="color: var(--text-primary)">
+      <span v-if="label" class="text-foreground block text-xs font-medium">
         {{ label }}
       </span>
-      <span v-if="description" class="mt-0.5 block text-[11px]" style="color: var(--text-muted)">
+      <span v-if="description" class="text-muted mt-0.5 block text-[11px]">
         {{ description }}
       </span>
     </span>

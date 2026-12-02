@@ -297,9 +297,7 @@ const runDangerDialog = async () => {
               </template>
               <template #default="{ close }">
                 <div class="space-y-2 text-xs">
-                  <p style="color: var(--text-secondary)">
-                    Press <kbd class="vexa-kbd">?</kbd> anywhere for shortcuts.
-                  </p>
+                  <p class="text-secondary">Press <kbd class="vexa-kbd">?</kbd> anywhere for shortcuts.</p>
                   <VButton size="xs" @click="close">Close</VButton>
                 </div>
               </template>
@@ -360,7 +358,7 @@ const runDangerDialog = async () => {
 
     <!-- Shared Overlays -->
     <VModal v-model:open="modalOpen" title="Reusable Modal" description="Escape & backdrop dismissal.">
-      <p class="text-xs leading-relaxed" style="color: var(--text-secondary)">
+      <p class="text-secondary text-xs leading-relaxed">
         Centered dialog supporting `sm`, `md`, and `lg` sizes with full Vue 3 & Svelte 5 parity.
       </p>
       <template #footer>

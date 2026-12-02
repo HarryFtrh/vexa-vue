@@ -124,7 +124,7 @@ onUnmounted(() => {
 
 <template>
   <div ref="rootEl" class="relative space-y-1.5">
-    <label v-if="label" class="block text-xs font-medium" style="color: var(--text-secondary)">
+    <label v-if="label" class="text-secondary block text-xs font-medium">
       {{ label }}
     </label>
 
@@ -147,8 +147,7 @@ onUnmounted(() => {
           <span
             v-for="item in selectedOptions"
             :key="item.value"
-            class="inline-flex items-center gap-1 rounded-md px-1.5 py-0.5 text-[11px] font-medium"
-            style="background-color: var(--primary-soft); color: var(--primary)"
+            class="bg-primary-soft text-primary inline-flex items-center gap-1 rounded-md px-1.5 py-0.5 text-[11px] font-medium"
           >
             {{ item.label }}
             <span
@@ -161,13 +160,12 @@ onUnmounted(() => {
             </span>
           </span>
         </template>
-        <span v-else class="px-0.5" style="color: var(--text-muted)">{{ placeholder }}</span>
+        <span v-else class="text-muted px-0.5">{{ placeholder }}</span>
       </div>
       <ChevronDown
         :size="14"
-        class="shrink-0 transition-transform"
+        class="text-muted shrink-0 transition-transform"
         :class="open ? 'rotate-180' : ''"
-        style="color: var(--text-muted)"
       />
     </button>
 
@@ -175,46 +173,33 @@ onUnmounted(() => {
       v-if="open"
       ref="listEl"
       role="listbox"
-      class="vexa-dropdown-in fixed z-50 overflow-hidden rounded-lg border"
-      style="
-        background-color: var(--bg-card);
-        border-color: var(--border-color);
-        box-shadow: var(--shadow-dropdown);
-      "
+      class="vexa-dropdown-in bg-card border-border shadow-popover fixed z-50 overflow-hidden rounded-lg border"
     >
-      <div
-        v-if="searchable"
-        class="flex items-center gap-2 border-b px-2.5 py-2"
-        style="border-color: var(--border-color)"
-      >
-        <Search :size="13" style="color: var(--text-muted)" />
+      <div v-if="searchable" class="border-border flex items-center gap-2 border-b px-2.5 py-2">
+        <Search class="text-muted" :size="13" />
         <input
           v-model="query"
           type="text"
           placeholder="Filter options..."
-          class="w-full bg-transparent text-xs outline-none"
-          style="color: var(--text-primary)"
+          class="text-foreground w-full bg-transparent text-xs outline-none"
         />
       </div>
 
       <div
-        class="flex items-center justify-between border-b px-2.5 py-1.5 text-[11px]"
-        style="border-color: var(--border-color); background-color: var(--bg-subtle)"
+        class="border-border bg-subtle flex items-center justify-between border-b px-2.5 py-1.5 text-[11px]"
       >
-        <span style="color: var(--text-muted)">{{ modelValue.length }} selected</span>
+        <span class="text-muted">{{ modelValue.length }} selected</span>
         <div class="flex items-center gap-2">
           <button
             type="button"
-            class="cursor-pointer font-medium hover:underline"
-            style="color: var(--primary)"
+            class="text-primary cursor-pointer font-medium hover:underline"
             @click="selectAll"
           >
             Select all
           </button>
           <button
             type="button"
-            class="cursor-pointer font-medium hover:underline"
-            style="color: var(--text-muted)"
+            class="text-muted cursor-pointer font-medium hover:underline"
             @click="clearAll"
           >
             Clear
@@ -233,8 +218,8 @@ onUnmounted(() => {
           @click="toggleOption(opt.value)"
         >
           <div class="min-w-0">
-            <div class="truncate font-medium" style="color: var(--text-primary)">{{ opt.label }}</div>
-            <div v-if="opt.description" class="truncate text-[11px]" style="color: var(--text-muted)">
+            <div class="text-foreground truncate font-medium">{{ opt.label }}</div>
+            <div v-if="opt.description" class="text-muted truncate text-[11px]">
               {{ opt.description }}
             </div>
           </div>
@@ -253,16 +238,12 @@ onUnmounted(() => {
             <Check v-if="modelValue.includes(opt.value)" :size="11" :stroke-width="2.5" />
           </span>
         </button>
-        <p
-          v-if="filtered.length === 0"
-          class="px-3 py-4 text-center text-xs"
-          style="color: var(--text-muted)"
-        >
+        <p v-if="filtered.length === 0" class="text-muted px-3 py-4 text-center text-xs">
           No matching options
         </p>
       </div>
     </div>
 
-    <p v-if="error" class="text-[11px]" style="color: var(--danger)">{{ error }}</p>
+    <p v-if="error" class="text-danger text-[11px]">{{ error }}</p>
   </div>
 </template>

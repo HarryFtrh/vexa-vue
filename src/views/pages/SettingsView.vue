@@ -182,7 +182,7 @@ onMounted(loadDeveloperSettings);
     <div v-else-if="tab === 'security'" class="grid grid-cols-1 gap-5 lg:grid-cols-2">
       <div class="vexa-card space-y-4 p-6">
         <div class="flex items-center gap-2">
-          <KeyRound :size="17" style="color: var(--primary)" />
+          <KeyRound class="text-primary" :size="17" />
           <h2 class="text-sm font-semibold">Password Rotation (Argon2id)</h2>
         </div>
         <form class="space-y-4" @submit.prevent="save">
@@ -196,20 +196,17 @@ onMounted(loadDeveloperSettings);
         <div class="vexa-card space-y-3 p-6">
           <div class="flex items-center justify-between">
             <div class="flex items-center gap-2">
-              <ShieldCheck :size="17" style="color: var(--success)" />
+              <ShieldCheck class="text-success" :size="17" />
               <h2 class="text-sm font-semibold">Two-Factor Authentication (TOTP)</h2>
             </div>
             <VBadge :variant="totpEnabled ? 'success' : 'neutral'">
               {{ totpEnabled ? 'Enabled' : 'Disabled' }}
             </VBadge>
           </div>
-          <p class="text-xs" style="color: var(--text-secondary)">
+          <p class="text-secondary text-xs">
             RFC 6238 Authenticator secret (<code class="font-mono">RFC 6238 TOTP</code>):
           </p>
-          <div
-            class="flex items-center justify-between rounded-lg border px-3 py-2"
-            style="background: var(--bg-subtle); border-color: var(--border-color)"
-          >
+          <div class="bg-subtle border-border flex items-center justify-between rounded-lg border px-3 py-2">
             <code class="font-mono text-xs font-semibold">{{ totpSecret }}</code>
             <VCopyButton
               :value="totpSecret"
@@ -223,7 +220,7 @@ onMounted(loadDeveloperSettings);
             <VButton variant="secondary" size="sm" @click="toggleTotp">
               {{ totpEnabled ? 'Disable 2FA' : 'Enable 2FA' }}
             </VButton>
-            <router-link to="/auth/two-factor" class="text-xs font-medium" style="color: var(--primary)">
+            <router-link to="/auth/two-factor" class="text-primary text-xs font-medium">
               Test 2FA Challenge →
             </router-link>
           </div>
@@ -232,21 +229,21 @@ onMounted(loadDeveloperSettings);
         <div class="vexa-card space-y-3 p-6">
           <div class="flex items-center justify-between">
             <div class="flex items-center gap-2">
-              <Fingerprint :size="17" style="color: var(--primary)" />
+              <Fingerprint class="text-primary" :size="17" />
               <h2 class="text-sm font-semibold">Hardware &amp; Biometric Passkeys</h2>
             </div>
             <VButton variant="secondary" size="xs" @click="registerPasskey">
               <Plus :size="13" /> Add Passkey
             </VButton>
           </div>
-          <div class="divide-y rounded-lg border" style="border-color: var(--border-color)">
+          <div class="border-border divide-y rounded-lg border">
             <div
               v-for="pk in passkeys"
               :key="pk.id"
               class="flex items-center justify-between px-3.5 py-2.5 text-xs"
             >
               <span class="font-medium">{{ pk.name }}</span>
-              <span class="font-mono-num" style="color: var(--text-muted)">Added {{ pk.addedAt }}</span>
+              <span class="font-mono-num text-muted">Added {{ pk.addedAt }}</span>
             </div>
           </div>
         </div>
@@ -260,7 +257,7 @@ onMounted(loadDeveloperSettings);
           <h2 class="text-sm font-semibold">
             Personal Bearer API Tokens (<code class="font-mono">Authorization: Bearer sya_live_...</code>)
           </h2>
-          <p class="mt-0.5 text-xs" style="color: var(--text-muted)">
+          <p class="text-muted mt-0.5 text-xs">
             Scoped API tokens for CLI runners, CI/CD pipelines, and Kiri workers.
           </p>
         </div>
@@ -294,7 +291,7 @@ onMounted(loadDeveloperSettings);
           <VButton type="submit" variant="primary" size="md">Generate Token</VButton>
         </form>
 
-        <div class="divide-y rounded-lg border" style="border-color: var(--border-color)">
+        <div class="border-border divide-y rounded-lg border">
           <div
             v-for="tok in apiTokens"
             :key="tok.id"
@@ -303,18 +300,13 @@ onMounted(loadDeveloperSettings);
             <div class="space-y-1">
               <div class="flex items-center gap-2">
                 <span class="font-semibold">{{ tok.name }}</span>
-                <code
-                  class="rounded px-1.5 py-0.5 font-mono text-[11px]"
-                  style="background: var(--bg-subtle); color: var(--text-secondary)"
-                >
+                <code class="bg-subtle text-secondary rounded px-1.5 py-0.5 font-mono text-[11px]">
                   {{ tok.prefix }}
                 </code>
               </div>
               <div class="flex flex-wrap items-center gap-1.5">
                 <VBadge v-for="s in tok.scopes" :key="s" variant="neutral">{{ s }}</VBadge>
-                <span class="text-[11px]" style="color: var(--text-muted)"
-                  >· Last used {{ tok.lastUsedAt }}</span
-                >
+                <span class="text-muted text-[11px]">· Last used {{ tok.lastUsedAt }}</span>
               </div>
             </div>
             <VButton variant="danger" size="xs" @click="revokeToken(tok.id)">
@@ -327,12 +319,12 @@ onMounted(loadDeveloperSettings);
       <!-- HMAC-SHA256 Webhooks -->
       <div class="vexa-card space-y-4 p-6">
         <div class="flex items-center gap-2">
-          <Webhook :size="17" style="color: var(--primary)" />
+          <Webhook class="text-primary" :size="17" />
           <div>
             <h2 class="text-sm font-semibold">
               Outbound Webhook Endpoints (<code class="font-mono">HMAC-SHA256</code>)
             </h2>
-            <p class="text-xs" style="color: var(--text-muted)">
+            <p class="text-muted text-xs">
               Every delivery includes <code class="font-mono">X-Vexa-Signature</code> &amp;
               <code class="font-mono">X-Vexa-Timestamp</code> replay protection.
             </p>
@@ -366,7 +358,7 @@ onMounted(loadDeveloperSettings);
           <VButton type="submit" variant="primary" size="md">Add Endpoint</VButton>
         </form>
 
-        <div class="divide-y rounded-lg border" style="border-color: var(--border-color)">
+        <div class="border-border divide-y rounded-lg border">
           <div
             v-for="wh in webhooks"
             :key="wh.id"
@@ -384,10 +376,7 @@ onMounted(loadDeveloperSettings);
               </div>
             </div>
             <div class="flex items-center gap-1.5">
-              <code
-                class="rounded px-2 py-1 font-mono text-[11px]"
-                style="background: var(--bg-subtle); color: var(--text-secondary)"
-              >
+              <code class="bg-subtle text-secondary rounded px-2 py-1 font-mono text-[11px]">
                 {{ wh.secretPreview }}
               </code>
               <VCopyButton :value="wh.secretPreview" size="xs" variant="ghost" />
@@ -399,24 +388,15 @@ onMounted(loadDeveloperSettings);
 
     <!-- Notifications Tab -->
     <div v-else class="vexa-card space-y-3 p-6 text-xs">
-      <div
-        class="flex items-center justify-between rounded-lg border p-3.5"
-        style="border-color: var(--border-color)"
-      >
+      <div class="border-border flex items-center justify-between rounded-lg border p-3.5">
         <span class="font-medium">Email notifications for new invoices</span>
         <VSwitch v-model="notif.invoices" aria-label="Email notifications for new invoices" />
       </div>
-      <div
-        class="flex items-center justify-between rounded-lg border p-3.5"
-        style="border-color: var(--border-color)"
-      >
+      <div class="border-border flex items-center justify-between rounded-lg border p-3.5">
         <span class="font-medium">Weekly analytics digest</span>
         <VSwitch v-model="notif.digest" aria-label="Weekly analytics digest" />
       </div>
-      <div
-        class="flex items-center justify-between rounded-lg border p-3.5"
-        style="border-color: var(--border-color)"
-      >
+      <div class="border-border flex items-center justify-between rounded-lg border p-3.5">
         <span class="font-medium">Security alerts &amp; Dead-Letter Queue threshold warnings</span>
         <VSwitch v-model="notif.alerts" aria-label="Security alerts and DLQ warnings" />
       </div>

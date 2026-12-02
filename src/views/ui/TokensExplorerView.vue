@@ -70,7 +70,7 @@ const shadows = [
           <span class="h-7 w-7 shrink-0 rounded-lg" :style="{ background: p.gradient }" />
           <div class="min-w-0">
             <p class="truncate text-xs font-semibold">{{ p.label }}</p>
-            <p class="truncate text-[10px]" style="color: var(--text-muted)">{{ p.tagline }}</p>
+            <p class="text-muted truncate text-[10px]">{{ p.tagline }}</p>
           </div>
         </button>
       </div>
@@ -85,8 +85,7 @@ const shadows = [
         <div
           v-for="s in semanticSwatches"
           :key="s.name"
-          class="flex items-center justify-between gap-2 rounded-lg border p-2.5"
-          style="border-color: var(--border-color); background-color: var(--bg-subtle)"
+          class="border-border bg-subtle flex items-center justify-between gap-2 rounded-lg border p-2.5"
         >
           <div class="flex min-w-0 items-center gap-2.5">
             <span
@@ -95,7 +94,7 @@ const shadows = [
             />
             <div class="min-w-0">
               <p class="truncate text-xs font-semibold">{{ s.name }}</p>
-              <code class="block truncate font-mono text-[10px]" style="color: var(--text-muted)">
+              <code class="text-muted block truncate font-mono text-[10px]">
                 {{ s.cssVar }}
               </code>
             </div>
@@ -114,8 +113,7 @@ const shadows = [
         <div
           v-for="p in primitiveSwatches"
           :key="p.name"
-          class="flex items-center justify-between gap-2 rounded-lg border p-2"
-          style="border-color: var(--border-color); background-color: var(--bg-card)"
+          class="border-border bg-card flex items-center justify-between gap-2 rounded-lg border p-2"
         >
           <div class="flex min-w-0 items-center gap-2">
             <span
@@ -124,7 +122,7 @@ const shadows = [
             />
             <div class="min-w-0">
               <p class="truncate text-[11px] font-semibold">{{ p.name }}</p>
-              <code class="font-mono text-[10px]" style="color: var(--text-muted)">{{ p.hex }}</code>
+              <code class="text-muted font-mono text-[10px]">{{ p.hex }}</code>
             </div>
           </div>
           <VCopyButton :value="p.hex" size="xs" variant="ghost" />
@@ -136,17 +134,17 @@ const shadows = [
     <div class="grid grid-cols-1 gap-5 lg:grid-cols-2">
       <VCard title="Typography Scale" subtitle="Plus Jakarta Sans UI + JetBrains Mono tabular numerals">
         <div class="space-y-3">
-          <div class="border-b pb-2.5" style="border-color: var(--border-color)">
+          <div class="border-border border-b pb-2.5">
             <VBadge variant="neutral">Display · 24px / 700</VBadge>
             <p class="mt-1 text-2xl font-bold tracking-tight">Enterprise Control Plane</p>
           </div>
-          <div class="border-b pb-2.5" style="border-color: var(--border-color)">
+          <div class="border-border border-b pb-2.5">
             <VBadge variant="neutral">Heading · 15px / 600</VBadge>
             <p class="mt-1 text-[15px] font-semibold tracking-tight">Metered Usage &amp; API Quotas</p>
           </div>
-          <div class="border-b pb-2.5" style="border-color: var(--border-color)">
+          <div class="border-border border-b pb-2.5">
             <VBadge variant="neutral">Body · 12px / 400</VBadge>
-            <p class="mt-1 text-xs leading-relaxed" style="color: var(--text-secondary)">
+            <p class="text-secondary mt-1 text-xs leading-relaxed">
               Consistent 1px hairlines, subtle elevation, and zero visual clutter across Vue 3 and Svelte 5.
             </p>
           </div>

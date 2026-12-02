@@ -439,3 +439,54 @@
 [data-theme='dark'][data-skin='elevated'] {
   --shadow-card: 0 12px 32px -6px rgba(0, 0, 0, 0.6), var(--card-specular);
 }
+
+/* ==========================================================================
+   TAILWIND CSS v4 @theme inline BRIDGE
+   Exposes Vexa runtime CSS variables as first-class Tailwind utility classes
+   (e.g. bg-card, bg-subtle, bg-input, text-foreground, text-muted, border-border,
+   bg-primary, text-primary-foreground, bg-success-soft, text-danger, etc.)
+   ========================================================================== */
+@theme inline {
+  /* Brand & Semantic Status */
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-soft: var(--primary-soft);
+  --color-primary-foreground: var(--primary-foreground);
+
+  --color-success: var(--success);
+  --color-success-soft: var(--success-soft);
+  --color-warning: var(--warning);
+  --color-warning-soft: var(--warning-soft);
+  --color-danger: var(--danger);
+  --color-danger-soft: var(--danger-soft);
+  --color-info: var(--info);
+  --color-info-soft: var(--info-soft);
+
+  /* Surfaces */
+  --color-body: var(--bg-body);
+  --color-card: var(--bg-card);
+  --color-subtle: var(--bg-subtle);
+  --color-hover: var(--bg-hover);
+  --color-input: var(--bg-input);
+
+  /* Sidebar */
+  --color-sidebar: var(--sidebar-bg);
+  --color-sidebar-text: var(--sidebar-text);
+  --color-sidebar-muted: var(--sidebar-muted);
+  --color-sidebar-hover: var(--sidebar-hover);
+  --color-sidebar-border: var(--sidebar-border);
+
+  /* Typography */
+  --color-foreground: var(--text-primary);
+  --color-secondary: var(--text-secondary);
+  --color-muted: var(--text-muted);
+
+  /* Borders */
+  --color-border: var(--border-color);
+  --color-border-strong: var(--border-strong);
+
+  /* Elevation */
+  --shadow-surface: var(--shadow-card);
+  --shadow-popover: var(--shadow-dropdown);
+  --shadow-brand: var(--shadow-primary);
+}

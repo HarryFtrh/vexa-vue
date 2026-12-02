@@ -73,10 +73,7 @@ onMounted(loadLogs);
     </VPageHeader>
 
     <div class="vexa-card overflow-hidden">
-      <div
-        class="flex flex-wrap items-center justify-between gap-3 border-b p-4"
-        style="border-color: var(--border-color)"
-      >
+      <div class="border-border flex flex-wrap items-center justify-between gap-3 border-b p-4">
         <div class="flex flex-wrap items-center gap-2.5">
           <div class="w-64">
             <VSearchInput v-model="search" placeholder="Search actor, model, record ID..." />
@@ -85,7 +82,7 @@ onMounted(loadLogs);
             <VSelect v-model="actionFilter" :options="actionOptions" />
           </div>
         </div>
-        <div class="flex items-center gap-1.5 text-xs" style="color: var(--text-muted)">
+        <div class="text-muted flex items-center gap-1.5 text-xs">
           <ScrollText :size="14" />
           <span class="tabular-nums">{{ logs.length }} events recorded</span>
         </div>
@@ -93,10 +90,7 @@ onMounted(loadLogs);
 
       <div class="overflow-x-auto">
         <table class="w-full text-left text-sm">
-          <thead
-            class="border-b text-[11px] tracking-wider uppercase"
-            style="border-color: var(--border-color); background: var(--bg-subtle); color: var(--text-muted)"
-          >
+          <thead class="border-border bg-subtle text-muted border-b text-[11px] tracking-wider uppercase">
             <tr>
               <th class="px-4 py-2.5 font-semibold">Timestamp</th>
               <th class="px-4 py-2.5 font-semibold">Actor</th>
@@ -106,33 +100,27 @@ onMounted(loadLogs);
               <th class="px-4 py-2.5 text-right font-semibold">Payload</th>
             </tr>
           </thead>
-          <tbody class="divide-y" style="border-color: var(--border-color)">
+          <tbody class="border-border divide-y">
             <tr v-for="entry in logs" :key="entry.id">
-              <td
-                class="font-mono-num px-4 py-3 text-xs whitespace-nowrap"
-                style="color: var(--text-secondary)"
-              >
+              <td class="font-mono-num text-secondary px-4 py-3 text-xs whitespace-nowrap">
                 {{ entry.timestamp }}
               </td>
               <td class="px-4 py-3">
-                <div class="text-xs font-medium" style="color: var(--text-primary)">{{ entry.actor }}</div>
-                <div class="text-[11px]" style="color: var(--text-muted)">{{ entry.actorEmail }}</div>
+                <div class="text-foreground text-xs font-medium">{{ entry.actor }}</div>
+                <div class="text-muted text-[11px]">{{ entry.actorEmail }}</div>
               </td>
               <td class="px-4 py-3">
                 <VBadge :variant="actionVariant(entry.action)">{{ entry.action }}</VBadge>
               </td>
               <td class="px-4 py-3">
                 <span class="text-xs font-medium">{{ entry.model }}</span>
-                <code
-                  class="ml-1.5 rounded px-1.5 py-0.5 font-mono text-[11px]"
-                  style="background: var(--bg-subtle); color: var(--text-secondary)"
-                >
+                <code class="bg-subtle text-secondary ml-1.5 rounded px-1.5 py-0.5 font-mono text-[11px]">
                   {{ entry.recordId }}
                 </code>
               </td>
               <td class="px-4 py-3 text-xs">
-                <div class="font-mono-num" style="color: var(--text-primary)">{{ entry.ipAddress }}</div>
-                <div class="text-[11px]" style="color: var(--text-muted)">{{ entry.tenantName }}</div>
+                <div class="font-mono-num text-foreground">{{ entry.ipAddress }}</div>
+                <div class="text-muted text-[11px]">{{ entry.tenantName }}</div>
               </td>
               <td class="px-4 py-3 text-right">
                 <VButton variant="secondary" size="xs" @click="openDiff(entry)">

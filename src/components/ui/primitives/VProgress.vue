@@ -105,13 +105,12 @@ const dashOffset = computed(() => circumference.value * (1 - pct.value / 100));
       </svg>
       <span
         v-if="showValue && !indeterminate"
-        class="font-mono-num absolute text-[11px] font-semibold"
-        style="color: var(--text-primary)"
+        class="font-mono-num text-foreground absolute text-[11px] font-semibold"
       >
         {{ pct }}%
       </span>
     </div>
-    <span v-if="label" class="text-[11px] font-medium" style="color: var(--text-secondary)">
+    <span v-if="label" class="text-secondary text-[11px] font-medium">
       {{ label }}
     </span>
   </div>
@@ -122,7 +121,7 @@ const dashOffset = computed(() => circumference.value * (1 - pct.value / 100));
       v-if="label || (showValue && !indeterminate)"
       class="mb-1.5 flex items-center justify-between text-xs"
     >
-      <span v-if="label" class="font-medium" style="color: var(--text-secondary)">{{ label }}</span>
+      <span v-if="label" class="text-secondary font-medium">{{ label }}</span>
       <span
         v-if="showValue && !indeterminate && !normalizedSegments.length"
         class="font-mono-num text-[11px] font-semibold"
@@ -133,9 +132,8 @@ const dashOffset = computed(() => circumference.value * (1 - pct.value / 100));
     </div>
 
     <div
-      class="relative w-full overflow-hidden rounded-full"
+      class="bg-subtle relative w-full overflow-hidden rounded-full"
       :class="heightClass"
-      style="background-color: var(--bg-subtle)"
       role="progressbar"
       :aria-valuenow="indeterminate ? undefined : pct"
       aria-valuemin="0"
@@ -174,8 +172,7 @@ const dashOffset = computed(() => circumference.value * (1 - pct.value / 100));
     <!-- Optional Legend for Multi-Segment -->
     <div
       v-if="normalizedSegments.some((s) => s.label)"
-      class="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px]"
-      style="color: var(--text-muted)"
+      class="text-muted mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px]"
     >
       <span
         v-for="(seg, idx) in normalizedSegments"
@@ -184,7 +181,7 @@ const dashOffset = computed(() => circumference.value * (1 - pct.value / 100));
       >
         <span class="h-2 w-2 rounded-full" :style="{ backgroundColor: `var(--${seg.tone})` }" />
         <span>{{ seg.label }}</span>
-        <span class="font-mono-num font-medium" style="color: var(--text-secondary)">{{ seg.value }}%</span>
+        <span class="font-mono-num text-secondary font-medium">{{ seg.value }}%</span>
       </span>
     </div>
   </div>

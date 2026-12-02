@@ -28,13 +28,13 @@ const pct = computed(() => {
 <template>
   <div class="space-y-1.5">
     <div v-if="label" class="flex items-center justify-between text-xs">
-      <span class="font-medium" style="color: var(--text-secondary)">{{ label }}</span>
-      <span class="font-mono-num font-semibold" style="color: var(--text-primary)">
+      <span class="text-secondary font-medium">{{ label }}</span>
+      <span class="font-mono-num text-foreground font-semibold">
         {{ prefix }}{{ modelValue }}{{ suffix }}
       </span>
     </div>
     <div class="relative flex items-center py-1">
-      <div class="h-1.5 w-full overflow-hidden rounded-full" style="background-color: var(--bg-subtle)">
+      <div class="bg-subtle h-1.5 w-full overflow-hidden rounded-full">
         <div
           class="h-full rounded-full transition-all"
           :style="{ width: `${pct}%`, backgroundColor: 'var(--primary)' }"

@@ -13,20 +13,12 @@ withDefaults(
 </script>
 
 <template>
-  <div
-    class="overflow-hidden rounded-lg border"
-    style="border-color: var(--border-color); background-color: var(--bg-subtle)"
-  >
+  <div class="border-border bg-subtle overflow-hidden rounded-lg border">
     <div
       v-if="label || copyable"
-      class="flex items-center justify-between gap-2 border-b px-3 py-2"
-      style="border-color: var(--border-color); background-color: var(--bg-card)"
+      class="border-border bg-card flex items-center justify-between gap-2 border-b px-3 py-2"
     >
-      <span
-        v-if="label"
-        class="text-[11px] font-semibold tracking-wider uppercase"
-        style="color: var(--text-muted)"
-      >
+      <span v-if="label" class="text-muted text-[11px] font-semibold tracking-wider uppercase">
         {{ label }}
       </span>
       <span v-else />

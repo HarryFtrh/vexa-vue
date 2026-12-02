@@ -129,9 +129,8 @@ onBeforeUnmount(() => {
       </span>
       <ChevronDown
         :size="14"
-        class="shrink-0 transition-transform duration-150"
+        class="text-muted shrink-0 transition-transform duration-150"
         :class="open ? 'rotate-180' : ''"
-        style="color: var(--text-muted)"
       />
     </button>
 
@@ -139,19 +138,10 @@ onBeforeUnmount(() => {
       v-if="open"
       ref="listRef"
       role="listbox"
-      class="vexa-dropdown-in fixed z-50 overflow-hidden rounded-lg p-1"
-      style="background-color: var(--bg-card); box-shadow: var(--shadow-dropdown)"
+      class="vexa-dropdown-in bg-card shadow-popover fixed z-50 overflow-hidden rounded-lg p-1"
     >
-      <div
-        v-if="searchable"
-        class="relative mb-1 border-b p-1 pb-1.5"
-        style="border-color: var(--border-color)"
-      >
-        <Search
-          :size="12"
-          class="pointer-events-none absolute top-1/2 left-3 -translate-y-1/2"
-          style="color: var(--text-muted)"
-        />
+      <div v-if="searchable" class="border-border relative mb-1 border-b p-1 pb-1.5">
+        <Search :size="12" class="text-muted pointer-events-none absolute top-1/2 left-3 -translate-y-1/2" />
         <input
           v-model="query"
           type="text"
@@ -178,17 +168,13 @@ onBeforeUnmount(() => {
           <span class="truncate">{{ opt.label }}</span>
           <Check v-if="String(opt.value) === String(modelValue)" :size="13" class="shrink-0" />
         </button>
-        <p
-          v-if="filtered.length === 0"
-          class="px-2.5 py-3 text-center text-[11px]"
-          style="color: var(--text-muted)"
-        >
+        <p v-if="filtered.length === 0" class="text-muted px-2.5 py-3 text-center text-[11px]">
           No matching option
         </p>
       </div>
     </div>
 
-    <p v-if="errorMessage" class="mt-1 text-[11px] font-medium" style="color: var(--danger)">
+    <p v-if="errorMessage" class="text-danger mt-1 text-[11px] font-medium">
       {{ errorMessage }}
     </p>
   </div>

@@ -311,16 +311,11 @@ onUnmounted(() => {
       @click="toggleOpen"
     >
       <span class="flex items-center gap-2 truncate">
-        <Calendar :size="14" :stroke-width="1.75" style="color: var(--text-muted)" />
+        <Calendar class="text-muted" :size="14" :stroke-width="1.75" />
         <span v-if="displayText" class="font-mono font-medium">{{ displayText }}</span>
-        <span v-else style="color: var(--text-muted)">{{ placeholder }}</span>
+        <span class="text-muted" v-else>{{ placeholder }}</span>
       </span>
-      <span
-        v-if="displayText"
-        class="rounded p-0.5 hover:opacity-80"
-        style="color: var(--text-muted)"
-        @click.stop="clearVal"
-      >
+      <span v-if="displayText" class="text-muted rounded p-0.5 hover:opacity-80" @click.stop="clearVal">
         <X :size="12" />
       </span>
     </button>
@@ -328,19 +323,14 @@ onUnmounted(() => {
     <div
       v-if="open"
       ref="panelEl"
-      class="vexa-modal-in fixed z-50 w-72 max-w-[calc(100vw-1rem)] space-y-3 rounded-xl p-3"
-      style="
-        background-color: var(--bg-card);
-        border: 1px solid var(--border-color);
-        box-shadow: var(--shadow-dropdown);
-      "
+      class="vexa-modal-in bg-card shadow-popover fixed z-50 w-72 max-w-[calc(100vw-1rem)] space-y-3 rounded-xl p-3"
+      style="border: 1px solid var(--border-color)"
     >
       <!-- Presets -->
-      <div class="flex flex-wrap gap-1 border-b pb-2.5" style="border-color: var(--border-color)">
+      <div class="border-border flex flex-wrap gap-1 border-b pb-2.5">
         <button
           type="button"
-          class="vexa-table-row cursor-pointer rounded px-2 py-1 text-[11px] font-medium"
-          style="background: var(--bg-subtle)"
+          class="vexa-table-row bg-subtle cursor-pointer rounded px-2 py-1 text-[11px] font-medium"
           @click="applyPreset(0)"
         >
           {{ mode === 'year' ? 'This Year' : mode === 'month' ? 'This Month' : 'Today' }}
@@ -348,24 +338,21 @@ onUnmounted(() => {
         <template v-if="mode === 'range'">
           <button
             type="button"
-            class="vexa-table-row cursor-pointer rounded px-2 py-1 text-[11px] font-medium"
-            style="background: var(--bg-subtle)"
+            class="vexa-table-row bg-subtle cursor-pointer rounded px-2 py-1 text-[11px] font-medium"
             @click="applyPreset(6)"
           >
             7D
           </button>
           <button
             type="button"
-            class="vexa-table-row cursor-pointer rounded px-2 py-1 text-[11px] font-medium"
-            style="background: var(--bg-subtle)"
+            class="vexa-table-row bg-subtle cursor-pointer rounded px-2 py-1 text-[11px] font-medium"
             @click="applyPreset(29)"
           >
             30D
           </button>
           <button
             type="button"
-            class="vexa-table-row cursor-pointer rounded px-2 py-1 text-[11px] font-medium"
-            style="background: var(--bg-subtle)"
+            class="vexa-table-row bg-subtle cursor-pointer rounded px-2 py-1 text-[11px] font-medium"
             @click="applyPreset('month')"
           >
             This Month
@@ -377,8 +364,7 @@ onUnmounted(() => {
       <div class="flex items-center justify-between gap-1">
         <button
           type="button"
-          class="cursor-pointer rounded-md p-1 transition hover:opacity-80"
-          style="background: var(--bg-subtle)"
+          class="bg-subtle cursor-pointer rounded-md p-1 transition hover:opacity-80"
           @click="prevNav"
         >
           <ChevronLeft :size="14" />
@@ -388,16 +374,14 @@ onUnmounted(() => {
           <button
             v-if="panel === 'days'"
             type="button"
-            class="cursor-pointer rounded-md px-2 py-1 text-xs font-semibold transition hover:opacity-80"
-            style="background: var(--bg-subtle)"
+            class="bg-subtle cursor-pointer rounded-md px-2 py-1 text-xs font-semibold transition hover:opacity-80"
             @click="panel = 'months'"
           >
             {{ monthNames[viewMonth] }}
           </button>
           <button
             type="button"
-            class="cursor-pointer rounded-md px-2 py-1 font-mono text-xs font-semibold transition hover:opacity-80"
-            style="background: var(--bg-subtle)"
+            class="bg-subtle cursor-pointer rounded-md px-2 py-1 font-mono text-xs font-semibold transition hover:opacity-80"
             @click="panel = panel === 'years' ? (mode === 'year' ? 'years' : 'months') : 'years'"
           >
             {{ panel === 'years' ? `${yearDecadeStart}–${yearDecadeStart + 11}` : viewYear }}
@@ -406,8 +390,7 @@ onUnmounted(() => {
 
         <button
           type="button"
-          class="cursor-pointer rounded-md p-1 transition hover:opacity-80"
-          style="background: var(--bg-subtle)"
+          class="bg-subtle cursor-pointer rounded-md p-1 transition hover:opacity-80"
           @click="nextNav"
         >
           <ChevronRight :size="14" />
@@ -453,7 +436,7 @@ onUnmounted(() => {
 
       <!-- Days Grid (Seamless Connected Range Band) -->
       <template v-else>
-        <div class="grid grid-cols-7 text-center text-[10px] font-semibold" style="color: var(--text-muted)">
+        <div class="text-muted grid grid-cols-7 text-center text-[10px] font-semibold">
           <span v-for="w in ['Su', 'Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa']" :key="w">{{ w }}</span>
         </div>
         <div class="grid grid-cols-7 gap-x-0 gap-y-1" @mouseleave="hoverIso = ''">
@@ -462,7 +445,7 @@ onUnmounted(() => {
             :key="idx"
             type="button"
             :disabled="!cell.day"
-            class="relative flex h-8 w-full cursor-pointer items-center justify-center font-mono text-xs transition-colors duration-100 hover:bg-[var(--bg-subtle)] disabled:cursor-default"
+            class="hover:bg-subtle relative flex h-8 w-full cursor-pointer items-center justify-center font-mono text-xs transition-colors duration-100 disabled:cursor-default"
             :class="getDayClass(cell.iso)"
             :style="getDayStyle(cell.iso)"
             @mouseenter="mode === 'range' && cell.iso && (hoverIso = cell.iso)"
@@ -476,8 +459,7 @@ onUnmounted(() => {
                 !isRangeEnd(cell.iso) &&
                 modelValue !== cell.iso
               "
-              class="absolute bottom-1 h-1 w-1 rounded-full"
-              style="background-color: var(--primary)"
+              class="bg-primary absolute bottom-1 h-1 w-1 rounded-full"
             />
           </button>
         </div>
@@ -485,21 +467,19 @@ onUnmounted(() => {
         <!-- Range Status Helper Footer -->
         <div
           v-if="mode === 'range'"
-          class="flex items-center justify-between border-t pt-2 text-[11px]"
-          style="border-color: var(--border-color); color: var(--text-muted)"
+          class="border-border text-muted flex items-center justify-between border-t pt-2 text-[11px]"
         >
           <span v-if="!currentRange.start">Pick start date</span>
           <span v-else-if="!currentRange.end">
             {{ dayCount > 1 ? `${dayCount} days preview` : 'Pick end date' }}
           </span>
-          <span v-else class="font-mono font-medium" style="color: var(--text-secondary)">
+          <span v-else class="text-secondary font-mono font-medium">
             {{ dayCount }} day{{ dayCount > 1 ? 's' : '' }} selected
           </span>
           <button
             v-if="currentRange.start"
             type="button"
-            class="cursor-pointer font-medium hover:underline"
-            style="color: var(--primary)"
+            class="text-primary cursor-pointer font-medium hover:underline"
             @click="clearVal"
           >
             Reset

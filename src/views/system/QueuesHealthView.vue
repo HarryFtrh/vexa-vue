@@ -137,35 +137,29 @@ onMounted(refreshAll);
         <div
           v-for="probe in probes"
           :key="probe.name"
-          class="space-y-2 rounded-xl border p-4"
-          style="border-color: var(--border-color); background: var(--bg-subtle)"
+          class="border-border bg-subtle space-y-2 rounded-xl border p-4"
         >
           <div class="flex items-center justify-between gap-2">
-            <span class="text-xs font-semibold" style="color: var(--text-primary)">{{ probe.name }}</span>
+            <span class="text-foreground text-xs font-semibold">{{ probe.name }}</span>
             <div class="flex items-center gap-1.5">
-              <span class="font-mono-num text-[11px]" style="color: var(--text-muted)"
-                >{{ probe.latencyMs }}ms</span
-              >
+              <span class="font-mono-num text-muted text-[11px]">{{ probe.latencyMs }}ms</span>
               <VBadge :variant="probeBadge(probe.status)">{{ probe.status }}</VBadge>
             </div>
           </div>
-          <p class="font-mono text-[11px]" style="color: var(--text-secondary)">{{ probe.driver }}</p>
-          <p class="text-xs" style="color: var(--text-muted)">{{ probe.detail }}</p>
+          <p class="text-secondary font-mono text-[11px]">{{ probe.driver }}</p>
+          <p class="text-muted text-xs">{{ probe.detail }}</p>
         </div>
       </div>
     </VCard>
 
     <!-- Dead-Letter Queue Table -->
     <div class="vexa-card overflow-hidden">
-      <div
-        class="flex flex-wrap items-center justify-between gap-3 border-b px-5 py-4"
-        style="border-color: var(--border-color)"
-      >
+      <div class="border-border flex flex-wrap items-center justify-between gap-3 border-b px-5 py-4">
         <div>
           <h2 class="text-sm font-semibold tracking-tight">
             Dead-Letter Queue (<code class="font-mono">failed_jobs</code>)
           </h2>
-          <p class="mt-0.5 text-xs" style="color: var(--text-muted)">
+          <p class="text-muted mt-0.5 text-xs">
             Jobs that exhausted exponential backoff retries — inspect error trace, retry individually, or
             flush.
           </p>
@@ -192,10 +186,7 @@ onMounted(refreshAll);
 
       <div class="overflow-x-auto">
         <table class="w-full text-left text-sm">
-          <thead
-            class="border-b text-[11px] tracking-wider uppercase"
-            style="border-color: var(--border-color); background: var(--bg-subtle); color: var(--text-muted)"
-          >
+          <thead class="border-border bg-subtle text-muted border-b text-[11px] tracking-wider uppercase">
             <tr>
               <th class="px-4 py-2.5 font-semibold">Job &amp; Queue</th>
               <th class="px-4 py-2.5 font-semibold">Attempts</th>
@@ -204,28 +195,27 @@ onMounted(refreshAll);
               <th class="px-4 py-2.5 text-right font-semibold">Action</th>
             </tr>
           </thead>
-          <tbody class="divide-y" style="border-color: var(--border-color)">
+          <tbody class="border-border divide-y">
             <tr v-for="job in failedJobs" :key="job.id">
               <td class="px-4 py-3">
-                <div class="font-mono text-xs font-semibold" style="color: var(--text-primary)">
+                <div class="text-foreground font-mono text-xs font-semibold">
                   {{ job.jobName }}
                 </div>
                 <div class="mt-1 flex items-center gap-1.5">
                   <VBadge variant="neutral">{{ job.queue }}</VBadge>
-                  <span class="font-mono text-[11px]" style="color: var(--text-muted)">{{ job.id }}</span>
+                  <span class="text-muted font-mono text-[11px]">{{ job.id }}</span>
                 </div>
               </td>
               <td class="font-mono-num px-4 py-3 text-xs">{{ job.attempts }}</td>
               <td class="max-w-md px-4 py-3">
-                <p class="text-xs font-medium" style="color: var(--danger)">{{ job.error }}</p>
+                <p class="text-danger text-xs font-medium">{{ job.error }}</p>
                 <code
-                  class="mt-1 block truncate rounded px-2 py-1 font-mono text-[11px]"
-                  style="background: var(--bg-subtle); color: var(--text-secondary)"
+                  class="bg-subtle text-secondary mt-1 block truncate rounded px-2 py-1 font-mono text-[11px]"
                 >
                   {{ job.payload }}
                 </code>
               </td>
-              <td class="font-mono-num px-4 py-3 text-xs whitespace-nowrap" style="color: var(--text-muted)">
+              <td class="font-mono-num text-muted px-4 py-3 text-xs whitespace-nowrap">
                 {{ job.failedAt }}
               </td>
               <td class="px-4 py-3 text-right">

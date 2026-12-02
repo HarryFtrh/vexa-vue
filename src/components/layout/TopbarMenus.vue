@@ -75,8 +75,7 @@ onUnmounted(() => {
   <div class="relative">
     <button
       type="button"
-      class="relative cursor-pointer rounded-md border p-1.5 transition hover:opacity-80"
-      style="border-color: var(--border-color); color: var(--text-secondary)"
+      class="border-border text-secondary relative cursor-pointer rounded-md border p-1.5 transition hover:opacity-80"
       aria-label="Notifications"
       @click="
         notifOpen = !notifOpen;
@@ -84,40 +83,22 @@ onUnmounted(() => {
       "
     >
       <Bell :size="15" />
-      <span
-        v-if="unreadCount > 0"
-        class="absolute -top-0.5 -right-0.5 h-2 w-2 rounded-full"
-        style="background-color: var(--primary)"
-      />
+      <span v-if="unreadCount > 0" class="bg-primary absolute -top-0.5 -right-0.5 h-2 w-2 rounded-full" />
     </button>
 
     <div v-if="notifOpen" class="fixed inset-0 z-40" @click="notifOpen = false" />
     <div
       v-if="notifOpen"
-      class="vexa-dropdown-in absolute -right-10 z-50 mt-2 w-80 max-w-[calc(100vw-1.5rem)] overflow-hidden rounded-lg shadow-2xl sm:right-0"
-      style="
-        background-color: var(--bg-card);
-        border: 1px solid var(--border-color);
-        box-shadow: var(--shadow-dropdown);
-      "
+      class="vexa-dropdown-in bg-card shadow-popover absolute -right-10 z-50 mt-2 w-80 max-w-[calc(100vw-1.5rem)] overflow-hidden rounded-lg shadow-2xl sm:right-0"
+      style="border: 1px solid var(--border-color)"
     >
-      <div
-        class="flex items-center justify-between border-b px-4 py-2.5"
-        style="border-color: var(--border-color)"
-      >
-        <span class="text-xs font-semibold tracking-wider uppercase" style="color: var(--text-muted)">
-          Notifications
-        </span>
-        <button
-          type="button"
-          class="cursor-pointer text-xs font-medium"
-          style="color: var(--primary)"
-          @click="markAllRead"
-        >
+      <div class="border-border flex items-center justify-between border-b px-4 py-2.5">
+        <span class="text-muted text-xs font-semibold tracking-wider uppercase"> Notifications </span>
+        <button type="button" class="text-primary cursor-pointer text-xs font-medium" @click="markAllRead">
           Mark all read
         </button>
       </div>
-      <div class="max-h-72 divide-y overflow-y-auto" style="border-color: var(--border-color)">
+      <div class="border-border max-h-72 divide-y overflow-y-auto">
         <div
           v-for="n in notifications"
           :key="n.id"
@@ -133,16 +114,15 @@ onUnmounted(() => {
           </div>
           <div class="min-w-0 flex-1">
             <p class="truncate font-semibold">{{ n.title }}</p>
-            <p class="truncate" style="color: var(--text-secondary)">{{ n.subtitle }}</p>
-            <p class="mt-0.5 text-[10px]" style="color: var(--text-muted)">{{ n.time }}</p>
+            <p class="text-secondary truncate">{{ n.subtitle }}</p>
+            <p class="text-muted mt-0.5 text-[10px]">{{ n.time }}</p>
           </div>
         </div>
       </div>
-      <div class="border-t px-4 py-2 text-center" style="border-color: var(--border-color)">
+      <div class="border-border border-t px-4 py-2 text-center">
         <button
           type="button"
-          class="cursor-pointer text-xs font-medium hover:underline"
-          style="color: var(--primary)"
+          class="text-primary cursor-pointer text-xs font-medium hover:underline"
           @click="go('/pages/notifications')"
         >
           View all notifications →
@@ -155,16 +135,14 @@ onUnmounted(() => {
   <div class="relative">
     <button
       type="button"
-      class="flex cursor-pointer items-center gap-2 rounded-md border px-2 py-1 text-xs font-medium transition"
-      style="border-color: var(--border-color)"
+      class="border-border flex cursor-pointer items-center gap-2 rounded-md border px-2 py-1 text-xs font-medium transition"
       @click="
         profileOpen = !profileOpen;
         notifOpen = false;
       "
     >
       <span
-        class="flex h-5 w-5 items-center justify-center rounded font-mono text-[10px] font-bold"
-        style="background-color: var(--primary); color: var(--primary-foreground)"
+        class="bg-primary text-primary-foreground flex h-5 w-5 items-center justify-center rounded font-mono text-[10px] font-bold"
       >
         HA
       </span>
@@ -174,16 +152,12 @@ onUnmounted(() => {
     <div v-if="profileOpen" class="fixed inset-0 z-40" @click="profileOpen = false" />
     <div
       v-if="profileOpen"
-      class="vexa-dropdown-in absolute right-0 z-50 mt-2 w-52 rounded-lg p-1.5"
-      style="
-        background-color: var(--bg-card);
-        border: 1px solid var(--border-color);
-        box-shadow: var(--shadow-dropdown);
-      "
+      class="vexa-dropdown-in bg-card shadow-popover absolute right-0 z-50 mt-2 w-52 rounded-lg p-1.5"
+      style="border: 1px solid var(--border-color)"
     >
-      <div class="mb-1 border-b px-2.5 py-2" style="border-color: var(--border-color)">
+      <div class="border-border mb-1 border-b px-2.5 py-2">
         <p class="text-xs font-semibold">Harry</p>
-        <p class="text-[11px]" style="color: var(--text-muted)">harry@vexa.dev</p>
+        <p class="text-muted text-[11px]">harry@vexa.dev</p>
       </div>
       <button
         type="button"
@@ -213,11 +187,10 @@ onUnmounted(() => {
       >
         <CreditCard :size="14" /> Billing &amp; Usage
       </button>
-      <div class="my-1 border-t" style="border-color: var(--border-color)" />
+      <div class="border-border my-1 border-t" />
       <button
         type="button"
-        class="vexa-table-row flex w-full cursor-pointer items-center gap-2 rounded-md px-2.5 py-1.5 text-xs font-medium"
-        style="color: var(--danger)"
+        class="vexa-table-row text-danger flex w-full cursor-pointer items-center gap-2 rounded-md px-2.5 py-1.5 text-xs font-medium"
         @click="go('/auth/login')"
       >
         <LogOut :size="14" /> Sign out

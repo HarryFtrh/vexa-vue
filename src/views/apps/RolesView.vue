@@ -87,12 +87,12 @@ onMounted(loadRoles);
       >
         <div class="flex items-center justify-between gap-2">
           <VBadge :variant="role.badgeVariant">{{ role.name }}</VBadge>
-          <span class="font-mono-num inline-flex items-center gap-1 text-xs" style="color: var(--text-muted)">
+          <span class="font-mono-num text-muted inline-flex items-center gap-1 text-xs">
             <Users :size="13" /> {{ role.membersCount }}
           </span>
         </div>
-        <p class="mt-3 text-sm font-semibold" style="color: var(--text-primary)">{{ role.name }}</p>
-        <p class="mt-1 line-clamp-3 text-xs leading-relaxed" style="color: var(--text-secondary)">
+        <p class="text-foreground mt-3 text-sm font-semibold">{{ role.name }}</p>
+        <p class="text-secondary mt-1 line-clamp-3 text-xs leading-relaxed">
           {{ role.description }}
         </p>
       </button>
@@ -100,15 +100,9 @@ onMounted(loadRoles);
 
     <!-- Interactive Permission Matrix -->
     <div v-if="selectedRole" class="vexa-card overflow-hidden">
-      <div
-        class="flex flex-wrap items-center justify-between gap-3 border-b px-5 py-4"
-        style="border-color: var(--border-color)"
-      >
+      <div class="border-border flex flex-wrap items-center justify-between gap-3 border-b px-5 py-4">
         <div class="flex items-center gap-2.5">
-          <div
-            class="flex h-9 w-9 items-center justify-center rounded-lg"
-            style="background: var(--primary-soft); color: var(--primary)"
-          >
+          <div class="bg-primary-soft text-primary flex h-9 w-9 items-center justify-center rounded-lg">
             <KeyRound :size="18" />
           </div>
           <div>
@@ -116,12 +110,12 @@ onMounted(loadRoles);
               <h2 class="text-sm font-semibold">Permission Matrix — {{ selectedRole.name }}</h2>
               <VBadge :variant="selectedRole.badgeVariant">{{ selectedRole.membersCount }} members</VBadge>
             </div>
-            <p class="mt-0.5 text-xs" style="color: var(--text-muted)">
+            <p class="text-muted mt-0.5 text-xs">
               Click any capability cell to toggle live authorization rules for this role.
             </p>
           </div>
         </div>
-        <div class="flex flex-wrap items-center gap-2 text-xs" style="color: var(--text-secondary)">
+        <div class="text-secondary flex flex-wrap items-center gap-2 text-xs">
           <button
             v-if="selectedRole.id !== activeRoleId"
             type="button"
@@ -135,7 +129,7 @@ onMounted(loadRoles);
           >
             Preview as {{ selectedRole.name }}
           </button>
-          <span v-else class="inline-flex items-center gap-1.5 font-medium" style="color: var(--success)">
+          <span v-else class="text-success inline-flex items-center gap-1.5 font-medium">
             <ShieldCheck :size="15" /> Active ACL Role ({{ activeRoleName }})
           </span>
         </div>
@@ -143,7 +137,7 @@ onMounted(loadRoles);
 
       <div class="overflow-x-auto">
         <table class="w-full text-left text-sm">
-          <thead class="text-xs uppercase" style="background: var(--bg-subtle); color: var(--text-muted)">
+          <thead class="bg-subtle text-muted text-xs uppercase">
             <tr>
               <th class="px-5 py-3 font-semibold">Module / Resource</th>
               <th v-for="perm in permKeys" :key="perm" class="px-5 py-3 text-center font-semibold">
@@ -151,13 +145,13 @@ onMounted(loadRoles);
               </th>
             </tr>
           </thead>
-          <tbody class="divide-y" style="border-color: var(--border-color)">
+          <tbody class="border-border divide-y">
             <tr
               v-for="row in selectedRole.permissions"
               :key="row.module"
               class="transition-colors hover:opacity-95"
             >
-              <td class="px-5 py-3.5 font-medium" style="color: var(--text-primary)">
+              <td class="text-foreground px-5 py-3.5 font-medium">
                 {{ row.module }}
               </td>
               <td v-for="perm in permKeys" :key="perm" class="px-5 py-3.5 text-center">

@@ -156,8 +156,7 @@ const onDropColumn = (targetColIdx: number) => {
               <div class="flex items-center gap-1">
                 <button
                   type="button"
-                  class="cursor-pointer rounded p-1 transition hover:opacity-80"
-                  style="color: var(--primary)"
+                  class="text-primary cursor-pointer rounded p-1 transition hover:opacity-80"
                   title="Move to next column"
                   @click.stop="moveTask(colIdx, task)"
                 >
@@ -165,8 +164,7 @@ const onDropColumn = (targetColIdx: number) => {
                 </button>
                 <button
                   type="button"
-                  class="cursor-pointer rounded p-1 transition hover:opacity-80"
-                  style="color: var(--danger)"
+                  class="text-danger cursor-pointer rounded p-1 transition hover:opacity-80"
                   title="Delete task"
                   @click.stop="deleteTask(colIdx, task.id)"
                 >
@@ -176,18 +174,11 @@ const onDropColumn = (targetColIdx: number) => {
             </div>
 
             <p class="text-xs leading-snug font-semibold">{{ task.title }}</p>
-            <p
-              v-if="task.description"
-              class="line-clamp-2 text-[11px] leading-relaxed"
-              style="color: var(--text-secondary)"
-            >
+            <p v-if="task.description" class="text-secondary line-clamp-2 text-[11px] leading-relaxed">
               {{ task.description }}
             </p>
 
-            <div
-              class="flex items-center justify-between border-t pt-2 text-[11px]"
-              style="border-color: var(--border-color); color: var(--text-muted)"
-            >
+            <div class="border-border text-muted flex items-center justify-between border-t pt-2 text-[11px]">
               <div class="flex items-center gap-2.5">
                 <span class="inline-flex items-center gap-1 font-mono text-[10px]">
                   <Calendar :size="11" /> {{ task.dueDate }}
@@ -203,8 +194,8 @@ const onDropColumn = (targetColIdx: number) => {
                 <span
                   v-for="a in task.assignees"
                   :key="a"
-                  class="flex h-5 w-5 items-center justify-center rounded-full font-mono text-[9px] font-bold text-white ring-2"
-                  style="background-color: var(--primary); --tw-ring-color: var(--bg-card)"
+                  class="bg-primary flex h-5 w-5 items-center justify-center rounded-full font-mono text-[9px] font-bold text-white ring-2"
+                  style="--tw-ring-color: var(--bg-card)"
                 >
                   {{ a }}
                 </span>

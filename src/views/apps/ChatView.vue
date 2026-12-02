@@ -52,10 +52,9 @@ const statusColor = (status: ChatContact['status']) => {
   >
     <!-- Contacts Sidebar -->
     <div
-      class="flex max-h-[240px] flex-col border-b lg:col-span-3 lg:max-h-none lg:border-r lg:border-b-0"
-      style="border-color: var(--border-color)"
+      class="border-border flex max-h-[240px] flex-col border-b lg:col-span-3 lg:max-h-none lg:border-r lg:border-b-0"
     >
-      <div class="border-b p-3.5" style="border-color: var(--border-color)">
+      <div class="border-border border-b p-3.5">
         <VSearchInput v-model="search" placeholder="Search conversations..." />
       </div>
       <div class="flex-1 space-y-1 overflow-y-auto p-2">
@@ -85,11 +84,11 @@ const statusColor = (status: ChatContact['status']) => {
           <div class="min-w-0 flex-1">
             <div class="flex items-center justify-between gap-1">
               <p class="truncate text-xs font-semibold">{{ c.name }}</p>
-              <span class="font-mono-num shrink-0 text-[10px]" style="color: var(--text-muted)">
+              <span class="font-mono-num text-muted shrink-0 text-[10px]">
                 {{ c.lastTime }}
               </span>
             </div>
-            <p class="mt-0.5 truncate text-[11px]" style="color: var(--text-muted)">
+            <p class="text-muted mt-0.5 truncate text-[11px]">
               {{ c.messages[c.messages.length - 1]?.text }}
             </p>
           </div>
@@ -100,17 +99,12 @@ const statusColor = (status: ChatContact['status']) => {
 
     <!-- Active Chat Thread -->
     <div class="flex min-h-[420px] flex-col lg:min-h-0" :class="showInfo ? 'lg:col-span-6' : 'lg:col-span-9'">
-      <div
-        class="flex items-center justify-between border-b px-5 py-3"
-        style="border-color: var(--border-color)"
-      >
+      <div class="border-border flex items-center justify-between border-b px-5 py-3">
         <div class="flex items-center gap-3">
           <VAvatar :initials="activeChat.initials" :color="activeChat.avatarBg" size="sm" />
           <div>
             <p class="text-xs font-semibold">{{ activeChat.name }}</p>
-            <p class="text-[11px] capitalize" style="color: var(--text-muted)">
-              {{ activeChat.role }} · {{ activeChat.status }}
-            </p>
+            <p class="text-muted text-[11px] capitalize">{{ activeChat.role }} · {{ activeChat.status }}</p>
           </div>
         </div>
         <div class="flex items-center gap-1.5">
@@ -171,14 +165,13 @@ const statusColor = (status: ChatContact['status']) => {
       </div>
 
       <!-- Quick Replies + Composer -->
-      <div class="space-y-2 border-t p-3.5" style="border-color: var(--border-color)">
+      <div class="border-border space-y-2 border-t p-3.5">
         <div class="flex flex-wrap gap-1.5">
           <button
             v-for="qr in quickReplies"
             :key="qr"
             type="button"
-            class="vexa-btn-press vexa-table-row cursor-pointer rounded-full border px-2.5 py-1 text-[11px]"
-            style="border-color: var(--border-color); color: var(--text-secondary)"
+            class="vexa-btn-press vexa-table-row border-border text-secondary cursor-pointer rounded-full border px-2.5 py-1 text-[11px]"
             @click="sendMessage(qr)"
           >
             {{ qr }}
@@ -196,18 +189,11 @@ const statusColor = (status: ChatContact['status']) => {
     </div>
 
     <!-- Contact Info Right Panel -->
-    <div
-      v-if="showInfo"
-      class="hidden flex-col gap-4 border-l p-4 lg:col-span-3 lg:flex"
-      style="border-color: var(--border-color)"
-    >
-      <div
-        class="flex flex-col items-center border-b pb-4 text-center"
-        style="border-color: var(--border-color)"
-      >
+    <div v-if="showInfo" class="border-border hidden flex-col gap-4 border-l p-4 lg:col-span-3 lg:flex">
+      <div class="border-border flex flex-col items-center border-b pb-4 text-center">
         <VAvatar :initials="activeChat.initials" :color="activeChat.avatarBg" size="lg" />
         <p class="mt-2.5 text-sm font-semibold">{{ activeChat.name }}</p>
-        <p class="text-xs" style="color: var(--text-muted)">{{ activeChat.role }}</p>
+        <p class="text-muted text-xs">{{ activeChat.role }}</p>
         <div class="mt-2">
           <VBadge :variant="activeChat.status === 'online' ? 'success' : 'neutral'">
             {{ activeChat.status }}

@@ -99,23 +99,18 @@ onMounted(loadFlags);
         <div class="flex items-start justify-between gap-4">
           <div class="space-y-1.5">
             <div class="flex flex-wrap items-center gap-2">
-              <h2 class="text-sm font-semibold tracking-tight" style="color: var(--text-primary)">
+              <h2 class="text-foreground text-sm font-semibold tracking-tight">
                 {{ flag.name }}
               </h2>
               <VBadge :variant="scopeVariant(flag.scope)">{{ flag.scope }}</VBadge>
             </div>
             <div>
-              <code
-                class="rounded px-1.5 py-0.5 font-mono text-[11px]"
-                style="background: var(--bg-subtle); color: var(--text-secondary)"
-              >
+              <code class="bg-subtle text-secondary rounded px-1.5 py-0.5 font-mono text-[11px]">
                 {{ flag.key }}
               </code>
-              <span class="ml-2 text-[11px]" style="color: var(--text-muted)">
-                Updated {{ flag.updatedAt }}
-              </span>
+              <span class="text-muted ml-2 text-[11px]"> Updated {{ flag.updatedAt }} </span>
             </div>
-            <p class="pt-1 text-xs leading-relaxed" style="color: var(--text-secondary)">
+            <p class="text-secondary pt-1 text-xs leading-relaxed">
               {{ flag.description }}
             </p>
           </div>
@@ -129,16 +124,13 @@ onMounted(loadFlags);
 
         <div
           v-if="flag.scope === 'percentage'"
-          class="space-y-2 rounded-lg border p-3"
-          style="background: var(--bg-subtle); border-color: var(--border-color)"
+          class="bg-subtle border-border space-y-2 rounded-lg border p-3"
         >
           <div class="flex items-center justify-between text-xs">
-            <span class="inline-flex items-center gap-1.5 font-medium" style="color: var(--text-secondary)">
+            <span class="text-secondary inline-flex items-center gap-1.5 font-medium">
               <Sliders :size="13" /> Progressive Rollout Weight
             </span>
-            <span class="font-mono-num font-bold" style="color: var(--primary)">
-              {{ flag.rolloutPct }}%
-            </span>
+            <span class="font-mono-num text-primary font-bold"> {{ flag.rolloutPct }}% </span>
           </div>
           <input
             type="range"
@@ -154,8 +146,7 @@ onMounted(loadFlags);
 
         <div
           v-else
-          class="flex items-center justify-between rounded-lg border px-3 py-2 text-xs"
-          style="background: var(--bg-subtle); border-color: var(--border-color); color: var(--text-muted)"
+          class="bg-subtle border-border text-muted flex items-center justify-between rounded-lg border px-3 py-2 text-xs"
         >
           <span class="inline-flex items-center gap-1.5">
             <ToggleRight :size="14" />

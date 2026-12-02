@@ -40,10 +40,10 @@ const useFloating = computed(() => props.floating && Boolean(props.label));
     <div v-if="(!useFloating && label) || maxlength" class="flex items-center justify-between gap-2">
       <label v-if="!useFloating && label" :for="id" class="block text-xs font-semibold">
         {{ label }}
-        <span v-if="required" style="color: var(--danger)">*</span>
+        <span class="text-danger" v-if="required">*</span>
       </label>
       <span v-else />
-      <span v-if="maxlength" class="font-mono-num text-[11px]" style="color: var(--text-muted)">
+      <span v-if="maxlength" class="font-mono-num text-muted text-[11px]">
         {{ modelValue.length }}/{{ maxlength }}
       </span>
     </div>
@@ -66,13 +66,13 @@ const useFloating = computed(() => props.floating && Boolean(props.label));
       />
       <label v-if="useFloating" :for="id" class="vexa-floating-label vexa-floating-label--textarea">
         {{ label }}
-        <span v-if="required" style="color: var(--danger)">*</span>
+        <span class="text-danger" v-if="required">*</span>
       </label>
     </div>
-    <p v-if="errorText" class="text-[11px] font-medium" style="color: var(--danger)">
+    <p v-if="errorText" class="text-danger text-[11px] font-medium">
       {{ errorText }}
     </p>
-    <p v-else-if="hint" class="text-[11px]" style="color: var(--text-muted)">
+    <p v-else-if="hint" class="text-muted text-[11px]">
       {{ hint }}
     </p>
   </div>

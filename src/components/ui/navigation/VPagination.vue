@@ -30,11 +30,11 @@ const pageItems = computed<(number | '...')[]>(() => {
 </script>
 
 <template>
-  <div class="flex flex-wrap items-center justify-between gap-2 text-xs" style="color: var(--text-secondary)">
+  <div class="text-secondary flex flex-wrap items-center justify-between gap-2 text-xs">
     <div class="flex items-center gap-2">
       <span v-if="showing !== undefined && totalItems !== undefined" class="tabular-nums">
-        Showing <strong style="color: var(--text-primary)">{{ showing }}</strong> of
-        <strong style="color: var(--text-primary)">{{ totalItems }}</strong> entries
+        Showing <strong class="text-foreground">{{ showing }}</strong> of
+        <strong class="text-foreground">{{ totalItems }}</strong> entries
       </span>
       <span v-else class="font-mono-num text-[11px]">Page {{ page }} / {{ totalPages }}</span>
     </div>
@@ -43,26 +43,17 @@ const pageItems = computed<(number | '...')[]>(() => {
       <button
         type="button"
         aria-label="Previous page"
-        class="vexa-btn-press vexa-focus-ring flex h-7 w-7 cursor-pointer items-center justify-center rounded-lg border transition-colors hover:border-[var(--border-strong)] disabled:cursor-not-allowed disabled:opacity-35"
-        style="
-          border-color: var(--border-color);
-          background-color: var(--bg-card);
-          box-shadow: var(--shadow-xs);
-        "
+        class="vexa-btn-press vexa-focus-ring hover:border-border-strong border-border bg-card flex h-7 w-7 cursor-pointer items-center justify-center rounded-lg border transition-colors disabled:cursor-not-allowed disabled:opacity-35"
+        style="box-shadow: var(--shadow-xs)"
         :disabled="page <= 1"
         @click="emit('update:page', page - 1)"
       >
         <ChevronLeft :size="14" />
       </button>
 
-      <div
-        class="flex items-center gap-0.5 rounded-lg border p-0.5"
-        style="border-color: var(--border-color); background-color: var(--bg-subtle)"
-      >
+      <div class="border-border bg-subtle flex items-center gap-0.5 rounded-lg border p-0.5">
         <template v-for="(item, idx) in pageItems" :key="`${item}-${idx}`">
-          <span v-if="item === '...'" class="px-1.5 text-[11px] select-none" style="color: var(--text-muted)">
-            &hellip;
-          </span>
+          <span v-if="item === '...'" class="text-muted px-1.5 text-[11px] select-none"> &hellip; </span>
           <button
             v-else
             type="button"
@@ -88,12 +79,8 @@ const pageItems = computed<(number | '...')[]>(() => {
       <button
         type="button"
         aria-label="Next page"
-        class="vexa-btn-press vexa-focus-ring flex h-7 w-7 cursor-pointer items-center justify-center rounded-lg border transition-colors hover:border-[var(--border-strong)] disabled:cursor-not-allowed disabled:opacity-35"
-        style="
-          border-color: var(--border-color);
-          background-color: var(--bg-card);
-          box-shadow: var(--shadow-xs);
-        "
+        class="vexa-btn-press vexa-focus-ring hover:border-border-strong border-border bg-card flex h-7 w-7 cursor-pointer items-center justify-center rounded-lg border transition-colors disabled:cursor-not-allowed disabled:opacity-35"
+        style="box-shadow: var(--shadow-xs)"
         :disabled="page >= totalPages"
         @click="emit('update:page', page + 1)"
       >

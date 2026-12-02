@@ -98,15 +98,13 @@ function onFocus() {
 
 <template>
   <div class="flex flex-col gap-1.5">
-    <label v-if="label" class="text-xs font-medium text-[var(--text-primary)]">{{ label }}</label>
+    <label v-if="label" class="text-foreground text-xs font-medium">{{ label }}</label>
     <div
-      class="flex items-center overflow-hidden rounded-[var(--radius-sm)] border bg-[var(--bg-input)] transition-colors"
-      :class="
-        error ? 'border-[var(--danger)]' : 'border-[var(--border-color)] focus-within:border-[var(--primary)]'
-      "
+      class="bg-input flex items-center overflow-hidden rounded-[var(--radius-sm)] border transition-colors"
+      :class="error ? 'border-danger' : 'border-border focus-within:border-primary'"
     >
       <span
-        class="border-r border-[var(--border-color)] bg-[var(--bg-subtle)] px-3 py-2 font-mono text-xs font-semibold text-[var(--text-muted)] select-none"
+        class="border-border bg-subtle text-muted border-r px-3 py-2 font-mono text-xs font-semibold select-none"
       >
         {{ prefix }}
       </span>
@@ -116,12 +114,12 @@ function onFocus() {
         inputmode="decimal"
         :placeholder="placeholder"
         :disabled="disabled"
-        class="w-full bg-transparent px-3 py-2 text-right font-mono text-sm text-[var(--text-primary)] outline-none disabled:cursor-not-allowed disabled:opacity-50"
+        class="text-foreground w-full bg-transparent px-3 py-2 text-right font-mono text-sm outline-none disabled:cursor-not-allowed disabled:opacity-50"
         @input="onInput"
         @focus="onFocus"
         @blur="onBlur"
       />
     </div>
-    <p v-if="error" class="text-xs text-[var(--danger)]">{{ error }}</p>
+    <p v-if="error" class="text-danger text-xs">{{ error }}</p>
   </div>
 </template>

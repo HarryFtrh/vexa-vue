@@ -26,7 +26,7 @@ const emit = defineEmits<{
 
 <template>
   <div class="space-y-2" role="radiogroup">
-    <span v-if="label" class="block text-xs font-medium" style="color: var(--text-secondary)">
+    <span v-if="label" class="text-secondary block text-xs font-medium">
       {{ label }}
     </span>
 
@@ -46,13 +46,9 @@ const emit = defineEmits<{
             borderColor: modelValue === opt.value ? 'var(--primary)' : 'var(--border-strong)'
           }"
         >
-          <span
-            v-if="modelValue === opt.value"
-            class="h-2 w-2 rounded-full"
-            style="background-color: var(--primary)"
-          />
+          <span v-if="modelValue === opt.value" class="bg-primary h-2 w-2 rounded-full" />
         </span>
-        <span class="font-medium" style="color: var(--text-primary)">{{ opt.label }}</span>
+        <span class="text-foreground font-medium">{{ opt.label }}</span>
       </button>
     </div>
 
@@ -93,18 +89,14 @@ const emit = defineEmits<{
             borderColor: modelValue === opt.value ? 'var(--primary)' : 'var(--border-strong)'
           }"
         >
-          <span
-            v-if="modelValue === opt.value"
-            class="h-2 w-2 rounded-full"
-            style="background-color: var(--primary)"
-          />
+          <span v-if="modelValue === opt.value" class="bg-primary h-2 w-2 rounded-full" />
         </span>
         <div class="min-w-0 flex-1">
           <div class="flex items-center gap-2">
-            <span class="text-xs font-semibold" style="color: var(--text-primary)">{{ opt.label }}</span>
+            <span class="text-foreground text-xs font-semibold">{{ opt.label }}</span>
             <VBadge v-if="opt.badge" variant="primary">{{ opt.badge }}</VBadge>
           </div>
-          <p v-if="opt.description" class="mt-0.5 text-[11px] leading-snug" style="color: var(--text-muted)">
+          <p v-if="opt.description" class="text-muted mt-0.5 text-[11px] leading-snug">
             {{ opt.description }}
           </p>
         </div>

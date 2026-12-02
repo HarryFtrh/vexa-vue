@@ -154,7 +154,7 @@ onUnmounted(() => window.removeEventListener('keydown', handleKeydown));
 
 <template>
   <div v-if="showRouteBar" :key="navTick" class="vexa-route-bar" @animationend="showRouteBar = false" />
-  <div class="flex min-h-screen" style="color: var(--text-primary)">
+  <div class="text-foreground flex min-h-screen">
     <!-- Mobile Backdrop -->
     <div
       v-if="mobileMenuOpen"
@@ -175,11 +175,7 @@ onUnmounted(() => window.removeEventListener('keydown', handleKeydown));
 
     <!-- Main Column -->
     <div class="flex min-w-0 flex-1 flex-col">
-      <header
-        data-vexa-topbar
-        class="sticky top-0 z-30 border-b"
-        style="background-color: var(--bg-card); border-color: var(--border-color)"
-      >
+      <header data-vexa-topbar class="bg-card border-border sticky top-0 z-30 border-b">
         <div
           class="flex h-[55px] items-center justify-between gap-2 px-4 lg:px-6"
           :class="theme.contentWidth === 'boxed' ? 'mx-auto max-w-[1360px]' : ''"
@@ -187,8 +183,7 @@ onUnmounted(() => window.removeEventListener('keydown', handleKeydown));
           <div class="flex min-w-0 flex-1 items-center gap-3">
             <button
               type="button"
-              class="cursor-pointer rounded-md border p-1.5 lg:hidden"
-              style="border-color: var(--border-color)"
+              class="border-border cursor-pointer rounded-md border p-1.5 lg:hidden"
               @click="mobileMenuOpen = true"
             >
               <Menu :size="17" />
@@ -200,8 +195,8 @@ onUnmounted(() => window.removeEventListener('keydown', handleKeydown));
               class="mr-2 flex items-center gap-2 text-sm font-bold"
             >
               <span
-                class="flex h-7 w-7 items-center justify-center rounded-md"
-                style="background: var(--primary-gradient); color: var(--primary-foreground)"
+                class="text-primary-foreground flex h-7 w-7 items-center justify-center rounded-md"
+                style="background: var(--primary-gradient)"
               >
                 <Command :size="14" />
               </span>
@@ -217,17 +212,12 @@ onUnmounted(() => window.removeEventListener('keydown', handleKeydown));
           <div class="flex shrink-0 items-center justify-center">
             <button
               type="button"
-              class="vexa-focus-ring flex h-8 w-9 cursor-pointer items-center justify-center gap-2.5 rounded-full border px-2 text-xs transition-all hover:opacity-95 sm:w-64 sm:justify-between sm:px-3.5 md:w-80 lg:w-96"
-              style="
-                border-color: var(--border-color);
-                background-color: var(--bg-subtle);
-                color: var(--text-muted);
-              "
+              class="vexa-focus-ring border-border bg-subtle text-muted flex h-8 w-9 cursor-pointer items-center justify-center gap-2.5 rounded-full border px-2 text-xs transition-all hover:opacity-95 sm:w-64 sm:justify-between sm:px-3.5 md:w-80 lg:w-96"
               aria-label="Open Spotlight Search"
               @click="searchOpen = true"
             >
               <span class="flex min-w-0 items-center gap-2">
-                <Search :size="13" class="shrink-0" style="color: var(--text-secondary)" />
+                <Search :size="13" class="text-secondary shrink-0" />
                 <span class="hidden truncate sm:inline">Search or jump to...</span>
               </span>
               <kbd class="vexa-kbd hidden sm:inline-flex">⌘K</kbd>
@@ -240,12 +230,7 @@ onUnmounted(() => window.removeEventListener('keydown', handleKeydown));
             <VTooltip :text="`Locale: ${locale.toUpperCase()} (click to switch)`" side="bottom">
               <button
                 type="button"
-                class="cursor-pointer rounded-md border px-2 py-1.5 font-mono text-[11px] font-semibold uppercase transition hover:opacity-80"
-                style="
-                  border-color: var(--border-color);
-                  color: var(--text-secondary);
-                  background-color: var(--bg-card);
-                "
+                class="border-border text-secondary bg-card cursor-pointer rounded-md border px-2 py-1.5 font-mono text-[11px] font-semibold uppercase transition hover:opacity-80"
                 @click="toggleLocale"
               >
                 {{ locale }}
@@ -257,11 +242,7 @@ onUnmounted(() => window.removeEventListener('keydown', handleKeydown));
           </div>
         </div>
 
-        <div
-          v-if="theme.layout === 'horizontal'"
-          class="border-t px-4 lg:px-6"
-          style="border-color: var(--border-color)"
-        >
+        <div v-if="theme.layout === 'horizontal'" class="border-border border-t px-4 lg:px-6">
           <div
             class="flex items-center gap-1 overflow-x-auto py-2"
             :class="theme.contentWidth === 'boxed' ? 'mx-auto max-w-[1360px]' : ''"

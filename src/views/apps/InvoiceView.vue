@@ -160,16 +160,11 @@ const printInvoice = () => window.print();
       </div>
 
       <div class="vexa-card space-y-6 p-4 sm:p-8">
-        <div
-          class="flex flex-wrap justify-between gap-4 border-b pb-6"
-          style="border-color: var(--border-color)"
-        >
+        <div class="border-border flex flex-wrap justify-between gap-4 border-b pb-6">
           <div>
-            <h2 class="text-xl font-bold tracking-tight" style="color: var(--primary)">Vexa Studio</h2>
-            <p class="mt-1 text-xs" style="color: var(--text-secondary)">
-              548 Market St, San Francisco, CA · Tax ID US-94-2188310
-            </p>
-            <p class="font-mono text-xs" style="color: var(--text-muted)">billing@vexa.dev</p>
+            <h2 class="text-primary text-xl font-bold tracking-tight">Vexa Studio</h2>
+            <p class="text-secondary mt-1 text-xs">548 Market St, San Francisco, CA · Tax ID US-94-2188310</p>
+            <p class="text-muted font-mono text-xs">billing@vexa.dev</p>
           </div>
           <div class="text-right">
             <p class="font-mono-num text-xl font-bold">{{ selected.id }}</p>
@@ -188,16 +183,9 @@ const printInvoice = () => window.print();
           ]"
         />
 
-        <div class="overflow-x-auto rounded-lg border" style="border-color: var(--border-color)">
+        <div class="border-border overflow-x-auto rounded-lg border">
           <table class="w-full text-left text-xs">
-            <thead
-              class="border-b text-[11px] tracking-wider uppercase"
-              style="
-                border-color: var(--border-color);
-                background: var(--bg-subtle);
-                color: var(--text-muted);
-              "
-            >
+            <thead class="border-border bg-subtle text-muted border-b text-[11px] tracking-wider uppercase">
               <tr>
                 <th class="px-4 py-2.5 font-semibold">Item</th>
                 <th class="px-4 py-2.5 font-semibold">Description</th>
@@ -205,10 +193,10 @@ const printInvoice = () => window.print();
                 <th class="px-4 py-2.5 text-right font-semibold">Amount</th>
               </tr>
             </thead>
-            <tbody class="divide-y" style="border-color: var(--border-color)">
+            <tbody class="border-border divide-y">
               <tr v-for="item in selected.items" :key="item.name">
                 <td class="px-4 py-3 font-semibold">{{ item.name }}</td>
-                <td class="px-4 py-3" style="color: var(--text-secondary)">{{ item.description }}</td>
+                <td class="text-secondary px-4 py-3">{{ item.description }}</td>
                 <td class="font-mono-num px-4 py-3 text-right">{{ item.qty }}</td>
                 <td class="font-mono-num px-4 py-3 text-right font-semibold">
                   ${{ (item.qty * item.price).toLocaleString() }}
@@ -218,15 +206,15 @@ const printInvoice = () => window.print();
           </table>
         </div>
 
-        <div class="flex justify-end border-t pt-4" style="border-color: var(--border-color)">
+        <div class="border-border flex justify-end border-t pt-4">
           <div class="w-full space-y-2 text-xs sm:w-64">
             <div class="flex justify-between">
-              <span style="color: var(--text-secondary)">Total (incl. tax)</span>
+              <span class="text-secondary">Total (incl. tax)</span>
               <span class="font-mono-num font-bold">${{ selected.total.toLocaleString() }}</span>
             </div>
-            <div class="flex justify-between border-t pt-2 text-sm" style="border-color: var(--border-color)">
+            <div class="border-border flex justify-between border-t pt-2 text-sm">
               <span class="font-semibold">Balance Due</span>
-              <span class="font-mono-num font-bold" style="color: var(--primary)">
+              <span class="font-mono-num text-primary font-bold">
                 ${{ selected.balance.toLocaleString() }}
               </span>
             </div>
@@ -284,10 +272,7 @@ const printInvoice = () => window.print();
       </div>
 
       <div class="vexa-card overflow-hidden">
-        <div
-          class="flex flex-wrap items-center justify-between gap-3 border-b p-4"
-          style="border-color: var(--border-color)"
-        >
+        <div class="border-border flex flex-wrap items-center justify-between gap-3 border-b p-4">
           <div class="flex flex-wrap items-center gap-2.5">
             <div class="w-full sm:w-64">
               <VSearchInput v-model="search" placeholder="Search invoice #, client, company..." />
@@ -299,21 +284,12 @@ const printInvoice = () => window.print();
               />
             </div>
           </div>
-          <span class="font-mono-num text-xs" style="color: var(--text-muted)">
-            {{ filtered.length }} invoices
-          </span>
+          <span class="font-mono-num text-muted text-xs"> {{ filtered.length }} invoices </span>
         </div>
 
         <div class="overflow-x-auto">
           <table class="w-full text-left text-xs">
-            <thead
-              class="border-b text-[11px] tracking-wider uppercase"
-              style="
-                border-color: var(--border-color);
-                background: var(--bg-subtle);
-                color: var(--text-muted);
-              "
-            >
+            <thead class="border-border bg-subtle text-muted border-b text-[11px] tracking-wider uppercase">
               <tr>
                 <th class="px-4 py-2.5 font-semibold">Invoice</th>
                 <th class="px-4 py-2.5 font-semibold">Client</th>
@@ -323,16 +299,16 @@ const printInvoice = () => window.print();
                 <th class="px-4 py-2.5 text-right font-semibold">Actions</th>
               </tr>
             </thead>
-            <tbody class="divide-y" style="border-color: var(--border-color)">
+            <tbody class="border-border divide-y">
               <tr v-for="inv in filtered" :key="inv.id">
-                <td class="font-mono-num px-4 py-3 font-semibold" style="color: var(--primary)">
+                <td class="font-mono-num text-primary px-4 py-3 font-semibold">
                   {{ inv.id }}
                 </td>
                 <td class="px-4 py-3">
                   <p class="font-semibold">{{ inv.client }}</p>
-                  <p class="text-[11px]" style="color: var(--text-muted)">{{ inv.company }}</p>
+                  <p class="text-muted text-[11px]">{{ inv.company }}</p>
                 </td>
-                <td class="font-mono-num px-4 py-3" style="color: var(--text-secondary)">
+                <td class="font-mono-num text-secondary px-4 py-3">
                   {{ inv.issuedDate }} → {{ inv.dueDate }}
                 </td>
                 <td class="font-mono-num px-4 py-3 text-right font-semibold">
@@ -386,7 +362,7 @@ const printInvoice = () => window.print();
           <VInput v-model="draft.dueDate" label="Due Date" placeholder="2026-12-15" />
         </div>
 
-        <div class="space-y-2.5 border-t pt-4" style="border-color: var(--border-color)">
+        <div class="border-border space-y-2.5 border-t pt-4">
           <div class="flex items-center justify-between">
             <h4 class="text-xs font-semibold">Line Items</h4>
             <VButton variant="secondary" size="xs" @click="addLineItem">
@@ -396,8 +372,7 @@ const printInvoice = () => window.print();
           <div
             v-for="(item, idx) in draft.items"
             :key="idx"
-            class="grid grid-cols-1 items-end gap-2 rounded-lg border p-2.5 sm:grid-cols-12"
-            style="border-color: var(--border-color); background: var(--bg-subtle)"
+            class="border-border bg-subtle grid grid-cols-1 items-end gap-2 rounded-lg border p-2.5 sm:grid-cols-12"
           >
             <div class="sm:col-span-5">
               <VInput v-model="item.name" label="Item" placeholder="Service or SKU" />
@@ -421,26 +396,18 @@ const printInvoice = () => window.print();
           </div>
         </div>
 
-        <div
-          class="space-y-1.5 rounded-lg border p-4 text-xs"
-          style="border-color: var(--border-color); background: var(--bg-subtle)"
-        >
+        <div class="border-border bg-subtle space-y-1.5 rounded-lg border p-4 text-xs">
           <div class="flex justify-between">
-            <span style="color: var(--text-secondary)">Subtotal</span>
+            <span class="text-secondary">Subtotal</span>
             <span class="font-mono-num font-semibold">${{ draftSubtotal.toLocaleString() }}</span>
           </div>
           <div class="flex justify-between">
-            <span style="color: var(--text-secondary)">Tax (11%)</span>
+            <span class="text-secondary">Tax (11%)</span>
             <span class="font-mono-num font-semibold">${{ draftTax.toLocaleString() }}</span>
           </div>
-          <div
-            class="flex justify-between border-t pt-2 text-sm font-bold"
-            style="border-color: var(--border-color)"
-          >
+          <div class="border-border flex justify-between border-t pt-2 text-sm font-bold">
             <span>Grand Total</span>
-            <span class="font-mono-num" style="color: var(--primary)"
-              >${{ draftTotal.toLocaleString() }}</span
-            >
+            <span class="font-mono-num text-primary">${{ draftTotal.toLocaleString() }}</span>
           </div>
         </div>
       </div>

@@ -81,12 +81,7 @@ onUnmounted(() => window.removeEventListener('keydown', handleKeydown));
       @click.self="cancelActive"
     >
       <div
-        class="vexa-modal-in w-full max-w-md overflow-hidden rounded-xl border"
-        style="
-          background-color: var(--bg-card);
-          border-color: var(--border-color);
-          box-shadow: var(--shadow-dropdown);
-        "
+        class="vexa-modal-in bg-card border-border shadow-popover w-full max-w-md overflow-hidden rounded-xl border"
       >
         <!-- Subtle top semantic accent line -->
         <div class="h-[2px] w-full" :style="{ backgroundColor: iconMeta.color }" />
@@ -104,27 +99,21 @@ onUnmounted(() => window.removeEventListener('keydown', handleKeydown));
               <div class="flex items-start justify-between gap-2">
                 <h3
                   :id="`vexa-dialog-title-${active.id}`"
-                  class="text-[15px] leading-snug font-semibold tracking-tight"
-                  style="color: var(--text-primary)"
+                  class="text-foreground text-[15px] leading-snug font-semibold tracking-tight"
                 >
                   {{ active.title }}
                 </h3>
                 <button
                   type="button"
                   :disabled="state.loading"
-                  class="cursor-pointer rounded-md p-1 transition hover:opacity-75 disabled:opacity-40"
-                  style="color: var(--text-muted)"
+                  class="text-muted cursor-pointer rounded-md p-1 transition hover:opacity-75 disabled:opacity-40"
                   aria-label="Close dialog"
                   @click="cancelActive"
                 >
                   <X :size="15" />
                 </button>
               </div>
-              <p
-                v-if="active.description"
-                class="mt-1.5 text-xs leading-relaxed"
-                style="color: var(--text-secondary)"
-              >
+              <p v-if="active.description" class="text-secondary mt-1.5 text-xs leading-relaxed">
                 {{ active.description }}
               </p>
             </div>
@@ -132,11 +121,7 @@ onUnmounted(() => window.removeEventListener('keydown', handleKeydown));
 
           <!-- Prompt Input -->
           <div v-if="active.mode === 'prompt'" class="mt-4 space-y-1.5">
-            <label
-              v-if="active.inputLabel"
-              class="block text-xs font-medium"
-              style="color: var(--text-secondary)"
-            >
+            <label v-if="active.inputLabel" class="text-secondary block text-xs font-medium">
               {{ active.inputLabel }}
             </label>
             <input
@@ -144,27 +129,17 @@ onUnmounted(() => window.removeEventListener('keydown', handleKeydown));
               v-model="inputValue"
               type="text"
               :placeholder="active.placeholder ?? 'Type your response...'"
-              class="vexa-focus-ring w-full rounded-lg border px-3 py-2 text-xs transition outline-none"
-              style="
-                background-color: var(--bg-subtle);
-                border-color: var(--border-color);
-                color: var(--text-primary);
-              "
+              class="vexa-focus-ring bg-subtle border-border text-foreground w-full rounded-lg border px-3 py-2 text-xs transition outline-none"
               @keydown.enter.prevent="handleSubmit"
             />
           </div>
 
           <!-- Typed Confirmation Guard (Vercel / GitHub pattern) -->
           <div v-if="active.requireText" class="mt-4 space-y-1.5">
-            <p class="text-xs" style="color: var(--text-secondary)">
+            <p class="text-secondary text-xs">
               Type
               <code
-                class="rounded border px-1.5 py-0.5 font-mono text-[11px] font-semibold"
-                style="
-                  background-color: var(--bg-subtle);
-                  border-color: var(--border-color);
-                  color: var(--text-primary);
-                "
+                class="bg-subtle border-border text-foreground rounded border px-1.5 py-0.5 font-mono text-[11px] font-semibold"
               >
                 {{ active.requireText }}
               </code>
@@ -175,12 +150,7 @@ onUnmounted(() => window.removeEventListener('keydown', handleKeydown));
               v-model="verifyInput"
               type="text"
               :placeholder="active.requireText"
-              class="vexa-focus-ring w-full rounded-lg border px-3 py-2 font-mono text-xs transition outline-none"
-              style="
-                background-color: var(--bg-subtle);
-                border-color: var(--border-color);
-                color: var(--text-primary);
-              "
+              class="vexa-focus-ring bg-subtle border-border text-foreground w-full rounded-lg border px-3 py-2 font-mono text-xs transition outline-none"
               @keydown.enter.prevent="handleSubmit"
             />
           </div>
@@ -188,22 +158,15 @@ onUnmounted(() => window.removeEventListener('keydown', handleKeydown));
           <!-- Async Error Banner -->
           <div
             v-if="state.error"
-            class="mt-3.5 rounded-lg border px-3 py-2 text-xs"
-            style="
-              background-color: var(--danger-soft);
-              border-color: color-mix(in srgb, var(--danger) 30%, transparent);
-              color: var(--danger);
-            "
+            class="bg-danger-soft text-danger mt-3.5 rounded-lg border px-3 py-2 text-xs"
+            style="border-color: color-mix(in srgb, var(--danger) 30%, transparent)"
           >
             {{ state.error }}
           </div>
         </div>
 
         <!-- Structured Action Footer -->
-        <div
-          class="flex items-center justify-end gap-2 border-t px-5 py-3"
-          style="background-color: var(--bg-subtle); border-color: var(--border-color)"
-        >
+        <div class="bg-subtle border-border flex items-center justify-end gap-2 border-t px-5 py-3">
           <VButton
             v-if="active.mode !== 'alert'"
             variant="secondary"

@@ -62,8 +62,7 @@ const verify = async () => {
 
     <div
       v-if="!useRecovery"
-      class="flex flex-col items-center gap-2 rounded-xl border p-4"
-      style="border-color: var(--border-color); background-color: var(--bg-subtle)"
+      class="border-border bg-subtle flex flex-col items-center gap-2 rounded-xl border p-4"
     >
       <VQrCode
         value="otpauth://totp/Vexa:harry@vexa.dev?secret=JBSWY3DPEHPK3PXP&issuer=Vexa"
@@ -74,9 +73,7 @@ const verify = async () => {
 
     <form class="space-y-4" novalidate @submit.prevent="verify">
       <div v-if="!useRecovery" class="flex flex-col items-center gap-2">
-        <span class="text-xs font-medium" style="color: var(--text-secondary)">
-          6-Digit Authenticator Code
-        </span>
+        <span class="text-secondary text-xs font-medium"> 6-Digit Authenticator Code </span>
         <VOtpInput v-model="otpCode" :error="fieldErrors.code?.[0] ?? ''" @complete="verify" />
       </div>
       <VInput
@@ -96,8 +93,7 @@ const verify = async () => {
       <div class="flex items-center justify-between">
         <button
           type="button"
-          class="cursor-pointer font-semibold"
-          style="color: var(--primary)"
+          class="text-primary cursor-pointer font-semibold"
           @click="
             useRecovery = !useRecovery;
             errorMsg = '';
@@ -106,7 +102,7 @@ const verify = async () => {
         >
           {{ useRecovery ? 'Use 6-digit authenticator code' : 'Use a recovery code instead' }}
         </button>
-        <router-link to="/auth/login" style="color: var(--text-muted)">Cancel</router-link>
+        <router-link class="text-muted" to="/auth/login">Cancel</router-link>
       </div>
     </template>
   </VAuthShell>

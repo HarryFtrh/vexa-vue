@@ -66,22 +66,17 @@ const previewBlocks = computed(() =>
 
 <template>
   <div class="space-y-1.5">
-    <label v-if="label" class="block text-xs font-medium" style="color: var(--text-secondary)">
+    <label v-if="label" class="text-secondary block text-xs font-medium">
       {{ label }}
     </label>
-    <div
-      class="overflow-hidden rounded-lg border"
-      style="border-color: var(--border-color); background-color: var(--bg-card)"
-    >
+    <div class="border-border bg-card overflow-hidden rounded-lg border">
       <div
-        class="flex flex-wrap items-center justify-between gap-2 border-b px-2.5 py-1.5"
-        style="border-color: var(--border-color); background-color: var(--bg-subtle)"
+        class="border-border bg-subtle flex flex-wrap items-center justify-between gap-2 border-b px-2.5 py-1.5"
       >
         <div class="flex items-center gap-0.5">
           <button
             type="button"
-            class="cursor-pointer rounded p-1.5 transition hover:opacity-75"
-            style="color: var(--text-secondary)"
+            class="text-secondary cursor-pointer rounded p-1.5 transition hover:opacity-75"
             title="Bold"
             @click="insertSyntax('**', '**', 'bold text')"
           >
@@ -89,8 +84,7 @@ const previewBlocks = computed(() =>
           </button>
           <button
             type="button"
-            class="cursor-pointer rounded p-1.5 transition hover:opacity-75"
-            style="color: var(--text-secondary)"
+            class="text-secondary cursor-pointer rounded p-1.5 transition hover:opacity-75"
             title="Italic"
             @click="insertSyntax('_', '_', 'italic text')"
           >
@@ -98,8 +92,7 @@ const previewBlocks = computed(() =>
           </button>
           <button
             type="button"
-            class="cursor-pointer rounded p-1.5 transition hover:opacity-75"
-            style="color: var(--text-secondary)"
+            class="text-secondary cursor-pointer rounded p-1.5 transition hover:opacity-75"
             title="Heading"
             @click="insertSyntax('\n## ', '', 'Section Title')"
           >
@@ -107,8 +100,7 @@ const previewBlocks = computed(() =>
           </button>
           <button
             type="button"
-            class="cursor-pointer rounded p-1.5 transition hover:opacity-75"
-            style="color: var(--text-secondary)"
+            class="text-secondary cursor-pointer rounded p-1.5 transition hover:opacity-75"
             title="Bullet List"
             @click="insertSyntax('\n- ', '', 'List item')"
           >
@@ -116,8 +108,7 @@ const previewBlocks = computed(() =>
           </button>
           <button
             type="button"
-            class="cursor-pointer rounded p-1.5 transition hover:opacity-75"
-            style="color: var(--text-secondary)"
+            class="text-secondary cursor-pointer rounded p-1.5 transition hover:opacity-75"
             title="Quote"
             @click="insertSyntax('\n> ', '', 'Quoted note')"
           >
@@ -125,8 +116,7 @@ const previewBlocks = computed(() =>
           </button>
           <button
             type="button"
-            class="cursor-pointer rounded p-1.5 transition hover:opacity-75"
-            style="color: var(--text-secondary)"
+            class="text-secondary cursor-pointer rounded p-1.5 transition hover:opacity-75"
             title="Inline Code"
             @click="insertSyntax('`', '`', 'code')"
           >
@@ -134,8 +124,7 @@ const previewBlocks = computed(() =>
           </button>
           <button
             type="button"
-            class="cursor-pointer rounded p-1.5 transition hover:opacity-75"
-            style="color: var(--text-secondary)"
+            class="text-secondary cursor-pointer rounded p-1.5 transition hover:opacity-75"
             title="Link"
             @click="insertSyntax('[', '](https://vexa.dev)', 'Vexa Docs')"
           >
@@ -143,10 +132,7 @@ const previewBlocks = computed(() =>
           </button>
         </div>
 
-        <div
-          class="inline-flex rounded-md border p-0.5 text-[11px]"
-          style="border-color: var(--border-color); background-color: var(--bg-card)"
-        >
+        <div class="border-border bg-card inline-flex rounded-md border p-0.5 text-[11px]">
           <button
             type="button"
             class="flex cursor-pointer items-center gap-1 rounded px-2 py-0.5 font-medium transition"
@@ -180,8 +166,7 @@ const previewBlocks = computed(() =>
         :rows="rows"
         :value="modelValue"
         :placeholder="placeholder"
-        class="w-full resize-y bg-transparent p-3 font-mono text-xs leading-relaxed outline-none"
-        style="color: var(--text-primary)"
+        class="text-foreground w-full resize-y bg-transparent p-3 font-mono text-xs leading-relaxed outline-none"
         @input="emit('update:modelValue', ($event.target as HTMLTextAreaElement).value)"
       />
 
@@ -191,11 +176,7 @@ const previewBlocks = computed(() =>
             <template v-for="(p, pi) in block.parts" :key="pi">
               <strong v-if="p.kind === 'bold'">{{ p.text }}</strong>
               <em v-else-if="p.kind === 'italic'">{{ p.text }}</em>
-              <code
-                v-else-if="p.kind === 'code'"
-                class="rounded px-1 py-0.5 font-mono text-[11px]"
-                style="background-color: var(--bg-subtle)"
-              >
+              <code v-else-if="p.kind === 'code'" class="bg-subtle rounded px-1 py-0.5 font-mono text-[11px]">
                 {{ p.text }}
               </code>
               <span v-else>{{ p.text }}</span>
@@ -203,32 +184,26 @@ const previewBlocks = computed(() =>
           </h4>
           <blockquote
             v-else-if="block.type === 'quote'"
-            class="border-l-2 pl-2.5 italic"
-            style="border-color: var(--primary); color: var(--text-secondary)"
+            class="border-primary text-secondary border-l-2 pl-2.5 italic"
           >
             <template v-for="(p, pi) in block.parts" :key="pi">
               <strong v-if="p.kind === 'bold'">{{ p.text }}</strong>
               <em v-else-if="p.kind === 'italic'">{{ p.text }}</em>
-              <code
-                v-else-if="p.kind === 'code'"
-                class="rounded px-1 py-0.5 font-mono text-[11px]"
-                style="background-color: var(--bg-subtle)"
-              >
+              <code v-else-if="p.kind === 'code'" class="bg-subtle rounded px-1 py-0.5 font-mono text-[11px]">
                 {{ p.text }}
               </code>
               <span v-else>{{ p.text }}</span>
             </template>
           </blockquote>
           <div v-else-if="block.type === 'li'" class="flex gap-1.5">
-            <span style="color: var(--primary)">•</span>
+            <span class="text-primary">•</span>
             <span>
               <template v-for="(p, pi) in block.parts" :key="pi">
                 <strong v-if="p.kind === 'bold'">{{ p.text }}</strong>
                 <em v-else-if="p.kind === 'italic'">{{ p.text }}</em>
                 <code
                   v-else-if="p.kind === 'code'"
-                  class="rounded px-1 py-0.5 font-mono text-[11px]"
-                  style="background-color: var(--bg-subtle)"
+                  class="bg-subtle rounded px-1 py-0.5 font-mono text-[11px]"
                 >
                   {{ p.text }}
                 </code>
@@ -236,15 +211,11 @@ const previewBlocks = computed(() =>
               </template>
             </span>
           </div>
-          <p v-else style="color: var(--text-secondary)">
+          <p class="text-secondary" v-else>
             <template v-for="(p, pi) in block.parts" :key="pi">
               <strong v-if="p.kind === 'bold'">{{ p.text }}</strong>
               <em v-else-if="p.kind === 'italic'">{{ p.text }}</em>
-              <code
-                v-else-if="p.kind === 'code'"
-                class="rounded px-1 py-0.5 font-mono text-[11px]"
-                style="background-color: var(--bg-subtle)"
-              >
+              <code v-else-if="p.kind === 'code'" class="bg-subtle rounded px-1 py-0.5 font-mono text-[11px]">
                 {{ p.text }}
               </code>
               <span v-else>{{ p.text }}</span>

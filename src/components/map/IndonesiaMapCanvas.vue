@@ -49,7 +49,7 @@ let marker: L.Marker | null = null;
 const createPinIcon = () =>
   L.divIcon({
     className: 'vexa-map-pin',
-    html: `<div style="width:16px;height:16px;border-radius:9999px;background:var(--primary);border:3px solid var(--bg-card);box-shadow:0 0 0 4px var(--primary-ring), 0 4px 12px rgba(0,0,0,0.28);"></div>`,
+    html: `<div class="bg-primary" style="width:16px; height:16px; border-radius:9999px; border:3px solid var(--bg-card); box-shadow:0 0 0 4px var(--primary-ring), 0 4px 12px rgba(0,0,0,0.28)"></div>`,
     iconSize: [16, 16],
     iconAnchor: [8, 8]
   });

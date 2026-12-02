@@ -177,62 +177,46 @@ const triggerSkeleton = () => {
     <div class="vexa-stagger grid grid-cols-1 gap-3.5 sm:grid-cols-2 lg:grid-cols-4">
       <div class="vexa-card-interactive flex items-center justify-between p-4">
         <div>
-          <p class="text-[11px] font-medium" style="color: var(--text-muted)">Directory Total</p>
+          <p class="text-muted text-[11px] font-medium">Directory Total</p>
           <p class="font-mono-num mt-1 text-xl font-bold tracking-tight">{{ users.length }}</p>
-          <p class="mt-0.5 text-[10.5px]" style="color: var(--text-muted)">
-            {{ filtered.length }} matching filters
-          </p>
+          <p class="text-muted mt-0.5 text-[10.5px]">{{ filtered.length }} matching filters</p>
         </div>
-        <div
-          class="flex h-10 w-10 items-center justify-center rounded-xl"
-          style="background-color: var(--primary-soft); color: var(--primary)"
-        >
+        <div class="bg-primary-soft text-primary flex h-10 w-10 items-center justify-center rounded-xl">
           <Users :size="18" />
         </div>
       </div>
 
       <div class="vexa-card-interactive flex items-center justify-between p-4">
         <div>
-          <p class="text-[11px] font-medium" style="color: var(--text-muted)">Active Rate</p>
+          <p class="text-muted text-[11px] font-medium">Active Rate</p>
           <p class="font-mono-num mt-1 text-xl font-bold tracking-tight">{{ activePct }}%</p>
-          <p class="mt-0.5 text-[10.5px]" style="color: var(--text-muted)">
-            {{ activeCount }} active accounts
-          </p>
+          <p class="text-muted mt-0.5 text-[10.5px]">{{ activeCount }} active accounts</p>
         </div>
-        <div
-          class="flex h-10 w-10 items-center justify-center rounded-xl"
-          style="background-color: var(--success-soft); color: var(--success)"
-        >
+        <div class="bg-success-soft text-success flex h-10 w-10 items-center justify-center rounded-xl">
           <CheckCircle2 :size="18" />
         </div>
       </div>
 
       <div class="vexa-card-interactive flex items-center justify-between p-4">
         <div>
-          <p class="text-[11px] font-medium" style="color: var(--text-muted)">Enterprise Tier</p>
+          <p class="text-muted text-[11px] font-medium">Enterprise Tier</p>
           <p class="font-mono-num mt-1 text-xl font-bold tracking-tight">{{ enterpriseCount }}</p>
-          <p class="mt-0.5 text-[10.5px]" style="color: var(--text-muted)">Priority SLA seats</p>
+          <p class="text-muted mt-0.5 text-[10.5px]">Priority SLA seats</p>
         </div>
-        <div
-          class="flex h-10 w-10 items-center justify-center rounded-xl"
-          style="background-color: var(--warning-soft); color: var(--warning)"
-        >
+        <div class="bg-warning-soft text-warning flex h-10 w-10 items-center justify-center rounded-xl">
           <Crown :size="18" />
         </div>
       </div>
 
       <div class="vexa-card-interactive flex items-center justify-between p-4">
         <div>
-          <p class="text-[11px] font-medium" style="color: var(--text-muted)">Bulk Selection</p>
+          <p class="text-muted text-[11px] font-medium">Bulk Selection</p>
           <p class="font-mono-num mt-1 text-xl font-bold tracking-tight">{{ selectedIds.length }}</p>
-          <p class="mt-0.5 text-[10.5px]" style="color: var(--text-muted)">
+          <p class="text-muted mt-0.5 text-[10.5px]">
             {{ selectedIds.length > 0 ? 'Ready for bulk action' : 'Select rows to act' }}
           </p>
         </div>
-        <div
-          class="flex h-10 w-10 items-center justify-center rounded-xl"
-          style="background-color: var(--info-soft); color: var(--info)"
-        >
+        <div class="bg-info-soft text-info flex h-10 w-10 items-center justify-center rounded-xl">
           <CheckSquare :size="18" />
         </div>
       </div>
@@ -300,15 +284,14 @@ const triggerSkeleton = () => {
           <VAvatar :initials="row.initials" :color="row.avatarBg" />
           <div class="min-w-0">
             <p class="truncate font-semibold tracking-tight">{{ row.name }}</p>
-            <p class="truncate text-[11px]" style="color: var(--text-muted)">{{ row.email }}</p>
+            <p class="text-muted truncate text-[11px]">{{ row.email }}</p>
           </div>
         </div>
       </template>
 
       <template #cell-role="{ row }">
         <span
-          class="inline-flex items-center gap-1.5 rounded-lg border px-2 py-0.5 text-[11px] font-medium"
-          style="border-color: var(--border-color); background-color: var(--bg-subtle)"
+          class="border-border bg-subtle inline-flex items-center gap-1.5 rounded-lg border px-2 py-0.5 text-[11px] font-medium"
         >
           <component :is="roleIcon(row.role)" :size="12" :style="{ color: roleAccent(row.role) }" />
           {{ row.role }}
@@ -318,29 +301,22 @@ const triggerSkeleton = () => {
       <template #cell-plan="{ row }">
         <span
           v-if="row.plan === 'Enterprise'"
-          class="inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-[11px] font-semibold"
-          style="
-            border-color: color-mix(in srgb, var(--warning) 35%, transparent);
-            background-color: var(--warning-soft);
-            color: var(--warning);
-          "
+          class="bg-warning-soft text-warning inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-[11px] font-semibold"
+          style="border-color: color-mix(in srgb, var(--warning) 35%, transparent)"
         >
           <Crown :size="11" /> Enterprise
         </span>
-        <span v-else class="font-medium" style="color: var(--text-secondary)">{{ row.plan }}</span>
+        <span v-else class="text-secondary font-medium">{{ row.plan }}</span>
       </template>
 
       <template #cell-country="{ row }">
-        <span class="inline-flex items-center gap-1.5" style="color: var(--text-secondary)">
-          <Globe :size="12" style="color: var(--text-muted)" /> {{ row.country }}
+        <span class="text-secondary inline-flex items-center gap-1.5">
+          <Globe class="text-muted" :size="12" /> {{ row.country }}
         </span>
       </template>
 
       <template #cell-joinedAt="{ row }">
-        <span
-          class="font-mono-num inline-flex items-center gap-1.5 text-[11px]"
-          style="color: var(--text-muted)"
-        >
+        <span class="font-mono-num text-muted inline-flex items-center gap-1.5 text-[11px]">
           <Calendar :size="12" /> {{ formatDate(row.joinedAt) }}
         </span>
       </template>
@@ -359,12 +335,7 @@ const triggerSkeleton = () => {
           <button
             type="button"
             title="Inspect"
-            class="flex h-7 w-7 cursor-pointer items-center justify-center rounded-lg border"
-            style="
-              border-color: var(--border-color);
-              background-color: var(--bg-card);
-              color: var(--text-secondary);
-            "
+            class="border-border bg-card text-secondary flex h-7 w-7 cursor-pointer items-center justify-center rounded-lg border"
             @click="openInspect(row)"
           >
             <Eye :size="13" />
@@ -394,12 +365,7 @@ const triggerSkeleton = () => {
           <button
             type="button"
             title="Cycle status"
-            class="flex h-7 w-7 cursor-pointer items-center justify-center rounded-lg border"
-            style="
-              border-color: var(--border-color);
-              background-color: var(--bg-card);
-              color: var(--text-secondary);
-            "
+            class="border-border bg-card text-secondary flex h-7 w-7 cursor-pointer items-center justify-center rounded-lg border"
             @click="cycleStatus(row)"
           >
             <RefreshCw :size="12" />

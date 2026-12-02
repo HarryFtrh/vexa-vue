@@ -5,6 +5,18 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.12.0] - 2026-12-02
+
+### Added
+
+- **Tailwind CSS v4 `@theme inline` Design Token Bridge**: Registered all Vexa semantic surface, text, border, status, sidebar, and elevation tokens in `src/styles/tokens.css` (`@theme inline`), exposing first-class native Tailwind v4 utility classes (`bg-card`, `bg-subtle`, `bg-input`, `text-foreground`, `text-secondary`, `text-muted`, `border-border`, `bg-primary`, `text-primary-foreground`, `bg-success-soft`, `text-danger`, `shadow-surface`, `shadow-popover`, etc.) that stay 100% reactive to Light/Dark/Semi-Dark and custom primary colors.
+- **Automated Playwright E2E & Responsive Test Suite (`npm run test:e2e`)**: Added `playwright.config.ts` and `e2e/responsive.spec.ts` covering all 35 routes across Mobile (`375×812`), Tablet (`768×1024`), and Desktop (`1280×800`) viewports (105 automated viewport checks asserting `scrollWidth <= innerWidth`, HTTP `< 400`, 0 console/page errors, plus Command Palette smoke test).
+- **CI Integration**: Wired `npx playwright install --with-deps chromium` and `npm run test:e2e` into `.github/workflows/ci.yml`.
+
+### Changed
+
+- **Eliminated Manual Inline Token Styles (100 files)**: Refactored static inline `style` declarations and verbose arbitrary CSS variable brackets across 100 Vue components & views into clean Tailwind v4 native semantic utilities.
+
 ## [2.11.0] - 2026-12-02
 
 ### Fixed

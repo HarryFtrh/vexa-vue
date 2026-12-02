@@ -240,7 +240,7 @@ const heatmapOption = computed<EChartsCoreOption>(() => {
     <div class="flex flex-wrap items-center justify-between gap-3">
       <div>
         <h1 class="text-xl font-bold tracking-tight">Charts (Apache ECharts)</h1>
-        <p class="mt-0.5 text-xs" style="color: var(--text-muted)">
+        <p class="text-muted mt-0.5 text-xs">
           Responsive, theme-aware visualizations synced automatically with Light/Dark mode &amp; accent
           presets.
         </p>
@@ -252,9 +252,7 @@ const heatmapOption = computed<EChartsCoreOption>(() => {
     <div class="vexa-card p-5">
       <div class="mb-3">
         <h2 class="text-sm font-semibold">MRR &amp; Expansion Growth</h2>
-        <p class="text-xs" style="color: var(--text-muted)">
-          Smooth multi-series area chart with hover tooltip &amp; PNG export
-        </p>
+        <p class="text-muted text-xs">Smooth multi-series area chart with hover tooltip &amp; PNG export</p>
       </div>
       <VEChart :option="areaOption" height="310px" />
     </div>
@@ -263,19 +261,19 @@ const heatmapOption = computed<EChartsCoreOption>(() => {
     <div class="grid grid-cols-1 gap-4 lg:grid-cols-3">
       <div class="vexa-card p-5">
         <h2 class="text-sm font-semibold">Quarterly Net Sales</h2>
-        <p class="mb-3 text-xs" style="color: var(--text-muted)">Grouped bar comparison</p>
+        <p class="text-muted mb-3 text-xs">Grouped bar comparison</p>
         <VEChart :option="barOption" height="260px" />
       </div>
 
       <div class="vexa-card p-5">
         <h2 class="text-sm font-semibold">Acquisition Share</h2>
-        <p class="mb-3 text-xs" style="color: var(--text-muted)">Interactive donut breakdown</p>
+        <p class="text-muted mb-3 text-xs">Interactive donut breakdown</p>
         <VEChart :option="donutOption" height="260px" />
       </div>
 
       <div class="vexa-card p-5">
         <h2 class="text-sm font-semibold">Platform Benchmark</h2>
-        <p class="mb-3 text-xs" style="color: var(--text-muted)">Multi-axis radar comparison</p>
+        <p class="text-muted mb-3 text-xs">Multi-axis radar comparison</p>
         <VEChart :option="radarOption" height="260px" />
       </div>
     </div>
@@ -284,7 +282,7 @@ const heatmapOption = computed<EChartsCoreOption>(() => {
     <div class="vexa-card p-5">
       <div class="mb-3">
         <h2 class="text-sm font-semibold">Deployment Activity Heatmap</h2>
-        <p class="text-xs" style="color: var(--text-muted)">Release density by day and time window</p>
+        <p class="text-muted text-xs">Release density by day and time window</p>
       </div>
       <VEChart :option="heatmapOption" height="220px" />
     </div>
