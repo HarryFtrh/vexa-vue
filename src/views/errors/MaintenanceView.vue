@@ -18,11 +18,10 @@ import { VErrorPage } from '@/components/ui';
       <Wrench :size="13" :stroke-width="2" />
     </template>
     <div
-      class="mt-5 flex items-center justify-between rounded-lg border px-3.5 py-2.5 font-mono text-[11px]"
-      style="border-color: var(--border-color); background: var(--bg-subtle); color: var(--text-muted)"
+      class="border-border bg-subtle text-muted mt-5 flex items-center justify-between rounded-lg border px-3.5 py-2.5 font-mono text-[11px]"
     >
       <span>Retry-After: 30s</span>
-      <span style="color: var(--warning)">DRAINING QUEUES</span>
+      <span class="text-warning">DRAINING QUEUES</span>
     </div>
   </VErrorPage>
 </template>

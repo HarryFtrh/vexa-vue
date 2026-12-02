@@ -17,17 +17,15 @@ import { VErrorPage } from '@/components/ui';
       <ShieldAlert :size="13" :stroke-width="2" />
     </template>
     <div
-      class="mt-5 flex items-center justify-between rounded-lg border px-3.5 py-2.5 font-mono text-[11px]"
-      style="border-color: var(--border-color); background: var(--bg-subtle); color: var(--text-muted)"
+      class="border-border bg-subtle text-muted mt-5 flex items-center justify-between rounded-lg border px-3.5 py-2.5 font-mono text-[11px]"
     >
       <span>Policy: rbac.tenant.enforce</span>
-      <span style="color: var(--danger)">DENIED</span>
+      <span class="text-danger">DENIED</span>
     </div>
     <template #actions>
       <router-link
         to="/apps/roles"
-        class="vexa-table-row rounded-lg border px-4 py-2.5 text-xs font-semibold"
-        style="border-color: var(--border-color)"
+        class="vexa-table-row border-border rounded-lg border px-4 py-2.5 text-xs font-semibold"
       >
         Inspect RBAC
       </router-link>

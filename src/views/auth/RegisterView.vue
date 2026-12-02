@@ -19,7 +19,7 @@ const register = () => {
     return;
   }
   toast.success('Workspace created', { description: `Welcome aboard, ${check.data.name}.` });
-  router.push('/dashboard');
+  router.push('/dashboards/analytics');
 };
 </script>
 
@@ -44,9 +44,7 @@ const register = () => {
 
     <template #footer>
       Already have an account?
-      <router-link to="/auth/login" class="font-semibold" style="color: var(--primary)">
-        Sign in instead
-      </router-link>
+      <router-link to="/auth/login" class="text-primary font-semibold"> Sign in instead </router-link>
     </template>
   </VAuthShell>
 </template>

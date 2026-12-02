@@ -39,8 +39,7 @@ const submit = () => {
     <template #footer>
       <router-link
         to="/auth/login"
-        class="inline-flex items-center justify-center gap-1.5 font-medium"
-        style="color: var(--primary)"
+        class="text-primary inline-flex items-center justify-center gap-1.5 font-medium"
       >
         <ArrowLeft :size="14" /> Back to login
       </router-link>
