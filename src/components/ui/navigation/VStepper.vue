@@ -26,10 +26,10 @@ const handleSelect = (n: number) => {
 
 <template>
   <div
-    class="grid gap-4 border-b pb-5"
+    class="grid grid-cols-1 gap-4 border-b pb-5 sm:grid-cols-2 md:grid-cols-[repeat(var(--stepper-cols),minmax(0,1fr))]"
     :style="{
       borderColor: 'var(--border-color)',
-      gridTemplateColumns: `repeat(${Math.max(1, steps.length)}, minmax(0, 1fr))`
+      '--stepper-cols': Math.max(1, steps.length)
     }"
   >
     <component

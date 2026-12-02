@@ -198,6 +198,7 @@ onMounted(loadUsers);
               </td>
               <td class="py-3 pr-2 text-right">
                 <button
+                  type="button"
                   class="cursor-pointer rounded-md p-1.5 transition hover:opacity-80"
                   style="color: var(--danger)"
                   title="Delete user"

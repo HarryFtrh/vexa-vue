@@ -155,6 +155,7 @@ const onDropColumn = (targetColIdx: number) => {
               <VBadge :variant="task.tagColor">{{ task.tag }}</VBadge>
               <div class="flex items-center gap-1">
                 <button
+                  type="button"
                   class="cursor-pointer rounded p-1 transition hover:opacity-80"
                   style="color: var(--primary)"
                   title="Move to next column"
@@ -163,6 +164,7 @@ const onDropColumn = (targetColIdx: number) => {
                   <ArrowRight :size="14" />
                 </button>
                 <button
+                  type="button"
                   class="cursor-pointer rounded p-1 transition hover:opacity-80"
                   style="color: var(--danger)"
                   title="Delete task"

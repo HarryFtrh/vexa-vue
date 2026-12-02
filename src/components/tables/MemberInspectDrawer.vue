@@ -109,7 +109,7 @@ const statusOptions: UserRecord['status'][] = ['Active', 'Pending', 'Inactive'];
         <p class="text-[11px] font-semibold uppercase" style="color: var(--text-muted)">
           Quick Status Override
         </p>
-        <div class="grid grid-cols-3 gap-2">
+        <div class="grid grid-cols-1 gap-2 sm:grid-cols-3">
           <button
             v-for="st in statusOptions"
             :key="st"

@@ -445,6 +445,7 @@ onMounted(async () => {
           </div>
           <div class="flex-1 divide-y overflow-y-auto pr-1" style="border-color: var(--border-color)">
             <button
+              type="button"
               v-for="item in activeList"
               :key="item.id"
               class="vexa-table-row flex w-full cursor-pointer items-center justify-between rounded px-2 py-2 text-left text-xs"

@@ -79,7 +79,7 @@ function onPaste(e: ClipboardEvent) {
 
 <template>
   <div class="flex flex-col gap-1.5">
-    <div class="flex items-center gap-2" @paste="onPaste">
+    <div class="flex flex-wrap items-center gap-1.5 sm:gap-2" @paste="onPaste">
       <input
         v-for="(digit, idx) in digits"
         :key="idx"
@@ -95,7 +95,7 @@ function onPaste(e: ClipboardEvent) {
         autocomplete="one-time-code"
         :disabled="disabled"
         :aria-label="`Digit ${idx + 1}`"
-        class="h-11 w-10 rounded-[var(--radius-sm)] border bg-[var(--bg-input)] text-center font-mono text-base font-semibold text-[var(--text-primary)] transition-colors outline-none disabled:opacity-50"
+        class="h-10 w-9 rounded-[var(--radius-sm)] border bg-[var(--bg-input)] text-center font-mono text-base font-semibold text-[var(--text-primary)] transition-colors outline-none disabled:opacity-50 sm:h-11 sm:w-10"
         :class="
           error ? 'border-[var(--danger)]' : 'border-[var(--border-color)] focus:border-[var(--primary)]'
         "
