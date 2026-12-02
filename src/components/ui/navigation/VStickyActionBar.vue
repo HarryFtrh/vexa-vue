@@ -52,7 +52,7 @@ onBeforeUnmount(() => {
       </span>
     </div>
 
-    <div class="flex items-center gap-2">
+    <div class="flex flex-wrap items-center gap-2">
       <slot name="left" />
       <button
         type="button"
@@ -65,7 +65,7 @@ onBeforeUnmount(() => {
         <button
           type="button"
           :disabled="saving"
-          class="inline-flex items-center gap-1.5 rounded-[var(--radius-sm)] bg-[var(--primary)] px-3.5 py-1.5 text-xs font-semibold text-white transition-opacity hover:opacity-90 disabled:opacity-50"
+          class="inline-flex items-center gap-1.5 rounded-[var(--radius-sm)] bg-[var(--primary)] px-3.5 py-1.5 text-xs font-semibold text-[var(--primary-foreground)] transition-opacity hover:opacity-90 disabled:opacity-50"
           @click="emit('save')"
         >
           <Save class="h-3.5 w-3.5" />

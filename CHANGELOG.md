@@ -5,6 +5,16 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.10.0] - 2026-12-02
+
+### Fixed
+
+- **Mobile & Tablet Responsiveness (360px–768px)**:
+  - Replaced inline `gridTemplateColumns` in `VStepper` with responsive grid (`grid-cols-1 sm:grid-cols-2 md:grid-cols-[repeat(var(--stepper-cols),minmax(0,1fr))]`) so multi-step wizards stack cleanly on mobile.
+  - Added `flex-wrap` and viewport-safe constraints to `VDateRangePicker`, `VPdfViewer` toolbar, `VStickyActionBar` actions, `VOtpInput` (`h-10 w-9 sm:h-11 sm:w-10`), `VSegmented` (`max-w-full flex-wrap`), and `VDatePicker` popover (`max-w-[calc(100vw-1rem)]`).
+  - Made `InvoiceView` line-item builder (`grid-cols-1 sm:grid-cols-12`), summary/signature blocks (`w-full sm:w-64`), and `MemberInspectDrawer` quick status grid (`grid-cols-1 sm:grid-cols-3`) mobile-friendly, and neutralized `Tax (11%)`.
+- **A11y & Button Hygiene**: Added `aria-label` to `VPdfViewer` icon controls, replaced `text-white` with `text-[var(--primary-foreground)]` in `VStickyActionBar`, and added `type="button"` to the remaining 4 non-submit buttons in `views/apps/`.
+
 ## [2.9.0] - 2026-12-02
 
 ### Fixed
