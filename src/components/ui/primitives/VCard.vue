@@ -1,5 +1,7 @@
 <script setup lang="ts">
 import { computed } from 'vue';
+import type { ClassValue } from 'clsx';
+import { cn } from '@/utils/cn';
 
 const props = withDefaults(
   defineProps<{
@@ -8,25 +10,24 @@ const props = withDefaults(
     interactive?: boolean;
     hero?: boolean;
     padding?: 'none' | 'sm' | 'md';
+    class?: ClassValue;
   }>(),
-  { title: '', subtitle: '', interactive: false, hero: false, padding: 'md' }
+  { title: '', subtitle: '', interactive: false, hero: false, padding: 'md', class: undefined }
 );
 
-const surfaceClass = computed(() => {
-  if (props.hero) return 'vexa-card-hero';
-  if (props.interactive) return 'vexa-card-interactive';
-  return 'vexa-card';
-});
-
-const padClass = computed(() => {
-  if (props.padding === 'none') return 'overflow-hidden';
-  if (props.padding === 'sm') return 'p-4';
-  return 'p-5';
+const cardClass = computed(() => {
+  const surfaceClass = props.hero
+    ? 'vexa-card-hero'
+    : props.interactive
+      ? 'vexa-card-interactive'
+      : 'vexa-card';
+  const padClass = props.padding === 'none' ? 'overflow-hidden' : props.padding === 'sm' ? 'p-4' : 'p-5';
+  return cn(surfaceClass, padClass, props.class);
 });
 </script>
 
 <template>
-  <div :class="[surfaceClass, padClass]">
+  <div :class="cardClass">
     <div
       v-if="title || $slots.actions"
       class="border-border/85 mb-4 flex flex-wrap items-center justify-between gap-2 border-b pb-3.5"

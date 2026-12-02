@@ -1,5 +1,7 @@
 <script setup lang="ts">
 import { computed } from 'vue';
+import type { ClassValue } from 'clsx';
+import { cn } from '@/utils/cn';
 
 type BadgeVariant = 'primary' | 'success' | 'warning' | 'danger' | 'info' | 'neutral';
 
@@ -8,8 +10,9 @@ const props = withDefaults(
     variant?: BadgeVariant;
     solid?: boolean;
     dot?: boolean;
+    class?: ClassValue;
   }>(),
-  { variant: 'primary', solid: false, dot: false }
+  { variant: 'primary', solid: false, dot: false, class: undefined }
 );
 
 const SOLID_CLASSES: Record<Exclude<BadgeVariant, 'neutral'>, string> = {
@@ -28,19 +31,23 @@ const SOFT_CLASSES: Record<Exclude<BadgeVariant, 'neutral'>, string> = {
   info: 'border border-info/25 bg-info-soft text-info'
 };
 
-const variantClass = computed(() => {
-  if (props.variant === 'neutral') {
-    return 'border border-border bg-subtle text-secondary';
-  }
-  return props.solid ? SOLID_CLASSES[props.variant] : SOFT_CLASSES[props.variant];
+const badgeClass = computed(() => {
+  const variantClass =
+    props.variant === 'neutral'
+      ? 'border border-border bg-subtle text-secondary'
+      : props.solid
+        ? SOLID_CLASSES[props.variant]
+        : SOFT_CLASSES[props.variant];
+  return cn(
+    'inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-2xs leading-4 font-medium whitespace-nowrap',
+    variantClass,
+    props.class
+  );
 });
 </script>
 
 <template>
-  <span
-    class="inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[11px] leading-4 font-medium whitespace-nowrap"
-    :class="variantClass"
-  >
+  <span :class="badgeClass">
     <span v-if="dot" class="h-1.5 w-1.5 shrink-0 rounded-full bg-current opacity-85" />
     <slot />
   </span>

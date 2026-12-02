@@ -478,6 +478,7 @@
   --color-foreground: var(--text-primary);
   --color-secondary: var(--text-secondary);
   --color-muted: var(--text-muted);
+  --text-2xs: 0.6875rem;
 
   /* Borders */
   --color-border: var(--border-color);
