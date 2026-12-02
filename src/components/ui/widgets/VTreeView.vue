@@ -69,17 +69,17 @@ const flattened = computed<FlatRow[]>(() => {
 </script>
 
 <template>
-  <div class="rounded-[var(--radius-md)] border border-[var(--border)] bg-[var(--card)] p-3">
+  <div class="rounded-[var(--radius-md)] border border-[var(--border-color)] bg-[var(--bg-card)] p-3">
     <div
       v-if="searchable"
-      class="mb-2.5 flex items-center gap-2 rounded-[var(--radius-sm)] border border-[var(--border)] bg-[var(--background)] px-2.5 py-1.5"
+      class="mb-2.5 flex items-center gap-2 rounded-[var(--radius-sm)] border border-[var(--border-color)] bg-[var(--bg-input)] px-2.5 py-1.5"
     >
-      <Search class="h-3.5 w-3.5 text-[var(--muted-foreground)]" />
+      <Search class="h-3.5 w-3.5 text-[var(--text-muted)]" />
       <input
         v-model="query"
         type="text"
         :placeholder="searchPlaceholder"
-        class="w-full bg-transparent text-xs text-[var(--foreground)] outline-none"
+        class="w-full bg-transparent text-xs text-[var(--text-primary)] outline-none"
       />
     </div>
 
@@ -92,13 +92,13 @@ const flattened = computed<FlatRow[]>(() => {
         :class="
           selectedId === row.node.id
             ? 'bg-[var(--primary)]/14 font-semibold text-[var(--primary)]'
-            : 'text-[var(--foreground)] hover:bg-[var(--muted)]'
+            : 'text-[var(--text-primary)] hover:bg-[var(--bg-subtle)]'
         "
       >
         <button
           v-if="row.hasChildren"
           type="button"
-          class="flex h-4 w-4 items-center justify-center text-[var(--muted-foreground)]"
+          class="flex h-4 w-4 items-center justify-center text-[var(--text-muted)]"
           @click.stop="toggle(row.node.id)"
         >
           <ChevronDown v-if="query || expanded[row.node.id]" class="h-3.5 w-3.5" />
@@ -107,7 +107,7 @@ const flattened = computed<FlatRow[]>(() => {
         <span v-else class="inline-block w-4" />
 
         <Folder v-if="row.hasChildren" class="h-3.5 w-3.5 shrink-0 text-[var(--primary)]" />
-        <FileText v-else class="h-3.5 w-3.5 shrink-0 text-[var(--muted-foreground)]" />
+        <FileText v-else class="h-3.5 w-3.5 shrink-0 text-[var(--text-muted)]" />
 
         <button
           type="button"
@@ -122,7 +122,7 @@ const flattened = computed<FlatRow[]>(() => {
           </span>
           <span
             v-if="row.node.badge"
-            class="shrink-0 rounded bg-[var(--muted)] px-1.5 py-0.5 font-mono text-[10px] text-[var(--muted-foreground)]"
+            class="shrink-0 rounded bg-[var(--bg-subtle)] px-1.5 py-0.5 font-mono text-[10px] text-[var(--text-muted)]"
           >
             {{ row.node.badge }}
           </span>

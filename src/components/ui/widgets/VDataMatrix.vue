@@ -45,9 +45,9 @@ watch(() => [props.value, props.bcid, props.scale, props.includeText], renderMat
 
 <template>
   <div
-    class="inline-flex flex-col items-center gap-2 rounded-[var(--radius-md)] border border-[var(--border)] bg-white p-3 text-slate-900"
+    class="inline-flex max-w-full flex-col items-center gap-2 rounded-[var(--radius-md)] border border-[var(--border-color)] bg-white p-3 text-slate-900"
   >
-    <canvas ref="canvasRef" :aria-label="label || value" />
+    <canvas ref="canvasRef" class="max-w-full" :aria-label="label || value" />
     <span v-if="label" class="font-mono text-[11px] font-medium text-slate-700">{{ label }}</span>
     <span v-if="errorText" class="text-[11px] text-rose-600">{{ errorText }}</span>
   </div>

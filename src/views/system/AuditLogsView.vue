@@ -4,9 +4,9 @@ import type { AuditLogEntry } from '@/data';
 import { vexaClient } from '@/sdk/instance';
 import { useTenant } from '@/composables/useTenant';
 import {
+  VAuditDiffViewer,
   VBadge,
   VButton,
-  VCodeBlock,
   VEmptyState,
   VModal,
   VPageHeader,
@@ -54,9 +54,6 @@ const openDiff = (entry: AuditLogEntry) => {
   selectedLog.value = entry;
   diffOpen.value = true;
 };
-
-const formatJson = (obj: Record<string, unknown> | null, emptyText: string) =>
-  obj ? JSON.stringify(obj, null, 2) : emptyText;
 
 watch([search, actionFilter, () => tenant.tenantId], loadLogs);
 onMounted(loadLogs);
@@ -169,16 +166,12 @@ onMounted(loadLogs);
       max-width="44rem"
       @update:open="diffOpen = $event"
     >
-      <div v-if="selectedLog" class="grid grid-cols-1 gap-4 md:grid-cols-2">
-        <VCodeBlock
-          label="Before State"
-          :code="formatJson(selectedLog?.before ?? null, '// null (new record created)')"
-        />
-        <VCodeBlock
-          label="After State"
-          :code="formatJson(selectedLog?.after ?? null, '// null (record permanently deleted)')"
-        />
-      </div>
+      <VAuditDiffViewer
+        v-if="selectedLog"
+        :before="selectedLog.before ?? {}"
+        :after="selectedLog.after ?? {}"
+        :title="`${selectedLog.model} (${selectedLog.recordId}) — ${selectedLog.action.toUpperCase()}`"
+      />
     </VModal>
   </div>
 </template>

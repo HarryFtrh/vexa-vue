@@ -81,25 +81,25 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <div class="rounded-[var(--radius-md)] border border-[var(--border)] bg-[var(--card)] p-4">
+  <div class="rounded-[var(--radius-md)] border border-[var(--border-color)] bg-[var(--bg-card)] p-4">
     <div class="mb-3 flex items-center justify-between gap-2">
       <div class="flex items-center gap-2">
         <ScanLine class="h-4 w-4 text-[var(--primary)]" />
-        <span class="text-sm font-semibold text-[var(--foreground)]">{{ label }}</span>
+        <span class="text-sm font-semibold text-[var(--text-primary)]">{{ label }}</span>
       </div>
       <button
         type="button"
-        class="inline-flex items-center gap-1.5 rounded-[var(--radius-sm)] border border-[var(--border)] bg-[var(--muted)] px-3 py-1.5 text-xs font-medium text-[var(--foreground)] transition-colors hover:border-[var(--primary)]"
+        class="inline-flex items-center gap-1.5 rounded-[var(--radius-sm)] border border-[var(--border-color)] bg-[var(--bg-subtle)] px-3 py-1.5 text-xs font-medium text-[var(--text-primary)] transition-colors hover:border-[var(--primary)]"
         @click="scanning ? stopScanner() : startScanner()"
       >
-        <CameraOff v-if="scanning" class="h-3.5 w-3.5 text-[var(--destructive)]" />
+        <CameraOff v-if="scanning" class="h-3.5 w-3.5 text-[var(--danger)]" />
         <Camera v-else class="h-3.5 w-3.5 text-[var(--primary)]" />
         <span>{{ scanning ? 'Stop Camera' : 'Start Camera' }}</span>
       </button>
     </div>
 
     <div
-      class="relative mb-3 overflow-hidden rounded-[var(--radius-sm)] border border-[var(--border)] bg-[var(--background)]"
+      class="relative mb-3 overflow-hidden rounded-[var(--radius-sm)] border border-[var(--border-color)] bg-[var(--bg-input)]"
     >
       <video
         ref="videoRef"
@@ -110,7 +110,7 @@ onBeforeUnmount(() => {
       />
       <div
         v-if="!scanning"
-        class="pointer-events-none absolute inset-0 flex flex-col items-center justify-center gap-1 text-xs text-[var(--muted-foreground)]"
+        class="pointer-events-none absolute inset-0 flex flex-col items-center justify-center gap-1 text-xs text-[var(--text-muted)]"
       >
         <Camera class="h-6 w-6 opacity-60" />
         <span>Camera idle — click Start Camera or use USB scanner below</span>
@@ -122,7 +122,7 @@ onBeforeUnmount(() => {
         v-model="manualInput"
         type="text"
         :placeholder="placeholder"
-        class="w-full rounded-[var(--radius-sm)] border border-[var(--border)] bg-[var(--background)] px-3 py-2 text-xs text-[var(--foreground)] transition-colors outline-none focus:border-[var(--primary)]"
+        class="w-full rounded-[var(--radius-sm)] border border-[var(--border-color)] bg-[var(--bg-input)] px-3 py-2 text-xs text-[var(--text-primary)] transition-colors outline-none focus:border-[var(--primary)]"
       />
       <button
         type="submit"
@@ -132,10 +132,10 @@ onBeforeUnmount(() => {
       </button>
     </form>
 
-    <p v-if="lastCode" class="mt-2 text-xs text-[var(--muted-foreground)]">
-      Last scanned: <span class="font-mono font-semibold text-[var(--foreground)]">{{ lastCode }}</span>
+    <p v-if="lastCode" class="mt-2 text-xs text-[var(--text-muted)]">
+      Last scanned: <span class="font-mono font-semibold text-[var(--text-primary)]">{{ lastCode }}</span>
     </p>
-    <p v-if="errorMessage" class="mt-2 text-xs text-[var(--destructive)]">
+    <p v-if="errorMessage" class="mt-2 text-xs text-[var(--danger)]">
       {{ errorMessage }}
     </p>
   </div>

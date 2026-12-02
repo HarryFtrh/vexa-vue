@@ -32,12 +32,12 @@ function reset() {
       <AlertTriangle class="h-4 w-4" />
       <span>{{ fallbackTitle }}</span>
     </div>
-    <p class="font-mono text-xs text-[var(--muted-foreground)]">
+    <p class="font-mono text-xs text-[var(--text-muted)]">
       {{ capturedError.message }}
     </p>
     <button
       type="button"
-      class="inline-flex items-center gap-1.5 rounded-[var(--radius-sm)] border border-[var(--border)] bg-[var(--card)] px-3 py-1.5 text-xs font-medium text-[var(--foreground)] hover:border-[var(--primary)]"
+      class="inline-flex items-center gap-1.5 rounded-[var(--radius-sm)] border border-[var(--border-color)] bg-[var(--bg-card)] px-3 py-1.5 text-xs font-medium text-[var(--text-primary)] hover:border-[var(--primary)]"
       @click="reset"
     >
       <RotateCcw class="h-3.5 w-3.5" />

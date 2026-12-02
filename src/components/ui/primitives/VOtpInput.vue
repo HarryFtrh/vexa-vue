@@ -95,14 +95,14 @@ function onPaste(e: ClipboardEvent) {
         autocomplete="one-time-code"
         :disabled="disabled"
         :aria-label="`Digit ${idx + 1}`"
-        class="h-11 w-10 rounded-[var(--radius-sm)] border bg-[var(--background)] text-center font-mono text-base font-semibold text-[var(--foreground)] transition-colors outline-none disabled:opacity-50"
+        class="h-11 w-10 rounded-[var(--radius-sm)] border bg-[var(--bg-input)] text-center font-mono text-base font-semibold text-[var(--text-primary)] transition-colors outline-none disabled:opacity-50"
         :class="
-          error ? 'border-[var(--destructive)]' : 'border-[var(--border)] focus:border-[var(--primary)]'
+          error ? 'border-[var(--danger)]' : 'border-[var(--border-color)] focus:border-[var(--primary)]'
         "
         @input="updateAt(idx, ($event.target as HTMLInputElement).value)"
         @keydown="onKeydown(idx, $event)"
       />
     </div>
-    <p v-if="error" class="text-xs text-[var(--destructive)]">{{ error }}</p>
+    <p v-if="error" class="text-xs text-[var(--danger)]">{{ error }}</p>
   </div>
 </template>

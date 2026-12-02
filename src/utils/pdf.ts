@@ -67,6 +67,12 @@ export async function renderPdfPageToCanvas(
   scale = 1.35
 ): Promise<{ totalPages: number }> {
   const pdfjs = await import('pdfjs-dist');
+  if (!pdfjs.GlobalWorkerOptions.workerSrc) {
+    pdfjs.GlobalWorkerOptions.workerSrc = new URL(
+      'pdfjs-dist/build/pdf.worker.min.mjs',
+      import.meta.url
+    ).toString();
+  }
   const loadingTask = pdfjs.getDocument(typeof source === 'string' ? { url: source } : { data: source });
   const pdf = await loadingTask.promise;
   const clampedPage = Math.min(Math.max(1, pageNumber), pdf.numPages);

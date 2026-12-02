@@ -7,7 +7,7 @@
 ![TypeScript](https://img.shields.io/badge/TypeScript-6.0-3178c6?logo=typescript&logoColor=white)
 ![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)
 
-A modern, standalone **Vue 3 + Vite 8 + Tailwind CSS v4** enterprise SaaS admin dashboard template with **51 reusable UI components**, **30+ pages**, ergonomic Light / Dark / Semi-Dark themes, and zero-bloat performance.
+A modern, standalone **Vue 3 + Vite 8 + Tailwind CSS v4** enterprise SaaS & ERP admin dashboard template with **64 reusable UI components**, **30+ pages**, ergonomic Light / Dark / Semi-Dark themes, and zero-bloat performance.
 
 > Looking for the Svelte 5 version? Check out **[Vexa-Svelte](https://github.com/HarryFtrh/Vexa-Svelte)**.
 
@@ -27,7 +27,7 @@ A modern, standalone **Vue 3 + Vite 8 + Tailwind CSS v4** enterprise SaaS admin 
 
 ## Highlights
 
-- **48 Reusable UI Components (5-Layer Architecture)** — cleanly organized into `primitives`, `navigation`, `overlays`, `widgets`, and `shells` under `src/components/ui/`.
+- **64 Reusable UI Components (5-Layer Architecture)** — cleanly organized into `primitives`, `navigation`, `overlays`, `widgets`, and `shells` under `src/components/ui/`, including ERP & PBF components (`VCurrencyInput`, `VOtpInput`, `VAsyncSelect`, `VTreeView`, `VDateRangePicker`, `VDocStatusBar`, `VStickyActionBar`, `VLineItemsGrid`, `VAuditDiffViewer`, `VPdfViewer`, `VBarcode`, `VBarcodeScanner`, `VDataMatrix`, `VSignaturePad`, `VQrCode`).
 - **Ergonomic Theme Studio** — Light, Vuexy-inspired Dark, and Semi-Dark modes with **Native View Transitions**, 12 accent presets + custom color picker, radius & skin controls, RTL support, and a **Dynamic Font Switcher** (self-hosted `Public Sans Variable` default + on-demand `Inter`, `Geist`, `Plus Jakarta Sans`, `IBM Plex Sans`).
 - **TanStack Table v9 (`VDataTable`)** — sorting, global search, column visibility, density switcher, row selection + bulk actions, CSV/Excel export, and smart ellipsis pagination.
 - **Viewport-Aware Overlays (`@floating-ui/dom`)** — `VPopover`, `VDropdown`, `VTooltip`, `VSelect`, `VMultiSelect`, and `VDatePicker` automatically flip and shift so they never clip at viewport edges.
@@ -63,7 +63,7 @@ npm run dev
 
 ### Starter Kit (`starter` — Clean, No Demo Pages)
 
-Includes all 48 UI components, Theme Studio, TanStack Table v9, Floating UI, AutoAnimate, and Zod Login with all demo views stripped out:
+Includes all 64 UI components, ERP/PBF utilities, Theme Studio, TanStack Table v9, Floating UI, AutoAnimate, and Zod Login with all demo views stripped out:
 
 ```bash
 git clone -b starter https://github.com/HarryFtrh/vexa-vue.git my-app
@@ -126,7 +126,7 @@ src/
 │   ├── layout/          # SidebarNav, CommandPalette, ThemePopover, TopbarMenus, TenantSwitcher
 │   ├── map/             # IndonesiaMapCanvas (Leaflet)
 │   ├── tables/          # MemberInspectDrawer
-│   └── ui/              # 51 reusable UI components
+│   └── ui/              # 64 reusable UI components
 │       ├── primitives/  # VButton, VInput, VBadge, VCard, VProgress, VSwitch, ...
 │       ├── navigation/  # VBreadcrumb, VPageHeader, VPagination, VSegmented, VStepper, VTabs
 │       ├── overlays/    # VModal, VDrawer, VPopover, VDropdown, VTooltip, VToaster, ...

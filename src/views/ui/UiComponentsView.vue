@@ -7,6 +7,7 @@ import {
   UI_SHOWCASE_TABLE_ROWS,
   UI_SHOWCASE_TIMELINE
 } from '@/data';
+import ErpToolkitShowcase from './ErpToolkitShowcase.vue';
 import { toast } from '@/composables/useToast';
 import { dialog } from '@/composables/useDialog';
 import {
@@ -386,6 +387,8 @@ const runDangerDialog = async () => {
         </VButton>
       </template>
     </VDrawer>
+
+    <ErpToolkitShowcase />
 
     <VConfirmDialog
       v-model:open="confirmOpen"

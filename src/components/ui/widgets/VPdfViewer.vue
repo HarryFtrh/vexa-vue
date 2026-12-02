@@ -45,41 +45,43 @@ watch(() => [props.source, page.value, scale.value], renderCurrent);
 </script>
 
 <template>
-  <div class="overflow-hidden rounded-[var(--radius-md)] border border-[var(--border)] bg-[var(--card)]">
+  <div
+    class="overflow-hidden rounded-[var(--radius-md)] border border-[var(--border-color)] bg-[var(--bg-card)]"
+  >
     <div
-      class="no-print flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border)] px-3.5 py-2"
+      class="no-print flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border-color)] px-3.5 py-2"
     >
-      <span class="text-xs font-semibold text-[var(--foreground)]">{{ title }}</span>
+      <span class="text-xs font-semibold text-[var(--text-primary)]">{{ title }}</span>
       <div class="flex items-center gap-1.5 text-xs">
         <button
           type="button"
           :disabled="page <= 1 || loading"
-          class="rounded border border-[var(--border)] p-1 text-[var(--foreground)] disabled:opacity-40"
+          class="rounded border border-[var(--border-color)] p-1 text-[var(--text-primary)] disabled:opacity-40"
           @click="page = Math.max(1, page - 1)"
         >
           <ChevronLeft class="h-3.5 w-3.5" />
         </button>
-        <span class="px-1 font-mono text-[11px] text-[var(--muted-foreground)]">
+        <span class="px-1 font-mono text-[11px] text-[var(--text-muted)]">
           {{ page }} / {{ totalPages }}
         </span>
         <button
           type="button"
           :disabled="page >= totalPages || loading"
-          class="rounded border border-[var(--border)] p-1 text-[var(--foreground)] disabled:opacity-40"
+          class="rounded border border-[var(--border-color)] p-1 text-[var(--text-primary)] disabled:opacity-40"
           @click="page = Math.min(totalPages, page + 1)"
         >
           <ChevronRight class="h-3.5 w-3.5" />
         </button>
         <button
           type="button"
-          class="ml-1 rounded border border-[var(--border)] p-1 text-[var(--foreground)]"
+          class="ml-1 rounded border border-[var(--border-color)] p-1 text-[var(--text-primary)]"
           @click="scale = Math.max(0.6, +(scale - 0.2).toFixed(2))"
         >
           <ZoomOut class="h-3.5 w-3.5" />
         </button>
         <button
           type="button"
-          class="rounded border border-[var(--border)] p-1 text-[var(--foreground)]"
+          class="rounded border border-[var(--border-color)] p-1 text-[var(--text-primary)]"
           @click="scale = Math.min(2.4, +(scale + 0.2).toFixed(2))"
         >
           <ZoomIn class="h-3.5 w-3.5" />
@@ -96,10 +98,10 @@ watch(() => [props.source, page.value, scale.value], renderCurrent);
     </div>
 
     <div
-      class="relative flex min-h-[280px] items-center justify-center overflow-auto bg-[var(--background)] p-4"
+      class="relative flex min-h-[280px] items-center justify-center overflow-auto bg-[var(--bg-input)] p-4"
     >
       <Loader2 v-if="loading" class="absolute h-6 w-6 animate-spin text-[var(--primary)]" />
-      <p v-if="errorText" class="text-xs text-[var(--destructive)]">{{ errorText }}</p>
+      <p v-if="errorText" class="text-xs text-[var(--danger)]">{{ errorText }}</p>
       <canvas v-else ref="canvasRef" class="max-w-full rounded shadow-sm" />
     </div>
   </div>

@@ -6,7 +6,7 @@ import { vexaClient } from '@/sdk/instance';
 import { validateTwoFactor } from '@/utils/validation';
 import { toast } from '@/composables/useToast';
 import { ShieldCheck } from '@lucide/vue';
-import { VAlert, VAuthShell, VButton, VInput, VQrCode } from '@/components/ui';
+import { VAlert, VAuthShell, VButton, VInput, VOtpInput, VQrCode } from '@/components/ui';
 
 const router = useRouter();
 const useRecovery = ref(false);
@@ -73,14 +73,12 @@ const verify = async () => {
     </div>
 
     <form class="space-y-4" novalidate @submit.prevent="verify">
-      <VInput
-        v-if="!useRecovery"
-        v-model="otpCode"
-        label="6-Digit Authenticator Code"
-        floating
-        required
-        :error="fieldErrors.code"
-      />
+      <div v-if="!useRecovery" class="flex flex-col items-center gap-2">
+        <span class="text-xs font-medium" style="color: var(--text-secondary)">
+          6-Digit Authenticator Code
+        </span>
+        <VOtpInput v-model="otpCode" :error="fieldErrors.code?.[0] ?? ''" @complete="verify" />
+      </div>
       <VInput
         v-else
         v-model="recoveryCode"
