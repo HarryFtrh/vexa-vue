@@ -126,7 +126,7 @@ onBeforeUnmount(() => {
       />
       <button
         type="submit"
-        class="shrink-0 rounded-[var(--radius-sm)] bg-[var(--primary)] px-3 py-2 text-xs font-semibold text-white transition-opacity hover:opacity-90"
+        class="shrink-0 rounded-[var(--radius-sm)] bg-[var(--primary)] px-3 py-2 text-xs font-semibold text-[var(--primary-foreground)] transition-opacity hover:opacity-90"
       >
         Submit
       </button>

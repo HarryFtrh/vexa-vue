@@ -1,176 +1,178 @@
 /* Base Styles */
-*,
-*::before,
-*::after {
-  box-sizing: border-box;
+@layer base {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  html,
+  body {
+    margin: 0;
+    padding: 0;
+    font-family: var(--font-sans);
+    background-color: var(--bg-body);
+    background-image: var(--ambient-glow);
+    background-attachment: fixed;
+    color: var(--text-primary);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+  }
 }
 
-html,
-body {
-  margin: 0;
-  padding: 0;
-  font-family: var(--font-sans);
-  background-color: var(--bg-body);
-  background-image: var(--ambient-glow);
-  background-attachment: fixed;
-  color: var(--text-primary);
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
-}
-
-.tabular-nums {
-  font-variant-numeric: tabular-nums;
-}
-
-.font-mono-num {
-  font-family: var(--font-mono);
-  font-variant-numeric: tabular-nums;
-}
-
-/* Crisp Solid Card Surfaces */
-.vexa-card {
-  background-color: var(--bg-card);
-  border-radius: var(--radius-lg);
-  border: 1px solid var(--border-color);
-  box-shadow: var(--shadow-card);
-  transition:
-    border-color 0.16s ease,
-    box-shadow 0.16s ease;
-}
-
-.vexa-card-interactive {
-  position: relative;
-  background-color: var(--bg-card);
-  border-radius: var(--radius-lg);
-  border: 1px solid var(--border-color);
-  box-shadow: var(--shadow-card);
-  transition:
-    border-color 0.16s ease,
-    box-shadow 0.16s ease;
-}
-.vexa-card-interactive:hover {
-  border-color: var(--border-strong);
-  box-shadow: var(--shadow-card-hover);
-}
-
-/* Highlighted Metric Card (Restrained Accent Border, Zero Neon Glow) */
-.vexa-card-hero {
-  position: relative;
-  background-color: var(--bg-card);
-  border-radius: var(--radius-lg);
-  border: 1px solid color-mix(in srgb, var(--primary) 32%, var(--border-color));
-  box-shadow: var(--shadow-card);
-  transition:
-    border-color 0.16s ease,
-    box-shadow 0.16s ease;
-}
-.vexa-card-hero:hover {
-  border-color: color-mix(in srgb, var(--primary) 48%, var(--border-color));
-  box-shadow: var(--shadow-card-hover);
-}
-
-/* Clean Tactile Primary Button */
-.vexa-btn-primary {
-  background-color: var(--primary);
-  color: var(--primary-foreground);
-  box-shadow: var(--shadow-primary);
-  transition:
-    transform 0.12s cubic-bezier(0.22, 1, 0.36, 1),
-    background-color 0.14s ease,
-    filter 0.14s ease;
-}
-.vexa-btn-primary:hover {
-  background-color: var(--primary-hover);
-}
-.vexa-btn-primary:active {
-  transform: scale(0.985);
-}
-
-/* Crisp Input (Linear / Vercel tactile field) */
-.vexa-input {
-  background-color: var(--bg-input);
-  color: var(--text-primary);
-  border: 1px solid var(--border-color);
-  border-radius: var(--radius-md);
-  box-shadow: var(--shadow-xs);
-  transition:
-    border-color 0.14s ease,
-    box-shadow 0.14s ease,
-    background-color 0.14s ease;
-}
-.vexa-input:hover:not(:disabled):not(:focus) {
-  border-color: var(--border-strong);
-}
-.vexa-input:focus {
-  outline: none;
-  border-color: var(--primary);
-  box-shadow:
-    0 0 0 3px var(--primary-ring),
-    var(--shadow-xs);
-}
-.vexa-input::placeholder {
-  color: var(--text-muted);
-}
-
-/* Floating Outlined Border Label (Material / Vuexy notched border style) */
-.vexa-floating-label {
-  position: absolute;
-  left: 11px;
-  top: 50%;
-  transform: translateY(-50%);
-  padding: 0 4px;
-  font-size: 12px;
-  line-height: 1;
-  color: var(--text-muted);
-  background-color: transparent;
-  pointer-events: none;
-  transition:
-    top 0.16s cubic-bezier(0.16, 1, 0.3, 1),
-    transform 0.16s cubic-bezier(0.16, 1, 0.3, 1),
-    font-size 0.16s cubic-bezier(0.16, 1, 0.3, 1),
-    color 0.16s ease,
-    background-color 0.16s ease;
-}
-.vexa-floating-label--textarea {
-  top: 12px;
-  transform: none;
-}
-.vexa-input:focus ~ .vexa-floating-label,
-.vexa-input:not(:placeholder-shown) ~ .vexa-floating-label {
-  top: 0;
-  transform: translateY(-50%);
-  font-size: 10px;
-  font-weight: 600;
-  background-color: var(--bg-card);
-  color: var(--text-secondary);
-}
-.vexa-input:focus ~ .vexa-floating-label {
-  color: var(--primary);
-}
-.vexa-input[data-error='true'] ~ .vexa-floating-label {
-  color: var(--danger);
-}
-
-/* Tactile Press & Keyboard Focus Ring */
-.vexa-btn-press {
-  transition:
-    transform 0.1s cubic-bezier(0.16, 1, 0.3, 1),
-    background-color 0.14s ease,
-    border-color 0.14s ease,
-    box-shadow 0.14s ease,
-    color 0.14s ease;
-}
-.vexa-btn-press:active:not(:disabled) {
-  transform: scale(0.98);
-}
-.vexa-focus-ring:focus-visible {
-  outline: none;
-  box-shadow: 0 0 0 3px var(--primary-ring);
-}
-
-/* Keycap badge (layered so Tailwind responsive utilities like `hidden sm:inline-flex` win) */
 @layer components {
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+
+  .font-mono-num {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Crisp Solid Card Surfaces */
+  .vexa-card {
+    background-color: var(--bg-card);
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--border-color);
+    box-shadow: var(--shadow-card);
+    transition:
+      border-color 0.16s ease,
+      box-shadow 0.16s ease;
+  }
+
+  .vexa-card-interactive {
+    position: relative;
+    background-color: var(--bg-card);
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--border-color);
+    box-shadow: var(--shadow-card);
+    transition:
+      border-color 0.16s ease,
+      box-shadow 0.16s ease;
+  }
+  .vexa-card-interactive:hover {
+    border-color: var(--border-strong);
+    box-shadow: var(--shadow-card-hover);
+  }
+
+  /* Highlighted Metric Card (Restrained Accent Border, Zero Neon Glow) */
+  .vexa-card-hero {
+    position: relative;
+    background-color: var(--bg-card);
+    border-radius: var(--radius-lg);
+    border: 1px solid color-mix(in srgb, var(--primary) 32%, var(--border-color));
+    box-shadow: var(--shadow-card);
+    transition:
+      border-color 0.16s ease,
+      box-shadow 0.16s ease;
+  }
+  .vexa-card-hero:hover {
+    border-color: color-mix(in srgb, var(--primary) 48%, var(--border-color));
+    box-shadow: var(--shadow-card-hover);
+  }
+
+  /* Clean Tactile Primary Button */
+  .vexa-btn-primary {
+    background-color: var(--primary);
+    color: var(--primary-foreground);
+    box-shadow: var(--shadow-primary);
+    transition:
+      transform 0.12s cubic-bezier(0.22, 1, 0.36, 1),
+      background-color 0.14s ease,
+      filter 0.14s ease;
+  }
+  .vexa-btn-primary:hover {
+    background-color: var(--primary-hover);
+  }
+  .vexa-btn-primary:active {
+    transform: scale(0.985);
+  }
+
+  /* Crisp Input (Linear / Vercel tactile field) */
+  .vexa-input {
+    background-color: var(--bg-input);
+    color: var(--text-primary);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-xs);
+    transition:
+      border-color 0.14s ease,
+      box-shadow 0.14s ease,
+      background-color 0.14s ease;
+  }
+  .vexa-input:hover:not(:disabled):not(:focus) {
+    border-color: var(--border-strong);
+  }
+  .vexa-input:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow:
+      0 0 0 3px var(--primary-ring),
+      var(--shadow-xs);
+  }
+  .vexa-input::placeholder {
+    color: var(--text-muted);
+  }
+
+  /* Floating Outlined Border Label (Material / Vuexy notched border style) */
+  .vexa-floating-label {
+    position: absolute;
+    left: 11px;
+    top: 50%;
+    transform: translateY(-50%);
+    padding: 0 4px;
+    font-size: 12px;
+    line-height: 1;
+    color: var(--text-muted);
+    background-color: transparent;
+    pointer-events: none;
+    transition:
+      top 0.16s cubic-bezier(0.16, 1, 0.3, 1),
+      transform 0.16s cubic-bezier(0.16, 1, 0.3, 1),
+      font-size 0.16s cubic-bezier(0.16, 1, 0.3, 1),
+      color 0.16s ease,
+      background-color 0.16s ease;
+  }
+  .vexa-floating-label--textarea {
+    top: 12px;
+    transform: none;
+  }
+  .vexa-input:focus ~ .vexa-floating-label,
+  .vexa-input:not(:placeholder-shown) ~ .vexa-floating-label {
+    top: 0;
+    transform: translateY(-50%);
+    font-size: 10px;
+    font-weight: 600;
+    background-color: var(--bg-card);
+    color: var(--text-secondary);
+  }
+  .vexa-input:focus ~ .vexa-floating-label {
+    color: var(--primary);
+  }
+  .vexa-input[data-error='true'] ~ .vexa-floating-label {
+    color: var(--danger);
+  }
+
+  /* Tactile Press & Keyboard Focus Ring */
+  .vexa-btn-press {
+    transition:
+      transform 0.1s cubic-bezier(0.16, 1, 0.3, 1),
+      background-color 0.14s ease,
+      border-color 0.14s ease,
+      box-shadow 0.14s ease,
+      color 0.14s ease;
+  }
+  .vexa-btn-press:active:not(:disabled) {
+    transform: scale(0.98);
+  }
+  .vexa-focus-ring:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 3px var(--primary-ring);
+  }
+
+  /* Keycap badge (layered so Tailwind responsive utilities like `hidden sm:inline-flex` win) */
   .vexa-kbd {
     display: inline-flex;
     align-items: center;
@@ -186,81 +188,81 @@ body {
     color: var(--text-muted);
     box-shadow: inset 0 -1px 0 var(--border-strong);
   }
-}
 
-/* Global Table System (Linear / Stripe / Raycast Luxury Polish) */
-table {
-  border-collapse: separate;
-  border-spacing: 0;
-  font-variant-numeric: tabular-nums;
-}
-table thead th {
-  font-weight: 600;
-  letter-spacing: 0.06em;
-}
-table tbody tr {
-  transition:
-    background-color 0.16s cubic-bezier(0.22, 1, 0.36, 1),
-    box-shadow 0.16s cubic-bezier(0.22, 1, 0.36, 1);
-}
-table tbody tr:hover {
-  background-color: color-mix(in srgb, var(--primary-soft) 32%, var(--bg-hover));
-}
+  /* Global Table System (Linear / Stripe / Raycast Luxury Polish) */
+  table {
+    border-collapse: separate;
+    border-spacing: 0;
+    font-variant-numeric: tabular-nums;
+  }
+  table thead th {
+    font-weight: 600;
+    letter-spacing: 0.06em;
+  }
+  table tbody tr {
+    transition:
+      background-color 0.16s cubic-bezier(0.22, 1, 0.36, 1),
+      box-shadow 0.16s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  table tbody tr:hover {
+    background-color: color-mix(in srgb, var(--primary-soft) 32%, var(--bg-hover));
+  }
 
-.vexa-table-wrap {
-  position: relative;
-  border-radius: var(--radius-xl);
-  border: 1px solid var(--border-color);
-  background-color: var(--bg-card);
-  box-shadow: var(--shadow-card);
-  overflow: hidden;
-}
+  .vexa-table-wrap {
+    position: relative;
+    border-radius: var(--radius-xl);
+    border: 1px solid var(--border-color);
+    background-color: var(--bg-card);
+    box-shadow: var(--shadow-card);
+    overflow: hidden;
+  }
 
-.vexa-table-thead {
-  background-color: var(--bg-subtle);
-  color: var(--text-muted);
-}
-.vexa-table-thead th {
-  border-bottom: 1px solid var(--border-color);
-  white-space: nowrap;
-}
-.vexa-table-th-sort {
-  position: relative;
-  cursor: pointer;
-  user-select: none;
-  transition:
-    color 0.15s ease,
-    background-color 0.15s ease;
-}
-.vexa-table-th-sort:hover {
-  color: var(--text-primary);
-  background-color: color-mix(in srgb, var(--bg-hover) 65%, transparent);
-}
-.vexa-table-th-active {
-  color: var(--text-primary) !important;
-  background-color: color-mix(in srgb, var(--primary-soft) 45%, transparent);
-}
-.vexa-table-th-active::after {
-  content: '';
-  position: absolute;
-  inset: auto 0 -1px 0;
-  height: 2px;
-  background: var(--primary-gradient);
-}
+  .vexa-table-thead {
+    background-color: var(--bg-subtle);
+    color: var(--text-muted);
+  }
+  .vexa-table-thead th {
+    border-bottom: 1px solid var(--border-color);
+    white-space: nowrap;
+  }
+  .vexa-table-th-sort {
+    position: relative;
+    cursor: pointer;
+    user-select: none;
+    transition:
+      color 0.15s ease,
+      background-color 0.15s ease;
+  }
+  .vexa-table-th-sort:hover {
+    color: var(--text-primary);
+    background-color: color-mix(in srgb, var(--bg-hover) 65%, transparent);
+  }
+  .vexa-table-th-active {
+    color: var(--text-primary) !important;
+    background-color: color-mix(in srgb, var(--primary-soft) 45%, transparent);
+  }
+  .vexa-table-th-active::after {
+    content: '';
+    position: absolute;
+    inset: auto 0 -1px 0;
+    height: 2px;
+    background: var(--primary-gradient);
+  }
 
-.vexa-table-striped tbody tr:nth-child(even) {
-  background-color: color-mix(in srgb, var(--bg-subtle) 42%, transparent);
-}
+  .vexa-table-striped tbody tr:nth-child(even) {
+    background-color: color-mix(in srgb, var(--bg-subtle) 42%, transparent);
+  }
 
-.vexa-table-bulk-bar {
-  background: linear-gradient(
-    90deg,
-    color-mix(in srgb, var(--primary-soft) 88%, var(--bg-card)) 0%,
-    color-mix(in srgb, var(--primary-soft) 52%, var(--bg-card)) 100%
-  );
-  border-bottom: 1px solid color-mix(in srgb, var(--primary) 28%, var(--border-color));
-  color: var(--primary);
-  animation: vexaAccordionIn 0.2s cubic-bezier(0.22, 1, 0.36, 1) both;
+  .vexa-table-bulk-bar {
+    background: linear-gradient(
+      90deg,
+      color-mix(in srgb, var(--primary-soft) 88%, var(--bg-card)) 0%,
+      color-mix(in srgb, var(--primary-soft) 52%, var(--bg-card)) 100%
+    );
+    border-bottom: 1px solid color-mix(in srgb, var(--primary) 28%, var(--border-color));
+    color: var(--primary);
+    animation: vexaAccordionIn 0.2s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
 }
 
 /* Subtle Scrollbar */

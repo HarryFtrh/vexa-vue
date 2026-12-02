@@ -21,8 +21,8 @@
 
   .no-print,
   aside,
-  header,
-  nav {
+  nav,
+  [data-vexa-topbar] {
     display: none !important;
   }
 
