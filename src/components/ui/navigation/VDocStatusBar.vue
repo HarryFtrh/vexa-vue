@@ -32,12 +32,12 @@ function stepState(index: number): 'done' | 'current' | 'upcoming' {
 
 <template>
   <div
-    class="flex flex-wrap items-center justify-between gap-3 rounded-[var(--radius-md)] border border-[var(--border)] bg-[var(--card)] px-4 py-3"
+    class="flex flex-wrap items-center justify-between gap-3 rounded-[var(--radius-md)] border border-[var(--border-color)] bg-[var(--bg-card)] px-4 py-3"
   >
     <div class="flex flex-wrap items-center gap-2">
       <span
         v-if="docNumber"
-        class="mr-1 rounded bg-[var(--muted)] px-2 py-0.5 font-mono text-xs font-semibold text-[var(--foreground)]"
+        class="mr-1 rounded bg-[var(--bg-subtle)] px-2 py-0.5 font-mono text-xs font-semibold text-[var(--text-primary)]"
       >
         {{ docNumber }}
       </span>
@@ -59,13 +59,13 @@ function stepState(index: number): 'done' | 'current' | 'upcoming' {
             :class="{
               'bg-emerald-500/15 text-emerald-500': stepState(idx) === 'done',
               'bg-[var(--primary)] text-white': stepState(idx) === 'current' && !voided,
-              'bg-[var(--muted)] text-[var(--muted-foreground)]': stepState(idx) === 'upcoming' || voided
+              'bg-[var(--bg-subtle)] text-[var(--text-muted)]': stepState(idx) === 'upcoming' || voided
             }"
           >
             <Check v-if="stepState(idx) === 'done'" class="h-3 w-3" />
             {{ step.label }}
           </span>
-          <span v-if="idx < steps.length - 1" class="text-[var(--muted-foreground)]">/</span>
+          <span v-if="idx < steps.length - 1" class="text-[var(--text-muted)]">/</span>
         </li>
       </ol>
     </div>

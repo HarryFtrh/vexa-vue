@@ -147,15 +147,19 @@ watch(
   { deep: true }
 );
 
+let queryTimer: ReturnType<typeof setTimeout> | null = null;
 watch([page, sorting, query], () => {
   if (!props.serverSide) return;
-  emit('queryChange', {
-    page: page.value,
-    pageSize: props.pageSize || 25,
-    sortBy: sorting.value[0]?.id ?? '',
-    sortDir: sorting.value[0]?.desc ? 'desc' : 'asc',
-    query: query.value
-  });
+  if (queryTimer) clearTimeout(queryTimer);
+  queryTimer = setTimeout(() => {
+    emit('queryChange', {
+      page: page.value,
+      pageSize: props.pageSize || 25,
+      sortBy: sorting.value[0]?.id ?? '',
+      sortDir: sorting.value[0]?.desc ? 'desc' : 'asc',
+      query: query.value
+    });
+  }, 200);
 });
 
 watch(
@@ -284,15 +288,31 @@ const toggleSort = (col: VDataColumn) => {
 
 const sortedRows = computed<T[]>(() => table.getSortedRowModel().rows.map((r) => r.original));
 
-const totalPages = computed(() => (props.pageSize > 0 ? Math.max(1, table.getPageCount()) : 1));
+const totalPages = computed(() => {
+  if (props.pageSize <= 0) return 1;
+  if (props.serverSide) {
+    return Math.max(1, Math.ceil((props.totalRows || 0) / props.pageSize));
+  }
+  return Math.max(1, table.getPageCount());
+});
 
-watch([query, () => props.rows.length], () => {
+watch([query, sorting], () => {
   page.value = 1;
 });
 
-const displayedRows = computed<T[]>(() =>
-  (props.pageSize > 0 ? table.getRowModel().rows : table.getSortedRowModel().rows).map((r) => r.original)
+watch(
+  () => props.rows.length,
+  () => {
+    if (!props.serverSide) page.value = 1;
+  }
 );
+
+const displayedRows = computed<T[]>(() => {
+  if (props.serverSide) return props.rows;
+  return (props.pageSize > 0 ? table.getRowModel().rows : table.getSortedRowModel().rows).map(
+    (r) => r.original
+  );
+});
 
 const getRowId = (row: T, idx: number) => String(row[props.rowKey] ?? idx);
 

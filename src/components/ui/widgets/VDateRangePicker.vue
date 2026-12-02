@@ -66,17 +66,17 @@ const presets: { key: 'today' | '7d' | 'this_month' | 'last_month' | 'quarter' |
 
 <template>
   <div class="flex flex-col gap-2">
-    <label v-if="label" class="text-xs font-medium text-[var(--foreground)]">{{ label }}</label>
+    <label v-if="label" class="text-xs font-medium text-[var(--text-primary)]">{{ label }}</label>
     <div class="flex flex-wrap items-center gap-2">
       <div
-        class="flex items-center gap-2 rounded-[var(--radius-sm)] border border-[var(--border)] bg-[var(--background)] px-2.5 py-1.5 text-xs"
+        class="flex items-center gap-2 rounded-[var(--radius-sm)] border border-[var(--border-color)] bg-[var(--bg-input)] px-2.5 py-1.5 text-xs"
       >
-        <Calendar class="h-3.5 w-3.5 text-[var(--muted-foreground)]" />
+        <Calendar class="h-3.5 w-3.5 text-[var(--text-muted)]" />
         <input
           :value="props.modelValue.start"
           type="date"
           aria-label="Start date"
-          class="bg-transparent font-mono text-xs text-[var(--foreground)] outline-none"
+          class="bg-transparent font-mono text-xs text-[var(--text-primary)] outline-none"
           @input="
             emit('update:modelValue', {
               ...props.modelValue,
@@ -84,12 +84,12 @@ const presets: { key: 'today' | '7d' | 'this_month' | 'last_month' | 'quarter' |
             })
           "
         />
-        <span class="text-[var(--muted-foreground)]">–</span>
+        <span class="text-[var(--text-muted)]">–</span>
         <input
           :value="props.modelValue.end"
           type="date"
           aria-label="End date"
-          class="bg-transparent font-mono text-xs text-[var(--foreground)] outline-none"
+          class="bg-transparent font-mono text-xs text-[var(--text-primary)] outline-none"
           @input="
             emit('update:modelValue', {
               ...props.modelValue,
@@ -104,7 +104,7 @@ const presets: { key: 'today' | '7d' | 'this_month' | 'last_month' | 'quarter' |
           v-for="p in presets"
           :key="p.key"
           type="button"
-          class="rounded-[var(--radius-sm)] border border-[var(--border)] bg-[var(--muted)] px-2 py-1 text-[11px] font-medium text-[var(--foreground)] transition-colors hover:border-[var(--primary)] hover:text-[var(--primary)]"
+          class="rounded-[var(--radius-sm)] border border-[var(--border-color)] bg-[var(--bg-subtle)] px-2 py-1 text-[11px] font-medium text-[var(--text-primary)] transition-colors hover:border-[var(--primary)] hover:text-[var(--primary)]"
           @click="applyPreset(p.key)"
         >
           {{ p.label }}

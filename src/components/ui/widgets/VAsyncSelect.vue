@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { onBeforeUnmount, ref, watch } from 'vue';
+import { onBeforeUnmount, onMounted, ref, watch } from 'vue';
 import { ChevronDown, Loader2, Search, X } from '@lucide/vue';
 
 export interface AsyncSelectOption {
@@ -34,6 +34,7 @@ const emit = defineEmits<{
   select: [option: AsyncSelectOption | null];
 }>();
 
+const rootRef = ref<HTMLElement | null>(null);
 const open = ref(false);
 const query = ref('');
 const selectedLabel = ref(props.initialLabel);
@@ -103,18 +104,34 @@ function onKeydown(e: KeyboardEvent) {
   }
 }
 
+function onDocumentPointerDown(e: PointerEvent) {
+  if (!open.value || !rootRef.value) return;
+  if (!rootRef.value.contains(e.target as Node)) {
+    open.value = false;
+  }
+}
+
+onMounted(() => {
+  if (typeof document !== 'undefined') {
+    document.addEventListener('pointerdown', onDocumentPointerDown);
+  }
+});
+
 onBeforeUnmount(() => {
   if (timer) clearTimeout(timer);
+  if (typeof document !== 'undefined') {
+    document.removeEventListener('pointerdown', onDocumentPointerDown);
+  }
 });
 </script>
 
 <template>
-  <div class="relative flex flex-col gap-1.5" @keydown="onKeydown">
-    <label v-if="label" class="text-xs font-medium text-[var(--foreground)]">{{ label }}</label>
+  <div ref="rootRef" class="relative flex flex-col gap-1.5" @keydown="onKeydown">
+    <label v-if="label" class="text-xs font-medium text-[var(--text-primary)]">{{ label }}</label>
     <div
-      class="flex items-center justify-between gap-2 rounded-[var(--radius-sm)] border bg-[var(--background)] px-3 py-2 text-sm transition-colors"
+      class="flex items-center justify-between gap-2 rounded-[var(--radius-sm)] border bg-[var(--bg-input)] px-3 py-2 text-sm transition-colors"
       :class="
-        error ? 'border-[var(--destructive)]' : 'border-[var(--border)] focus-within:border-[var(--primary)]'
+        error ? 'border-[var(--danger)]' : 'border-[var(--border-color)] focus-within:border-[var(--primary)]'
       "
     >
       <button
@@ -123,7 +140,7 @@ onBeforeUnmount(() => {
         class="flex flex-1 items-center justify-between text-left outline-none disabled:opacity-50"
         @click="open ? (open = false) : openMenu()"
       >
-        <span :class="selectedLabel ? 'text-[var(--foreground)]' : 'text-[var(--muted-foreground)]'">
+        <span :class="selectedLabel ? 'text-[var(--text-primary)]' : 'text-[var(--text-muted)]'">
           {{ selectedLabel || placeholder }}
         </span>
       </button>
@@ -131,27 +148,27 @@ onBeforeUnmount(() => {
         v-if="modelValue && !disabled"
         type="button"
         aria-label="Clear selection"
-        class="text-[var(--muted-foreground)] hover:text-[var(--foreground)]"
+        class="text-[var(--text-muted)] hover:text-[var(--text-primary)]"
         @click.stop="clearSelection"
       >
         <X class="h-3.5 w-3.5" />
       </button>
-      <ChevronDown class="h-4 w-4 text-[var(--muted-foreground)]" />
+      <ChevronDown class="h-4 w-4 text-[var(--text-muted)]" />
     </div>
 
     <div
       v-if="open"
-      class="absolute top-full z-40 mt-1 w-full rounded-[var(--radius-md)] border border-[var(--border)] bg-[var(--card)] p-2 shadow-lg"
+      class="absolute top-full z-40 mt-1 w-full rounded-[var(--radius-md)] border border-[var(--border-color)] bg-[var(--bg-card)] p-2 shadow-lg"
     >
       <div
-        class="mb-2 flex items-center gap-2 rounded-[var(--radius-sm)] border border-[var(--border)] bg-[var(--background)] px-2.5 py-1.5"
+        class="mb-2 flex items-center gap-2 rounded-[var(--radius-sm)] border border-[var(--border-color)] bg-[var(--bg-input)] px-2.5 py-1.5"
       >
-        <Search class="h-3.5 w-3.5 text-[var(--muted-foreground)]" />
+        <Search class="h-3.5 w-3.5 text-[var(--text-muted)]" />
         <input
           v-model="query"
           type="text"
           :placeholder="placeholder"
-          class="w-full bg-transparent text-xs text-[var(--foreground)] outline-none"
+          class="w-full bg-transparent text-xs text-[var(--text-primary)] outline-none"
           @input="scheduleSearch(query)"
         />
         <Loader2 v-if="loading" class="h-3.5 w-3.5 animate-spin text-[var(--primary)]" />
@@ -160,7 +177,7 @@ onBeforeUnmount(() => {
       <div class="max-h-56 overflow-y-auto">
         <div
           v-if="!loading && options.length === 0"
-          class="px-2.5 py-4 text-center text-xs text-[var(--muted-foreground)]"
+          class="px-2.5 py-4 text-center text-xs text-[var(--text-muted)]"
         >
           No matching records
         </div>
@@ -172,18 +189,18 @@ onBeforeUnmount(() => {
           :class="
             idx === activeIndex
               ? 'bg-[var(--primary)]/12 text-[var(--primary)]'
-              : 'text-[var(--foreground)] hover:bg-[var(--muted)]'
+              : 'text-[var(--text-primary)] hover:bg-[var(--bg-subtle)]'
           "
           @click="selectOption(opt)"
         >
           <span class="font-medium">{{ opt.label }}</span>
-          <span v-if="opt.subtitle" class="text-[11px] text-[var(--muted-foreground)]">
+          <span v-if="opt.subtitle" class="text-[11px] text-[var(--text-muted)]">
             {{ opt.subtitle }}
           </span>
         </button>
       </div>
     </div>
 
-    <p v-if="error" class="text-xs text-[var(--destructive)]">{{ error }}</p>
+    <p v-if="error" class="text-xs text-[var(--danger)]">{{ error }}</p>
   </div>
 </template>
