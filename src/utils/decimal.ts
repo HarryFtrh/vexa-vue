@@ -44,13 +44,13 @@ export function isJournalBalanced(debits: DecimalInput[], credits: DecimalInput[
   return roundMoney(sumDecimals(debits)).equals(roundMoney(sumDecimals(credits)));
 }
 
-/** Format a decimal value as localized currency (defaults to IDR / id-ID). */
-export function formatCurrency(value: DecimalInput, locale = 'id-ID', currency = 'IDR'): string {
+/** Format a decimal value as localized currency (defaults to USD / en-US). */
+export function formatCurrency(value: DecimalInput, locale = 'en-US', currency = 'USD'): string {
   const num = roundMoney(value).toNumber();
   return new Intl.NumberFormat(locale, {
     style: 'currency',
     currency,
-    minimumFractionDigits: currency === 'IDR' ? 0 : 2,
+    minimumFractionDigits: currency === 'IDR' || currency === 'JPY' ? 0 : 2,
     maximumFractionDigits: 2
   }).format(num);
 }

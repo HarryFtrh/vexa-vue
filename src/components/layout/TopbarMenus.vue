@@ -74,6 +74,7 @@ onUnmounted(() => {
   <!-- Notifications -->
   <div class="relative">
     <button
+      type="button"
       class="relative cursor-pointer rounded-md border p-1.5 transition hover:opacity-80"
       style="border-color: var(--border-color); color: var(--text-secondary)"
       aria-label="Notifications"
@@ -107,7 +108,12 @@ onUnmounted(() => {
         <span class="text-xs font-semibold tracking-wider uppercase" style="color: var(--text-muted)">
           Notifications
         </span>
-        <button class="cursor-pointer text-xs font-medium" style="color: var(--primary)" @click="markAllRead">
+        <button
+          type="button"
+          class="cursor-pointer text-xs font-medium"
+          style="color: var(--primary)"
+          @click="markAllRead"
+        >
           Mark all read
         </button>
       </div>
@@ -134,6 +140,7 @@ onUnmounted(() => {
       </div>
       <div class="border-t px-4 py-2 text-center" style="border-color: var(--border-color)">
         <button
+          type="button"
           class="cursor-pointer text-xs font-medium hover:underline"
           style="color: var(--primary)"
           @click="go('/pages/notifications')"
@@ -147,6 +154,7 @@ onUnmounted(() => {
   <!-- Profile Menu -->
   <div class="relative">
     <button
+      type="button"
       class="flex cursor-pointer items-center gap-2 rounded-md border px-2 py-1 text-xs font-medium transition"
       style="border-color: var(--border-color)"
       @click="
@@ -178,24 +186,28 @@ onUnmounted(() => {
         <p class="text-[11px]" style="color: var(--text-muted)">harry@vexa.dev</p>
       </div>
       <button
+        type="button"
         class="vexa-table-row flex w-full cursor-pointer items-center gap-2 rounded-md px-2.5 py-1.5 text-xs"
         @click="go('/pages/profile')"
       >
         <User :size="14" /> Profile
       </button>
       <button
+        type="button"
         class="vexa-table-row flex w-full cursor-pointer items-center gap-2 rounded-md px-2.5 py-1.5 text-xs"
         @click="go('/pages/settings')"
       >
         <Settings :size="14" /> Settings
       </button>
       <button
+        type="button"
         class="vexa-table-row flex w-full cursor-pointer items-center gap-2 rounded-md px-2.5 py-1.5 text-xs"
         @click="go('/pages/settings?tab=appearance')"
       >
         <Palette :size="14" /> Appearance &amp; Theme
       </button>
       <button
+        type="button"
         class="vexa-table-row flex w-full cursor-pointer items-center gap-2 rounded-md px-2.5 py-1.5 text-xs"
         @click="go('/pages/billing')"
       >
@@ -203,6 +215,7 @@ onUnmounted(() => {
       </button>
       <div class="my-1 border-t" style="border-color: var(--border-color)" />
       <button
+        type="button"
         class="vexa-table-row flex w-full cursor-pointer items-center gap-2 rounded-md px-2.5 py-1.5 text-xs font-medium"
         style="color: var(--danger)"
         @click="go('/auth/login')"

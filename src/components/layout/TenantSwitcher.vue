@@ -28,6 +28,7 @@ const currentTenantObj = computed(() => tenants.find((t) => t.id === tenant.tena
   >
     <!-- Sidebar Trigger -->
     <button
+      type="button"
       v-if="variant === 'sidebar'"
       class="flex w-full cursor-pointer items-center rounded-lg border transition hover:opacity-90"
       :class="collapsed ? 'h-9 justify-center px-0' : 'justify-between gap-2 px-2.5 py-2 text-left'"
@@ -62,6 +63,7 @@ const currentTenantObj = computed(() => tenants.find((t) => t.id === tenant.tena
 
     <!-- Horizontal Topbar Fallback Trigger -->
     <button
+      type="button"
       v-else
       class="flex cursor-pointer items-center gap-2 rounded-md border px-2.5 py-1.5 text-xs font-medium transition hover:opacity-85"
       style="border-color: var(--border-color); background-color: var(--bg-card)"
@@ -113,6 +115,7 @@ const currentTenantObj = computed(() => tenants.find((t) => t.id === tenant.tena
       <div class="space-y-1">
         <p class="px-2 text-[10px] font-semibold uppercase" style="color: var(--text-muted)">Organization</p>
         <button
+          type="button"
           v-for="t in tenants"
           :key="t.id"
           class="flex w-full cursor-pointer items-center justify-between rounded-md px-2.5 py-1.5 text-xs transition"
@@ -132,6 +135,7 @@ const currentTenantObj = computed(() => tenants.find((t) => t.id === tenant.tena
           Branch / Location
         </p>
         <button
+          type="button"
           v-for="b in currentTenantObj.branches"
           :key="b.id"
           class="flex w-full cursor-pointer items-center justify-between rounded-md px-2.5 py-1.5 text-xs transition"

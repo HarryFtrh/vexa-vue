@@ -1,5 +1,13 @@
 import { describe, expect, it } from 'vitest';
-import { calcLineTotal, calcTax, isJournalBalanced, roundMoney, roundQty, sumDecimals } from './decimal';
+import {
+  calcLineTotal,
+  calcTax,
+  formatCurrency,
+  isJournalBalanced,
+  roundMoney,
+  roundQty,
+  sumDecimals
+} from './decimal';
 
 describe('decimal ERP precision utilities', () => {
   it('avoids IEEE-754 floating-point drift on additions', () => {
@@ -18,5 +26,10 @@ describe('decimal ERP precision utilities', () => {
   it('verifies double-entry journal balance to 2 decimal places', () => {
     expect(isJournalBalanced(['949050.00'], ['855000.00', '94050.00'])).toBe(true);
     expect(isJournalBalanced(['949050.00'], ['855000.00', '94049.99'])).toBe(false);
+  });
+
+  it('formats currency with international USD default and explicit locale overrides', () => {
+    expect(formatCurrency('1250.5')).toBe('$1,250.50');
+    expect(formatCurrency('125000', 'id-ID', 'IDR')).toContain('125.000');
   });
 });

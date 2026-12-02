@@ -2,6 +2,7 @@ const FOCUSABLE_SELECTOR =
   'a[href], button:not([disabled]), textarea:not([disabled]), input:not([disabled]), select:not([disabled]), [tabindex]:not([tabindex="-1"])';
 
 export function trapFocus(container: HTMLElement): () => void {
+  if (typeof document === 'undefined') return () => {};
   const previousActive = document.activeElement as HTMLElement | null;
 
   const getFocusable = (): HTMLElement[] =>

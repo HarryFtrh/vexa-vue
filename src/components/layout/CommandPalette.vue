@@ -153,6 +153,7 @@ const onKeydown = (e: KeyboardEvent) => {
           @keydown="onKeydown"
         />
         <button
+          type="button"
           class="cursor-pointer rounded p-1"
           style="color: var(--text-muted)"
           @click="emit('update:open', false)"
@@ -170,6 +171,7 @@ const onKeydown = (e: KeyboardEvent) => {
             Quick Actions
           </p>
           <button
+            type="button"
             v-for="(act, idx) in quickActions"
             :key="act.id"
             class="flex w-full cursor-pointer items-center justify-between rounded-md px-3 py-2 text-left text-xs transition"
@@ -198,6 +200,7 @@ const onKeydown = (e: KeyboardEvent) => {
             Records (Scout Search)
           </p>
           <button
+            type="button"
             v-for="(hit, idx) in searchHits"
             :key="`${hit.type}-${hit.id}`"
             class="flex w-full cursor-pointer items-center justify-between rounded-md px-3 py-2 text-left text-xs transition"
@@ -225,6 +228,7 @@ const onKeydown = (e: KeyboardEvent) => {
             Pages
           </p>
           <button
+            type="button"
             v-for="(item, idx) in filteredRoutes"
             :key="item.to"
             class="flex w-full cursor-pointer items-center justify-between rounded-md px-3 py-2 text-left text-xs transition"

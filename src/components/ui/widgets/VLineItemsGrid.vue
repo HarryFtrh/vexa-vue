@@ -3,7 +3,7 @@ import { computed } from 'vue';
 import { Plus, Trash2 } from '@lucide/vue';
 import { calcLineTotal, calcTax, formatCurrency, sumDecimals } from '@/utils/decimal';
 
-export interface ErpLineItem {
+export interface LineItem {
   id: string;
   sku: string;
   description: string;
@@ -12,6 +12,9 @@ export interface ErpLineItem {
   unitPrice: string;
   discountPct: string;
 }
+
+/** @deprecated Prefer `LineItem` */
+export type ErpLineItem = LineItem;
 
 const props = withDefaults(
   defineProps<{
