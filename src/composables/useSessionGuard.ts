@@ -14,8 +14,8 @@ export interface SessionGuardOptions {
 const ACTIVITY_EVENTS = ['mousemove', 'mousedown', 'keydown', 'scroll', 'touchstart'] as const;
 
 /**
- * ERP/PBF Session Guard:
- * 1. Auto-locks the UI after `idleTimeoutMs` of inactivity (CDOB / Finance compliance).
+ * Session Guard:
+ * 1. Auto-locks the UI after `idleTimeoutMs` of inactivity (enterprise security compliance).
  * 2. Syncs logout / revoke-session events across all open browser tabs via BroadcastChannel.
  */
 export function useSessionGuard(options: SessionGuardOptions = {}) {

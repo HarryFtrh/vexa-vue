@@ -7,7 +7,7 @@ export interface DiffSegment {
 }
 
 /**
- * Compute a structured before/after JSON diff for ERP & CDOB BPOM Audit Trails.
+ * Compute a structured before/after JSON diff for Audit Trails.
  */
 export function computeJsonAuditDiff(
   before: Record<string, unknown>,

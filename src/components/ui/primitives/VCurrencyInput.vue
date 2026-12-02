@@ -12,7 +12,7 @@ const props = withDefaults(
     disabled?: boolean;
   }>(),
   {
-    currency: 'IDR',
+    currency: 'USD',
     decimals: 2,
     label: '',
     placeholder: '0',
