@@ -497,7 +497,7 @@ const densityModes: { id: DensityMode; label: string; icon: typeof List }[] = [
     <!-- Scrollable Table Surface -->
     <div class="overflow-x-auto">
       <table class="w-full text-left text-xs" :class="{ 'vexa-table-striped': striped }">
-        <thead class="vexa-table-thead sticky top-0 z-10 text-[10.5px] uppercase">
+        <thead class="vexa-table-thead text-2xs sticky top-0 z-10 uppercase">
           <tr>
             <th v-if="selectable" class="w-11" :class="headPadClass">
               <button

@@ -1,6 +1,8 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue';
+import type { ClassValue } from 'clsx';
 import { CheckCircle2, Info, AlertTriangle, XCircle, X } from '@lucide/vue';
+import { cn } from '@/utils/cn';
 
 type AlertVariant = 'info' | 'success' | 'warning' | 'danger';
 
@@ -10,8 +12,9 @@ const props = withDefaults(
     title?: string;
     description?: string;
     dismissible?: boolean;
+    class?: ClassValue;
   }>(),
-  { variant: 'info', title: '', description: '', dismissible: false }
+  { variant: 'info', title: '', description: '', dismissible: false, class: undefined }
 );
 
 const VARIANT_CLASSES: Record<AlertVariant, string> = {
@@ -21,17 +24,18 @@ const VARIANT_CLASSES: Record<AlertVariant, string> = {
   danger: 'border-danger/30 bg-danger-soft text-danger'
 };
 
-const variantClass = computed(() => VARIANT_CLASSES[props.variant]);
+const alertClass = computed(() =>
+  cn(
+    'flex items-start gap-2.5 rounded-lg border px-3.5 py-2.5 text-xs',
+    VARIANT_CLASSES[props.variant],
+    props.class
+  )
+);
 const dismissed = ref(false);
 </script>
 
 <template>
-  <div
-    v-if="!dismissed"
-    role="alert"
-    class="flex items-start gap-2.5 rounded-lg border px-3.5 py-2.5 text-xs"
-    :class="variantClass"
-  >
+  <div v-if="!dismissed" role="alert" :class="alertClass">
     <span class="mt-0.5 shrink-0">
       <CheckCircle2 v-if="variant === 'success'" :size="15" />
       <AlertTriangle v-else-if="variant === 'warning'" :size="15" />

@@ -115,7 +115,7 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKeydown));
           >
             <div class="min-w-0 pr-2 text-white">
               <p v-if="item.title" class="truncate text-xs font-semibold">{{ item.title }}</p>
-              <p v-if="item.category" class="truncate text-[10.5px] text-white/75">{{ item.category }}</p>
+              <p v-if="item.category" class="text-2xs truncate text-white/75">{{ item.category }}</p>
             </div>
             <span
               class="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-black/50 text-white backdrop-blur-sm"

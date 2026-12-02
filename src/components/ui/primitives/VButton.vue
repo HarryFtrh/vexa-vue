@@ -1,6 +1,8 @@
 <script setup lang="ts">
 import { computed } from 'vue';
+import type { ClassValue } from 'clsx';
 import { Loader2 } from '@lucide/vue';
+import { cn } from '@/utils/cn';
 
 const props = withDefaults(
   defineProps<{
@@ -10,12 +12,21 @@ const props = withDefaults(
     loading?: boolean;
     disabled?: boolean;
     block?: boolean;
+    class?: ClassValue;
   }>(),
-  { variant: 'primary', size: 'sm', type: 'button', loading: false, disabled: false, block: false }
+  {
+    variant: 'primary',
+    size: 'sm',
+    type: 'button',
+    loading: false,
+    disabled: false,
+    block: false,
+    class: undefined
+  }
 );
 
 const sizeClass = computed(() => {
-  if (props.size === 'xs') return 'px-2.5 py-1 text-[11px] gap-1';
+  if (props.size === 'xs') return 'px-2.5 py-1 text-2xs gap-1';
   if (props.size === 'md') return 'px-4 py-2 text-xs gap-1.5';
   if (props.size === 'lg') return 'px-4 py-2.5 text-sm gap-2';
   return 'px-3.5 py-1.5 text-xs gap-1.5';
@@ -31,15 +42,20 @@ const variantClass = computed(() => {
   }
   return 'vexa-table-row text-secondary';
 });
+
+const buttonClass = computed(() =>
+  cn(
+    'vexa-btn-press vexa-focus-ring inline-flex cursor-pointer items-center justify-center rounded-md font-semibold disabled:cursor-not-allowed disabled:opacity-50',
+    sizeClass.value,
+    variantClass.value,
+    props.block && 'w-full',
+    props.class
+  )
+);
 </script>
 
 <template>
-  <button
-    :type="type"
-    :disabled="disabled || loading"
-    class="vexa-btn-press vexa-focus-ring inline-flex cursor-pointer items-center justify-center rounded-md font-semibold disabled:cursor-not-allowed disabled:opacity-50"
-    :class="[sizeClass, variantClass, block ? 'w-full' : '']"
-  >
+  <button :type="type" :disabled="disabled || loading" :class="buttonClass">
     <Loader2 v-if="loading" :size="13" class="animate-spin" />
     <slot />
   </button>

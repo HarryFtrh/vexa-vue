@@ -5,6 +5,13 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.15.0] - 2026-12-03
+
+### Added
+
+- **Tailwind-Aware `cn()` Class-Merge Utility (`src/utils/cn.ts`)**: Added `clsx` + `tailwind-merge` (configured via `extendTailwindMerge` for Vexa's custom `text-2xs`, `rounded-control/panel`, and `shadow-subtle/surface/popover/brand` tokens) with unit tests (`src/utils/cn.test.ts`), exported from `@/utils` and wired into `VButton`, `VBadge`, `VAlert`, and `VCard` for conflict-free consumer Tailwind class overrides.
+- **Standardized Micro Typography Token (`--text-2xs`)**: Added `--text-2xs: 0.6875rem` (`11px`) to `@theme inline` in `src/styles/tokens.css` and replaced all fractional `text-[10.5px]` utility usages across tables, drawers, and galleries with `text-2xs`.
+
 ## [2.14.0] - 2026-12-02
 
 ### Changed

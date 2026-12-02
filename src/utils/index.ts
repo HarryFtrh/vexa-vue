@@ -1,4 +1,5 @@
 export * from './auditDiff';
+export * from './cn';
 export * from './datetime';
 export * from './decimal';
 export * from './echarts';
