@@ -3,6 +3,7 @@ export { default as VConfirmDialog } from './VConfirmDialog.vue';
 export { default as VDialogHost } from './VDialogHost.vue';
 export { default as VDrawer } from './VDrawer.vue';
 export { default as VDropdown } from './VDropdown.vue';
+export { default as VErrorBoundary } from './VErrorBoundary.vue';
 export { default as VModal } from './VModal.vue';
 export { default as VNetworkBanner } from './VNetworkBanner.vue';
 export { default as VPopover } from './VPopover.vue';

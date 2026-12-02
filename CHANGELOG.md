@@ -5,6 +5,19 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.7.0] - 2026-12-02
+
+### Added
+
+- **64 Reusable UI Components (+11 Enterprise ERP & PBF Components)**:
+  - `VCurrencyInput` (IDR/USD/CNY decimal-safe currency input matching `NUMERIC(18,2)`), `VOtpInput` (6-digit 2FA / Approval PIN boxes with full paste support).
+  - `VAsyncSelect` (debounced server-side search combobox), `VTreeView` (searchable hierarchy for COA PSAK, BOM, and Warehouse/Rack/Bin), `VDateRangePicker` (with Indonesian accounting period presets).
+  - `VDocStatusBar` (workflow ribbon + Period Locked / VOID badges), `VStickyActionBar` (sticky form footer with `Ctrl+S`), `VLineItemsGrid` (spreadsheet-style editable transaction grid with decimal-safe PPN/Grand Total).
+  - `VAuditDiffViewer` (visual before/after JSON diff), `VPdfViewer` (in-app PDF preview with pagination/zoom/print), and `VErrorBoundary` (panel crash isolation).
+- **VDataTable Server-Side Mode**: Added `serverSide`, `totalRows`, `storageKey` (persisted column visibility), and `queryChange` event for 100k+ row ledgers & stock cards.
+- **Indonesian ERP/PBF Validators & HTTP Error Mapper**: Added `src/utils/indoValidation.ts` (NPWP 15/16 Coretax, NIK, Phone, Faktur Pajak, BPJS, BPOM NIE + Zod schemas) and `src/sdk/httpError.ts` (401/403/409/422 field error normalizer) + unit tests (`32/32` PASS).
+- **ERP Guards & Print Engine**: Added `useUnsavedGuard`, `useSessionGuard` (idle auto-lock + `BroadcastChannel` cross-tab logout sync), and `src/styles/print.css` (`.no-print`, `.print-only`, `.print-thermal-100x150`, `.print-watermark`).
+
 ## [2.6.1] - 2026-12-01
 
 ### Added

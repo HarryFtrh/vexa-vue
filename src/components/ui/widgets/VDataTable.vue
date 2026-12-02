@@ -63,6 +63,9 @@ const props = withDefaults(
     selectedKeys?: string[];
     clickableRows?: boolean;
     pageSize?: number;
+    serverSide?: boolean;
+    totalRows?: number;
+    storageKey?: string;
     title?: string;
     subtitle?: string;
     skeletonRows?: number;
@@ -82,6 +85,9 @@ const props = withDefaults(
     selectedKeys: () => [],
     clickableRows: false,
     pageSize: 0,
+    serverSide: false,
+    totalRows: 0,
+    storageKey: '',
     title: '',
     subtitle: '',
     skeletonRows: 5,
@@ -93,6 +99,9 @@ const props = withDefaults(
 const emit = defineEmits<{
   'update:selectedKeys': [keys: string[]];
   rowClick: [row: T];
+  queryChange: [
+    payload: { page: number; pageSize: number; sortBy: string; sortDir: 'asc' | 'desc'; query: string }
+  ];
 }>();
 
 const features = tableFeatures({
@@ -108,12 +117,46 @@ const features = tableFeatures({
   sortFns: { alphanumeric: sortFn_alphanumeric }
 });
 
+const loadStoredVisibility = (): ColumnVisibilityState => {
+  if (!props.storageKey || typeof localStorage === 'undefined') return {};
+  try {
+    const raw = localStorage.getItem(`vexa:table:${props.storageKey}`);
+    return raw ? (JSON.parse(raw) as ColumnVisibilityState) : {};
+  } catch {
+    return {};
+  }
+};
+
 const sorting = ref<SortingState>([]);
-const columnVisibility = ref<ColumnVisibilityState>({});
+const columnVisibility = ref<ColumnVisibilityState>(loadStoredVisibility());
 const query = ref('');
 const density = ref<DensityMode>(props.compact ? 'compact' : 'comfortable');
 const internalSelected = ref<string[]>([...props.selectedKeys]);
 const page = ref(1);
+
+watch(
+  columnVisibility,
+  (val) => {
+    if (!props.storageKey || typeof localStorage === 'undefined') return;
+    try {
+      localStorage.setItem(`vexa:table:${props.storageKey}`, JSON.stringify(val));
+    } catch {
+      /* ignore quota errors */
+    }
+  },
+  { deep: true }
+);
+
+watch([page, sorting, query], () => {
+  if (!props.serverSide) return;
+  emit('queryChange', {
+    page: page.value,
+    pageSize: props.pageSize || 25,
+    sortBy: sorting.value[0]?.id ?? '',
+    sortDir: sorting.value[0]?.desc ? 'desc' : 'asc',
+    query: query.value
+  });
+});
 
 watch(
   () => props.compact,
@@ -187,6 +230,10 @@ const table = useTable<typeof features, T>({
   data: tableData,
   columns: columnDefs,
   getRowId: (row, idx) => String(row[props.rowKey] ?? idx),
+  manualPagination: props.serverSide,
+  manualSorting: props.serverSide,
+  manualFiltering: props.serverSide,
+  rowCount: props.serverSide ? props.totalRows : undefined,
   state: tableState,
   onSortingChange: (updater) => {
     sorting.value = typeof updater === 'function' ? updater(sorting.value) : updater;
