@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import { Calendar } from '@lucide/vue';
 import { nowInTimezone } from '@/utils/datetime';
+import VDatePicker from './VDatePicker.vue';
 
 export interface DateRangeValue {
   start: string;
@@ -23,38 +23,60 @@ const emit = defineEmits<{
   'update:modelValue': [value: DateRangeValue];
 }>();
 
-function applyPreset(preset: 'today' | '7d' | 'this_month' | 'last_month' | 'quarter' | 'ytd') {
+type PresetKey = 'today' | '7d' | 'this_month' | 'last_month' | 'quarter' | 'ytd';
+
+function getPresetRange(preset: PresetKey): DateRangeValue {
   const today = nowInTimezone();
   const fmt = 'YYYY-MM-DD';
   if (preset === 'today') {
     const d = today.format(fmt);
-    emit('update:modelValue', { start: d, end: d });
-  } else if (preset === '7d') {
-    emit('update:modelValue', { start: today.subtract(6, 'day').format(fmt), end: today.format(fmt) });
-  } else if (preset === 'this_month') {
-    emit('update:modelValue', {
+    return { start: d, end: d };
+  }
+  if (preset === '7d') {
+    return { start: today.subtract(6, 'day').format(fmt), end: today.format(fmt) };
+  }
+  if (preset === 'this_month') {
+    return {
       start: today.startOf('month').format(fmt),
       end: today.endOf('month').format(fmt)
-    });
-  } else if (preset === 'last_month') {
+    };
+  }
+  if (preset === 'last_month') {
     const prev = today.subtract(1, 'month');
-    emit('update:modelValue', {
+    return {
       start: prev.startOf('month').format(fmt),
       end: prev.endOf('month').format(fmt)
-    });
-  } else if (preset === 'quarter') {
+    };
+  }
+  if (preset === 'quarter') {
     const qStartMonth = Math.floor(today.month() / 3) * 3;
     const start = today.month(qStartMonth).startOf('month');
-    emit('update:modelValue', {
+    return {
       start: start.format(fmt),
       end: start.add(2, 'month').endOf('month').format(fmt)
-    });
+    };
+  }
+  return { start: today.startOf('year').format(fmt), end: today.format(fmt) };
+}
+
+function applyPreset(preset: PresetKey) {
+  emit('update:modelValue', getPresetRange(preset));
+}
+
+function isPresetActive(preset: PresetKey): boolean {
+  const r = getPresetRange(preset);
+  return props.modelValue.start === r.start && props.modelValue.end === r.end;
+}
+
+function handlePickerUpdate(val: string | DateRangeValue) {
+  if (typeof val === 'string') {
+    emit('update:modelValue', { start: val, end: val });
   } else {
-    emit('update:modelValue', { start: today.startOf('year').format(fmt), end: today.format(fmt) });
+    emit('update:modelValue', val);
   }
 }
 
-const presets: { key: 'today' | '7d' | 'this_month' | 'last_month' | 'quarter' | 'ytd'; label: string }[] = [
+const presets: { key: PresetKey; label: string }[] = [
   { key: 'today', label: 'Today' },
   { key: '7d', label: '7 Days' },
   { key: 'this_month', label: 'This Month' },
@@ -68,43 +90,24 @@ const presets: { key: 'today' | '7d' | 'this_month' | 'last_month' | 'quarter' |
   <div class="flex flex-col gap-2">
     <label v-if="label" class="text-foreground text-xs font-medium">{{ label }}</label>
     <div class="flex flex-wrap items-center gap-2">
-      <div
-        class="border-border bg-input rounded-control flex max-w-full flex-wrap items-center gap-2 border px-2.5 py-1.5 text-xs"
-      >
-        <Calendar class="text-muted h-3.5 w-3.5 shrink-0" />
-        <input
-          :value="props.modelValue.start"
-          type="date"
-          aria-label="Start date"
-          class="text-foreground min-w-0 bg-transparent font-mono text-xs outline-none"
-          @input="
-            emit('update:modelValue', {
-              ...props.modelValue,
-              start: ($event.target as HTMLInputElement).value
-            })
-          "
-        />
-        <span class="text-muted">–</span>
-        <input
-          :value="props.modelValue.end"
-          type="date"
-          aria-label="End date"
-          class="text-foreground min-w-0 bg-transparent font-mono text-xs outline-none"
-          @input="
-            emit('update:modelValue', {
-              ...props.modelValue,
-              end: ($event.target as HTMLInputElement).value
-            })
-          "
-        />
-      </div>
+      <VDatePicker
+        mode="range"
+        :model-value="props.modelValue"
+        placeholder="Select date range..."
+        @update:model-value="handlePickerUpdate"
+      />
 
       <div v-if="showPresets" class="flex flex-wrap items-center gap-1">
         <button
           v-for="p in presets"
           :key="p.key"
           type="button"
-          class="border-border bg-subtle text-foreground hover:border-primary hover:text-primary rounded-control border px-2 py-1 text-[11px] font-medium transition-colors"
+          class="rounded-control text-2xs cursor-pointer border px-2.5 py-1.5 font-medium transition-colors"
+          :class="
+            isPresetActive(p.key)
+              ? 'border-primary bg-primary-soft text-primary'
+              : 'border-border bg-subtle text-foreground hover:border-primary hover:text-primary'
+          "
           @click="applyPreset(p.key)"
         >
           {{ p.label }}
