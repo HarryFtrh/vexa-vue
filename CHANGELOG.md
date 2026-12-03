@@ -5,6 +5,13 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.17.2] - 2026-12-03
+
+### Performance
+
+- **Lean Dependencies (Removed 9 Unused Production Packages / 29 Transitive Packages)**: Removed unused `@fullcalendar/*`, `@vueuse/core`, `frappe-gantt`, `swiper`, and `vee-validate` from `package.json`, speeding up `npm install` and reducing transitive dependency footprint.
+- **Direct Root Entry Imports**: Replaced barrel `@/sdk` import in `src/App.vue` with direct `@/sdk/client` import to keep the initial entry bundle lean.
+
 ## [2.17.1] - 2026-12-03
 
 ### Security
