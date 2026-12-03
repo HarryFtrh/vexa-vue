@@ -51,6 +51,12 @@ const routes: RouteRecordRaw[] = [
     meta: { layout: 'blank', title: '403 Forbidden' }
   },
   {
+    path: '/errors/500',
+    name: 'server-error',
+    component: () => import('@/views/errors/ServerErrorView.vue'),
+    meta: { layout: 'blank', title: '500 Internal Server Error' }
+  },
+  {
     path: '/errors/503',
     name: 'maintenance',
     component: () => import('@/views/errors/MaintenanceView.vue'),
