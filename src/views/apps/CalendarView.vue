@@ -16,6 +16,7 @@ import {
   VSelect
 } from '@/components/ui';
 import { toast } from '@/composables/useToast';
+import { validateCalendarEvent } from '@/utils/validation';
 import { ChevronLeft, ChevronRight, Plus, Trash2 } from '@lucide/vue';
 
 const events = ref<CalendarEvent[]>(INITIAL_CALENDAR_EVENTS.map((e) => ({ ...e })));
@@ -135,20 +136,24 @@ const openEventDetail = (ev: CalendarEvent) => {
   detailOpen.value = true;
 };
 
+const formErrors = ref<Record<string, string[]>>({});
+
 const addEvent = () => {
-  if (!form.value.title.trim()) {
-    toast.warning('Event title is required');
+  const res = validateCalendarEvent({ title: form.value.title, date: form.value.date });
+  if (!res.ok) {
+    formErrors.value = res.errors;
     return;
   }
+  formErrors.value = {};
   events.value.push({
     id: `ev-${Date.now()}`,
-    title: form.value.title.trim(),
-    date: form.value.date,
+    title: res.data.title,
+    date: res.data.date,
     time: form.value.time,
     category: form.value.category,
     location: form.value.location
   });
-  toast.success('Event scheduled', { description: `${form.value.title} · ${form.value.date}` });
+  toast.success('Event scheduled', { description: `${res.data.title} · ${res.data.date}` });
   modalOpen.value = false;
 };
 
@@ -313,12 +318,21 @@ const deleteEvent = (id: string) => {
       title="Schedule New Event"
       description="Add an event to your workspace calendar"
     >
-      <form class="space-y-3.5" @submit.prevent="addEvent">
-        <VInput v-model="form.title" label="Event Title" placeholder="Sprint Review" required />
+      <form class="space-y-3.5" novalidate @submit.prevent="addEvent">
+        <VInput
+          v-model="form.title"
+          label="Event Title"
+          placeholder="Sprint Review"
+          :error="formErrors.title"
+          @update:model-value="delete formErrors.title"
+        />
         <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
           <div>
             <label class="mb-1.5 block text-xs font-semibold">Date</label>
-            <VDatePicker v-model="form.date" mode="single" />
+            <VDatePicker v-model="form.date" mode="single" @update:model-value="delete formErrors.date" />
+            <p v-if="formErrors.date?.[0]" class="text-danger mt-1 text-[11px] font-medium">
+              {{ formErrors.date[0] }}
+            </p>
           </div>
           <VInput v-model="form.time" label="Time" placeholder="10:00 AM" />
         </div>

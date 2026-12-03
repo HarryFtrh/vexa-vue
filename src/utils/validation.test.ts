@@ -1,5 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import {
+  validateCalendarEvent,
+  validateComposeEmail,
   validateForgotPassword,
   validateLogin,
   validateRegister,
@@ -43,5 +45,28 @@ describe('Zod v4 auth & form validators', () => {
   it('validates 6-digit 2FA codes', () => {
     expect(validateTwoFactor({ code: '482910' }).ok).toBe(true);
     expect(validateTwoFactor({ code: '12ab' }).ok).toBe(false);
+  });
+
+  it('validates compose email regex, subject, and body', () => {
+    expect(
+      validateComposeEmail({ to: 'team@vexa.dev', subject: 'Q4 Report', body: 'Attached summary.' }).ok
+    ).toBe(true);
+    const bad = validateComposeEmail({ to: 'not-an-email', subject: 'A', body: 'Hi' });
+    expect(bad.ok).toBe(false);
+    if (!bad.ok) {
+      expect(bad.errors.to?.length).toBeGreaterThan(0);
+      expect(bad.errors.subject?.length).toBeGreaterThan(0);
+      expect(bad.errors.body?.length).toBeGreaterThan(0);
+    }
+  });
+
+  it('validates calendar event title and ISO date regex', () => {
+    expect(validateCalendarEvent({ title: 'Sprint Review', date: '2026-12-03' }).ok).toBe(true);
+    const bad = validateCalendarEvent({ title: 'X', date: 'invalid-date' });
+    expect(bad.ok).toBe(false);
+    if (!bad.ok) {
+      expect(bad.errors.title?.length).toBeGreaterThan(0);
+      expect(bad.errors.date?.length).toBeGreaterThan(0);
+    }
   });
 });

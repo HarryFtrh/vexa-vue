@@ -222,7 +222,7 @@ onMounted(loadUsers);
       title="Add New User"
       description="Validated with Zod schema and HTTP 422 field error mapping."
     >
-      <form class="space-y-3.5" @submit.prevent="addUser">
+      <form class="space-y-3.5" novalidate @submit.prevent="addUser">
         <VAlert v-if="formMessage" variant="danger" :description="formMessage" />
         <VInput
           v-model="form.name"

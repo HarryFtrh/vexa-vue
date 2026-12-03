@@ -1,6 +1,8 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue';
 import { INITIAL_EMAILS, type EmailItem } from '@/data';
+import { toast } from '@/composables/useToast';
+import { validateComposeEmail } from '@/utils/validation';
 import { VAvatar, VButton, VEmptyState, VInput, VModal, VRichEditor, VSearchInput } from '@/components/ui';
 import { Inbox, Send, FileEdit, Star, Trash2, ArrowLeft, Plus } from '@lucide/vue';
 
@@ -10,6 +12,7 @@ const search = ref('');
 const selected = ref<EmailItem | null>(null);
 const composeOpen = ref(false);
 const compose = ref({ to: '', subject: '', body: '' });
+const composeErrors = ref<Record<string, string[]>>({});
 
 const filtered = computed(() =>
   emails.value.filter((e) => {
@@ -26,16 +29,21 @@ const openEmail = (e: EmailItem) => {
 };
 
 const sendEmail = () => {
-  if (!compose.value.to.trim() || !compose.value.subject.trim()) return;
+  const res = validateComposeEmail(compose.value);
+  if (!res.ok) {
+    composeErrors.value = res.errors;
+    return;
+  }
+  composeErrors.value = {};
   emails.value.unshift({
     id: `e-${Date.now()}`,
-    from: `To: ${compose.value.to}`,
-    email: compose.value.to,
+    from: `To: ${res.data.to}`,
+    email: res.data.to,
     initials: 'ME',
     avatarBg: 'var(--primary)',
-    subject: compose.value.subject,
-    preview: compose.value.body.slice(0, 80),
-    body: compose.value.body,
+    subject: res.data.subject,
+    preview: res.data.body.slice(0, 80),
+    body: res.data.body,
     folder: 'sent',
     labels: ['Company'],
     starred: false,
@@ -45,6 +53,7 @@ const sendEmail = () => {
   compose.value = { to: '', subject: '', body: '' };
   composeOpen.value = false;
   folder.value = 'sent';
+  toast.success('Mail sent', { description: `Delivered to ${res.data.to}` });
 };
 
 const deleteEmail = (id: string) => {
@@ -145,15 +154,34 @@ const deleteEmail = (id: string) => {
     </div>
 
     <VModal v-model:open="composeOpen" title="Compose Mail">
-      <form class="space-y-3" @submit.prevent="sendEmail">
-        <VInput v-model="compose.to" label="To" type="email" placeholder="email@domain.com" required />
-        <VInput v-model="compose.subject" label="Subject" placeholder="Subject" required />
-        <VRichEditor
-          v-model="compose.body"
-          label="Message (Markdown)"
-          :rows="5"
-          placeholder="Write your message with **bold**, _italic_, or `code`..."
+      <form class="space-y-3" novalidate @submit.prevent="sendEmail">
+        <VInput
+          v-model="compose.to"
+          label="To"
+          type="email"
+          placeholder="email@domain.com"
+          :error="composeErrors.to"
+          @update:model-value="delete composeErrors.to"
         />
+        <VInput
+          v-model="compose.subject"
+          label="Subject"
+          placeholder="Subject"
+          :error="composeErrors.subject"
+          @update:model-value="delete composeErrors.subject"
+        />
+        <div>
+          <VRichEditor
+            v-model="compose.body"
+            label="Message (Markdown)"
+            :rows="5"
+            placeholder="Write your message with **bold**, _italic_, or `code`..."
+            @update:model-value="delete composeErrors.body"
+          />
+          <p v-if="composeErrors.body?.[0]" class="text-danger mt-1 text-[11px] font-medium">
+            {{ composeErrors.body[0] }}
+          </p>
+        </div>
         <div class="flex justify-end gap-2 pt-2">
           <VButton variant="secondary" @click="composeOpen = false">Cancel</VButton>
           <VButton type="submit" variant="primary">Send Mail</VButton>

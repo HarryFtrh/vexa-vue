@@ -49,6 +49,26 @@ const twoFactorSchema = z.object({
     .regex(/^\d{6}$/, 'Enter the 6-digit verification code.')
 });
 
+export const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
+const composeEmailSchema = z.object({
+  to: z
+    .string()
+    .trim()
+    .min(1, 'Recipient email is required.')
+    .regex(EMAIL_REGEX, 'Please enter a valid recipient email address (e.g. name@domain.com).'),
+  subject: z.string().trim().min(2, 'Subject must be at least 2 characters.'),
+  body: z.string().trim().min(3, 'Message body must be at least 3 characters.')
+});
+
+const calendarEventSchema = z.object({
+  title: z.string().trim().min(2, 'Event title must be at least 2 characters.'),
+  date: z
+    .string()
+    .trim()
+    .regex(/^\d{4}-\d{2}-\d{2}$/, 'Please select a valid date (YYYY-MM-DD).')
+});
+
 export function validateLogin(input: { email: string; password: string }) {
   return runSchema(loginSchema, input);
 }
@@ -67,6 +87,14 @@ export function validateResetPassword(input: { password: string; confirm: string
 
 export function validateTwoFactor(input: { code: string }) {
   return runSchema(twoFactorSchema, input);
+}
+
+export function validateComposeEmail(input: { to: string; subject: string; body: string }) {
+  return runSchema(composeEmailSchema, input);
+}
+
+export function validateCalendarEvent(input: { title: string; date: string }) {
+  return runSchema(calendarEventSchema, input);
 }
 
 export function formatDate(value: string | Date, pattern = 'MMM D, YYYY'): string {
