@@ -1,6 +1,6 @@
 {
   "name": "vexa-vue",
-  "version": "2.16.3",
+  "version": "2.17.0",
   "private": true,
   "type": "module",
   "description": "Standalone Vue 3 + Vite 8 + Tailwind CSS v4 Enterprise SaaS Admin Dashboard Template",

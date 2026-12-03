@@ -5,6 +5,12 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.17.0] - 2026-12-03
+
+### Added
+
+- **Default Live Blur & Input Validation in `VInput`**: Enabled `validateOnBlur` (`true` by default) plus optional `validator` prop and `aria-invalid` attribute on `VInput`, providing instant inline validation on blur and live keystroke recovery for `type="email"` (`EMAIL_REGEX`), `type="url"`, `required`, and custom validators across every form in the template while keeping external Zod/HTTP 422 `:error` props prioritized.
+
 ## [2.16.3] - 2026-12-03
 
 ### Fixed
