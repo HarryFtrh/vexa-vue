@@ -93,6 +93,14 @@ const updateTileLayer = () => {
   }
 };
 
+const escapeHtml = (value: unknown): string =>
+  String(value ?? '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+
 const renderHotspots = () => {
   if (!map) return;
   if (hotspotLayer) hotspotLayer.remove();
@@ -112,7 +120,7 @@ const renderHotspots = () => {
       fillOpacity: isSel ? 0.85 : 0.42
     });
     circle.bindTooltip(
-      `<div style="font-size:11px;font-weight:600">${item.name}</div><div style="font-size:10px;opacity:0.8">${item.volume}k transaksi · ${item.outlets} cabang</div>`,
+      `<div style="font-size:11px;font-weight:600">${escapeHtml(item.name)}</div><div style="font-size:10px;opacity:0.8">${escapeHtml(item.volume)}k transaksi · ${escapeHtml(item.outlets)} cabang</div>`,
       { direction: 'top', offset: [0, -6] }
     );
     circle.on('click', () => emit('select-province', item.id));
@@ -132,8 +140,8 @@ const syncViewport = () => {
       .addTo(map)
       .bindPopup(
         `<div style="font-family:var(--font-sans);min-width:160px">
-          <div style="font-weight:700;font-size:13px;margin-bottom:2px">${props.markerTitle}</div>
-          <div style="font-family:var(--font-mono);font-size:11px;opacity:0.75">Kode: ${props.markerCode}</div>
+          <div style="font-weight:700;font-size:13px;margin-bottom:2px">${escapeHtml(props.markerTitle)}</div>
+          <div style="font-family:var(--font-mono);font-size:11px;opacity:0.75">Kode: ${escapeHtml(props.markerCode)}</div>
         </div>`
       )
       .openPopup();
