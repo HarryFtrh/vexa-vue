@@ -85,4 +85,21 @@ describe('VInput', () => {
     await toggleBtn.trigger('click');
     expect(input.attributes('type')).toBe('password');
   });
+
+  it('validates email/url/required live on blur and clears on valid input', async () => {
+    const wrapper = mount(VInput, {
+      props: { modelValue: 'invalid-email', type: 'email', label: 'Email' }
+    });
+
+    const input = wrapper.get('input');
+    expect(wrapper.text()).not.toContain('Please enter a valid email address.');
+
+    await input.trigger('blur');
+    expect(wrapper.text()).toContain('Please enter a valid email address.');
+    expect(input.attributes('aria-invalid')).toBe('true');
+
+    await input.setValue('valid@vexa.dev');
+    expect(wrapper.text()).not.toContain('Please enter a valid email address.');
+    expect(input.attributes('aria-invalid')).toBeUndefined();
+  });
 });

@@ -2,6 +2,9 @@
 import { computed, ref } from 'vue';
 import { Mask } from 'maska';
 import { Eye, EyeOff } from '@lucide/vue';
+import { EMAIL_REGEX } from '@/utils/validation';
+
+const URL_REGEX = /^https?:\/\/[^\s/$.?#].[^\s]*$/i;
 
 const props = withDefaults(
   defineProps<{
@@ -15,6 +18,8 @@ const props = withDefaults(
     required?: boolean;
     disabled?: boolean;
     floating?: boolean;
+    validateOnBlur?: boolean;
+    validator?: (value: string) => string | null | undefined;
     id?: string;
   }>(),
   {
@@ -27,14 +32,35 @@ const props = withDefaults(
     required: false,
     disabled: false,
     floating: false,
+    validateOnBlur: true,
+    validator: undefined,
     id: ''
   }
 );
 
 const emit = defineEmits<{ (e: 'update:modelValue', val: string): void }>();
 const showPassword = ref(false);
+const touched = ref(false);
+const liveError = ref('');
 
-const errorMessage = computed(() => (Array.isArray(props.error) ? (props.error[0] ?? '') : props.error));
+const computeLiveError = (raw: string): string => {
+  if (!props.validateOnBlur) return '';
+  const trimmed = raw.trim();
+  if (props.required && !trimmed) return 'This field is required.';
+  if (props.type === 'email' && trimmed && !EMAIL_REGEX.test(trimmed)) {
+    return 'Please enter a valid email address.';
+  }
+  if (props.type === 'url' && trimmed && !URL_REGEX.test(trimmed)) {
+    return 'Please enter a valid URL (https://...).';
+  }
+  if (props.validator) {
+    return props.validator(raw) ?? '';
+  }
+  return '';
+};
+
+const externalError = computed(() => (Array.isArray(props.error) ? (props.error[0] ?? '') : props.error));
+const errorMessage = computed(() => externalError.value || (props.validateOnBlur ? liveError.value : ''));
 const resolvedType = computed(() =>
   props.type === 'password' ? (showPassword.value ? 'text' : 'password') : props.type
 );
@@ -45,7 +71,16 @@ const onInput = (event: Event) => {
   const input = event.target as HTMLInputElement;
   const nextVal = masker.value ? masker.value.masked(input.value) : input.value;
   if (input.value !== nextVal) input.value = nextVal;
+  if (touched.value || liveError.value) {
+    liveError.value = computeLiveError(nextVal);
+  }
   emit('update:modelValue', nextVal);
+};
+
+const onBlur = (event: Event) => {
+  touched.value = true;
+  const input = event.target as HTMLInputElement;
+  liveError.value = computeLiveError(input.value);
 };
 </script>
 
@@ -71,6 +106,7 @@ const onInput = (event: Event) => {
         :required="required"
         :disabled="disabled"
         :data-error="errorMessage ? 'true' : undefined"
+        :aria-invalid="errorMessage ? 'true' : undefined"
         class="vexa-input w-full px-3 text-xs disabled:cursor-not-allowed disabled:opacity-50"
         :class="[
           useFloating ? 'py-2.5' : 'py-2',
@@ -78,6 +114,7 @@ const onInput = (event: Event) => {
           errorMessage ? 'border-danger ring-danger-soft ring-3' : ''
         ]"
         @input="onInput"
+        @blur="onBlur"
       />
       <label v-if="useFloating" :for="id || undefined" class="vexa-floating-label">
         {{ label }}
