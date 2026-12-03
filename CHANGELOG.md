@@ -5,6 +5,13 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.17.1] - 2026-12-03
+
+### Security
+
+- **Zero Dependency CVEs (`npm audit` 0 vulnerabilities)**: Added `glob` & `minimatch` `overrides` in `package.json` to patch all 5 transitive moderate advisories in `@vue/test-utils` (`GHSA-qxr8-q827-836c`, `GHSA-g3hv-75wg-m249`, `GHSA-c859-jr93-m5j4`).
+- **CSP & XSS Hardening**: Removed inline `onload` handler from `index.html`, added `<meta name="referrer" content="strict-origin-when-cross-origin" />`, added `escapeHtml()` escaping for Leaflet tooltips/popups in `IndonesiaMapCanvas.vue`, and documented `HttpOnly; Secure; SameSite=Strict` production auth cookie guidance in `SECURITY.md`.
+
 ## [2.17.0] - 2026-12-03
 
 ### Added
