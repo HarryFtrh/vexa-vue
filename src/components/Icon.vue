@@ -38,6 +38,7 @@ import {
   LockKeyhole,
   Smartphone,
   ShieldBan,
+  ServerCrash,
   Wrench,
   Circle
 } from '@lucide/vue';
@@ -86,6 +87,7 @@ const map: Record<string, unknown> = {
   LockKeyhole,
   Smartphone,
   ShieldBan,
+  ServerCrash,
   Wrench
 };
 

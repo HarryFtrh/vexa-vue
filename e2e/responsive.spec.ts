@@ -35,6 +35,7 @@ const ROUTES = [
   '/auth/two-factor',
   '/errors/403',
   '/errors/404',
+  '/errors/500',
   '/errors/503'
 ] as const;
 

@@ -114,6 +114,12 @@ const router = createRouter({
       component: () => import('@/views/errors/ForbiddenView.vue')
     },
     {
+      path: '/errors/500',
+      name: 'server-error',
+      meta: { layout: 'blank' },
+      component: () => import('@/views/errors/ServerErrorView.vue')
+    },
+    {
       path: '/errors/503',
       name: 'maintenance',
       meta: { layout: 'blank' },

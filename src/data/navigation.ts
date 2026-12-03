@@ -100,6 +100,7 @@ export const NAVIGATION_GROUPS: NavGroup[] = [
           { title: 'Reset Password', to: '/auth/reset-password', icon: 'LockKeyhole' },
           { title: 'Two-Factor (2FA)', to: '/auth/two-factor', icon: 'Smartphone' },
           { title: '403 Forbidden', to: '/errors/403', icon: 'ShieldBan' },
+          { title: '500 Server Error', to: '/errors/500', icon: 'ServerCrash' },
           { title: '503 Maintenance', to: '/errors/503', icon: 'Wrench' }
         ]
       }
