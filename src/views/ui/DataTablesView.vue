@@ -4,7 +4,7 @@ import { INITIAL_USERS, type UserRecord } from '@/data';
 import { exportToCsv, exportToExcel, type ExportColumn } from '@/sdk';
 import { formatDate } from '@/utils/validation';
 import { toast } from '@/composables/useToast';
-import { VAvatar, VBadge, VButton, VDataTable, VPageHeader, VSegmented } from '@/components/ui';
+import { VAvatar, VBadge, VButton, VDataTable, VPageHeader, VSegmented, VSelect } from '@/components/ui';
 import MemberInspectDrawer from '@/components/tables/MemberInspectDrawer.vue';
 import VirtualEventFeed from '@/components/tables/VirtualEventFeed.vue';
 import {
@@ -239,12 +239,17 @@ const triggerSkeleton = () => {
     >
       <template #toolbar>
         <VSegmented v-model="statusFilter" :options="statusFilters" />
-        <select v-model="roleFilter" aria-label="Filter by role" class="vexa-input h-8 px-2.5 text-xs">
-          <option v-for="r in roleFilters" :key="r" :value="r">{{ r === 'All' ? 'All Roles' : r }}</option>
-        </select>
+        <div class="w-36">
+          <VSelect
+            :model-value="roleFilter"
+            :options="roleFilters.map((r) => ({ value: r, label: r === 'All' ? 'All Roles' : r }))"
+            placeholder="All Roles"
+            @update:model-value="(val) => (roleFilter = val as RoleFilter)"
+          />
+        </div>
         <button
           type="button"
-          class="vexa-btn-press inline-flex h-7 cursor-pointer items-center gap-1.5 rounded-lg border px-2.5 text-[11px] font-medium"
+          class="vexa-btn-press inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-lg border px-2.5 text-[11px] font-medium"
           :class="
             striped ? 'border-primary bg-primary-soft text-primary' : 'border-border bg-card text-secondary'
           "
@@ -252,11 +257,17 @@ const triggerSkeleton = () => {
         >
           <Layers :size="12" /> Zebra
         </button>
-        <select v-model.number="pageSize" aria-label="Rows per page" class="vexa-input h-7 px-2 text-[11px]">
-          <option :value="5">5 / page</option>
-          <option :value="8">8 / page</option>
-          <option :value="12">12 / page</option>
-        </select>
+        <div class="w-28">
+          <VSelect
+            :model-value="pageSize"
+            :options="[
+              { value: 5, label: '5 / page' },
+              { value: 8, label: '8 / page' },
+              { value: 12, label: '12 / page' }
+            ]"
+            @update:model-value="(val) => (pageSize = Number(val))"
+          />
+        </div>
       </template>
 
       <template #bulk-actions="{ clear }">
