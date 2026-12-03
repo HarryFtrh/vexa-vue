@@ -5,6 +5,12 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.16.1] - 2026-12-03
+
+### Fixed
+
+- **`VDateRangePicker` Custom Calendar Popover**: Replaced native browser `<input type="date">` elements with Vexa's custom themed `VDatePicker mode="range"` popover and added active-state highlighting on preset chips (`Today`, `7 Days`, `This Month`, `Last Month`, `Quarter`, `YTD`), eliminating OS-dependent date picker popups.
+
 ## [2.16.0] - 2026-12-03
 
 ### Added
