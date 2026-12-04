@@ -102,8 +102,18 @@ const copyEmail = async (u: UserRecord) => {
 
 const cycleStatus = (u: UserRecord) => {
   const order: UserRecord['status'][] = ['Active', 'Pending', 'Inactive'];
+  const prevStatus = u.status;
   u.status = order[(order.indexOf(u.status) + 1) % order.length];
-  toast.info(`${u.name} marked as ${u.status}`);
+  toast.info(`${u.name} marked as ${u.status}`, {
+    duration: 5000,
+    action: {
+      label: 'Undo',
+      onClick: () => {
+        u.status = prevStatus;
+        toast.success(`Restored ${u.name} to ${prevStatus}`);
+      }
+    }
+  });
 };
 
 const setInspectedStatus = (status: UserRecord['status']) => {
@@ -233,6 +243,10 @@ const triggerSkeleton = () => {
       search-placeholder="Search name, email, role, region..."
       density-toggle
       column-toggle
+      saved-views
+      exportable
+      export-filename="workspace-members"
+      storage-key="workspace-members"
       selectable
       clickable-rows
       @row-click="openInspect"
@@ -322,12 +336,19 @@ const triggerSkeleton = () => {
       </template>
 
       <template #cell-status="{ row }">
-        <VBadge
-          :variant="row.status === 'Active' ? 'success' : row.status === 'Pending' ? 'warning' : 'neutral'"
-          dot
+        <button
+          type="button"
+          title="Click to cycle status"
+          class="cursor-pointer transition hover:opacity-80"
+          @click.stop="cycleStatus(row)"
         >
-          {{ row.status }}
-        </VBadge>
+          <VBadge
+            :variant="row.status === 'Active' ? 'success' : row.status === 'Pending' ? 'warning' : 'neutral'"
+            dot
+          >
+            {{ row.status }}
+          </VBadge>
+        </button>
       </template>
 
       <template #cell-actions="{ row }">

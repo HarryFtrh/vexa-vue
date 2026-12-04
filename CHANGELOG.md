@@ -5,6 +5,15 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.20.0] - 2026-12-04
+
+### Added
+
+- **Saved Views (`savedViews`) in `VDataTable`**: Save, apply, reset, and delete table presets (search query, sorting, visible columns, and row density) persisted to `localStorage`.
+- **Custom Export Builder (`exportable`) in `VDataTable`**: Column-selectable CSV and Excel export popover with live row/selection count preview.
+- **Inline Status Editing with Undo Toast**: Click any member status badge in `DataTablesView` to cycle status inline with a 5-second Undo action toast.
+- **One-Click Webhook Copy cURL**: Added `Copy cURL` button to every webhook endpoint card in `ApiKeysView` for instant terminal testing.
+
 ## [2.19.0] - 2026-12-04
 
 ### Added

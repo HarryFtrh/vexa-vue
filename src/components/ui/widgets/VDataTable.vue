@@ -22,14 +22,20 @@ import {
   ArrowDown,
   ArrowUp,
   ArrowUpDown,
+  Bookmark,
   Check,
   Columns3,
+  Download,
+  FileSpreadsheet,
   List,
   Minus,
+  Plus,
   RotateCcw,
   Rows3,
+  Trash2,
   X
 } from '@lucide/vue';
+import { exportToCsv, exportToExcel } from '@/sdk/export';
 import VSkeleton from '../primitives/VSkeleton.vue';
 import VEmptyState from './VEmptyState.vue';
 import VPopover from '../overlays/VPopover.vue';
@@ -66,6 +72,9 @@ const props = withDefaults(
     serverSide?: boolean;
     totalRows?: number;
     storageKey?: string;
+    savedViews?: boolean;
+    exportable?: boolean;
+    exportFilename?: string;
     title?: string;
     subtitle?: string;
     skeletonRows?: number;
@@ -88,6 +97,9 @@ const props = withDefaults(
     serverSide: false,
     totalRows: 0,
     storageKey: '',
+    savedViews: false,
+    exportable: false,
+    exportFilename: 'table-export',
     title: '',
     subtitle: '',
     skeletonRows: 5,
@@ -381,13 +393,127 @@ const densityModes: { id: DensityMode; label: string; icon: typeof List }[] = [
   { id: 'comfortable', label: 'Default', icon: List },
   { id: 'spacious', label: 'Relaxed', icon: Rows3 }
 ];
+
+interface SavedTableView {
+  id: string;
+  name: string;
+  query: string;
+  sorting: SortingState;
+  columnVisibility: ColumnVisibilityState;
+  density: DensityMode;
+}
+
+const viewsStorageKey = computed(() => `vexa:table:views:${props.storageKey || 'default'}`);
+const loadSavedViews = (): SavedTableView[] => {
+  if (!props.savedViews || typeof localStorage === 'undefined') return [];
+  try {
+    const raw = localStorage.getItem(viewsStorageKey.value);
+    return raw ? (JSON.parse(raw) as SavedTableView[]) : [];
+  } catch {
+    return [];
+  }
+};
+
+const views = ref<SavedTableView[]>(loadSavedViews());
+const activeViewId = ref<string>('');
+const newViewName = ref('');
+
+const persistViews = () => {
+  if (typeof localStorage === 'undefined') return;
+  try {
+    localStorage.setItem(viewsStorageKey.value, JSON.stringify(views.value));
+  } catch {
+    /* ignore quota errors */
+  }
+};
+
+const saveCurrentView = () => {
+  const name = newViewName.value.trim();
+  if (!name) return;
+  const view: SavedTableView = {
+    id: `v-${Date.now()}`,
+    name,
+    query: query.value,
+    sorting: JSON.parse(JSON.stringify(sorting.value)) as SortingState,
+    columnVisibility: { ...columnVisibility.value },
+    density: density.value
+  };
+  views.value = [view, ...views.value.filter((v) => v.name.toLowerCase() !== name.toLowerCase())];
+  activeViewId.value = view.id;
+  newViewName.value = '';
+  persistViews();
+};
+
+const applyView = (view: SavedTableView) => {
+  query.value = view.query;
+  sorting.value = [...view.sorting];
+  columnVisibility.value = { ...view.columnVisibility };
+  density.value = view.density;
+  page.value = 1;
+  activeViewId.value = view.id;
+};
+
+const deleteView = (id: string) => {
+  views.value = views.value.filter((v) => v.id !== id);
+  if (activeViewId.value === id) activeViewId.value = '';
+  persistViews();
+};
+
+const resetViewState = () => {
+  query.value = '';
+  sorting.value = [];
+  columnVisibility.value = {};
+  density.value = props.compact ? 'compact' : 'comfortable';
+  page.value = 1;
+  activeViewId.value = '';
+};
+
+const exportExcluded = ref<Record<string, boolean>>({});
+const isExportColumnChecked = (key: string) =>
+  exportExcluded.value[key] === undefined ? isColumnVisible(key) : !exportExcluded.value[key];
+
+const toggleExportColumn = (key: string, checked: boolean) => {
+  exportExcluded.value = { ...exportExcluded.value, [key]: !checked };
+};
+
+const exportColumns = computed(() =>
+  props.columns
+    .filter((c) => isExportColumnChecked(c.key))
+    .map((c) => ({ key: c.key as keyof T, label: c.label }))
+);
+
+const exportTargetRows = computed<T[]>(() => {
+  if (internalSelected.value.length > 0) {
+    const selectedSet = new Set(internalSelected.value);
+    return sortedRows.value.filter((r, idx) => selectedSet.has(getRowId(r, idx)));
+  }
+  return sortedRows.value;
+});
+
+const runExport = (format: 'csv' | 'excel') => {
+  if (exportColumns.value.length === 0 || exportTargetRows.value.length === 0) return;
+  if (format === 'csv') {
+    exportToCsv(props.exportFilename, exportTargetRows.value, exportColumns.value);
+  } else {
+    exportToExcel(props.exportFilename, exportTargetRows.value, props.title || 'Export', exportColumns.value);
+  }
+};
 </script>
 
 <template>
   <div class="vexa-table-wrap">
     <!-- Optional Pro Header / Control Bar -->
     <div
-      v-if="title || subtitle || searchable || densityToggle || columnToggle || $slots.toolbar"
+      v-if="
+        title ||
+        subtitle ||
+        searchable ||
+        densityToggle ||
+        columnToggle ||
+        savedViews ||
+        exportable ||
+        $slots.toolbar
+      "
       class="vexa-no-print border-border bg-subtle/45 flex flex-wrap items-center justify-between gap-3 border-b px-4 py-3"
     >
       <div class="flex min-w-0 flex-1 flex-wrap items-center gap-2.5">
@@ -432,6 +558,146 @@ const densityModes: { id: DensityMode; label: string; icon: typeof List }[] = [
             <component :is="mode.icon" :size="12" />
           </button>
         </div>
+
+        <!-- Saved Views -->
+        <VPopover v-if="savedViews" title="Saved Views" width="16.5rem" align="right">
+          <template #trigger>
+            <button
+              type="button"
+              class="vexa-btn-press bg-card border-border text-secondary shadow-subtle inline-flex h-7 cursor-pointer items-center gap-1.5 rounded-lg border px-2.5 text-[11px] font-medium transition hover:opacity-90"
+            >
+              <Bookmark class="text-primary" :size="12" />
+              <span>Views</span>
+              <span
+                v-if="views.length > 0"
+                class="font-mono-num bg-subtle text-muted rounded px-1 py-0.5 text-[10px]"
+              >
+                {{ views.length }}
+              </span>
+            </button>
+          </template>
+          <template #default="{ close }">
+            <div class="space-y-2.5">
+              <form class="flex items-center gap-1.5" @submit.prevent="saveCurrentView">
+                <input
+                  v-model="newViewName"
+                  type="text"
+                  placeholder="Save current view..."
+                  class="vexa-input h-7 min-w-0 flex-1 rounded-md px-2 text-xs"
+                />
+                <button
+                  type="submit"
+                  :disabled="!newViewName.trim()"
+                  aria-label="Save view"
+                  class="vexa-btn-primary inline-flex h-7 w-7 shrink-0 cursor-pointer items-center justify-center rounded-md disabled:cursor-not-allowed disabled:opacity-45"
+                >
+                  <Plus :size="13" />
+                </button>
+              </form>
+
+              <div v-if="views.length > 0" class="max-h-44 space-y-1 overflow-y-auto">
+                <div
+                  v-for="view in views"
+                  :key="view.id"
+                  class="flex items-center justify-between gap-1 rounded-md px-2 py-1.5 text-xs transition"
+                  :class="activeViewId === view.id ? 'bg-primary-soft text-primary' : 'vexa-table-row'"
+                >
+                  <button
+                    type="button"
+                    class="min-w-0 flex-1 cursor-pointer truncate text-left font-medium"
+                    @click="
+                      applyView(view);
+                      close();
+                    "
+                  >
+                    {{ view.name }}
+                  </button>
+                  <button
+                    type="button"
+                    aria-label="Delete view"
+                    class="text-muted hover:text-danger shrink-0 cursor-pointer p-0.5"
+                    @click.stop="deleteView(view.id)"
+                  >
+                    <Trash2 :size="11" />
+                  </button>
+                </div>
+              </div>
+              <p v-else class="text-muted py-1 text-[11px]">
+                Save your current search, sort, density, and visible columns.
+              </p>
+
+              <div class="border-border border-t pt-2">
+                <button
+                  type="button"
+                  class="text-muted hover:text-foreground inline-flex cursor-pointer items-center gap-1 text-[11px] font-medium"
+                  @click="
+                    resetViewState();
+                    close();
+                  "
+                >
+                  <RotateCcw :size="11" /> Reset table state
+                </button>
+              </div>
+            </div>
+          </template>
+        </VPopover>
+
+        <!-- Custom Export Builder -->
+        <VPopover v-if="exportable" title="Export Data" width="15.5rem" align="right">
+          <template #trigger>
+            <button
+              type="button"
+              class="vexa-btn-press bg-card border-border text-secondary shadow-subtle inline-flex h-7 cursor-pointer items-center gap-1.5 rounded-lg border px-2.5 text-[11px] font-medium transition hover:opacity-90"
+            >
+              <Download class="text-primary" :size="12" />
+              <span>Export</span>
+            </button>
+          </template>
+          <template #default="{ close }">
+            <div class="space-y-3">
+              <div class="text-muted flex items-center justify-between text-[11px]">
+                <span>Columns to include</span>
+                <span class="font-mono-num font-semibold">
+                  {{ exportTargetRows.length }}
+                  {{ internalSelected.length > 0 ? 'selected' : 'rows' }}
+                </span>
+              </div>
+              <div class="flex max-h-40 flex-col gap-2 overflow-y-auto">
+                <VCheckbox
+                  v-for="col in columns"
+                  :key="`exp-${col.key}`"
+                  :model-value="isExportColumnChecked(col.key)"
+                  :label="col.label"
+                  @update:model-value="toggleExportColumn(col.key, $event)"
+                />
+              </div>
+              <div class="border-border grid grid-cols-2 gap-1.5 border-t pt-2.5">
+                <button
+                  type="button"
+                  :disabled="exportColumns.length === 0 || exportTargetRows.length === 0"
+                  class="vexa-btn-primary inline-flex cursor-pointer items-center justify-center gap-1.5 rounded-md px-2.5 py-1.5 text-[11px] font-semibold disabled:cursor-not-allowed disabled:opacity-45"
+                  @click="
+                    runExport('csv');
+                    close();
+                  "
+                >
+                  <Download :size="12" /> CSV
+                </button>
+                <button
+                  type="button"
+                  :disabled="exportColumns.length === 0 || exportTargetRows.length === 0"
+                  class="border-border bg-subtle text-foreground hover:bg-card inline-flex cursor-pointer items-center justify-center gap-1.5 rounded-md border px-2.5 py-1.5 text-[11px] font-semibold transition disabled:cursor-not-allowed disabled:opacity-45"
+                  @click="
+                    runExport('excel');
+                    close();
+                  "
+                >
+                  <FileSpreadsheet :size="12" /> Excel
+                </button>
+              </div>
+            </div>
+          </template>
+        </VPopover>
 
         <!-- Column Visibility -->
         <VPopover v-if="columnToggle" title="Visible Columns" width="14rem" align="right">

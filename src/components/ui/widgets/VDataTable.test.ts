@@ -107,4 +107,45 @@ describe('VDataTable', () => {
     await nameHeader?.trigger('click');
     expect(getRenderedNames()).toEqual(['Charlie', 'Bob', 'Alice']);
   });
+
+  it('saves, applies, and deletes a view preset and renders export builder', async () => {
+    localStorage.clear();
+    const wrapper = mount(VDataTable<UserRow>, {
+      props: {
+        columns: COLUMNS,
+        rows: ROWS,
+        searchable: true,
+        savedViews: true,
+        exportable: true,
+        storageKey: 'test-dt'
+      }
+    });
+
+    await wrapper.get('input[placeholder="Search records..."]').setValue('Alice');
+    expect(wrapper.findAll('tbody tr')).toHaveLength(1);
+
+    const viewsBtn = wrapper.findAll('button').find((b) => b.text().includes('Views'));
+    expect(viewsBtn).toBeTruthy();
+    await viewsBtn!.trigger('click');
+
+    await wrapper.get('input[placeholder="Save current view..."]').setValue('Only Alice');
+    await wrapper.get('form').trigger('submit');
+    expect(wrapper.text()).toContain('Only Alice');
+
+    const resetBtn = wrapper.findAll('button').find((b) => b.text().includes('Reset table state'));
+    await resetBtn!.trigger('click');
+    expect(wrapper.findAll('tbody tr')).toHaveLength(3);
+
+    await viewsBtn!.trigger('click');
+    const savedBtn = wrapper.findAll('button').find((b) => b.text().trim() === 'Only Alice');
+    await savedBtn!.trigger('click');
+    expect(wrapper.findAll('tbody tr')).toHaveLength(1);
+
+    const exportBtn = wrapper.findAll('button').find((b) => b.text().trim() === 'Export');
+    expect(exportBtn).toBeTruthy();
+    await exportBtn!.trigger('click');
+    expect(wrapper.text()).toContain('Columns to include');
+    expect(wrapper.text()).toContain('1 rows');
+    wrapper.unmount();
+  });
 });
