@@ -252,7 +252,7 @@ export const CRM_DATA = {
   months: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep'],
   deals: [
     {
-      account: 'Nusantara Fintech',
+      account: 'Northstar Fintech',
       stage: 'Negotiation',
       owner: 'Raka Pratama',
       value: '$64,000',
@@ -292,7 +292,7 @@ export const CRM_DATA = {
     },
     {
       id: 'TX-8820',
-      account: 'Nusantara Fintech',
+      account: 'Northstar Fintech',
       method: 'Stripe Invoice',
       date: '26 Nov 2026',
       status: 'Settled',
@@ -333,7 +333,7 @@ export const CRM_DATA = {
     {
       title: 'Security questionnaire approved',
       time: '2h ago',
-      desc: 'SOC 2 Type II report shared with Nusantara Fintech',
+      desc: 'SOC 2 Type II report shared with Northstar Fintech',
       color: 'primary' as const
     },
     {

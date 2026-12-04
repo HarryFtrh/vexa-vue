@@ -3,29 +3,29 @@ import type { TenantContext, TenantOption } from './types';
 export const DEFAULT_TENANTS: TenantOption[] = [
   {
     id: '01950000-0000-7000-8000-000000000001',
-    name: 'Vexa Digital Corp',
+    name: 'Vexa Labs Inc.',
     plan: 'Enterprise',
     branches: [
-      { id: '01950000-0000-7000-8000-000000000101', name: 'HQ Jakarta Selatan', code: 'JKT-S' },
-      { id: '01950000-0000-7000-8000-000000000102', name: 'Cabang Bandung', code: 'BDG-1' },
-      { id: '01950000-0000-7000-8000-000000000103', name: 'Cabang Surabaya', code: 'SBY-1' }
+      { id: '01950000-0000-7000-8000-000000000101', name: 'San Francisco HQ', code: 'SFO-1' },
+      { id: '01950000-0000-7000-8000-000000000102', name: 'New York Office', code: 'NYC-1' },
+      { id: '01950000-0000-7000-8000-000000000103', name: 'London Hub', code: 'LDN-1' }
     ]
   },
   {
     id: '01950000-0000-7000-8000-000000000002',
-    name: 'Nusantara Retail Group',
+    name: 'Northstar Commerce',
     plan: 'Team',
     branches: [
-      { id: '01950000-0000-7000-8000-000000000201', name: 'Jakarta Pusat', code: 'JKT-P' },
-      { id: '01950000-0000-7000-8000-000000000202', name: 'Bali Denpasar', code: 'DPS-1' }
+      { id: '01950000-0000-7000-8000-000000000201', name: 'Berlin Studio', code: 'BER-1' },
+      { id: '01950000-0000-7000-8000-000000000202', name: 'Amsterdam Ops', code: 'AMS-1' }
     ]
   },
   {
     id: '01950000-0000-7000-8000-000000000003',
-    name: 'Garuda Cloud Systems',
+    name: 'Meridian Cloud Systems',
     plan: 'Enterprise',
     branches: [
-      { id: '01950000-0000-7000-8000-000000000301', name: 'SCBD Data Center', code: 'SCBD' },
+      { id: '01950000-0000-7000-8000-000000000301', name: 'Tokyo Region', code: 'TYO-1' },
       { id: '01950000-0000-7000-8000-000000000302', name: 'Singapore Edge', code: 'SIN-1' }
     ]
   }

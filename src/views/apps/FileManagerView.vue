@@ -67,7 +67,7 @@ const renameFile = async (f: StorageFile) => {
 const deleteFile = async (f: StorageFile) => {
   const ok = await dialog.confirm({
     title: `Delete "${f.name}"?`,
-    description: 'This removes the object from S3 Jakarta storage permanently.',
+    description: 'This removes the object from S3 cloud storage permanently.',
     tone: 'danger',
     confirmText: 'Delete File'
   });

@@ -352,7 +352,7 @@ const printInvoice = () => window.print();
       <div class="space-y-4">
         <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
           <VInput v-model="draft.client" label="Client Name" placeholder="Nadia Putri" required />
-          <VInput v-model="draft.company" label="Company" placeholder="PT Nusantara Tech" required />
+          <VInput v-model="draft.company" label="Company" placeholder="Northstar Labs" required />
           <VInput
             v-model="draft.clientEmail"
             label="Billing Email"

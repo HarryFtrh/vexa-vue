@@ -52,7 +52,7 @@ export const INITIAL_PAYMENT_CARDS: PaymentCard[] = [
     brand: 'Visa',
     last4: '4242',
     expiry: '08/28',
-    holder: 'PT Vexa Nusantara Digital',
+    holder: 'Vexa Labs Inc.',
     isDefault: true
   },
   {
@@ -124,7 +124,7 @@ export const BILLING_USAGE_METERS = [
     note: 'Approaching soft quota alert at 90%'
   },
   {
-    label: 'Object Storage (S3 Jakarta)',
+    label: 'Object Storage (S3 Multi-Region)',
     detail: '148.4 / 500 GB',
     value: 30,
     tone: 'success' as const,

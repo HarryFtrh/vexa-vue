@@ -131,7 +131,7 @@ const schemaFields: SchemaField[] = [
 ];
 
 const formState = ref<Record<string, string | number | boolean>>({
-  workspaceName: 'PT Vexa Nusantara',
+  workspaceName: 'Vexa Labs Inc.',
   region: 'ap-southeast-3',
   maxSeats: 25,
   enforceSso: true

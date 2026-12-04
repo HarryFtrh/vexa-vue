@@ -3,7 +3,7 @@ export const UI_SHOWCASE_GALLERY = [
     id: 'studio-desk',
     src: 'https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=900&q=80',
     alt: 'Minimalist studio office',
-    title: 'Jakarta HQ Studio',
+    title: 'San Francisco HQ Studio',
     category: 'Workspace',
     dimensions: '1600 × 1067',
     caption: 'Open-plan engineering studio with natural daylight.'

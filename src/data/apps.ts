@@ -181,7 +181,7 @@ export const INITIAL_INVOICES: InvoiceRecord[] = [
     id: 'INV-5035',
     client: 'Dina Kusuma',
     clientEmail: 'dina@nusantara.io',
-    company: 'Nusantara Tech',
+    company: 'Northstar Tech',
     total: 5219,
     balance: 1200,
     issuedDate: '2026-11-15',
@@ -201,7 +201,7 @@ export const INITIAL_INVOICES: InvoiceRecord[] = [
     id: 'INV-5034',
     client: 'Budi Santoso',
     clientEmail: 'budi@kopi.id',
-    company: 'Kopi Nusantara',
+    company: 'Solstice Roasters',
     total: 1850,
     balance: 1850,
     issuedDate: '2026-11-18',
@@ -506,7 +506,7 @@ export const INITIAL_CALENDAR_EVENTS: CalendarEvent[] = [
     date: '2026-11-29',
     time: '07:30 PM',
     category: 'Personal',
-    location: 'Senopati, Jakarta',
+    location: 'San Francisco, CA',
     description: 'Celebration dinner with the engineering team.'
   },
   {
@@ -515,7 +515,7 @@ export const INITIAL_CALENDAR_EVENTS: CalendarEvent[] = [
     date: '2026-11-21',
     time: '08:00 AM',
     category: 'Family',
-    location: 'Bandung',
+    location: 'New York, NY',
     description: 'Weekend getaway.'
   },
   {

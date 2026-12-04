@@ -24,10 +24,7 @@ const register = () => {
 </script>
 
 <template>
-  <VAuthShell
-    title="Create your workspace"
-    subtitle="Start managing tenants, branches, and operations in seconds."
-  >
+  <VAuthShell title="Create your account" subtitle="Get started with your workspace in a few seconds.">
     <form class="space-y-4" novalidate @submit.prevent="register">
       <VInput v-model="name" label="Full Name" floating required :error="fieldErrors.name" />
       <VInput v-model="email" label="Work Email" type="email" floating required :error="fieldErrors.email" />

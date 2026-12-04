@@ -32,7 +32,8 @@ A modern, standalone **Vue 3 + Vite 8 + Tailwind CSS v4** enterprise SaaS & ERP 
 - **TanStack Table v9 (`VDataTable`)** — sorting, global search, column visibility, density switcher, row selection + bulk actions, CSV/Excel export, and smart ellipsis pagination.
 - **Viewport-Aware Overlays (`@floating-ui/dom`)** — `VPopover`, `VDropdown`, `VTooltip`, `VSelect`, `VMultiSelect`, and `VDatePicker` automatically flip and shift so they never clip at viewport edges.
 - **Smooth Micro-Interactions** — `@formkit/auto-animate` for Kanban cards & toast stacks, 60fps GPU-composited route transitions, hover route chunk prefetching, and focus-trapped modals/drawers.
-- **Production-Ready Pages (30+)** — Analytics, CRM, eCommerce, Users, Roles & Permissions, Kanban, Calendar, Email, Chat, Invoice, File Manager, Indonesia Map (Leaflet), Billing, Pricing, Settings, Profile, API Keys, Audit Logs, Feature Flags, Queues Health, Auth Suite (Login with Zod v4 validation, Register, Forgot/Reset Password, 2FA), and Error Pages (`403`, `404`, `503`).
+- **Production-Ready Pages (30+)** — Analytics, CRM, eCommerce, Users, Roles & Permissions, Kanban, Calendar, Email, Chat, Invoice, File Manager, Indonesia Map (Leaflet), Billing, Pricing, Settings, Profile, API Keys, Audit Logs, Feature Flags, Queues Health, Auth Suite (Login with Zod v4 validation, Register, Forgot/Reset Password, 2FA), and Error Pages (`403`, `404`, `500`, `503`).
+- **Hardened Quality, A11y & Testing** — `0` dependency CVEs (`npm audit`), CSP-safe HTML, `cn()` Tailwind v4 class-merge utility, default live blur validation in `VInput`, WCAG ARIA-labeled focus-trapped modals/drawers, keyboard-navigable dropdowns, and Vitest + `@vue/test-utils` component test suite.
 - **Dual-Mode SDK & i18n** — built-in mock/live SDK architecture, RBAC ability guards, multi-tenant switcher, and EN/ID auto-translation.
 
 ---

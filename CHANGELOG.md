@@ -5,6 +5,18 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.19.0] - 2026-12-04
+
+### Added
+
+- **5 New UI Component Test Suites**: Added Vitest + `@vue/test-utils` render and interaction tests for `VDrawer`, `VDropdown`, `VPopover`, `VDateRangePicker`, and `VErrorPage` (now 17 UI component test suites).
+
+### Changed
+
+- **Overlay Accessibility & Keyboard Navigation**: Added `aria-labelledby` / `aria-describedby` + focusable panel `tabindex="-1"` on `VModal` and `VDrawer`; added `ArrowDown` / `ArrowUp` / `Home` / `End` menu navigation and `Escape` focus restoration to `VDropdown`; added `role="dialog"`, `aria-labelledby`, `aria-expanded`, `aria-haspopup="dialog"`, and `Escape` focus restoration to `VPopover`.
+- **Clean International Copywriting**: Polished Auth and Dashboard copy to be concise and natural, and standardized mock organization/location names across SDK tenants, dashboards, apps, billing, and profile pages.
+- **Documentation Sync**: Updated `README.md` highlights with Error `500`, zero-CVE security posture, A11y overlays, `cn()`, live validation, and Vitest component test suite.
+
 ## [2.18.1] - 2026-12-03
 
 ### Changed

@@ -19,6 +19,9 @@ const emit = defineEmits<{
   (e: 'update:open', value: boolean): void;
 }>();
 
+const instanceId = `vmodal-${Math.random().toString(36).slice(2, 9)}`;
+const titleId = `${instanceId}-title`;
+const descId = `${instanceId}-desc`;
 const panelEl = ref<HTMLElement | null>(null);
 let releaseTrap: (() => void) | null = null;
 
@@ -52,18 +55,21 @@ onUnmounted(() => {
       v-if="open"
       role="dialog"
       aria-modal="true"
+      :aria-labelledby="titleId"
+      :aria-describedby="description ? descId : undefined"
       class="vexa-backdrop-in fixed inset-0 z-50 flex items-center justify-center bg-black/45 p-4 backdrop-blur-[2px]"
       @click.self="close"
     >
       <div
         ref="panelEl"
+        tabindex="-1"
         class="vexa-modal-in bg-card text-foreground border-border shadow-popover w-[92vw] overflow-hidden rounded-xl border focus:outline-none"
         :style="{ maxWidth: resolvedWidth }"
       >
         <div class="border-border flex items-start justify-between gap-4 border-b px-5 py-4">
           <div>
-            <h3 class="text-sm font-semibold tracking-tight">{{ title }}</h3>
-            <p v-if="description" class="text-muted mt-0.5 text-xs">
+            <h3 :id="titleId" class="text-sm font-semibold tracking-tight">{{ title }}</h3>
+            <p v-if="description" :id="descId" class="text-muted mt-0.5 text-xs">
               {{ description }}
             </p>
           </div>
