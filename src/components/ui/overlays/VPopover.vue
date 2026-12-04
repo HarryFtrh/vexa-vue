@@ -40,8 +40,20 @@ const handleOutside = (e: MouseEvent) => {
   }
 };
 
+const instanceId = `vpopover-${Math.random().toString(36).slice(2, 9)}`;
+const titleId = `${instanceId}-title`;
+
+const focusTrigger = () => {
+  const el = triggerEl.value?.querySelector<HTMLElement>('button, [tabindex]:not([tabindex="-1"])');
+  el?.focus();
+};
+
 const handleKey = (e: KeyboardEvent) => {
-  if (e.key === 'Escape' && open.value) open.value = false;
+  if (e.key === 'Escape' && open.value) {
+    e.preventDefault();
+    open.value = false;
+    focusTrigger();
+  }
 };
 
 onMounted(() => {
@@ -58,18 +70,28 @@ onUnmounted(() => {
 
 <template>
   <div ref="rootEl" class="relative inline-flex">
-    <div ref="triggerEl" class="inline-flex" @click="open = !open">
+    <div
+      ref="triggerEl"
+      class="inline-flex"
+      :aria-expanded="open"
+      aria-haspopup="dialog"
+      @click="open = !open"
+    >
       <slot name="trigger" :open="open" />
     </div>
 
     <div
       v-if="open"
       ref="panelEl"
+      role="dialog"
+      :aria-labelledby="title ? titleId : undefined"
+      :aria-label="title ? undefined : 'Popover'"
       class="vexa-dropdown-in bg-card border-border shadow-popover fixed z-50 overflow-hidden rounded-xl border"
       :style="{ width }"
     >
       <div
         v-if="title"
+        :id="titleId"
         class="border-border text-muted border-b px-3.5 py-2 text-[11px] font-semibold tracking-wider uppercase"
       >
         {{ title }}

@@ -46,8 +46,38 @@ const handleClickOutside = (e: MouseEvent) => {
   }
 };
 
+const focusTrigger = () => {
+  const el = triggerRef.value?.querySelector<HTMLElement>('button, [tabindex]:not([tabindex="-1"])');
+  el?.focus();
+};
+
 const handleKeyDown = (e: KeyboardEvent) => {
-  if (e.key === 'Escape') open.value = false;
+  if (!open.value) return;
+  if (e.key === 'Escape') {
+    e.preventDefault();
+    open.value = false;
+    focusTrigger();
+    return;
+  }
+  if (!menuRef.value) return;
+  const menuItems = Array.from(
+    menuRef.value.querySelectorAll<HTMLButtonElement>('[role="menuitem"]:not(:disabled)')
+  );
+  if (menuItems.length === 0) return;
+  const activeIdx = menuItems.indexOf(document.activeElement as HTMLButtonElement);
+  if (e.key === 'ArrowDown') {
+    e.preventDefault();
+    menuItems[(activeIdx + 1) % menuItems.length]?.focus();
+  } else if (e.key === 'ArrowUp') {
+    e.preventDefault();
+    menuItems[(activeIdx - 1 + menuItems.length) % menuItems.length]?.focus();
+  } else if (e.key === 'Home') {
+    e.preventDefault();
+    menuItems[0]?.focus();
+  } else if (e.key === 'End') {
+    e.preventDefault();
+    menuItems[menuItems.length - 1]?.focus();
+  }
 };
 
 onMounted(() => {
