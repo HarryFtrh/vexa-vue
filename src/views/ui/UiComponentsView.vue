@@ -196,7 +196,7 @@ const runDangerDialog = async () => {
     </div>
 
     <!-- TAB 2: INPUTS & FORMS -->
-    <div v-else-if="activeTab === 'inputs'" class="grid grid-cols-1 gap-4 lg:grid-cols-2">
+    <div v-else-if="activeTab === 'inputs'" class="grid grid-cols-1 gap-4 xl:grid-cols-2">
       <VCard
         title="Text, Select & Toggles"
         subtitle="Controlled inputs with consistent border and focus ring"

@@ -82,14 +82,14 @@ onBeforeUnmount(() => {
 
 <template>
   <div class="border-border bg-card rounded-panel border p-4">
-    <div class="mb-3 flex items-center justify-between gap-2">
-      <div class="flex items-center gap-2">
-        <ScanLine class="text-primary h-4 w-4" />
+    <div class="mb-3 flex flex-wrap items-center justify-between gap-2">
+      <div class="flex min-w-0 items-center gap-2">
+        <ScanLine class="text-primary h-4 w-4 shrink-0" />
         <span class="text-foreground text-sm font-semibold">{{ label }}</span>
       </div>
       <button
         type="button"
-        class="border-border bg-subtle text-foreground hover:border-primary rounded-control inline-flex items-center gap-1.5 border px-3 py-1.5 text-xs font-medium transition-colors"
+        class="border-border bg-subtle text-foreground hover:border-primary rounded-control inline-flex shrink-0 cursor-pointer items-center gap-1.5 border px-3 py-1.5 text-xs font-medium whitespace-nowrap transition-colors"
         @click="scanning ? stopScanner() : startScanner()"
       >
         <CameraOff v-if="scanning" class="text-danger h-3.5 w-3.5" />

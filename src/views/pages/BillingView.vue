@@ -179,7 +179,7 @@ const downloadReceipt = (inv: BillingInvoice) => {
     </VPageHeader>
 
     <!-- Bento Summary KPIs -->
-    <div class="vexa-stagger grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+    <div class="vexa-stagger grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
       <VStatCard
         label="Current Plan"
         value="$299/mo"

@@ -45,7 +45,7 @@ const variantClass = computed(() => {
 
 const buttonClass = computed(() =>
   cn(
-    'vexa-btn-press vexa-focus-ring inline-flex cursor-pointer items-center justify-center rounded-md font-semibold disabled:cursor-not-allowed disabled:opacity-50',
+    'vexa-btn-press vexa-focus-ring inline-flex cursor-pointer items-center justify-center rounded-md font-semibold whitespace-nowrap disabled:cursor-not-allowed disabled:opacity-50',
     sizeClass.value,
     variantClass.value,
     props.block && 'w-full',

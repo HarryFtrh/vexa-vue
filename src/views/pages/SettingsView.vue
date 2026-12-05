@@ -364,9 +364,9 @@ onMounted(loadDeveloperSettings);
             :key="wh.id"
             class="flex flex-wrap items-center justify-between gap-3 px-4 py-3 text-xs"
           >
-            <div class="space-y-1">
-              <div class="flex items-center gap-2">
-                <span class="font-mono font-semibold">{{ wh.url }}</span>
+            <div class="min-w-0 flex-1 space-y-1">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="font-mono font-semibold break-all">{{ wh.url }}</span>
                 <VBadge :variant="wh.active ? 'success' : 'neutral'">{{
                   wh.active ? 'Active' : 'Paused'
                 }}</VBadge>

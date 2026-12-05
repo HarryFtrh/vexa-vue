@@ -201,7 +201,7 @@ const velocityOption = computed<EChartsCoreOption>(() => {
       </template>
       <div class="space-y-3.5">
         <VProgress :value="onboardingPct" size="sm" />
-        <div class="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-4">
+        <div class="grid grid-cols-1 gap-2 sm:grid-cols-2 xl:grid-cols-4">
           <div
             v-for="task in onboardingTasks"
             :key="task.id"
