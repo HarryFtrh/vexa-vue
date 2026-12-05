@@ -201,7 +201,7 @@ const velocityOption = computed<EChartsCoreOption>(() => {
       </template>
       <div class="space-y-3.5">
         <VProgress :value="onboardingPct" size="sm" />
-        <div class="grid grid-cols-1 gap-2 sm:grid-cols-2 xl:grid-cols-4">
+        <div class="vexa-auto-grid gap-2">
           <div
             v-for="task in onboardingTasks"
             :key="task.id"
@@ -227,7 +227,7 @@ const velocityOption = computed<EChartsCoreOption>(() => {
     </VCard>
 
     <!-- 4-Column Bento KPI Strip -->
-    <div class="vexa-stagger grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
+    <div class="vexa-stagger vexa-auto-grid gap-4">
       <div
         v-for="(kpi, kIdx) in current.kpis"
         :key="kpi.label"

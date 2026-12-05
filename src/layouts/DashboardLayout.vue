@@ -259,7 +259,7 @@ onUnmounted(() => window.removeEventListener('keydown', handleKeydown));
         </div>
       </header>
 
-      <main class="flex-1 p-4 lg:p-6">
+      <main class="@container flex-1 p-4 lg:p-6">
         <div
           :key="route.path"
           class="vexa-route-enter"

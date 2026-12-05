@@ -81,7 +81,7 @@ const shadows = [
       title="Tier 2 · Semantic Tokens"
       subtitle="Adaptive CSS custom properties that automatically respond to Light, Ergonomic Dark, and Semi-Dark"
     >
-      <div class="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
+      <div class="vexa-auto-grid gap-3">
         <div
           v-for="s in semanticSwatches"
           :key="s.name"

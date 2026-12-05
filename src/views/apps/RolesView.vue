@@ -72,7 +72,7 @@ onMounted(loadRoles);
     </VPageHeader>
 
     <!-- Role Cards -->
-    <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
+    <div class="vexa-auto-grid gap-4">
       <button
         v-for="role in roles"
         :key="role.id"

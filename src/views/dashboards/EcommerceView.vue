@@ -93,7 +93,7 @@ const volumeOption = computed<EChartsCoreOption>(() => {
       </template>
     </VPageHeader>
 
-    <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
+    <div class="vexa-auto-grid gap-4">
       <VStatCard
         v-for="(s, idx) in ECOMMERCE_DATA.stats"
         :key="s.label"

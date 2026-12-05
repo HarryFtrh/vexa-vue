@@ -249,7 +249,7 @@ const removeWebhook = async (wh: WebhookEndpoint) => {
       </template>
     </VPageHeader>
 
-    <div class="vexa-stagger grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
+    <div class="vexa-stagger vexa-auto-grid gap-4">
       <VStatCard label="Active API Keys" :value="activeKeyCount" delta="RLS Scoped" trend="up" hero />
       <VStatCard label="API Requests (24h)" value="128.4k" delta="+14.2%" trend="up" subtitle="99.97% 2xx" />
       <VStatCard

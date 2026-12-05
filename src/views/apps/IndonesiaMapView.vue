@@ -315,7 +315,7 @@ onMounted(async () => {
     </VPageHeader>
 
     <!-- Bento Regional KPI Strip -->
-    <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
+    <div class="vexa-auto-grid gap-4">
       <VStatCard label="Total Provinsi" :value="provinces.length || 38" hero>
         <template #icon><Globe :size="15" :stroke-width="1.75" /></template>
       </VStatCard>

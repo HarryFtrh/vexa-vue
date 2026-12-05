@@ -177,7 +177,7 @@ const triggerSkeleton = () => {
       </template>
     </VPageHeader>
 
-    <div class="vexa-stagger grid grid-cols-1 gap-3.5 sm:grid-cols-2 xl:grid-cols-4">
+    <div class="vexa-stagger vexa-auto-grid gap-3.5">
       <div class="vexa-card-interactive flex items-center justify-between p-4">
         <div>
           <p class="text-muted text-[11px] font-medium">Directory Total</p>

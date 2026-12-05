@@ -201,7 +201,7 @@ const revokeSession = (id: string) => {
     </div>
 
     <!-- Contribution KPIs -->
-    <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
+    <div class="vexa-auto-grid gap-4">
       <VStatCard hero label="Commits (30d)" value="148" delta="+22%" subtitle="Across core app modules">
         <template #icon><GitCommitHorizontal :size="15" /></template>
       </VStatCard>
