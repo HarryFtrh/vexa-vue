@@ -36,7 +36,7 @@ const cardClass = computed(() => {
         <h2 v-if="title" class="text-sm font-semibold tracking-tight">{{ title }}</h2>
         <p v-if="subtitle" class="text-muted mt-0.5 text-xs">{{ subtitle }}</p>
       </div>
-      <div v-if="$slots.actions" class="flex items-center gap-2">
+      <div v-if="$slots.actions" class="flex max-w-full flex-wrap items-center gap-2">
         <slot name="actions" />
       </div>
     </div>

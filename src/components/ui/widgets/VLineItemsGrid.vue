@@ -87,13 +87,13 @@ const grandTotal = computed(() => subtotal.value.plus(taxAmount.value));
 <template>
   <div class="border-border bg-card rounded-panel overflow-hidden border" @keydown="onGridKeydown">
     <div class="overflow-x-auto">
-      <table class="w-full border-collapse text-xs">
+      <table class="w-full min-w-[820px] border-collapse text-xs">
         <thead>
           <tr
             class="border-border bg-subtle/60 text-muted border-b text-left text-[11px] font-semibold tracking-wide uppercase"
           >
             <th class="w-32 px-3 py-2.5">SKU / Code</th>
-            <th class="px-3 py-2.5">Description</th>
+            <th class="min-w-[220px] px-3 py-2.5">Description</th>
             <th class="w-24 px-3 py-2.5 text-right">Qty</th>
             <th class="w-24 px-3 py-2.5">Unit</th>
             <th class="w-36 px-3 py-2.5 text-right">Unit Price</th>

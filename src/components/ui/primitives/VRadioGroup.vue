@@ -78,7 +78,7 @@ const emit = defineEmits<{
           <span v-if="modelValue === opt.value" class="bg-primary h-2 w-2 rounded-full" />
         </span>
         <div class="min-w-0 flex-1">
-          <div class="flex items-center gap-2">
+          <div class="flex flex-wrap items-center gap-1.5">
             <span class="text-foreground text-xs font-semibold">{{ opt.label }}</span>
             <VBadge v-if="opt.badge" variant="primary">{{ opt.badge }}</VBadge>
           </div>

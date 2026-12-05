@@ -5,6 +5,16 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.20.2] - 2026-12-05
+
+### Fixed
+
+- **Site-Wide Responsive Sweep (1024px & 390px)**:
+  - Added `whitespace-nowrap` to `VButton` and `VSegmented` so action/table buttons (`Inspect Diff`, `Retry`, `Start Camera`, `Mark Active`) never wrap awkwardly onto 2 lines.
+  - Added `flex-wrap max-w-full` to `VCard` header actions and `flex-wrap` to `VRadioGroup` label+badge rows so badges never overflow card borders.
+  - Added `min-w-[820px]` and `min-w-[220px]` Description column to `VLineItemsGrid` so inline ERP table inputs never squish on laptop/mobile.
+  - Fixed 48px mobile horizontal page overflow on `SettingsView` webhook URLs (`min-w-0 flex-1` + `break-all`), fixed narrow mobile search input on `UsersView`, switched cramped 1024px 4-column grids (`BillingView`, `ApiKeysView`, `AnalyticsView`) to `xl:grid-cols-4`, and widened `UiComponentsView` form cards to `xl:grid-cols-2`.
+
 ## [2.20.1] - 2026-12-05
 
 ### Fixed

@@ -29,7 +29,7 @@ const normalized = computed(() =>
       v-for="opt in normalized"
       :key="opt.value"
       type="button"
-      class="vexa-btn-press vexa-focus-ring cursor-pointer rounded-md font-medium"
+      class="vexa-btn-press vexa-focus-ring cursor-pointer rounded-md font-medium whitespace-nowrap"
       :class="[
         size === 'xs' ? 'px-2.5 py-1' : 'px-3 py-1.5',
         modelValue === opt.value
