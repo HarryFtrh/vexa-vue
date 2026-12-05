@@ -50,7 +50,7 @@ const columns = [
   { key: 'plan', label: 'Plan', sortable: true },
   { key: 'country', label: 'Region', sortable: true },
   { key: 'joinedAt', label: 'Joined', sortable: true },
-  { key: 'status', label: 'Status', sortable: true, align: 'right' as const },
+  { key: 'status', label: 'Status', sortable: true },
   { key: 'actions', label: 'Actions', align: 'right' as const }
 ];
 
@@ -184,7 +184,7 @@ const triggerSkeleton = () => {
       </template>
     </VPageHeader>
 
-    <div class="vexa-stagger grid grid-cols-1 gap-3.5 sm:grid-cols-2 lg:grid-cols-4">
+    <div class="vexa-stagger grid grid-cols-1 gap-3.5 sm:grid-cols-2 xl:grid-cols-4">
       <div class="vexa-card-interactive flex items-center justify-between p-4">
         <div>
           <p class="text-muted text-[11px] font-medium">Directory Total</p>
@@ -252,8 +252,10 @@ const triggerSkeleton = () => {
       @row-click="openInspect"
     >
       <template #toolbar>
-        <VSegmented v-model="statusFilter" :options="statusFilters" />
-        <div class="w-36">
+        <div class="max-w-full overflow-x-auto">
+          <VSegmented v-model="statusFilter" :options="statusFilters" />
+        </div>
+        <div class="w-36 shrink-0">
           <VSelect
             :model-value="roleFilter"
             :options="roleFilters.map((r) => ({ value: r, label: r === 'All' ? 'All Roles' : r }))"
@@ -263,7 +265,7 @@ const triggerSkeleton = () => {
         </div>
         <button
           type="button"
-          class="vexa-btn-press inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-lg border px-2.5 text-[11px] font-medium"
+          class="vexa-btn-press inline-flex h-8 shrink-0 cursor-pointer items-center gap-1.5 rounded-lg border px-2.5 text-[11px] font-medium whitespace-nowrap"
           :class="
             striped ? 'border-primary bg-primary-soft text-primary' : 'border-border bg-card text-secondary'
           "
@@ -271,7 +273,7 @@ const triggerSkeleton = () => {
         >
           <Layers :size="12" /> Zebra
         </button>
-        <div class="w-28">
+        <div class="w-36 shrink-0">
           <VSelect
             :model-value="pageSize"
             :options="[
@@ -285,11 +287,13 @@ const triggerSkeleton = () => {
       </template>
 
       <template #bulk-actions="{ clear }">
-        <VButton size="xs" @click="bulkActivate(clear)"> <CheckCircle2 :size="12" /> Mark Active </VButton>
-        <VButton variant="secondary" size="xs" @click="exportCsv(true)">
+        <VButton size="xs" class="whitespace-nowrap" @click="bulkActivate(clear)">
+          <CheckCircle2 :size="12" /> Mark Active
+        </VButton>
+        <VButton variant="secondary" size="xs" class="whitespace-nowrap" @click="exportCsv(true)">
           <Download :size="12" /> CSV
         </VButton>
-        <VButton variant="secondary" size="xs" @click="exportExcel(true)">
+        <VButton variant="secondary" size="xs" class="whitespace-nowrap" @click="exportExcel(true)">
           <FileSpreadsheet :size="12" /> Excel
         </VButton>
       </template>

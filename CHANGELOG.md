@@ -5,6 +5,12 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.20.1] - 2026-12-05
+
+### Fixed
+
+- **Responsive `VDataTable` & `DataTablesView` Layout**: Split `VDataTable` header into a clean 2-row structured toolbar (Row 1: Search + Density/Views/Export/Columns; Row 2: Filter slot), widened page-size select (`w-36`) so `"5 / page"` / `"5 / halaman"` never truncates, aligned `Status` header left to match cell badges, kept `.vexa-row-actions` visible by default (`opacity: 0.72` → `1` on hover) for touch/mobile clarity, added `whitespace-nowrap` to mobile bulk action buttons, and switched DataTables KPI grid to `xl:grid-cols-4` (`2×2` at 1024px).
+
 ## [2.20.0] - 2026-12-04
 
 ### Added
