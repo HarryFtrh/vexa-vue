@@ -514,224 +514,233 @@ const runExport = (format: 'csv' | 'excel') => {
         exportable ||
         $slots.toolbar
       "
-      class="vexa-no-print border-border bg-subtle/45 flex flex-wrap items-center justify-between gap-3 border-b px-4 py-3"
+      class="vexa-no-print border-border bg-subtle/45 space-y-2.5 border-b px-4 py-3"
     >
-      <div class="flex min-w-0 flex-1 flex-wrap items-center gap-2.5">
-        <div v-if="title || subtitle" class="mr-2 min-w-0">
-          <div class="flex items-center gap-2">
-            <h3 v-if="title" class="truncate text-xs font-semibold tracking-tight">{{ title }}</h3>
-            <span
-              class="font-mono-num border-border bg-card text-muted rounded-full border px-2 py-0.5 text-[10px] font-semibold"
-            >
-              {{ query ? `${sortedRows.length} / ${rows.length}` : rows.length }}
-            </span>
-          </div>
-          <p v-if="subtitle" class="text-muted mt-0.5 truncate text-[11px]">
-            {{ subtitle }}
-          </p>
-        </div>
-
-        <div v-if="searchable" class="max-w-xs min-w-[180px] flex-1">
-          <VSearchInput v-model="query" :placeholder="searchPlaceholder" />
-        </div>
-
-        <slot name="toolbar" />
-      </div>
-
-      <div class="flex flex-wrap items-center gap-2">
-        <!-- Density Switcher -->
-        <div
-          v-if="densityToggle"
-          class="border-border bg-card inline-flex items-center rounded-lg border p-0.5"
-          role="group"
-          aria-label="Row density"
-        >
-          <button
-            v-for="mode in densityModes"
-            :key="mode.id"
-            type="button"
-            :title="`${mode.label} density`"
-            class="flex h-6 w-6 cursor-pointer items-center justify-center rounded-md transition-all"
-            :class="density === mode.id ? 'bg-primary-soft text-primary' : 'text-muted'"
-            @click="density = mode.id"
-          >
-            <component :is="mode.icon" :size="12" />
-          </button>
-        </div>
-
-        <!-- Saved Views -->
-        <VPopover v-if="savedViews" title="Saved Views" width="16.5rem" align="right">
-          <template #trigger>
-            <button
-              type="button"
-              class="vexa-btn-press bg-card border-border text-secondary shadow-subtle inline-flex h-7 cursor-pointer items-center gap-1.5 rounded-lg border px-2.5 text-[11px] font-medium transition hover:opacity-90"
-            >
-              <Bookmark class="text-primary" :size="12" />
-              <span>Views</span>
+      <!-- Row 1: Title / Search + Table Controls -->
+      <div
+        v-if="title || subtitle || searchable || densityToggle || columnToggle || savedViews || exportable"
+        class="flex flex-wrap items-center justify-between gap-2.5"
+      >
+        <div class="flex min-w-0 flex-1 flex-wrap items-center gap-2.5">
+          <div v-if="title || subtitle" class="mr-1 min-w-0">
+            <div class="flex items-center gap-2">
+              <h3 v-if="title" class="truncate text-xs font-semibold tracking-tight">{{ title }}</h3>
               <span
-                v-if="views.length > 0"
-                class="font-mono-num bg-subtle text-muted rounded px-1 py-0.5 text-[10px]"
+                class="font-mono-num border-border bg-card text-muted rounded-full border px-2 py-0.5 text-[10px] font-semibold"
               >
-                {{ views.length }}
+                {{ query ? `${sortedRows.length} / ${rows.length}` : rows.length }}
               </span>
-            </button>
-          </template>
-          <template #default="{ close }">
-            <div class="space-y-2.5">
-              <form class="flex items-center gap-1.5" @submit.prevent="saveCurrentView">
-                <input
-                  v-model="newViewName"
-                  type="text"
-                  placeholder="Save current view..."
-                  class="vexa-input h-7 min-w-0 flex-1 rounded-md px-2 text-xs"
-                />
-                <button
-                  type="submit"
-                  :disabled="!newViewName.trim()"
-                  aria-label="Save view"
-                  class="vexa-btn-primary inline-flex h-7 w-7 shrink-0 cursor-pointer items-center justify-center rounded-md disabled:cursor-not-allowed disabled:opacity-45"
-                >
-                  <Plus :size="13" />
-                </button>
-              </form>
+            </div>
+            <p v-if="subtitle" class="text-muted mt-0.5 truncate text-[11px]">
+              {{ subtitle }}
+            </p>
+          </div>
 
-              <div v-if="views.length > 0" class="max-h-44 space-y-1 overflow-y-auto">
-                <div
-                  v-for="view in views"
-                  :key="view.id"
-                  class="flex items-center justify-between gap-1 rounded-md px-2 py-1.5 text-xs transition"
-                  :class="activeViewId === view.id ? 'bg-primary-soft text-primary' : 'vexa-table-row'"
+          <div v-if="searchable" class="w-full sm:w-64 lg:w-72">
+            <VSearchInput v-model="query" :placeholder="searchPlaceholder" />
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-1.5">
+          <!-- Density Switcher -->
+          <div
+            v-if="densityToggle"
+            class="border-border bg-card inline-flex items-center rounded-lg border p-0.5"
+            role="group"
+            aria-label="Row density"
+          >
+            <button
+              v-for="mode in densityModes"
+              :key="mode.id"
+              type="button"
+              :title="`${mode.label} density`"
+              class="flex h-6 w-6 cursor-pointer items-center justify-center rounded-md transition-all"
+              :class="density === mode.id ? 'bg-primary-soft text-primary' : 'text-muted'"
+              @click="density = mode.id"
+            >
+              <component :is="mode.icon" :size="12" />
+            </button>
+          </div>
+
+          <!-- Saved Views -->
+          <VPopover v-if="savedViews" title="Saved Views" width="16.5rem" align="right">
+            <template #trigger>
+              <button
+                type="button"
+                class="vexa-btn-press bg-card border-border text-secondary shadow-subtle inline-flex h-7 cursor-pointer items-center gap-1.5 rounded-lg border px-2.5 text-[11px] font-medium transition hover:opacity-90"
+              >
+                <Bookmark class="text-primary" :size="12" />
+                <span>Views</span>
+                <span
+                  v-if="views.length > 0"
+                  class="font-mono-num bg-subtle text-muted rounded px-1 py-0.5 text-[10px]"
                 >
+                  {{ views.length }}
+                </span>
+              </button>
+            </template>
+            <template #default="{ close }">
+              <div class="space-y-2.5">
+                <form class="flex items-center gap-1.5" @submit.prevent="saveCurrentView">
+                  <input
+                    v-model="newViewName"
+                    type="text"
+                    placeholder="Save current view..."
+                    class="vexa-input h-7 min-w-0 flex-1 rounded-md px-2 text-xs"
+                  />
+                  <button
+                    type="submit"
+                    :disabled="!newViewName.trim()"
+                    aria-label="Save view"
+                    class="vexa-btn-primary inline-flex h-7 w-7 shrink-0 cursor-pointer items-center justify-center rounded-md disabled:cursor-not-allowed disabled:opacity-45"
+                  >
+                    <Plus :size="13" />
+                  </button>
+                </form>
+
+                <div v-if="views.length > 0" class="max-h-44 space-y-1 overflow-y-auto">
+                  <div
+                    v-for="view in views"
+                    :key="view.id"
+                    class="flex items-center justify-between gap-1 rounded-md px-2 py-1.5 text-xs transition"
+                    :class="activeViewId === view.id ? 'bg-primary-soft text-primary' : 'vexa-table-row'"
+                  >
+                    <button
+                      type="button"
+                      class="min-w-0 flex-1 cursor-pointer truncate text-left font-medium"
+                      @click="
+                        applyView(view);
+                        close();
+                      "
+                    >
+                      {{ view.name }}
+                    </button>
+                    <button
+                      type="button"
+                      aria-label="Delete view"
+                      class="text-muted hover:text-danger shrink-0 cursor-pointer p-0.5"
+                      @click.stop="deleteView(view.id)"
+                    >
+                      <Trash2 :size="11" />
+                    </button>
+                  </div>
+                </div>
+                <p v-else class="text-muted py-1 text-[11px]">
+                  Save your current search, sort, density, and visible columns.
+                </p>
+
+                <div class="border-border border-t pt-2">
                   <button
                     type="button"
-                    class="min-w-0 flex-1 cursor-pointer truncate text-left font-medium"
+                    class="text-muted hover:text-foreground inline-flex cursor-pointer items-center gap-1 text-[11px] font-medium"
                     @click="
-                      applyView(view);
+                      resetViewState();
                       close();
                     "
                   >
-                    {{ view.name }}
-                  </button>
-                  <button
-                    type="button"
-                    aria-label="Delete view"
-                    class="text-muted hover:text-danger shrink-0 cursor-pointer p-0.5"
-                    @click.stop="deleteView(view.id)"
-                  >
-                    <Trash2 :size="11" />
+                    <RotateCcw :size="11" /> Reset table state
                   </button>
                 </div>
               </div>
-              <p v-else class="text-muted py-1 text-[11px]">
-                Save your current search, sort, density, and visible columns.
-              </p>
+            </template>
+          </VPopover>
 
-              <div class="border-border border-t pt-2">
-                <button
-                  type="button"
-                  class="text-muted hover:text-foreground inline-flex cursor-pointer items-center gap-1 text-[11px] font-medium"
-                  @click="
-                    resetViewState();
-                    close();
-                  "
-                >
-                  <RotateCcw :size="11" /> Reset table state
-                </button>
-              </div>
-            </div>
-          </template>
-        </VPopover>
-
-        <!-- Custom Export Builder -->
-        <VPopover v-if="exportable" title="Export Data" width="15.5rem" align="right">
-          <template #trigger>
-            <button
-              type="button"
-              class="vexa-btn-press bg-card border-border text-secondary shadow-subtle inline-flex h-7 cursor-pointer items-center gap-1.5 rounded-lg border px-2.5 text-[11px] font-medium transition hover:opacity-90"
-            >
-              <Download class="text-primary" :size="12" />
-              <span>Export</span>
-            </button>
-          </template>
-          <template #default="{ close }">
-            <div class="space-y-3">
-              <div class="text-muted flex items-center justify-between text-[11px]">
-                <span>Columns to include</span>
-                <span class="font-mono-num font-semibold">
-                  {{ exportTargetRows.length }}
-                  {{ internalSelected.length > 0 ? 'selected' : 'rows' }}
-                </span>
-              </div>
-              <div class="flex max-h-40 flex-col gap-2 overflow-y-auto">
-                <VCheckbox
-                  v-for="col in columns"
-                  :key="`exp-${col.key}`"
-                  :model-value="isExportColumnChecked(col.key)"
-                  :label="col.label"
-                  @update:model-value="toggleExportColumn(col.key, $event)"
-                />
-              </div>
-              <div class="border-border grid grid-cols-2 gap-1.5 border-t pt-2.5">
-                <button
-                  type="button"
-                  :disabled="exportColumns.length === 0 || exportTargetRows.length === 0"
-                  class="vexa-btn-primary inline-flex cursor-pointer items-center justify-center gap-1.5 rounded-md px-2.5 py-1.5 text-[11px] font-semibold disabled:cursor-not-allowed disabled:opacity-45"
-                  @click="
-                    runExport('csv');
-                    close();
-                  "
-                >
-                  <Download :size="12" /> CSV
-                </button>
-                <button
-                  type="button"
-                  :disabled="exportColumns.length === 0 || exportTargetRows.length === 0"
-                  class="border-border bg-subtle text-foreground hover:bg-card inline-flex cursor-pointer items-center justify-center gap-1.5 rounded-md border px-2.5 py-1.5 text-[11px] font-semibold transition disabled:cursor-not-allowed disabled:opacity-45"
-                  @click="
-                    runExport('excel');
-                    close();
-                  "
-                >
-                  <FileSpreadsheet :size="12" /> Excel
-                </button>
-              </div>
-            </div>
-          </template>
-        </VPopover>
-
-        <!-- Column Visibility -->
-        <VPopover v-if="columnToggle" title="Visible Columns" width="14rem" align="right">
-          <template #trigger>
-            <button
-              type="button"
-              class="vexa-btn-press bg-card border-border text-secondary shadow-subtle inline-flex h-7 cursor-pointer items-center gap-1.5 rounded-lg border px-2.5 text-[11px] font-medium transition hover:opacity-90"
-            >
-              <Columns3 class="text-primary" :size="12" />
-              <span>Columns</span>
-              <span class="font-mono-num bg-subtle text-muted rounded px-1 py-0.5 text-[10px]">
-                {{ visibleColumns.length }}/{{ columns.length }}
-              </span>
-            </button>
-          </template>
-          <div class="flex flex-col gap-2">
-            <VCheckbox
-              v-for="col in columns"
-              :key="col.key"
-              :model-value="isColumnVisible(col.key)"
-              :label="col.label"
-              @update:model-value="toggleColumn(col.key, $event)"
-            />
-            <div v-if="hiddenCount > 0" class="border-border border-t pt-2">
+          <!-- Custom Export Builder -->
+          <VPopover v-if="exportable" title="Export Data" width="15.5rem" align="right">
+            <template #trigger>
               <button
                 type="button"
-                class="text-primary inline-flex cursor-pointer items-center gap-1 text-[11px] font-medium transition hover:opacity-80"
-                @click="resetColumns"
+                class="vexa-btn-press bg-card border-border text-secondary shadow-subtle inline-flex h-7 cursor-pointer items-center gap-1.5 rounded-lg border px-2.5 text-[11px] font-medium transition hover:opacity-90"
               >
-                <RotateCcw :size="11" /> Show all columns
+                <Download class="text-primary" :size="12" />
+                <span>Export</span>
               </button>
+            </template>
+            <template #default="{ close }">
+              <div class="space-y-3">
+                <div class="text-muted flex items-center justify-between text-[11px]">
+                  <span>Columns to include</span>
+                  <span class="font-mono-num font-semibold">
+                    {{ exportTargetRows.length }}
+                    {{ internalSelected.length > 0 ? 'selected' : 'rows' }}
+                  </span>
+                </div>
+                <div class="flex max-h-40 flex-col gap-2 overflow-y-auto">
+                  <VCheckbox
+                    v-for="col in columns"
+                    :key="`exp-${col.key}`"
+                    :model-value="isExportColumnChecked(col.key)"
+                    :label="col.label"
+                    @update:model-value="toggleExportColumn(col.key, $event)"
+                  />
+                </div>
+                <div class="border-border grid grid-cols-2 gap-1.5 border-t pt-2.5">
+                  <button
+                    type="button"
+                    :disabled="exportColumns.length === 0 || exportTargetRows.length === 0"
+                    class="vexa-btn-primary inline-flex cursor-pointer items-center justify-center gap-1.5 rounded-md px-2.5 py-1.5 text-[11px] font-semibold disabled:cursor-not-allowed disabled:opacity-45"
+                    @click="
+                      runExport('csv');
+                      close();
+                    "
+                  >
+                    <Download :size="12" /> CSV
+                  </button>
+                  <button
+                    type="button"
+                    :disabled="exportColumns.length === 0 || exportTargetRows.length === 0"
+                    class="border-border bg-subtle text-foreground hover:bg-card inline-flex cursor-pointer items-center justify-center gap-1.5 rounded-md border px-2.5 py-1.5 text-[11px] font-semibold transition disabled:cursor-not-allowed disabled:opacity-45"
+                    @click="
+                      runExport('excel');
+                      close();
+                    "
+                  >
+                    <FileSpreadsheet :size="12" /> Excel
+                  </button>
+                </div>
+              </div>
+            </template>
+          </VPopover>
+
+          <!-- Column Visibility -->
+          <VPopover v-if="columnToggle" title="Visible Columns" width="14rem" align="right">
+            <template #trigger>
+              <button
+                type="button"
+                class="vexa-btn-press bg-card border-border text-secondary shadow-subtle inline-flex h-7 cursor-pointer items-center gap-1.5 rounded-lg border px-2.5 text-[11px] font-medium transition hover:opacity-90"
+              >
+                <Columns3 class="text-primary" :size="12" />
+                <span>Columns</span>
+                <span class="font-mono-num bg-subtle text-muted rounded px-1 py-0.5 text-[10px]">
+                  {{ visibleColumns.length }}/{{ columns.length }}
+                </span>
+              </button>
+            </template>
+            <div class="flex flex-col gap-2">
+              <VCheckbox
+                v-for="col in columns"
+                :key="col.key"
+                :model-value="isColumnVisible(col.key)"
+                :label="col.label"
+                @update:model-value="toggleColumn(col.key, $event)"
+              />
+              <div v-if="hiddenCount > 0" class="border-border border-t pt-2">
+                <button
+                  type="button"
+                  class="text-primary inline-flex cursor-pointer items-center gap-1 text-[11px] font-medium transition hover:opacity-80"
+                  @click="resetColumns"
+                >
+                  <RotateCcw :size="11" /> Show all columns
+                </button>
+              </div>
             </div>
-          </div>
-        </VPopover>
+          </VPopover>
+        </div>
+      </div>
+
+      <!-- Row 2: Custom Filter Toolbar Slot -->
+      <div v-if="$slots.toolbar" class="border-border/60 flex flex-wrap items-center gap-2 border-t pt-2.5">
+        <slot name="toolbar" />
       </div>
     </div>
 
@@ -748,11 +757,11 @@ const runExport = (format: 'csv' | 'excel') => {
         </span>
         <span class="font-semibold">row{{ internalSelected.length > 1 ? 's' : '' }} selected</span>
       </div>
-      <div class="flex items-center gap-2">
+      <div class="flex flex-wrap items-center gap-1.5">
         <slot name="bulk-actions" :selected-keys="internalSelected" :clear="() => updateSelected([])" />
         <button
           type="button"
-          class="text-secondary inline-flex cursor-pointer items-center gap-1 rounded-md px-2 py-1 text-[11px] font-medium transition hover:opacity-80"
+          class="text-secondary inline-flex cursor-pointer items-center gap-1 rounded-md px-2 py-1 text-[11px] font-medium whitespace-nowrap transition hover:opacity-80"
           @click="updateSelected([])"
         >
           <X :size="12" /> Clear
