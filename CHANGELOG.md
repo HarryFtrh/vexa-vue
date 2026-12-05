@@ -5,6 +5,22 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.20.4] - 2026-12-06
+
+### Fixed
+
+- **Theme-Free Print Output (`print.css`)**: Reset all CSS theme, dark mode, and custom accent variables inside `@media print` (`:root, [data-theme], [data-preset], .dark`) to crisp white paper (`#ffffff`) and dark ink (`#0f172a`), and removed forced `print-color-adjust: exact` from `body`.
+
+### Changed
+
+- **Intrinsic Responsive Grids (`.vexa-auto-grid` + `@container`)**: Added `@container` to `<main>` in `DashboardLayout.vue` and replaced 14 manual 4-column breakpoint grids across views with `.vexa-auto-grid` (`repeat(auto-fit, minmax(min(100%, 220px), 1fr))`) so KPI/stat cards adapt automatically to available container width regardless of sidebar state.
+
+## [2.20.3] - 2026-12-05
+
+### Changed
+
+- **Cleaner `DataTablesView` Page Header**: Removed duplicate `Excel` and `Export CSV` buttons from `VPageHeader` (now handled cleanly inside the `VDataTable` Export Builder popover), renamed `Skeleton` to `Refresh`, and simplified the page subtitle.
+
 ## [2.20.2] - 2026-12-05
 
 ### Fixed
