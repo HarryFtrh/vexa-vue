@@ -169,18 +169,11 @@ const triggerSkeleton = () => {
 
 <template>
   <div class="vexa-page-enter space-y-6">
-    <VPageHeader
-      title="Data Tables"
-      subtitle="Reusable VDataTable with instant search, 3-state sort, density, column toggles, bulk actions & row inspector."
-    >
+    <VPageHeader title="Data Tables" subtitle="Manage team members, saved views, and table exports.">
       <template #actions>
         <VButton variant="secondary" size="sm" @click="triggerSkeleton">
-          <RefreshCw :size="13" :class="{ 'animate-spin': loading }" /> Skeleton
+          <RefreshCw :size="13" :class="{ 'animate-spin': loading }" /> Refresh
         </VButton>
-        <VButton variant="secondary" size="sm" @click="exportExcel(false)">
-          <FileSpreadsheet :size="14" /> Excel
-        </VButton>
-        <VButton size="sm" @click="exportCsv(false)"> <Download :size="14" /> Export CSV </VButton>
       </template>
     </VPageHeader>
 
