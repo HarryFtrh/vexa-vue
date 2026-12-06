@@ -200,10 +200,10 @@ const columns = [
 
 ## Component Layers Overview
 
-| Layer | Directory | Examples |
-| :--- | :--- | :--- |
-| **Primitives** | `src/components/ui/primitives/` | `VButton`, `VInput`, `VBadge`, `VCard`, `VCheckbox`, `VSwitch`, `VProgress`, `VCurrencyInput`, `VOtpInput`, `VCopyButton` |
-| **Navigation** | `src/components/ui/navigation/` | `VPageHeader`, `VBreadcrumb`, `VTabs`, `VSegmented`, `VPagination`, `VStepper`, `VDocStatusBar`, `VStickyActionBar` |
-| **Overlays** | `src/components/ui/overlays/` | `VDialogHost`, `VConfirmDialog`, `VModal`, `VDrawer`, `VPopover`, `VDropdown`, `VTooltip`, `VAlert`, `VStatusBar`, `VToaster` |
-| **Widgets** | `src/components/ui/widgets/` | `VDataTable`, `VSelect`, `VMultiSelect`, `VDatePicker`, `VDateRangePicker`, `VEChart`, `VRichEditor`, `VLineItemsGrid`, `VPdfViewer`, `VBarcode`, `VDataMatrix`, `VSignaturePad` |
-| **Shells** | `src/components/ui/shells/` | `VAuthShell`, `VErrorPage` |
+| Layer          | Directory                       | Examples                                                                                                                                                                         |
+| :------------- | :------------------------------ | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Primitives** | `src/components/ui/primitives/` | `VButton`, `VInput`, `VBadge`, `VCard`, `VCheckbox`, `VSwitch`, `VProgress`, `VCurrencyInput`, `VOtpInput`, `VCopyButton`                                                        |
+| **Navigation** | `src/components/ui/navigation/` | `VPageHeader`, `VBreadcrumb`, `VTabs`, `VSegmented`, `VPagination`, `VStepper`, `VDocStatusBar`, `VStickyActionBar`                                                              |
+| **Overlays**   | `src/components/ui/overlays/`   | `VDialogHost`, `VConfirmDialog`, `VModal`, `VDrawer`, `VPopover`, `VDropdown`, `VTooltip`, `VAlert`, `VStatusBar`, `VToaster`                                                    |
+| **Widgets**    | `src/components/ui/widgets/`    | `VDataTable`, `VSelect`, `VMultiSelect`, `VDatePicker`, `VDateRangePicker`, `VEChart`, `VRichEditor`, `VLineItemsGrid`, `VPdfViewer`, `VBarcode`, `VDataMatrix`, `VSignaturePad` |
+| **Shells**     | `src/components/ui/shells/`     | `VAuthShell`, `VErrorPage`                                                                                                                                                       |

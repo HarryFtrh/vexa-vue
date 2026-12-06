@@ -1,6 +1,7 @@
 # Backend Integration Guide (`vexaClient`)
 
 Vexa ships with a dual-mode SDK (`src/sdk/client.ts` & `src/sdk/instance.ts`):
+
 - **Mock mode** (default when `VITE_API_BASE_URL` is empty): runs completely offline with realistic in-memory datasets.
 - **Live mode** (when `VITE_API_BASE_URL` is set): sends typed `fetch` requests with automatic auth headers, tenant headers, CSRF cookies, timeouts, and HTTP 422 validation parsing.
 
@@ -33,9 +34,9 @@ import { createVexaClient } from './client';
 
 export const vexaClient = createVexaClient({
   baseUrl: import.meta.env.VITE_API_BASE_URL || '',
-  apiPrefix: '/api/v1',          // Default: '/api'
-  authPrefix: '/auth',           // Use '' for Laravel Fortify root '/login'
-  credentials: 'include',        // Send cookies for Sanctum / session auth
+  apiPrefix: '/api/v1', // Default: '/api'
+  authPrefix: '/auth', // Use '' for Laravel Fortify root '/login'
+  credentials: 'include', // Send cookies for Sanctum / session auth
   getToken: () => localStorage.getItem('vexa_token'),
   getTenantId: () => localStorage.getItem('vexa_tenant_id'),
   onUnauthorized: () => {
