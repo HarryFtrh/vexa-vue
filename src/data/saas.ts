@@ -151,7 +151,11 @@ export const WEBHOOK_EVENT_OPTIONS = [
   { value: 'invoice.paid', label: 'invoice.paid', description: 'Fired when payment clears' },
   { value: 'invoice.overdue', label: 'invoice.overdue', description: 'Fired past due date' },
   { value: 'user.invited', label: 'user.invited', description: 'Fired on team invite' },
-  { value: 'tenant.updated', label: 'tenant.updated', description: 'Fired on RLS policy update' }
+  {
+    value: 'tenant.updated',
+    label: 'tenant.updated',
+    description: 'Fired when workspace access policies change'
+  }
 ];
 
 export const INITIAL_API_KEYS: ApiKeyRow[] = [

@@ -70,8 +70,8 @@ onMounted(loadFlags);
 <template>
   <div class="vexa-page-enter space-y-6">
     <VPageHeader
-      title="Feature Flags (Pennant)"
-      subtitle="Runtime feature gates for Global, Tenant-scoped, and Percentage rollouts"
+      title="Feature Flags"
+      subtitle="Control feature rollouts across global, workspace, and percentage targets."
     >
       <template #actions>
         <div class="w-56">

@@ -99,7 +99,7 @@ export const EN_TO_ID: Record<string, string> = {
   horizontal: 'horizontal',
   fluid: 'penuh',
   boxed: 'kotak',
-  'Tenant & Branch (RLS)': 'Organisasi & Cabang (RLS)',
+  'Tenant & Branch': 'Organisasi & Cabang',
   Organization: 'Organisasi',
   'Branch / Location': 'Cabang / Lokasi',
 
@@ -353,7 +353,6 @@ export const EN_TO_ID: Record<string, string> = {
   'After State': 'Data Sesudah',
   'No audit log entries match the current filter.':
     'Tidak ada entri log audit yang cocok dengan filter saat ini.',
-  'Feature Flags (Pennant)': 'Feature Flags (Pennant)',
   'Progressive Rollout Weight': 'Bobot Rilis Bertahap',
   'Active for 100% of cluster traffic': 'Aktif untuk 100% trafik klaster',
   'System Health & Queue Monitor': 'Kesehatan Sistem & Monitor Antrean',
@@ -374,7 +373,7 @@ export const EN_TO_ID: Record<string, string> = {
   Account: 'Akun',
   'Security & 2FA': 'Keamanan & 2FA',
   'API Keys & Webhooks': 'API Key & Webhook',
-  'Password Rotation (Argon2id)': 'Rotasi Kata Sandi (Argon2id)',
+  'Password Rotation': 'Rotasi Kata Sandi',
   'Two-Factor Authentication (TOTP)': 'Autentikasi Dua Faktor (TOTP)',
   Enabled: 'Aktif',
   Disabled: 'Nonaktif',

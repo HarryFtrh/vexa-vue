@@ -2,6 +2,7 @@
 import { computed, ref } from 'vue';
 import { INITIAL_EMAILS, type EmailItem } from '@/data';
 import { toast } from '@/composables/useToast';
+import { dialog } from '@/composables/useDialog';
 import { validateComposeEmail } from '@/utils/validation';
 import { VAvatar, VButton, VEmptyState, VInput, VModal, VRichEditor, VSearchInput } from '@/components/ui';
 import { Inbox, Send, FileEdit, Star, Trash2, ArrowLeft, Plus } from '@lucide/vue';
@@ -56,9 +57,19 @@ const sendEmail = () => {
   toast.success('Mail sent', { description: `Delivered to ${res.data.to}` });
 };
 
-const deleteEmail = (id: string) => {
+const deleteEmail = async (id: string) => {
+  const target = emails.value.find((e) => e.id === id);
+  if (!target) return;
+  const ok = await dialog.confirm({
+    title: 'Delete Email?',
+    description: `Move "${target.subject}" to trash?`,
+    tone: 'danger',
+    confirmText: 'Delete'
+  });
+  if (!ok) return;
   emails.value = emails.value.filter((e) => e.id !== id);
   if (selected.value?.id === id) selected.value = null;
+  toast.success('Email deleted', { description: target.subject });
 };
 </script>
 

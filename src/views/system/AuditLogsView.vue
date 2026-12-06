@@ -61,10 +61,7 @@ onMounted(loadLogs);
 
 <template>
   <div class="vexa-page-enter space-y-6">
-    <VPageHeader
-      title="Immutable Audit Logs"
-      subtitle="Immutable activity ledger with Before/After JSON diff snapshots"
-    >
+    <VPageHeader title="Audit Logs" subtitle="Activity history with before and after change diffs.">
       <template #actions>
         <VBadge :variant="vexaClient.mode === 'live' ? 'success' : 'neutral'">
           SDK: {{ vexaClient.mode === 'live' ? 'Live API' : 'Mock Mode' }}

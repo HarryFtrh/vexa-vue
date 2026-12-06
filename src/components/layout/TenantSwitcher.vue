@@ -89,9 +89,7 @@ const currentTenantObj = computed(() => tenants.find((t) => t.id === tenant.tena
       "
     >
       <div class="border-border flex items-center justify-between border-b px-2 py-1">
-        <span class="text-muted text-[10px] font-semibold tracking-wider uppercase"
-          >Tenant &amp; Branch (RLS)</span
-        >
+        <span class="text-muted text-[10px] font-semibold tracking-wider uppercase">Tenant &amp; Branch</span>
         <VBadge :variant="vexaClient.mode === 'live' ? 'success' : 'neutral'">{{
           vexaClient.mode === 'live' ? 'Live API' : 'Mock SDK'
         }}</VBadge>

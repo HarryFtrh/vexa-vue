@@ -250,7 +250,7 @@ const removeWebhook = async (wh: WebhookEndpoint) => {
     </VPageHeader>
 
     <div class="vexa-stagger vexa-auto-grid gap-4">
-      <VStatCard label="Active API Keys" :value="activeKeyCount" delta="RLS Scoped" trend="up" hero />
+      <VStatCard label="Active API Keys" :value="activeKeyCount" delta="Workspace Scoped" trend="up" hero />
       <VStatCard label="API Requests (24h)" value="128.4k" delta="+14.2%" trend="up" subtitle="99.97% 2xx" />
       <VStatCard
         label="Webhook Success"
@@ -274,7 +274,7 @@ const removeWebhook = async (wh: WebhookEndpoint) => {
     <VCard
       v-if="activeTab === 'keys'"
       title="Scoped API Credentials"
-      subtitle="Keys inherit workspace PostgreSQL RLS tenant isolation automatically"
+      subtitle="Keys inherit active workspace permissions automatically"
     >
       <VDataTable :columns="keyCols" :rows="apiKeys" column-toggle>
         <template #cell-name="{ value }">

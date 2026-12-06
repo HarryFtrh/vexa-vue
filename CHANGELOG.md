@@ -5,6 +5,22 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.22.0] - 2026-12-06
+
+### Added
+
+- **Auto-Close Timer & Showcase Demo (`dialog.alert({ timer })`)**: Added optional `timer` auto-close support to `useDialog` and `VDialogHost`, plus an interactive Auto-Close (2.5s) demo button in `UiComponentsView`.
+- **Overlay Unit Test Coverage (`VDialogHost` & `VConfirmDialog`)**: Added Vitest suites covering centered SweetAlert confirmations, typed `requireText` guards, prompts, `timer` auto-close, and keyboard `Escape` dismissal (30/30 test files passing).
+
+### Changed
+
+- **True SweetAlert-Style `VDialogHost` & `VConfirmDialog`**: Redesigned both confirmation and imperative dialogs into centered `400px` SweetAlert-style modals with a `64px` circular ring-8 icon emblem, `@keyframes vexaSwalPop` entrance animation, centered typography/buttons, and `trapFocus`.
+- **Email Delete Guard & Clean Copy/i18n**: Protected email deletion in `EmailView` with `dialog.confirm()`, removed remaining backend-specific jargon (`Argon2id`, `Pennant`, `Immutable`, `/readyz`, `PostgreSQL RLS`) across views & mock data, synced Indonesian `dictionary.ts` keys, and replaced static inline banner gradients with `.vexa-banner-glow`.
+
+### Fixed
+
+- **Popover ARIA Parity**: Aligned `VPopover` trigger wrapper ARIA attributes cleanly across Vue and Svelte.
+
 ## [2.21.0] - 2026-12-06
 
 ### Added

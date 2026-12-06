@@ -135,7 +135,7 @@ export const INITIAL_ROLES: RoleDefinition[] = [
     name: 'Compliance Auditor',
     badgeVariant: 'warning',
     membersCount: 3,
-    description: 'Read-only inspection of immutable audit trails, RLS policies, and financial ledgers.',
+    description: 'Read-only inspection of audit trails, access policies, and financial ledgers.',
     permissions: [
       { module: 'Users & Teams', view: true, create: false, edit: false, delete: false },
       { module: 'Invoices & Billing', view: true, create: false, edit: false, delete: false },
@@ -243,8 +243,8 @@ export const INITIAL_FEATURE_FLAGS: FeatureFlagItem[] = [
 
 export const INITIAL_HEALTH_PROBES: HealthProbeItem[] = [
   {
-    name: 'PostgreSQL Primary (RLS)',
-    driver: 'PostgreSQL 16 · RLS Pool',
+    name: 'Primary Database',
+    driver: 'Primary Read/Write Pool',
     status: 'pass',
     latencyMs: 2,
     detail: 'Pool 8/20 active · FORCE ROW LEVEL SECURITY verified'

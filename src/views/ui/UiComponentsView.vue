@@ -289,6 +289,20 @@ const runDangerDialog = async () => {
             >
               Error Dialog
             </VButton>
+            <VButton
+              variant="secondary"
+              size="sm"
+              @click="
+                dialog.alert({
+                  title: 'Synced Successfully',
+                  description: 'This dialog closes automatically in 2.5s.',
+                  tone: 'success',
+                  timer: 2500
+                })
+              "
+            >
+              Auto-Close (2.5s)
+            </VButton>
           </div>
           <div class="flex flex-wrap gap-2">
             <VButton size="sm" @click="runConfirmDialog"> <Sparkles :size="13" /> Confirm Dialog </VButton>

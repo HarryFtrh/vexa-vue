@@ -174,7 +174,7 @@ onMounted(loadDeveloperSettings);
   <div class="vexa-page-enter space-y-5">
     <VPageHeader
       title="Workspace Settings"
-      subtitle="Account profile, Argon2id password rotation, TOTP 2FA, WebAuthn passkeys, and API tokens"
+      subtitle="Manage account profile, password, two-factor auth, passkeys, and API tokens."
     />
 
     <VTabs v-model="tab" variant="underline" :items="tabs" />
@@ -200,7 +200,7 @@ onMounted(loadDeveloperSettings);
       <div class="vexa-card space-y-4 p-6">
         <div class="flex items-center gap-2">
           <KeyRound class="text-primary" :size="17" />
-          <h2 class="text-sm font-semibold">Password Rotation (Argon2id)</h2>
+          <h2 class="text-sm font-semibold">Change Password</h2>
         </div>
         <form class="space-y-4" @submit.prevent="save">
           <VInput v-model="currentPassword" label="Current Password" type="password" placeholder="••••••••" />

@@ -93,12 +93,12 @@ const teams = [
     desc: 'Semantic CSS design tokens, 48 Vue 3 UI primitives, and Vite 8 build pipeline.'
   },
   {
-    name: 'Vexa Core API & Multi-Tenant RLS',
+    name: 'Vexa Core API & Platform Auth',
     role: 'Architect',
     variant: 'info' as const,
     members: 5,
     sprintPct: 84,
-    desc: 'PostgreSQL row-level security, WebAuthn auth, and queue telemetry.'
+    desc: 'Multi-tenant access control, WebAuthn passkeys, and queue telemetry.'
   },
   {
     name: 'Enterprise Billing & Geo Analytics',
@@ -156,25 +156,7 @@ const revokeSession = async (id: string) => {
   <div class="vexa-page-enter space-y-6">
     <!-- Studio Profile Header -->
     <div class="vexa-card overflow-hidden">
-      <div
-        class="border-border bg-subtle h-28 w-full border-b"
-        style="
-          background-image:
-            radial-gradient(
-              ellipse 70% 100% at 15% 0%,
-              color-mix(in srgb, var(--primary) 22%, transparent),
-              transparent 70%
-            ),
-            radial-gradient(
-              circle,
-              color-mix(in srgb, var(--border-strong) 45%, transparent) 1px,
-              transparent 1px
-            );
-          background-size:
-            100% 100%,
-            20px 20px;
-        "
-      />
+      <div class="vexa-banner-glow border-border bg-subtle h-28 w-full border-b" />
       <div class="px-6 pb-6">
         <div class="-mt-9 flex flex-wrap items-end justify-between gap-4">
           <div class="flex items-end gap-4">

@@ -208,10 +208,7 @@ const downloadReceipt = (inv: BillingInvoice) => {
     <!-- Active Plan Hero + Billing Profile -->
     <div class="grid grid-cols-1 gap-5 lg:grid-cols-12">
       <VCard class="lg:col-span-7" padding="none">
-        <div
-          class="border-border border-b p-5"
-          style="background: radial-gradient(circle at top right, var(--primary-soft), transparent 60%)"
-        >
+        <div class="vexa-banner-glow border-border border-b p-5">
           <div class="flex flex-wrap items-start justify-between gap-4">
             <div class="space-y-1.5">
               <div class="flex items-center gap-2">

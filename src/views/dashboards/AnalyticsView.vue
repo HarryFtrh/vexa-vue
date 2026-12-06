@@ -77,7 +77,7 @@ const activityFeed = [
     badge: 'Auto-scale'
   },
   {
-    title: 'PostgreSQL RLS audit snapshot verified',
+    title: 'Security audit snapshot verified',
     description: 'Zero cross-tenant policy drift detected across 142 active tables.',
     time: '3h ago',
     tone: 'info' as const,

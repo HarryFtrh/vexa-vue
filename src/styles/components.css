@@ -265,6 +265,10 @@
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
   }
+
+  .vexa-banner-glow {
+    background-image: radial-gradient(circle at top right, var(--primary-soft), transparent 62%);
+  }
 }
 
 @layer base {
