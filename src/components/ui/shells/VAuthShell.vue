@@ -1,7 +1,8 @@
 <script setup lang="ts">
+import { computed } from 'vue';
 import { Command } from '@lucide/vue';
 
-withDefaults(
+const props = withDefaults(
   defineProps<{
     title: string;
     subtitle?: string;
@@ -19,6 +20,12 @@ withDefaults(
     caption: 'Analytics, billing, and team management in one clean workspace.',
     maxWidth: 'sm'
   }
+);
+
+const resolvedIllustration = computed(() =>
+  props.illustration.startsWith('/')
+    ? `${import.meta.env.BASE_URL}${props.illustration.slice(1)}`
+    : props.illustration
 );
 </script>
 
@@ -47,7 +54,7 @@ withDefaults(
 
       <div class="mx-auto my-auto w-full max-w-lg space-y-6 py-8">
         <div class="border-border bg-card overflow-hidden rounded-2xl border">
-          <img :src="illustration" :alt="title" class="aspect-[4/3] w-full object-cover" />
+          <img :src="resolvedIllustration" :alt="title" class="aspect-[4/3] w-full object-cover" />
         </div>
         <div class="space-y-2">
           <h2 class="text-2xl leading-snug font-bold tracking-tight xl:text-3xl">{{ headline }}</h2>

@@ -3,7 +3,7 @@ import { ROUTE_PERMISSIONS } from '@/sdk';
 import { useAbility } from '@/composables/useAbility';
 
 const router = createRouter({
-  history: createWebHistory(),
+  history: createWebHistory(import.meta.env.BASE_URL),
   routes: [
     { path: '/', redirect: '/dashboards/analytics' },
     {

@@ -7,6 +7,7 @@ import { fileURLToPath, URL } from 'node:url';
 const isAnalyze = process.env.ANALYZE === 'true';
 
 export default defineConfig({
+  base: process.env.BASE_PATH || '/',
   plugins: [
     vue(),
     tailwindcss(),

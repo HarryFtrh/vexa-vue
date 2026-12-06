@@ -10,6 +10,7 @@ import { Command, Fingerprint } from '@lucide/vue';
 import { VAlert, VButton, VCheckbox, VInput } from '@/components/ui';
 
 const router = useRouter();
+const baseUrl = import.meta.env.BASE_URL;
 const { setPermissions } = useAbility();
 const email = ref('harry@vexa.dev');
 const password = ref('secret123');
@@ -95,7 +96,7 @@ const loginPasskey = () => {
       <div class="mx-auto my-auto w-full max-w-lg space-y-6 py-8">
         <div class="border-border bg-card overflow-hidden rounded-2xl border">
           <img
-            src="/illustrations/auth-showcase.webp"
+            :src="`${baseUrl}illustrations/auth-showcase.webp`"
             alt="Vexa architectural workspace sculpture"
             class="aspect-[4/3] w-full object-cover"
           />
