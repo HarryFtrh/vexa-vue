@@ -41,17 +41,23 @@ const updateIndicator = () => {
     return;
   }
   indicatorReady.value = true;
-  if (props.orientation === 'vertical') {
+  if (props.variant === 'pill') {
+    indicatorStyle.value = {
+      transform: `translate3d(${activeBtn.offsetLeft}px, ${activeBtn.offsetTop}px, 0)`,
+      width: `${activeBtn.offsetWidth}px`,
+      height: `${activeBtn.offsetHeight}px`
+    };
+  } else if (props.orientation === 'vertical') {
     indicatorStyle.value = {
       transform: `translate3d(0, ${activeBtn.offsetTop}px, 0)`,
       height: `${activeBtn.offsetHeight}px`,
-      width: props.variant === 'pill' ? `${activeBtn.offsetWidth}px` : '2px'
+      width: '2px'
     };
   } else {
     indicatorStyle.value = {
       transform: `translate3d(${activeBtn.offsetLeft}px, 0, 0)`,
       width: `${activeBtn.offsetWidth}px`,
-      height: props.variant === 'pill' ? `${activeBtn.offsetHeight}px` : '2px'
+      height: '2px'
     };
   }
 };
