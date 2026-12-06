@@ -43,6 +43,7 @@ import {
   VSelect,
   VSkeleton,
   VSlider,
+  VStatusBar,
   VStepper,
   VSwitch,
   VTabs,
@@ -122,16 +123,39 @@ const runDangerDialog = async () => {
   });
   if (ok) toast.error('API key revoked');
 };
+
+const saveBtnState = ref<'idle' | 'loading' | 'success' | 'error'>('idle');
+const syncStatus = ref<'idle' | 'saving' | 'saved' | 'error' | 'offline'>('saved');
+const syncTime = ref('Just now');
+
+const runInlineSave = (shouldFail = false) => {
+  saveBtnState.value = 'loading';
+  syncStatus.value = 'saving';
+  syncTime.value = '';
+  setTimeout(() => {
+    if (shouldFail) {
+      saveBtnState.value = 'error';
+      syncStatus.value = 'error';
+    } else {
+      saveBtnState.value = 'success';
+      syncStatus.value = 'saved';
+      syncTime.value = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+    }
+    setTimeout(() => {
+      saveBtnState.value = 'idle';
+    }, 1800);
+  }, 600);
+};
 </script>
 
 <template>
   <div class="vexa-page-enter space-y-5">
     <VPageHeader
       title="UI Kit & Components"
-      subtitle="48 components organized into primitives, navigation, overlays, widgets, and shells."
+      subtitle="65 components organized into primitives, navigation, overlays, widgets, and shells."
     >
       <template #actions>
-        <VBadge variant="primary">48 Components</VBadge>
+        <VBadge variant="primary">65 Components</VBadge>
         <VButton variant="secondary" size="sm" @click="drawerOpen = true">Drawer</VButton>
         <VButton size="sm" @click="modalOpen = true">Modal</VButton>
       </template>
@@ -314,6 +338,55 @@ const runDangerDialog = async () => {
             <VAlert variant="info" title="Info Alert" description="Clean restrained inline banner." />
             <VAlert variant="success" title="Saved" description="Configuration synced cleanly." />
           </div>
+        </div>
+      </VCard>
+
+      <VCard
+        title="Inline & Non-Toast Feedback"
+        subtitle="Button inline states, live save status bar, and dismissible alerts"
+        class="lg:col-span-2"
+      >
+        <div class="space-y-4">
+          <div class="flex flex-wrap items-center gap-2">
+            <VButton
+              size="sm"
+              :state="saveBtnState"
+              :state-label="
+                saveBtnState === 'loading'
+                  ? 'Saving...'
+                  : saveBtnState === 'success'
+                    ? 'Saved'
+                    : saveBtnState === 'error'
+                      ? 'Save Failed'
+                      : ''
+              "
+              @click="runInlineSave(false)"
+            >
+              Save Changes
+            </VButton>
+            <VButton variant="secondary" size="sm" @click="runInlineSave(true)">Simulate Error</VButton>
+            <VButton
+              variant="ghost"
+              size="sm"
+              @click="
+                syncStatus = syncStatus === 'offline' ? 'saved' : 'offline';
+                syncTime = syncStatus === 'saved' ? 'Just now' : '';
+              "
+            >
+              Toggle Offline
+            </VButton>
+          </div>
+          <VStatusBar :status="syncStatus" :timestamp="syncTime">
+            <template v-if="syncStatus === 'error'" #actions>
+              <VButton variant="danger" size="xs" @click="runInlineSave(false)">Retry</VButton>
+            </template>
+          </VStatusBar>
+          <VAlert
+            variant="warning"
+            title="Dismissible Inline Banner"
+            description="Stays visible until the user explicitly closes it — ideal for form validation or billing warnings."
+            dismissible
+          />
         </div>
       </VCard>
 

@@ -8,7 +8,10 @@ import {
   type ThemeRadius
 } from '@/utils/theme';
 import { useTheme } from '@/composables/useTheme';
-import { VBadge, VButton, VCard, VProgress } from '@/components/ui';
+import VBadge from '@/components/ui/primitives/VBadge.vue';
+import VButton from '@/components/ui/primitives/VButton.vue';
+import VCard from '@/components/ui/primitives/VCard.vue';
+import VProgress from '@/components/ui/primitives/VProgress.vue';
 import { Check, Palette, RotateCcw, Sparkles } from '@lucide/vue';
 
 const { theme, resetTheme } = useTheme();

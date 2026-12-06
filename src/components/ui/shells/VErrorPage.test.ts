@@ -9,7 +9,7 @@ describe('VErrorPage', () => {
         code: '500',
         badge: 'Server Error',
         tone: 'danger',
-        illustration: '/illustrations/error-500.jpg',
+        illustration: '/illustrations/error-500.webp',
         illustrationAlt: 'Server error illustration',
         title: 'Internal server error',
         description: 'Something went wrong on our end. Please try again in a moment.'
@@ -31,7 +31,7 @@ describe('VErrorPage', () => {
     expect(wrapper.text()).toContain('Server Error');
     expect(wrapper.get('h1').text()).toBe('Internal server error');
     expect(wrapper.text()).toContain('Something went wrong on our end.');
-    expect(wrapper.get('img').attributes('src')).toBe('/illustrations/error-500.jpg');
+    expect(wrapper.get('img').attributes('src')).toBe('/illustrations/error-500.webp');
     expect(wrapper.text()).toContain('Back to Dashboard');
     expect(wrapper.text()).toContain('Try again');
     wrapper.unmount();

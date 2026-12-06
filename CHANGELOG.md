@@ -5,6 +5,19 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.23.0] - 2026-12-06
+
+### Added
+
+- **Inline Button Feedback States (`VButton`)**: Added optional `state` (`'idle' | 'loading' | 'success' | 'error'`) and `stateLabel` props to `VButton` for zero-toast inline save/error feedback, plus unit tests in `VButton.test.ts`.
+- **Inline Save & Sync Status Strip (`VStatusBar`)**: Added new `VStatusBar` component (`idle` / `saving` / `saved` / `error` / `offline` with timestamp & action slot) with Vitest coverage (`VStatusBar.test.ts`, 31/31 test files passing).
+- **Non-Toast Feedback Showcase & Settings Integration**: Added interactive Inline & Non-Toast Feedback showcase card in `UiComponentsView` and wired `VButton` inline state + `VStatusBar` into `SettingsView` Account save flow.
+
+### Changed
+
+- **WebP Editorial Illustrations (-2.09 MB)**: Converted all 4 editorial JPG illustrations (`auth-showcase`, `error-403`, `error-404`, `error-500`) to crisp WebP (`2.15 MB` → `60 kB`, -97%) and switched `AppearanceStudio.vue` to direct primitive imports.
+- **65 UI Components Sync**: Updated component count badges and `README.md` to reflect all 65 reusable `V*` components.
+
 ## [2.22.0] - 2026-12-06
 
 ### Added

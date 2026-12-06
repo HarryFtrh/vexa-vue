@@ -14,6 +14,7 @@ import {
   VCopyButton,
   VInput,
   VPageHeader,
+  VStatusBar,
   VSwitch,
   VTabs
 } from '@/components/ui';
@@ -73,10 +74,22 @@ const loadDeveloperSettings = async () => {
   webhooks.value = whRes.data;
 };
 
+const saveBtnState = ref<'idle' | 'loading' | 'success' | 'error'>('idle');
+const saveStatus = ref<'idle' | 'saving' | 'saved' | 'error' | 'offline'>('saved');
+const lastSavedAt = ref('Just now');
+
 const save = () => {
-  toast.success('Settings saved', {
-    description: `${tab.value.toUpperCase()} preferences persisted.`
-  });
+  saveBtnState.value = 'loading';
+  saveStatus.value = 'saving';
+  lastSavedAt.value = '';
+  setTimeout(() => {
+    saveBtnState.value = 'success';
+    saveStatus.value = 'saved';
+    lastSavedAt.value = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+    setTimeout(() => {
+      saveBtnState.value = 'idle';
+    }, 1800);
+  }, 450);
 };
 
 const toggleTotp = async () => {
@@ -191,7 +204,20 @@ onMounted(loadDeveloperSettings);
           <VInput v-model="profile.email" label="Email" type="email" />
           <VInput v-model="profile.org" label="Organization" />
         </div>
-        <VButton type="submit" variant="primary" size="md">Save Changes</VButton>
+        <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+          <VButton
+            type="submit"
+            variant="primary"
+            size="md"
+            :state="saveBtnState"
+            :state-label="
+              saveBtnState === 'loading' ? 'Saving...' : saveBtnState === 'success' ? 'Saved' : ''
+            "
+          >
+            Save Changes
+          </VButton>
+          <VStatusBar :status="saveStatus" :timestamp="lastSavedAt" />
+        </div>
       </form>
     </div>
 

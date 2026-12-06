@@ -90,7 +90,7 @@ const teams = [
     variant: 'primary' as const,
     members: 6,
     sprintPct: 92,
-    desc: 'Semantic CSS design tokens, 48 Vue 3 UI primitives, and Vite 8 build pipeline.'
+    desc: 'Semantic CSS design tokens, 65 Vue 3 UI primitives, and Vite 8 build pipeline.'
   },
   {
     name: 'Vexa Core API & Platform Auth',
