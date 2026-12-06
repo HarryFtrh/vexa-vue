@@ -5,6 +5,16 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.21.0] - 2026-12-06
+
+### Added
+
+- **Complete Lightweight SweetAlert Replacement (`dialog.*` + `VDialogHost`)**: Added `dialog.warning()` alongside `dialog.confirm()`, `dialog.prompt()`, `dialog.alert()`, `dialog.success()`, `dialog.error()`, and `dialog.info()`, and added keyboard focus trapping (`trapFocus`) inside `VDialogHost`.
+
+### Changed
+
+- **Protected Destructive Actions with `dialog.confirm()`**: Wired imperative confirmation dialogs into token revocation and 2FA disabling (`SettingsView`), active session revocation (`ProfileView`), and bulk DLQ retry (`QueuesHealthView`), and updated `UiComponentsView` to showcase the full `dialog.*` suite.
+
 ## [2.20.4] - 2026-12-06
 
 ### Fixed
