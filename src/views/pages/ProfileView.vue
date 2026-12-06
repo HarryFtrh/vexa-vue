@@ -12,6 +12,7 @@ import {
   VTimeline
 } from '@/components/ui';
 import { toast } from '@/composables/useToast';
+import { dialog } from '@/composables/useDialog';
 import {
   Briefcase,
   Calendar,
@@ -136,12 +137,18 @@ const sessions = ref([
   }
 ]);
 
-const revokeSession = (id: string) => {
+const revokeSession = async (id: string) => {
   const target = sessions.value.find((s) => s.id === id);
+  if (!target) return;
+  const ok = await dialog.confirm({
+    title: 'Revoke Active Session?',
+    description: `Sign out ${target.device} immediately?`,
+    tone: 'danger',
+    confirmText: 'Revoke Session'
+  });
+  if (!ok) return;
   sessions.value = sessions.value.filter((s) => s.id !== id);
-  if (target) {
-    toast.success('Session revoked', { description: `Signed out ${target.device}.` });
-  }
+  toast.success('Session revoked', { description: `Signed out ${target.device}.` });
 };
 </script>
 

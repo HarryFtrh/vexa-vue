@@ -262,19 +262,39 @@ const runDangerDialog = async () => {
 
     <!-- TAB 3: OVERLAYS & FEEDBACK -->
     <div v-else-if="activeTab === 'overlays'" class="grid grid-cols-1 gap-4 lg:grid-cols-2">
-      <VCard title="Toast & Promise Dialogs" subtitle="Imperative toast() and await dialog.*() APIs">
+      <VCard
+        title="Lightweight SweetAlert Dialogs & Toasts"
+        subtitle="Zero-dependency await dialog.*() modals + toast() notifications"
+      >
         <div class="space-y-4">
           <div class="flex flex-wrap gap-2">
-            <VButton variant="secondary" size="sm" @click="toast.success('Changes saved')"
-              >Success Toast</VButton
+            <VButton
+              variant="secondary"
+              size="sm"
+              @click="dialog.success('Deployment Complete', 'All services are live and healthy.')"
             >
-            <VButton variant="secondary" size="sm" @click="toast.warning('Quota at 90%')">Warning</VButton>
-            <VButton variant="secondary" size="sm" @click="toast.error('Request failed')">Error</VButton>
+              Success Dialog
+            </VButton>
+            <VButton
+              variant="secondary"
+              size="sm"
+              @click="dialog.warning('Storage Quota at 90%', 'Upgrade your plan or archive old assets.')"
+            >
+              Warning Dialog
+            </VButton>
+            <VButton
+              variant="secondary"
+              size="sm"
+              @click="dialog.error('Request Failed', 'The upstream gateway timed out after 30s.')"
+            >
+              Error Dialog
+            </VButton>
           </div>
           <div class="flex flex-wrap gap-2">
             <VButton size="sm" @click="runConfirmDialog"> <Sparkles :size="13" /> Confirm Dialog </VButton>
             <VButton variant="secondary" size="sm" @click="runPromptDialog">Prompt Dialog</VButton>
             <VButton variant="danger" size="sm" @click="runDangerDialog">Typed Guard</VButton>
+            <VButton variant="ghost" size="sm" @click="toast.success('Changes saved')">Quick Toast</VButton>
           </div>
           <div class="space-y-2.5 pt-1">
             <VAlert variant="info" title="Info Alert" description="Clean restrained inline banner." />

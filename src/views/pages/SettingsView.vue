@@ -5,6 +5,7 @@ import type { ApiTokenItem, WebhookEndpointItem } from '@/data';
 import { VexaValidationError } from '@/sdk';
 import { vexaClient } from '@/sdk/instance';
 import { toast } from '@/composables/useToast';
+import { dialog } from '@/composables/useDialog';
 import AppearanceStudio from '@/components/layout/AppearanceStudio.vue';
 import {
   VBadge,
@@ -78,7 +79,16 @@ const save = () => {
   });
 };
 
-const toggleTotp = () => {
+const toggleTotp = async () => {
+  if (totpEnabled.value) {
+    const ok = await dialog.confirm({
+      title: 'Disable Two-Factor Authentication?',
+      description: 'Your account will no longer require a TOTP verification code on sign-in.',
+      tone: 'warning',
+      confirmText: 'Disable 2FA'
+    });
+    if (!ok) return;
+  }
   totpEnabled.value = !totpEnabled.value;
   toast.success(totpEnabled.value ? 'TOTP 2FA enabled' : 'TOTP 2FA disabled', {
     description: 'Updated TOTP Authenticator configuration.'
@@ -130,6 +140,13 @@ const createToken = async () => {
 };
 
 const revokeToken = async (id: string) => {
+  const ok = await dialog.confirm({
+    title: 'Revoke API Token?',
+    description: 'Any services using this bearer token will lose access immediately.',
+    tone: 'danger',
+    confirmText: 'Revoke Token'
+  });
+  if (!ok) return;
   await vexaClient.tokens.revoke(id);
   await loadDeveloperSettings();
   toast.success('API token revoked');

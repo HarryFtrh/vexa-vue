@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, nextTick, onMounted, onUnmounted, ref, watch } from 'vue';
 import { useDialog } from '@/composables/useDialog';
+import { trapFocus } from '@/utils/focusTrap';
 import VButton from '../primitives/VButton.vue';
 import { AlertTriangle, CheckCircle2, HelpCircle, Info, Loader2, ShieldAlert, X } from '@lucide/vue';
 
@@ -11,14 +12,19 @@ const inputValue = ref('');
 const verifyInput = ref('');
 const promptInputEl = ref<HTMLInputElement | null>(null);
 const verifyInputEl = ref<HTMLInputElement | null>(null);
+const panelEl = ref<HTMLElement | null>(null);
+let releaseTrap: (() => void) | null = null;
 
 watch(
   active,
   async (entry) => {
+    releaseTrap?.();
+    releaseTrap = null;
     inputValue.value = entry?.defaultValue ?? '';
     verifyInput.value = '';
     if (!entry) return;
     await nextTick();
+    if (panelEl.value) releaseTrap = trapFocus(panelEl.value);
     if (entry.mode === 'prompt') promptInputEl.value?.focus();
     else if (entry.requireText) verifyInputEl.value?.focus();
   },
@@ -75,7 +81,10 @@ const handleKeydown = (e: KeyboardEvent) => {
 };
 
 onMounted(() => window.addEventListener('keydown', handleKeydown));
-onUnmounted(() => window.removeEventListener('keydown', handleKeydown));
+onUnmounted(() => {
+  releaseTrap?.();
+  window.removeEventListener('keydown', handleKeydown);
+});
 </script>
 
 <template>
@@ -89,7 +98,9 @@ onUnmounted(() => window.removeEventListener('keydown', handleKeydown));
       @click.self="cancelActive"
     >
       <div
-        class="vexa-modal-in bg-card border-border shadow-popover w-full max-w-md overflow-hidden rounded-xl border"
+        ref="panelEl"
+        tabindex="-1"
+        class="vexa-modal-in bg-card border-border shadow-popover w-full max-w-md overflow-hidden rounded-xl border focus:outline-none"
       >
         <!-- Subtle top semantic accent line -->
         <div class="h-[2px] w-full" :class="iconMeta.barClass" />

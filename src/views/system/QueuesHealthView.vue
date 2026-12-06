@@ -3,6 +3,7 @@ import { onMounted, ref } from 'vue';
 import type { FailedQueueJob, HealthProbeItem, QueueStatsSummary } from '@/data';
 import { vexaClient } from '@/sdk/instance';
 import { toast } from '@/composables/useToast';
+import { dialog } from '@/composables/useDialog';
 import { VBadge, VButton, VCard, VConfirmDialog, VEmptyState, VPageHeader, VStatCard } from '@/components/ui';
 import { CheckCircle2, AlertTriangle, RefreshCw, RotateCcw, Trash2, Cpu, Layers } from '@lucide/vue';
 
@@ -44,6 +45,15 @@ const refreshAll = async () => {
 };
 
 const handleRetry = async (idOrAll: string) => {
+  if (idOrAll === 'all') {
+    const ok = await dialog.confirm({
+      title: 'Retry All Failed Jobs?',
+      description: 'Re-queue every job in the Dead-Letter Queue back to pending workers.',
+      tone: 'warning',
+      confirmText: 'Retry All'
+    });
+    if (!ok) return;
+  }
   try {
     await vexaClient.system.retryFailedJob(idOrAll);
     await refreshAll();

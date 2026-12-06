@@ -107,6 +107,8 @@ export const dialog = {
   alert: (opts: DialogBaseOptions) => enqueue<void>('alert', opts),
   success: (title: string, description?: string, opts: Partial<DialogBaseOptions> = {}) =>
     enqueue<void>('alert', { title, description, tone: 'success', confirmText: 'Done', ...opts }),
+  warning: (title: string, description?: string, opts: Partial<DialogBaseOptions> = {}) =>
+    enqueue<void>('alert', { title, description, tone: 'warning', confirmText: 'Got it', ...opts }),
   error: (title: string, description?: string, opts: Partial<DialogBaseOptions> = {}) =>
     enqueue<void>('alert', { title, description, tone: 'danger', confirmText: 'Understood', ...opts }),
   info: (title: string, description?: string, opts: Partial<DialogBaseOptions> = {}) =>
