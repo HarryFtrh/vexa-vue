@@ -5,6 +5,17 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.24.0] - 2026-12-07
+
+### Added
+
+- **Vuetify-Style `VTabs` Polish**: Added smooth sliding active indicator (`translate3d` + `ResizeObserver`), optional `item.icon`, `grow` full-width mode, `orientation="vertical"` support, single-row horizontal scroll strip (`.vexa-no-scrollbar`), bordered tray for `variant="pill"`, and full WAI-ARIA keyboard navigation (`ArrowLeft`/`ArrowRight`/`ArrowUp`/`ArrowDown`/`Home`/`End`, skipping disabled tabs) with expanded Vitest coverage.
+
+### Changed
+
+- **Modular CSS Architecture**: Split monolithic stylesheets into focused modules — `tokens.css` + `presets.css`, `keyframes.css` + `motion.css`, and `components.css` + `leaflet.css`.
+- **Modular Data, Utils, SDK & Views**: Decomposed `data/apps.ts` into domain modules (`users`, `invoices`, `workspace`, `schedule`), split `utils/theme.ts` (`tokens`, `presets`), extracted `sdk/http.ts` from `sdk/client.ts`, extracted `VDataTable` popovers (`Views`, `Export`, `Columns`) and `tableTypes.ts`, and split `SettingsView` & `UiComponentsView` into dedicated tab sub-components.
+
 ## [2.23.0] - 2026-12-06
 
 ### Added

@@ -1,0 +1,40 @@
+/* Leaflet Dark & Light Studio Controls */
+.leaflet-container {
+  background: var(--bg-subtle) !important;
+  font-family: var(--font-sans) !important;
+}
+[data-theme='dark'] .vexa-osm-dark .leaflet-tile-pane {
+  filter: invert(100%) hue-rotate(180deg) brightness(92%) contrast(88%) saturate(85%);
+}
+.leaflet-popup-content-wrapper,
+.leaflet-popup-tip {
+  background: var(--bg-card) !important;
+  color: var(--text-primary) !important;
+  border: 1px solid var(--border-color);
+  box-shadow: var(--shadow-dropdown) !important;
+}
+.leaflet-popup-close-button {
+  color: var(--text-muted) !important;
+}
+.leaflet-bar {
+  border: 1px solid var(--border-color) !important;
+  box-shadow: var(--shadow-card) !important;
+  border-radius: var(--radius-md) !important;
+  overflow: hidden;
+}
+.leaflet-bar a {
+  background-color: var(--bg-card) !important;
+  color: var(--text-primary) !important;
+  border-bottom-color: var(--border-color) !important;
+}
+.leaflet-bar a:hover {
+  background-color: var(--bg-subtle) !important;
+}
+.leaflet-control-attribution {
+  background: color-mix(in srgb, var(--bg-card) 82%, transparent) !important;
+  color: var(--text-muted) !important;
+  font-size: 10px !important;
+}
+.leaflet-control-attribution a {
+  color: var(--text-secondary) !important;
+}
