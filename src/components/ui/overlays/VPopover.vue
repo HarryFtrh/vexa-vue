@@ -70,13 +70,7 @@ onUnmounted(() => {
 
 <template>
   <div ref="rootEl" class="relative inline-flex">
-    <div
-      ref="triggerEl"
-      class="inline-flex"
-      :aria-expanded="open"
-      aria-haspopup="dialog"
-      @click="open = !open"
-    >
+    <div ref="triggerEl" class="inline-flex" @click="open = !open">
       <slot name="trigger" :open="open" />
     </div>
 

@@ -8,5 +8,6 @@ export { default as VModal } from './VModal.vue';
 export { default as VNetworkBanner } from './VNetworkBanner.vue';
 export { default as VPopover } from './VPopover.vue';
 export { default as VShortcutsModal } from './VShortcutsModal.vue';
+export { default as VStatusBar } from './VStatusBar.vue';
 export { default as VToaster } from './VToaster.vue';
 export { default as VTooltip } from './VTooltip.vue';

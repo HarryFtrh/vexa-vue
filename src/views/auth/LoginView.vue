@@ -95,7 +95,7 @@ const loginPasskey = () => {
       <div class="mx-auto my-auto w-full max-w-lg space-y-6 py-8">
         <div class="border-border bg-card overflow-hidden rounded-2xl border">
           <img
-            src="/illustrations/auth-showcase.jpg"
+            src="/illustrations/auth-showcase.webp"
             alt="Vexa architectural workspace sculpture"
             class="aspect-[4/3] w-full object-cover"
           />

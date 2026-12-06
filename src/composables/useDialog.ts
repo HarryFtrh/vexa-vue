@@ -13,6 +13,7 @@ interface DialogBaseOptions {
   inputLabel?: string;
   placeholder?: string;
   defaultValue?: string;
+  timer?: number;
   onConfirm?: (value?: string) => void | Promise<void>;
 }
 
@@ -50,6 +51,7 @@ function enqueue<T>(mode: DialogMode, opts: DialogBaseOptions): Promise<T> {
       inputLabel: opts.inputLabel,
       placeholder: opts.placeholder,
       defaultValue: opts.defaultValue,
+      timer: opts.timer,
       onConfirm: opts.onConfirm,
       resolve: resolve as DialogEntry['resolve']
     };

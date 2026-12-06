@@ -77,4 +77,20 @@ describe('VButton', () => {
     expect(classes).toContain('text-white');
     expect(classes).not.toContain('text-foreground');
   });
+
+  it('supports inline feedback states (success, error, loading) with optional stateLabel', () => {
+    const saved = mount(VButton, {
+      props: { state: 'success', stateLabel: 'Saved' },
+      slots: { default: 'Save Changes' }
+    });
+    expect(saved.get('button').text()).toBe('Saved');
+    expect(saved.get('button').classes()).toContain('bg-success-soft');
+
+    const failed = mount(VButton, {
+      props: { state: 'error', stateLabel: 'Failed' },
+      slots: { default: 'Save Changes' }
+    });
+    expect(failed.get('button').text()).toBe('Failed');
+    expect(failed.get('button').classes()).toContain('bg-danger-soft');
+  });
 });

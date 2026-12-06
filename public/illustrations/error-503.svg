@@ -1,0 +1,115 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="800" y2="600" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#222638" />
+      <stop offset="55%" stop-color="#282d42" />
+      <stop offset="100%" stop-color="#1e2233" />
+    </linearGradient>
+    <radialGradient id="studio-light" cx="48%" cy="38%" r="55%">
+      <stop offset="0%" stop-color="#3c4361" stop-opacity="0.65" />
+      <stop offset="100%" stop-color="#222638" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="pedestal-top" x1="200" y1="410" x2="600" y2="490" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#eef0f6" />
+      <stop offset="100%" stop-color="#cfd4e2" />
+    </linearGradient>
+    <linearGradient id="pedestal-side" x1="200" y1="450" x2="600" y2="520" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#393f56" />
+      <stop offset="100%" stop-color="#262b3d" />
+    </linearGradient>
+    <linearGradient id="metal-ring" x1="260" y1="150" x2="540" y2="430" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#f5f6fa" />
+      <stop offset="45%" stop-color="#b9c0d2" />
+      <stop offset="100%" stop-color="#6b738c" />
+    </linearGradient>
+    <linearGradient id="slate-disc" x1="310" y1="195" x2="490" y2="385" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#3a4058" />
+      <stop offset="100%" stop-color="#25293c" />
+    </linearGradient>
+    <linearGradient id="amber-arc" x1="285" y1="175" x2="515" y2="380" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ffb86c" />
+      <stop offset="100%" stop-color="#f59e0b" />
+    </linearGradient>
+    <linearGradient id="indigo-core" x1="360" y1="245" x2="440" y2="335" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#8b80f9" />
+      <stop offset="100%" stop-color="#5d51d8" />
+    </linearGradient>
+    <filter id="soft-shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="18" stdDeviation="16" flood-color="#0f121d" flood-opacity="0.45" />
+    </filter>
+  </defs>
+
+  <!-- Studio backdrop -->
+  <rect width="800" height="600" fill="url(#bg)" />
+  <rect width="800" height="600" fill="url(#studio-light)" />
+
+  <!-- Subtle architectural floor plane -->
+  <path d="M0 445 H800 V600 H0 Z" fill="#1e2233" opacity="0.45" />
+
+  <!-- Matte architectural pedestal -->
+  <g filter="url(#soft-shadow)">
+    <polygon points="175,458 400,408 625,458 400,508" fill="url(#pedestal-top)" />
+    <polygon points="175,458 400,508 400,530 175,480" fill="#2d3247" />
+    <polygon points="625,458 400,508 400,530 625,480" fill="url(#pedestal-side)" />
+  </g>
+
+  <!-- Subtle cast shadow under calibration rings -->
+  <ellipse cx="400" cy="456" rx="135" ry="20" fill="#181c2b" opacity="0.32" />
+
+  <!-- Outer precision machined aluminum calibration ring -->
+  <g filter="url(#soft-shadow)">
+    <circle cx="400" cy="285" r="134" fill="url(#metal-ring)" />
+    <circle cx="400" cy="285" r="110" fill="url(#slate-disc)" />
+  </g>
+
+  <!-- Precision tick marks around bezel -->
+  <g stroke="#25293c" stroke-width="2" stroke-linecap="round" opacity="0.55">
+    <line x1="400" y1="158" x2="400" y2="169" />
+    <line x1="400" y1="401" x2="400" y2="412" />
+    <line x1="273" y1="285" x2="284" y2="285" />
+    <line x1="516" y1="285" x2="527" y2="285" />
+    <line x1="310" y1="195" x2="318" y2="203" />
+    <line x1="490" y1="195" x2="482" y2="203" />
+    <line x1="310" y1="375" x2="318" y2="367" />
+    <line x1="490" y1="375" x2="482" y2="367" />
+  </g>
+
+  <!-- Warm amber maintenance calibration arc -->
+  <circle
+    cx="400"
+    cy="285"
+    r="92"
+    stroke="url(#amber-arc)"
+    stroke-width="11"
+    stroke-linecap="round"
+    stroke-dasharray="195 385"
+    transform="rotate(-55 400 285)"
+  />
+
+  <!-- Inner alabaster alignment cylinder -->
+  <circle cx="400" cy="285" r="70" fill="#e8ebf3" />
+  <circle cx="400" cy="285" r="62" fill="#2d3247" />
+
+  <!-- Interlocking matte calibration bridge bar -->
+  <rect
+    x="312"
+    y="274"
+    width="176"
+    height="22"
+    rx="11"
+    fill="url(#metal-ring)"
+    transform="rotate(-32 400 285)"
+  />
+
+  <!-- Frosted indigo core prism -->
+  <circle cx="400" cy="285" r="32" fill="url(#indigo-core)" />
+  <circle cx="400" cy="285" r="14" fill="#eef0f6" />
+  <circle cx="400" cy="285" r="6" fill="#25293c" />
+
+  <!-- Secondary architectural satellite pin (upper right) -->
+  <g filter="url(#soft-shadow)">
+    <rect x="536" y="168" width="52" height="52" rx="14" fill="url(#metal-ring)" />
+    <rect x="546" y="178" width="32" height="32" rx="8" fill="#2d3247" />
+    <circle cx="562" cy="194" r="7" fill="#ff9f43" />
+  </g>
+</svg>

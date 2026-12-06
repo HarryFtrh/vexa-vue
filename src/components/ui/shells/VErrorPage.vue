@@ -20,7 +20,7 @@ const props = withDefaults(
     illustrationAlt: '',
     tone: 'primary',
     actionLabel: 'Back to Dashboard',
-    actionTo: '/dashboard'
+    actionTo: '/dashboards/analytics'
   }
 );
 
@@ -36,7 +36,7 @@ const toneClass = computed(() => {
     <div class="vexa-page-enter w-full max-w-4xl space-y-5">
       <!-- Quiet Top Brand Bar -->
       <div class="flex items-center justify-between px-1">
-        <router-link to="/dashboard" class="inline-flex items-center gap-2">
+        <router-link to="/dashboards/analytics" class="inline-flex items-center gap-2">
           <span
             class="bg-primary text-primary-foreground flex h-7 w-7 items-center justify-center rounded-lg"
           >

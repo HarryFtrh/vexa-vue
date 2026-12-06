@@ -11,7 +11,7 @@ const goBack = () => router.back();
   <VErrorPage
     code="404"
     badge="Not Found"
-    illustration="/illustrations/error-404.jpg"
+    illustration="/illustrations/error-404.webp"
     illustration-alt="Page not found illustration"
     title="Page not found"
     description="The page you're looking for doesn't exist or has been moved."

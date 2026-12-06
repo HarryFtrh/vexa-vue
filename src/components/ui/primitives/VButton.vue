@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed } from 'vue';
 import type { ClassValue } from 'clsx';
-import { Loader2 } from '@lucide/vue';
+import { Check, Loader2, X } from '@lucide/vue';
 import { cn } from '@/utils/cn';
 
 const props = withDefaults(
@@ -10,6 +10,8 @@ const props = withDefaults(
     size?: 'xs' | 'sm' | 'md' | 'lg';
     type?: 'button' | 'submit' | 'reset';
     loading?: boolean;
+    state?: 'idle' | 'loading' | 'success' | 'error';
+    stateLabel?: string;
     disabled?: boolean;
     block?: boolean;
     class?: ClassValue;
@@ -19,11 +21,15 @@ const props = withDefaults(
     size: 'sm',
     type: 'button',
     loading: false,
+    state: 'idle',
+    stateLabel: '',
     disabled: false,
     block: false,
     class: undefined
   }
 );
+
+const isLoading = computed(() => props.loading || props.state === 'loading');
 
 const sizeClass = computed(() => {
   if (props.size === 'xs') return 'px-2.5 py-1 text-2xs gap-1';
@@ -33,6 +39,12 @@ const sizeClass = computed(() => {
 });
 
 const variantClass = computed(() => {
+  if (props.state === 'success') {
+    return 'border border-success/30 bg-success-soft text-success';
+  }
+  if (props.state === 'error') {
+    return 'border border-danger/30 bg-danger-soft text-danger';
+  }
   if (props.variant === 'primary') return 'vexa-btn-primary';
   if (props.variant === 'secondary') {
     return 'vexa-table-row border border-border bg-card text-foreground shadow-subtle';
@@ -45,7 +57,7 @@ const variantClass = computed(() => {
 
 const buttonClass = computed(() =>
   cn(
-    'vexa-btn-press vexa-focus-ring inline-flex cursor-pointer items-center justify-center rounded-md font-semibold whitespace-nowrap disabled:cursor-not-allowed disabled:opacity-50',
+    'vexa-btn-press vexa-focus-ring inline-flex cursor-pointer items-center justify-center rounded-md font-semibold whitespace-nowrap transition-colors disabled:cursor-not-allowed disabled:opacity-50',
     sizeClass.value,
     variantClass.value,
     props.block && 'w-full',
@@ -55,8 +67,11 @@ const buttonClass = computed(() =>
 </script>
 
 <template>
-  <button :type="type" :disabled="disabled || loading" :class="buttonClass">
-    <Loader2 v-if="loading" :size="13" class="animate-spin" />
-    <slot />
+  <button :type="type" :disabled="disabled || isLoading" :class="buttonClass">
+    <Loader2 v-if="isLoading" :size="13" class="animate-spin" />
+    <Check v-else-if="state === 'success'" :size="13" :stroke-width="2.5" />
+    <X v-else-if="state === 'error'" :size="13" :stroke-width="2.5" />
+    <template v-if="state !== 'idle' && stateLabel">{{ stateLabel }}</template>
+    <slot v-else />
   </button>
 </template>

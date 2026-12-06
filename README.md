@@ -6,10 +6,11 @@
 ![Tailwind CSS v4](https://img.shields.io/badge/Tailwind_CSS-v4-06b6d4?logo=tailwindcss&logoColor=white)
 ![TypeScript](https://img.shields.io/badge/TypeScript-6.0-3178c6?logo=typescript&logoColor=white)
 ![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)
+[![Live Demo](https://img.shields.io/badge/Live_Demo-GitHub_Pages-0ea5e9?logo=githubpages&logoColor=white)](https://harryftrh.github.io/vexa-vue/)
 
-A modern, standalone **Vue 3 + Vite 8 + Tailwind CSS v4** enterprise SaaS & ERP admin dashboard template with **64 reusable UI components**, **30+ pages**, ergonomic Light / Dark / Semi-Dark themes, and zero-bloat performance.
+A modern, standalone **Vue 3 + Vite 8 + Tailwind CSS v4** enterprise SaaS & ERP admin dashboard template with **65 reusable UI components**, **30+ pages**, ergonomic Light / Dark / Semi-Dark themes, and zero-bloat performance.
 
-> Looking for the Svelte 5 version? Check out **[Vexa-Svelte](https://github.com/HarryFtrh/Vexa-Svelte)**.
+> **[Open Live Demo →](https://harryftrh.github.io/vexa-vue/)** · Looking for the Svelte 5 version? Check out **[Vexa-Svelte](https://github.com/HarryFtrh/Vexa-Svelte)**.
 
 ---
 
@@ -27,7 +28,7 @@ A modern, standalone **Vue 3 + Vite 8 + Tailwind CSS v4** enterprise SaaS & ERP 
 
 ## Highlights
 
-- **64 Reusable UI Components (5-Layer Architecture)** — cleanly organized into `primitives`, `navigation`, `overlays`, `widgets`, and `shells` under `src/components/ui/`, including enterprise & operations components (`VCurrencyInput`, `VOtpInput`, `VAsyncSelect`, `VTreeView`, `VDateRangePicker`, `VDocStatusBar`, `VStickyActionBar`, `VLineItemsGrid`, `VAuditDiffViewer`, `VPdfViewer`, `VBarcode`, `VBarcodeScanner`, `VDataMatrix`, `VSignaturePad`, `VQrCode`).
+- **65 Reusable UI Components (5-Layer Architecture)** — cleanly organized into `primitives`, `navigation`, `overlays`, `widgets`, and `shells` under `src/components/ui/`, including SweetAlert-style imperative dialogs (`VDialogHost` / `dialog.*()` with `timer` auto-close & typed confirmation guards), inline feedback states (`VButton` `state` + `VStatusBar` + `VAlert` + `VToaster`), and enterprise ERP components (`VCurrencyInput`, `VOtpInput`, `VAsyncSelect`, `VTreeView`, `VDateRangePicker`, `VDocStatusBar`, `VStickyActionBar`, `VLineItemsGrid`, `VAuditDiffViewer`, `VPdfViewer`, `VBarcode`, `VBarcodeScanner`, `VDataMatrix`, `VSignaturePad`, `VQrCode`).
 - **Ergonomic Theme Studio** — Light, Vuexy-inspired Dark, and Semi-Dark modes with **Native View Transitions**, 12 accent presets + custom color picker, radius & skin controls, RTL support, and a **Dynamic Font Switcher** (self-hosted `Public Sans Variable` default + on-demand `Inter`, `Geist`, `Plus Jakarta Sans`, `IBM Plex Sans`).
 - **TanStack Table v9 (`VDataTable`)** — sorting, global search, column visibility, density switcher, row selection + bulk actions, CSV/Excel export, and smart ellipsis pagination.
 - **Viewport-Aware Overlays (`@floating-ui/dom`)** — `VPopover`, `VDropdown`, `VTooltip`, `VSelect`, `VMultiSelect`, and `VDatePicker` automatically flip and shift so they never clip at viewport edges.
@@ -64,7 +65,7 @@ npm run dev
 
 ### Starter Kit (`starter` — Clean, No Demo Pages)
 
-Includes all 64 UI components, enterprise utilities, Theme Studio, TanStack Table v9, Floating UI, AutoAnimate, and Zod Login with all demo views stripped out:
+Includes all 65 UI components, enterprise utilities, Theme Studio, TanStack Table v9, Floating UI, AutoAnimate, and Zod Login with all demo views stripped out:
 
 ```bash
 git clone -b starter https://github.com/HarryFtrh/vexa-vue.git my-app
@@ -127,7 +128,7 @@ src/
 │   ├── layout/          # SidebarNav, CommandPalette, ThemePopover, TopbarMenus, TenantSwitcher
 │   ├── map/             # IndonesiaMapCanvas (Leaflet)
 │   ├── tables/          # MemberInspectDrawer
-│   └── ui/              # 64 reusable UI components
+│   └── ui/              # 65 reusable UI components
 │       ├── primitives/  # VButton, VInput, VBadge, VCard, VProgress, VSwitch, ...
 │       ├── navigation/  # VBreadcrumb, VPageHeader, VPagination, VSegmented, VStepper, VTabs
 │       ├── overlays/    # VModal, VDrawer, VPopover, VDropdown, VTooltip, VToaster, ...
@@ -146,6 +147,8 @@ src/
 
 ## Documentation & Governance
 
+- [Component Cheat Sheet](docs/COMPONENTS.md) — copy-paste recipes for `dialog.*()`, `VButton` inline states, `VStatusBar`, `VDataTable`, Zod forms, and modals
+- [Backend Integration Guide](docs/BACKEND_INTEGRATION.md) — switching `vexaClient` from mock mode to your REST / Laravel / Go / Node API
 - [Changelog](CHANGELOG.md) — release history and upgrade notes
 - [Contributing Guide](CONTRIBUTING.md) — development workflow and PR checklist
 - [Security Policy](SECURITY.md) — vulnerability disclosure process
