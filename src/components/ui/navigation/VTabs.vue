@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import { nextTick, onBeforeUnmount, onMounted, ref, watch, type Component } from 'vue';
+import { nextTick, onMounted, ref, watch, type Component } from 'vue';
+import { useResizeObserver } from '@vueuse/core';
 
 export interface VTabItem {
   value: string;
@@ -28,7 +29,6 @@ const emit = defineEmits<{ 'update:modelValue': [value: string] }>();
 const tablistEl = ref<HTMLElement | null>(null);
 const indicatorStyle = ref<Record<string, string>>({});
 const indicatorReady = ref(false);
-let resizeObserver: ResizeObserver | null = null;
 
 const updateIndicator = () => {
   const container = tablistEl.value;
@@ -62,15 +62,8 @@ const updateIndicator = () => {
   }
 };
 
-onMounted(() => {
-  nextTick(updateIndicator);
-  if (typeof ResizeObserver !== 'undefined' && tablistEl.value) {
-    resizeObserver = new ResizeObserver(updateIndicator);
-    resizeObserver.observe(tablistEl.value);
-  }
-});
-
-onBeforeUnmount(() => resizeObserver?.disconnect());
+onMounted(() => nextTick(updateIndicator));
+useResizeObserver(tablistEl, updateIndicator);
 
 watch(
   () => [props.modelValue, props.items.length, props.variant, props.orientation, props.grow],

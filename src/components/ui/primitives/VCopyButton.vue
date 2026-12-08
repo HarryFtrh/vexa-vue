@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref } from 'vue';
+import { useClipboard } from '@vueuse/core';
 import { Check, Copy } from '@lucide/vue';
 
 const props = withDefaults(
@@ -14,19 +14,11 @@ const props = withDefaults(
 );
 
 const emit = defineEmits<{ copied: [value: string] }>();
-const copied = ref(false);
-let timer: ReturnType<typeof setTimeout> | null = null;
+const { copy: writeClipboard, copied } = useClipboard({ copiedDuring: 1800, legacy: true });
 
 const copy = async () => {
-  if (typeof navigator !== 'undefined' && navigator.clipboard) {
-    await navigator.clipboard.writeText(props.value);
-  }
-  copied.value = true;
+  await writeClipboard(props.value);
   emit('copied', props.value);
-  if (timer) clearTimeout(timer);
-  timer = setTimeout(() => {
-    copied.value = false;
-  }, 1800);
 };
 </script>
 

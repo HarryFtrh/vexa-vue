@@ -33,4 +33,15 @@ describe('Vexa SDK ability (CASL-style ACL)', () => {
     expect(ability.can('delete', 'users')).toBe(false);
     expect(ability.can('view', 'audit-logs')).toBe(false);
   });
+
+  it('exposes the underlying @casl/ability MongoAbility instance with inverted rules and live update()', () => {
+    const ability = createAbility(['*', '!users:delete']);
+    expect(ability.casl.can('manage', 'invoices')).toBe(true);
+    expect(ability.can('delete', 'users')).toBe(false);
+    expect(ability.cannot('users:delete')).toBe(true);
+
+    ability.update(['users:view', 'users:delete']);
+    expect(ability.can('delete', 'users')).toBe(true);
+    expect(ability.can('view', 'invoices')).toBe(false);
+  });
 });

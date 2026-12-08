@@ -3,6 +3,8 @@ import { createApp } from 'vue';
 import { createPinia } from 'pinia';
 import piniaPluginPersistedstate from 'pinia-plugin-persistedstate';
 import { VueQueryPlugin, type VueQueryPluginOptions } from '@tanstack/vue-query';
+import { abilitiesPlugin } from '@casl/vue';
+import { appAbility } from './composables/useAbility';
 import App from './App.vue';
 import router from './router';
 import './styles/main.css';
@@ -22,4 +24,9 @@ const vueQueryOptions: VueQueryPluginOptions = {
   }
 };
 
-createApp(App).use(pinia).use(router).use(VueQueryPlugin, vueQueryOptions).mount('#app');
+createApp(App)
+  .use(pinia)
+  .use(router)
+  .use(VueQueryPlugin, vueQueryOptions)
+  .use(abilitiesPlugin, appAbility, { useGlobalProperties: true })
+  .mount('#app');
