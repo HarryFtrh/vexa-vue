@@ -2,14 +2,16 @@
 import { computed, onMounted, ref } from 'vue';
 import type { PermissionSet, RoleDefinition } from '@/data';
 import { vexaClient } from '@/sdk/instance';
-import { useTenant } from '@/composables/useTenant';
-import { useAbility } from '@/composables/useAbility';
-import { toast } from '@/composables/useToast';
+import { storeToRefs } from 'pinia';
+import { useAbilityStore, useTenantStore } from '@/stores';
+import { dialog } from '@/composables/useDialog';
 import { VBadge, VPageHeader } from '@/components/ui';
 import { ShieldCheck, Users, KeyRound, Check } from '@lucide/vue';
 
-const { tenant } = useTenant();
-const { activeRoleId, activeRoleName, applyRole } = useAbility();
+const { tenant } = useTenantStore();
+const abilityStore = useAbilityStore();
+const { activeRoleId, activeRoleName } = storeToRefs(abilityStore);
+const { applyRole } = abilityStore;
 
 const roles = ref<RoleDefinition[]>([]);
 const selectedRoleId = ref('role-admin');
@@ -45,14 +47,19 @@ const handleToggle = async (
     if (roleId === activeRoleId.value) {
       applyRole(res.data);
     }
-    const updatedRow = res.data.permissions.find((p) => p.module === row.module);
-    const enabled = updatedRow ? updatedRow[perm] : !row[perm];
-    toast.success('RBAC policy updated', {
-      description: `${res.data.name} · ${row.module} [${perm.toUpperCase()}] → ${enabled ? 'Allowed' : 'Denied'}`
-    });
   } catch {
-    toast.error('Failed to update role permission');
+    dialog.error('Update failed', 'Failed to update role permission.');
   }
+};
+
+const handleApplyRole = (role: RoleDefinition) => {
+  applyRole(role);
+  dialog.alert({
+    title: 'Role Applied',
+    description: `Active ACL preview switched to ${role.name}.`,
+    tone: 'success',
+    timer: 1800
+  });
 };
 
 onMounted(loadRoles);
@@ -116,12 +123,7 @@ onMounted(loadRoles);
             v-if="selectedRole.id !== activeRoleId"
             type="button"
             class="vexa-btn-primary cursor-pointer rounded-md px-3 py-1.5 text-xs font-semibold"
-            @click="
-              applyRole(selectedRole);
-              toast.info(`Previewing UI as ${selectedRole.name}`, {
-                description: 'Sidebar menus, route guards, and action buttons updated live.'
-              });
-            "
+            @click="handleApplyRole(selectedRole)"
           >
             Preview as {{ selectedRole.name }}
           </button>

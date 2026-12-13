@@ -2,9 +2,18 @@ export interface NavItem {
   title: string;
   to?: string;
   icon: string;
+  action?: string;
+  subject?: string;
   permission?: string;
   badge?: { text: string; variant: 'primary' | 'success' | 'warning' | 'danger' | 'info' };
-  children?: Array<{ title: string; to: string; icon?: string; permission?: string }>;
+  children?: Array<{
+    title: string;
+    to: string;
+    icon?: string;
+    action?: string;
+    subject?: string;
+    permission?: string;
+  }>;
 }
 
 export interface NavGroup {

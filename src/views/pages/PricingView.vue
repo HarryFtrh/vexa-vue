@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { ref } from 'vue';
 import { PRICING_PLANS } from '@/data';
-import { toast } from '@/composables/useToast';
+import { dialog } from '@/composables/useDialog';
 import VBadge from '@/components/ui/primitives/VBadge.vue';
 import VButton from '@/components/ui/primitives/VButton.vue';
 import VSwitch from '@/components/ui/primitives/VSwitch.vue';
@@ -11,11 +11,14 @@ const annual = ref(true);
 
 const selectPlan = (name: string, price: number) => {
   if (price === 0) {
-    toast.info('Current plan active', { description: `You are currently on the ${name} tier.` });
+    dialog.info('Current plan active', `You are currently on the ${name} tier.`);
     return;
   }
-  toast.success(`Switched to ${name} plan`, {
-    description: `Billed ${annual.value ? 'annually' : 'monthly'} ($${price}/mo).`
+  dialog.alert({
+    title: `Switched to ${name} plan`,
+    description: `Billed ${annual.value ? 'annually' : 'monthly'} ($${price}/mo).`,
+    tone: 'success',
+    timer: 2000
   });
 };
 </script>

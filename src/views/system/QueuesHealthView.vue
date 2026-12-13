@@ -2,7 +2,6 @@
 import { onMounted, ref } from 'vue';
 import type { FailedQueueJob, HealthProbeItem, QueueStatsSummary } from '@/data';
 import { vexaClient } from '@/sdk/instance';
-import { toast } from '@/composables/useToast';
 import { dialog } from '@/composables/useDialog';
 import { VBadge, VButton, VCard, VConfirmDialog, VEmptyState, VPageHeader, VStatCard } from '@/components/ui';
 import { CheckCircle2, AlertTriangle, RefreshCw, RotateCcw, Trash2, Cpu, Layers } from '@lucide/vue';
@@ -57,14 +56,17 @@ const handleRetry = async (idOrAll: string) => {
   try {
     await vexaClient.system.retryFailedJob(idOrAll);
     await refreshAll();
-    toast.success(idOrAll === 'all' ? 'All DLQ jobs re-queued' : 'Job re-queued', {
+    dialog.alert({
+      title: idOrAll === 'all' ? 'All DLQ jobs re-queued' : 'Job re-queued',
       description:
         idOrAll === 'all'
           ? 'Dispatched back to background worker pool.'
-          : `Job ${idOrAll} moved from failed_jobs to pending.`
+          : `Job ${idOrAll} moved from failed_jobs to pending.`,
+      tone: 'success',
+      timer: 2000
     });
   } catch {
-    toast.error('Failed to retry queue job');
+    dialog.error('Retry failed', 'Failed to retry queue job.');
   }
 };
 
@@ -73,11 +75,8 @@ const handleFlush = async () => {
   try {
     await vexaClient.system.flushFailedJobs();
     await refreshAll();
-    toast.success('Dead-letter queue flushed', {
-      description: 'All failed job payloads cleared from worker queue.'
-    });
   } catch {
-    toast.error('Failed to flush dead-letter queue');
+    dialog.error('Flush failed', 'Failed to flush dead-letter queue.');
   }
 };
 

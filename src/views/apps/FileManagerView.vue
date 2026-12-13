@@ -15,7 +15,6 @@ import {
   VSegmented
 } from '@/components/ui';
 import { dialog } from '@/composables/useDialog';
-import { toast } from '@/composables/useToast';
 import { vexaClient } from '@/sdk/instance';
 import {
   FileCode2,
@@ -61,7 +60,12 @@ const renameFile = async (f: StorageFile) => {
   });
   if (!next) return;
   f.name = next.trim();
-  toast.success('File renamed', { description: f.name });
+  dialog.alert({
+    title: 'File Renamed',
+    description: `Renamed to "${f.name}".`,
+    tone: 'success',
+    timer: 1800
+  });
 };
 
 const deleteFile = async (f: StorageFile) => {
@@ -74,7 +78,12 @@ const deleteFile = async (f: StorageFile) => {
   if (!ok) return;
   files.value = files.value.filter((item) => item.id !== f.id);
   previewOpen.value = false;
-  toast.info('Object removed from bucket');
+  dialog.alert({
+    title: 'File Deleted',
+    description: `"${f.name}" has been removed from storage.`,
+    tone: 'success',
+    timer: 1800
+  });
 };
 
 const handleUpload = async (file: File, onProgress: (pct: number) => void) => {

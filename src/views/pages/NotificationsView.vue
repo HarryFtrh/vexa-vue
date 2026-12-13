@@ -3,7 +3,6 @@ import { computed, ref } from 'vue';
 import { INITIAL_NOTIFICATIONS } from '@/data';
 import { VBadge, VButton, VCard, VEmptyState, VPageHeader, VSearchInput, VTabs } from '@/components/ui';
 import { dialog } from '@/composables/useDialog';
-import { toast } from '@/composables/useToast';
 import { Bell, Check, CheckCheck, Trash2 } from '@lucide/vue';
 
 interface InboxNotification {
@@ -78,15 +77,11 @@ const filtered = computed(() => {
 
 const markAllRead = () => {
   items.value.forEach((i) => (i.read = true));
-  toast.success('All notifications marked as read');
 };
 
 const clearRead = async () => {
   const readCount = items.value.filter((i) => i.read).length;
-  if (readCount === 0) {
-    toast.info('No read notifications to archive');
-    return;
-  }
+  if (readCount === 0) return;
   const ok = await dialog.confirm({
     title: `Archive ${readCount} read notifications?`,
     description: 'Archived alerts will be cleared from your inbox view.',
@@ -95,7 +90,12 @@ const clearRead = async () => {
   });
   if (!ok) return;
   items.value = items.value.filter((i) => !i.read);
-  toast.success(`Archived ${readCount} notifications`);
+  void dialog.alert({
+    title: 'Notifications Cleared',
+    description: 'All notifications have been archived.',
+    tone: 'success',
+    timer: 1600
+  });
 };
 </script>
 

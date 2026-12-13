@@ -4,7 +4,7 @@ import L from 'leaflet';
 import 'leaflet/dist/leaflet.css';
 import { PROVINCE_COORDS } from '@/data';
 import { getChartPalette } from '@/utils/theme';
-import { useTheme } from '@/composables/useTheme';
+import { useThemeStore } from '@/stores';
 import VSegmented from '@/components/ui/navigation/VSegmented.vue';
 
 interface MapHotspot {
@@ -31,7 +31,7 @@ const props = withDefaults(
 
 const emit = defineEmits<{ (e: 'select-province', id: string): void }>();
 
-const { theme } = useTheme();
+const { theme } = useThemeStore();
 const mapEl = ref<HTMLDivElement | null>(null);
 const mapStyle = ref<MapStyle>('clean');
 const mapStyles = [

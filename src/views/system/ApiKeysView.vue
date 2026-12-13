@@ -30,7 +30,6 @@ import {
   VTimeline
 } from '@/components/ui';
 import { dialog } from '@/composables/useDialog';
-import { toast } from '@/composables/useToast';
 import { KeyRound, Plus, Send, Trash2, Webhook } from '@lucide/vue';
 
 const activeTab = ref('keys');
@@ -94,28 +93,32 @@ const loadData = async () => {
       lastDelivery: w.active ? 'Ready' : 'Paused'
     }));
   } catch {
-    toast.error('Failed to load API credentials from backend');
+    dialog.error('Failed to load API credentials', 'Could not fetch API credentials from backend.');
   }
 };
 
 onMounted(loadData);
 
 const createKey = async () => {
-  if (!keyName.value.trim()) {
-    toast.error('Please enter a name for the API key');
+  const createdName = keyName.value.trim();
+  if (!createdName) {
+    dialog.error('Key name required', 'Please enter a name for the API key.');
     return;
   }
   if (vexaClient.mode === 'live') {
     try {
-      const res = await vexaClient.tokens.create(keyName.value.trim(), keyScopes.value);
+      const res = await vexaClient.tokens.create(createdName, keyScopes.value);
       newlyCreatedSecret.value = res.data.plainTextToken;
       keyName.value = '';
       await loadData();
-      toast.success('API Key generated', {
-        description: 'Copy the secret token now — it will not be shown again.'
+      dialog.alert({
+        title: 'API Key Created',
+        description: `API key "${createdName}" has been generated.`,
+        tone: 'success',
+        timer: 1800
       });
     } catch (err) {
-      toast.error(err instanceof VexaValidationError ? err.message : 'Failed to create API key');
+      dialog.error('Failed to create API key', err instanceof VexaValidationError ? err.message : undefined);
     }
     return;
   }
@@ -125,7 +128,7 @@ const createKey = async () => {
   newlyCreatedSecret.value = fullSecret;
   apiKeys.value.unshift({
     id: `key_${Date.now()}`,
-    name: keyName.value.trim(),
+    name: createdName,
     prefix: `${envPrefix}${rand.slice(0, 4)}...${rand.slice(-4)}`,
     env: keyEnv.value as 'Production' | 'Sandbox',
     scopes: [...keyScopes.value],
@@ -133,8 +136,11 @@ const createKey = async () => {
     status: 'Active'
   });
   keyName.value = '';
-  toast.success('API Key generated', {
-    description: 'Copy the secret token now — it will not be shown again.'
+  dialog.alert({
+    title: 'API Key Created',
+    description: `API key "${createdName}" has been generated.`,
+    tone: 'success',
+    timer: 1800
   });
 };
 
@@ -153,12 +159,17 @@ const revokeKey = async (row: ApiKeyRow) => {
   } else {
     row.status = 'Revoked';
   }
-  toast.warning(`Revoked ${row.name}`);
+  dialog.alert({
+    title: 'API Key Revoked',
+    description: `"${row.name}" has been revoked.`,
+    tone: 'success',
+    timer: 1800
+  });
 };
 
 const addWebhook = async () => {
   if (!webhookUrl.value.trim().startsWith('https://')) {
-    toast.error('Webhook URL must start with https://');
+    dialog.error('Invalid webhook URL', 'Webhook URL must start with https://');
     return;
   }
   if (vexaClient.mode === 'live') {
@@ -167,9 +178,12 @@ const addWebhook = async () => {
       webhookUrl.value = '';
       webhookModalOpen.value = false;
       await loadData();
-      toast.success('Webhook endpoint registered');
+      dialog.alert({ title: 'Webhook endpoint registered', tone: 'success', timer: 2000 });
     } catch (err) {
-      toast.error(err instanceof VexaValidationError ? err.message : 'Failed to register webhook');
+      dialog.error(
+        'Failed to register webhook',
+        err instanceof VexaValidationError ? err.message : undefined
+      );
     }
     return;
   }
@@ -183,7 +197,7 @@ const addWebhook = async () => {
   });
   webhookUrl.value = '';
   webhookModalOpen.value = false;
-  toast.success('Webhook endpoint registered');
+  dialog.alert({ title: 'Webhook endpoint registered', tone: 'success', timer: 2000 });
 };
 
 const buildWebhookCurl = (wh: WebhookEndpoint) => {
@@ -204,7 +218,12 @@ const sendTestEvent = (wh: WebhookEndpoint) => {
     badge: `${latency}ms`,
     meta: 'evt_test_ping · manual test delivery'
   });
-  toast.success('Test webhook delivered (200 OK)', { description: `${wh.url} responded in ${latency}ms.` });
+  dialog.alert({
+    title: 'Test webhook delivered (200 OK)',
+    description: `${wh.url} responded in ${latency}ms.`,
+    tone: 'success',
+    timer: 2000
+  });
 };
 
 const removeWebhook = async (wh: WebhookEndpoint) => {
@@ -221,7 +240,12 @@ const removeWebhook = async (wh: WebhookEndpoint) => {
   } else {
     webhooks.value = webhooks.value.filter((w) => w.id !== wh.id);
   }
-  toast.info('Webhook endpoint deleted');
+  dialog.alert({
+    title: 'Webhook Deleted',
+    description: `${wh.url} has been removed.`,
+    tone: 'success',
+    timer: 1800
+  });
 };
 </script>
 

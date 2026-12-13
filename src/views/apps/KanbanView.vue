@@ -2,7 +2,6 @@
 import { ref } from 'vue';
 import { vAutoAnimate } from '@formkit/auto-animate/vue';
 import { INITIAL_KANBAN, type KanbanColumn, type KanbanTask } from '@/data';
-import { toast } from '@/composables/useToast';
 import { dialog } from '@/composables/useDialog';
 import { VBadge, VButton, VDrawer, VInput, VPageHeader, VSelect, VTextarea } from '@/components/ui';
 import { Plus, MessageSquare, Paperclip, ArrowRight, Trash2, Calendar } from '@lucide/vue';
@@ -30,7 +29,6 @@ const changeTaskStage = (targetColTitle: string) => {
   columns.value[colIdx].tasks = columns.value[colIdx].tasks.filter((t) => t.id !== task.id);
   columns.value[targetIdx].tasks.push(task);
   activeTask.value = { colIdx: targetIdx, task };
-  toast.info(`Moved to ${targetColTitle}`);
 };
 
 const addTask = (colId: string) => {
@@ -50,14 +48,29 @@ const addTask = (colId: string) => {
     description: ''
   });
   newTaskTitle.value[colId] = '';
-  toast.success('Task added', { description: `Added "${title}" to ${col.title}.` });
+  dialog.alert({
+    title: 'Card Created',
+    description: `"${title}" has been added to ${col.title}.`,
+    tone: 'success',
+    timer: 1800
+  });
+};
+
+const saveTaskDetail = () => {
+  const title = activeTask.value?.task.title ?? 'Card';
+  detailOpen.value = false;
+  dialog.alert({
+    title: 'Card Updated',
+    description: `"${title}" changes have been saved.`,
+    tone: 'success',
+    timer: 1800
+  });
 };
 
 const moveTask = (fromColIdx: number, task: KanbanTask) => {
   const nextColIdx = (fromColIdx + 1) % columns.value.length;
   columns.value[fromColIdx].tasks = columns.value[fromColIdx].tasks.filter((t) => t.id !== task.id);
   columns.value[nextColIdx].tasks.push(task);
-  toast.info(`Moved to ${columns.value[nextColIdx].title}`, { description: task.title });
 };
 
 const deleteTask = async (colIdx: number, taskId: string) => {
@@ -71,7 +84,6 @@ const deleteTask = async (colIdx: number, taskId: string) => {
   if (!ok) return;
   columns.value[colIdx].tasks = columns.value[colIdx].tasks.filter((t) => t.id !== taskId);
   detailOpen.value = false;
-  toast.success('Task removed');
 };
 
 const onDragStart = (fromColIdx: number, taskId: string, e: DragEvent) => {
@@ -93,7 +105,6 @@ const onDropColumn = (targetColIdx: number) => {
   if (!task || !targetCol) return;
   sourceCol.tasks = sourceCol.tasks.filter((t) => t.id !== task.id);
   targetCol.tasks.push(task);
-  toast.info(`Moved to ${targetCol.title}`, { description: task.title });
 };
 </script>
 
@@ -239,16 +250,7 @@ const onDropColumn = (targetColIdx: number) => {
         <VButton variant="danger" size="sm" @click="deleteTask(activeTask.colIdx, activeTask.task.id)">
           Delete
         </VButton>
-        <VButton
-          variant="primary"
-          size="sm"
-          @click="
-            detailOpen = false;
-            toast.success('Task updated');
-          "
-        >
-          Save Changes
-        </VButton>
+        <VButton variant="primary" size="sm" @click="saveTaskDetail"> Save Changes </VButton>
       </template>
     </VDrawer>
   </div>

@@ -3,8 +3,8 @@ import { onMounted, ref, watch } from 'vue';
 import type { UserRecord } from '@/data';
 import { VexaValidationError } from '@/sdk';
 import { vexaClient } from '@/sdk/instance';
-import { useTenant } from '@/composables/useTenant';
-import { toast } from '@/composables/useToast';
+import { useTenantStore } from '@/stores';
+import { dialog } from '@/composables/useDialog';
 import {
   VAlert,
   VAvatar,
@@ -21,7 +21,7 @@ import {
 } from '@/components/ui';
 import { Plus, Trash2, Users, UserCheck, UserPlus, Clock, Loader2 } from '@lucide/vue';
 
-const { tenant } = useTenant();
+const { tenant } = useTenantStore();
 
 const users = ref<UserRecord[]>([]);
 const total = ref(0);
@@ -67,7 +67,8 @@ const addUser = async () => {
   formErrors.value = {};
   formMessage.value = '';
   try {
-    const res = await vexaClient.users.create({ ...form.value });
+    const createdName = form.value.name.trim();
+    await vexaClient.users.create({ ...form.value });
     form.value = {
       name: '',
       email: '',
@@ -78,14 +79,18 @@ const addUser = async () => {
     };
     modalOpen.value = false;
     await loadUsers();
-    toast.success('User created', { description: `${res.data.name} added to ${tenant.tenantName}.` });
+    dialog.alert({
+      title: 'User Created',
+      description: `${createdName || 'New user'} has been added to ${tenant.tenantName}.`,
+      tone: 'success',
+      timer: 1800
+    });
   } catch (err) {
     if (err instanceof VexaValidationError) {
       formErrors.value = err.errors;
       formMessage.value = err.message;
-      toast.error(`Validation failed (${err.status})`, { description: err.message });
     } else {
-      toast.error('Failed to create user', { description: 'Check your API connection.' });
+      dialog.error('Failed to create user', 'Check your API connection.');
     }
   }
 };
@@ -98,9 +103,14 @@ const confirmDelete = async () => {
     await vexaClient.users.remove(target.id);
     deleteTarget.value = null;
     await loadUsers();
-    toast.success('User removed', { description: `${target.name} (${target.email})` });
+    dialog.alert({
+      title: 'User Deleted',
+      description: `${target.name} has been removed from ${tenant.tenantName}.`,
+      tone: 'success',
+      timer: 1800
+    });
   } catch {
-    toast.error('Failed to remove user');
+    dialog.error('Failed to remove user', 'Could not remove the selected user.');
   } finally {
     deleting.value = false;
   }

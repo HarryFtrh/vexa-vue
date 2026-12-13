@@ -3,11 +3,11 @@ import { computed, ref } from 'vue';
 import type { EChartsCoreOption } from 'echarts/core';
 import { CRM_DATA } from '@/data';
 import { getChartPalette } from '@/utils/theme';
-import { useTheme } from '@/composables/useTheme';
+import { useThemeStore } from '@/stores';
 import { VBadge, VCard, VEChart, VPageHeader, VProgress, VSegmented, VStatCard } from '@/components/ui';
 import { TrendingUp, Target, Wallet, Activity } from '@lucide/vue';
 
-const { theme } = useTheme();
+const { theme } = useThemeStore();
 
 type TabKey = keyof typeof CRM_DATA.earningTabs;
 const activeTab = ref<TabKey>('Pipeline');

@@ -1,6 +1,14 @@
 import { createRouter, createWebHistory } from 'vue-router';
 import { ROUTE_PERMISSIONS } from '@/sdk';
-import { useAbility } from '@/composables/useAbility';
+import { useAbilityStore } from '@/stores/ability';
+
+declare module 'vue-router' {
+  interface RouteMeta {
+    layout?: 'default' | 'blank';
+    action?: string;
+    subject?: string;
+  }
+}
 
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
@@ -17,9 +25,19 @@ const router = createRouter({
       name: 'ecommerce',
       component: () => import('@/views/dashboards/EcommerceView.vue')
     },
-    { path: '/apps/users', name: 'users', component: () => import('@/views/apps/UsersView.vue') },
+    {
+      path: '/apps/users',
+      name: 'users',
+      meta: { action: 'view', subject: 'users' },
+      component: () => import('@/views/apps/UsersView.vue')
+    },
     { path: '/apps/roles', name: 'roles', component: () => import('@/views/apps/RolesView.vue') },
-    { path: '/apps/invoice', name: 'invoice', component: () => import('@/views/apps/InvoiceView.vue') },
+    {
+      path: '/apps/invoice',
+      name: 'invoice',
+      meta: { action: 'view', subject: 'invoices' },
+      component: () => import('@/views/apps/InvoiceView.vue')
+    },
     { path: '/apps/kanban', name: 'kanban', component: () => import('@/views/apps/KanbanView.vue') },
     { path: '/apps/chat', name: 'chat', component: () => import('@/views/apps/ChatView.vue') },
     { path: '/apps/email', name: 'email', component: () => import('@/views/apps/EmailView.vue') },
@@ -37,21 +55,25 @@ const router = createRouter({
     {
       path: '/system/api-keys',
       name: 'api-keys',
+      meta: { action: 'view', subject: 'api-keys' },
       component: () => import('@/views/system/ApiKeysView.vue')
     },
     {
       path: '/system/audit-logs',
       name: 'audit-logs',
+      meta: { action: 'view', subject: 'audit-logs' },
       component: () => import('@/views/system/AuditLogsView.vue')
     },
     {
       path: '/system/features',
       name: 'feature-flags',
+      meta: { action: 'view', subject: 'features' },
       component: () => import('@/views/system/FeatureFlagsView.vue')
     },
     {
       path: '/system/queues',
       name: 'queues-health',
+      meta: { action: 'view', subject: 'queues' },
       component: () => import('@/views/system/QueuesHealthView.vue')
     },
     {
@@ -134,13 +156,15 @@ const router = createRouter({
   ]
 });
 
-// CASL-style RBAC Route Guard -> redirect unauthorized navigation to /errors/403
+// CASL RBAC Route Guard via Pinia useAbilityStore -> redirect unauthorized navigation to /errors/403
 router.beforeEach((to) => {
-  const required = ROUTE_PERMISSIONS[to.path];
-  if (required) {
-    const { can } = useAbility();
-    if (!can(required)) return '/errors/403';
+  const abilityStore = useAbilityStore();
+  if (to.meta.action && to.meta.subject) {
+    if (!abilityStore.can(to.meta.action, to.meta.subject)) return '/errors/403';
+    return true;
   }
+  const required = ROUTE_PERMISSIONS[to.path];
+  if (required && !abilityStore.can(required)) return '/errors/403';
   return true;
 });
 

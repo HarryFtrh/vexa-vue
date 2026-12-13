@@ -1,11 +1,8 @@
 <script setup lang="ts">
 import { computed, onMounted, onUnmounted, ref, watch } from 'vue';
+import { storeToRefs } from 'pinia';
 import { useRoute, useRouter } from 'vue-router';
-import { NAVIGATION_GROUPS } from '@/data';
-import { setAutoTranslateLocale } from '@/utils/theme';
-import { loadLocale, saveLocale } from '@/sdk';
-import { useTheme } from '@/composables/useTheme';
-import { useAbility } from '@/composables/useAbility';
+import { useNavigationStore, useThemeStore } from '@/stores';
 import VBreadcrumb from '@/components/ui/navigation/VBreadcrumb.vue';
 import VShortcutsModal from '@/components/ui/overlays/VShortcutsModal.vue';
 import VTooltip from '@/components/ui/overlays/VTooltip.vue';
@@ -18,23 +15,16 @@ import { Command, Menu, Search } from '@lucide/vue';
 
 const route = useRoute();
 const router = useRouter();
-const { theme, toggleSidebar, cycleMode } = useTheme();
-const { can } = useAbility();
+const themeStore = useThemeStore();
+const navStore = useNavigationStore();
+const { theme } = themeStore;
+const { toggleSidebar, cycleMode } = themeStore;
+const { expandedGroups, mobileMenuOpen, searchOpen, shortcutsOpen, locale, visibleNavGroups, allRoutes } =
+  storeToRefs(navStore);
+const { toggleGroup, toggleLocale, closeOverlays } = navStore;
 
-const mobileMenuOpen = ref(false);
-const searchOpen = ref(false);
-const shortcutsOpen = ref(false);
-const expandedGroups = ref<Record<string, boolean>>({ Dashboards: true });
-const locale = ref<'id' | 'en'>(loadLocale());
 const navTick = ref(0);
 const showRouteBar = ref(false);
-
-const toggleLocale = () => {
-  const next = locale.value === 'id' ? 'en' : 'id';
-  locale.value = next;
-  saveLocale(next);
-  setAutoTranslateLocale(next);
-};
 
 const SECTION_ROOT: Record<string, string> = {
   dashboards: '/dashboards/analytics',
@@ -56,46 +46,11 @@ const breadcrumbItems = computed(() => {
   }));
 });
 
-const visibleNavGroups = computed(() =>
-  NAVIGATION_GROUPS.map((g) => ({
-    ...g,
-    items: g.items
-      .filter((item) => !item.permission || can(item.permission))
-      .map((item) =>
-        item.children
-          ? { ...item, children: item.children.filter((c) => !c.permission || can(c.permission)) }
-          : item
-      )
-      .filter((item) => !item.children || item.children.length > 0)
-  })).filter((g) => g.items.length > 0)
-);
-
-const allRoutes = computed(() => {
-  const list: Array<{ title: string; to: string; group: string }> = [];
-  for (const g of visibleNavGroups.value) {
-    const label = g.heading ?? 'Dashboards';
-    for (const item of g.items) {
-      if (item.to) list.push({ title: item.title, to: item.to, group: label });
-      if (item.children) {
-        for (const c of item.children) {
-          list.push({ title: `${item.title} / ${c.title}`, to: c.to, group: label });
-        }
-      }
-    }
-  }
-  return list;
-});
-
 const isRouteActive = (to?: string) => (to ? route.path === to : false);
-
-const toggleGroup = (title: string) => {
-  expandedGroups.value[title] = !expandedGroups.value[title];
-};
 
 const navigateTo = (to: string) => {
   router.push(to);
-  mobileMenuOpen.value = false;
-  searchOpen.value = false;
+  closeOverlays();
 };
 
 const handleKeydown = (e: KeyboardEvent) => {

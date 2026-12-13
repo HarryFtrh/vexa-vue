@@ -21,9 +21,23 @@ export const NAVIGATION_GROUPS: NavGroup[] = [
         title: 'Apps',
         icon: 'LayoutGrid',
         children: [
-          { title: 'Users', to: '/apps/users', icon: 'Users', permission: 'users:view' },
+          {
+            title: 'Users',
+            to: '/apps/users',
+            icon: 'Users',
+            action: 'view',
+            subject: 'users',
+            permission: 'users:view'
+          },
           { title: 'Roles & RBAC', to: '/apps/roles', icon: 'KeyRound' },
-          { title: 'Invoice', to: '/apps/invoice', icon: 'FileText', permission: 'invoices:view' },
+          {
+            title: 'Invoice',
+            to: '/apps/invoice',
+            icon: 'FileText',
+            action: 'view',
+            subject: 'invoices',
+            permission: 'invoices:view'
+          },
           { title: 'Kanban', to: '/apps/kanban', icon: 'Kanban' },
           { title: 'Chat', to: '/apps/chat', icon: 'MessageSquare' },
           { title: 'Email', to: '/apps/email', icon: 'Mail' },
@@ -40,24 +54,32 @@ export const NAVIGATION_GROUPS: NavGroup[] = [
             title: 'API Keys & Webhooks',
             to: '/system/api-keys',
             icon: 'Webhook',
+            action: 'view',
+            subject: 'api-keys',
             permission: 'api-keys:view'
           },
           {
             title: 'Audit Logs',
             to: '/system/audit-logs',
             icon: 'ScrollText',
+            action: 'view',
+            subject: 'audit-logs',
             permission: 'audit-logs:view'
           },
           {
             title: 'Feature Flags',
             to: '/system/features',
             icon: 'ToggleRight',
+            action: 'view',
+            subject: 'features',
             permission: 'features:view'
           },
           {
             title: 'Health & Queues',
             to: '/system/queues',
             icon: 'Activity',
+            action: 'view',
+            subject: 'queues',
             permission: 'queues:view'
           }
         ]

@@ -1,9 +1,10 @@
 <script setup lang="ts">
 import { ref } from 'vue';
+import { Bell, Shield, User } from '@lucide/vue';
+import { dialog } from '@/composables/useDialog';
 import ErpToolkitShowcase from './ErpToolkitShowcase.vue';
 import UiOverlaysTab from './tabs/UiOverlaysTab.vue';
 import UiDataMediaTab from './tabs/UiDataMediaTab.vue';
-import { toast } from '@/composables/useToast';
 import {
   VAvatar,
   VBadge,
@@ -41,6 +42,17 @@ const tabItems = [
 
 const modalOpen = ref(false);
 const drawerOpen = ref(false);
+
+const saveOverlay = (target: 'modal' | 'drawer') => {
+  if (target === 'modal') modalOpen.value = false;
+  else drawerOpen.value = false;
+  dialog.alert({
+    title: 'Saved',
+    description: 'Changes have been saved.',
+    tone: 'success',
+    timer: 1800
+  });
+};
 const demoDate = ref('2026-11-29');
 const demoText = ref('Harry');
 const demoBio = ref('Clean modular architecture across Vue 3 and Svelte 5.');
@@ -54,6 +66,24 @@ const demoSlider = ref(35);
 const demoNumber = ref(120);
 const demoMarkdown = ref('## Release Notes\n- Split **65 UI components** into 5 layers\n- Pinned all deps');
 const demoFiles = ref<File[]>([]);
+const demoTabPill = ref('profile');
+const demoTabGrow = ref('overview');
+const demoTabVert = ref('general');
+const demoIconTabs = [
+  { value: 'profile', label: 'Profile', icon: User },
+  { value: 'security', label: 'Security', icon: Shield, badge: 2 },
+  { value: 'alerts', label: 'Alerts', icon: Bell }
+];
+const demoGrowTabs = [
+  { value: 'overview', label: 'Overview' },
+  { value: 'activity', label: 'Activity', badge: 8 },
+  { value: 'settings', label: 'Settings' }
+];
+const demoVertTabs = [
+  { value: 'general', label: 'General', icon: User },
+  { value: 'permissions', label: 'Permissions', icon: Shield, badge: 4 },
+  { value: 'notifications', label: 'Notifications', icon: Bell }
+];
 </script>
 
 <template>
@@ -122,6 +152,27 @@ const demoFiles = ref<File[]>([]);
           <div class="space-y-1.5 pt-1">
             <VSkeleton height="12px" width="60%" />
             <VSkeleton height="12px" width="85%" />
+          </div>
+        </div>
+      </VCard>
+
+      <VCard
+        class="lg:col-span-2"
+        title="VTabs — Sliding Indicator, Icons, Grow & Vertical"
+        subtitle="Vuetify-style GPU sliding indicator with WAI-ARIA keyboard navigation"
+      >
+        <div class="grid grid-cols-1 gap-5 lg:grid-cols-3">
+          <div class="space-y-2">
+            <p class="text-muted text-[11px] font-semibold tracking-wider uppercase">Pill + Icons + Badge</p>
+            <VTabs v-model="demoTabPill" :items="demoIconTabs" variant="pill" />
+          </div>
+          <div class="space-y-2">
+            <p class="text-muted text-[11px] font-semibold tracking-wider uppercase">Underline + Grow</p>
+            <VTabs v-model="demoTabGrow" :items="demoGrowTabs" variant="underline" grow />
+          </div>
+          <div class="space-y-2">
+            <p class="text-muted text-[11px] font-semibold tracking-wider uppercase">Vertical Orientation</p>
+            <VTabs v-model="demoTabVert" :items="demoVertTabs" variant="underline" orientation="vertical" />
           </div>
         </div>
       </VCard>
@@ -205,7 +256,7 @@ const demoFiles = ref<File[]>([]);
       </p>
       <template #footer>
         <VButton variant="secondary" size="sm" @click="modalOpen = false">Cancel</VButton>
-        <VButton size="sm" @click="modalOpen = false">Confirm</VButton>
+        <VButton size="sm" @click="saveOverlay('modal')">Confirm</VButton>
       </template>
     </VModal>
 
@@ -216,15 +267,7 @@ const demoFiles = ref<File[]>([]);
       </div>
       <template #footer>
         <VButton variant="secondary" size="sm" @click="drawerOpen = false">Close</VButton>
-        <VButton
-          size="sm"
-          @click="
-            drawerOpen = false;
-            toast.success('Drawer saved');
-          "
-        >
-          Save
-        </VButton>
+        <VButton size="sm" @click="saveOverlay('drawer')"> Save </VButton>
       </template>
     </VDrawer>
 

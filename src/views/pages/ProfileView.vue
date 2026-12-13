@@ -11,7 +11,6 @@ import {
   VTabs,
   VTimeline
 } from '@/components/ui';
-import { toast } from '@/composables/useToast';
 import { dialog } from '@/composables/useDialog';
 import {
   Briefcase,
@@ -148,7 +147,12 @@ const revokeSession = async (id: string) => {
   });
   if (!ok) return;
   sessions.value = sessions.value.filter((s) => s.id !== id);
-  toast.success('Session revoked', { description: `Signed out ${target.device}.` });
+  dialog.alert({
+    title: 'Session Revoked',
+    description: `${target.device} has been signed out.`,
+    tone: 'success',
+    timer: 1800
+  });
 };
 </script>
 

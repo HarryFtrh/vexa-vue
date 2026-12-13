@@ -2,12 +2,12 @@
 import { computed, onMounted, ref } from 'vue';
 import type { FeatureFlagItem } from '@/data';
 import { vexaClient } from '@/sdk/instance';
-import { useTenant } from '@/composables/useTenant';
-import { toast } from '@/composables/useToast';
+import { useTenantStore } from '@/stores';
+import { dialog } from '@/composables/useDialog';
 import { VBadge, VEmptyState, VPageHeader, VSearchInput, VSwitch } from '@/components/ui';
 import { ToggleRight, Sliders } from '@lucide/vue';
 
-const { tenant } = useTenant();
+const { tenant } = useTenantStore();
 const flags = ref<FeatureFlagItem[]>([]);
 const search = ref('');
 const loading = ref(false);
@@ -43,11 +43,8 @@ const toggleEnabled = async (flag: FeatureFlagItem) => {
   try {
     const res = await vexaClient.features.update(flag.key, { enabled: !flag.enabled });
     flags.value = flags.value.map((f) => (f.key === flag.key ? res.data : f));
-    toast.success(`Feature ${res.data.enabled ? 'enabled' : 'disabled'}`, {
-      description: `${res.data.key} updated for ${tenant.tenantName}.`
-    });
   } catch {
-    toast.error('Failed to update feature flag');
+    dialog.error('Update failed', 'Failed to update feature flag.');
   }
 };
 
@@ -56,11 +53,8 @@ const updateRollout = async (flag: FeatureFlagItem, rawVal: string) => {
   try {
     const res = await vexaClient.features.update(flag.key, { rolloutPct: pct });
     flags.value = flags.value.map((f) => (f.key === flag.key ? res.data : f));
-    toast.success('Rollout percentage updated', {
-      description: `${res.data.key} set to ${res.data.rolloutPct}% progressive rollout.`
-    });
   } catch {
-    toast.error('Failed to update rollout percentage');
+    dialog.error('Update failed', 'Failed to update rollout percentage.');
   }
 };
 

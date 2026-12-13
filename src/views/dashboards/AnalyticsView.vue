@@ -4,8 +4,7 @@ import type { EChartsCoreOption } from 'echarts/core';
 import { ANALYTICS_DATA } from '@/data';
 import { exportToCsv } from '@/sdk';
 import { getChartPalette } from '@/utils/theme';
-import { useTheme } from '@/composables/useTheme';
-import { toast } from '@/composables/useToast';
+import { useThemeStore } from '@/stores';
 import { startDashboardTour } from '@/utils/tour';
 import VBadge from '@/components/ui/primitives/VBadge.vue';
 import VButton from '@/components/ui/primitives/VButton.vue';
@@ -49,7 +48,7 @@ const dismissOnboarding = () => {
 const kpiIcons = [DollarSign, Layers, TrendingUp, Zap];
 
 type RangeKey = keyof typeof ANALYTICS_DATA.ranges;
-const { theme } = useTheme();
+const { theme } = useThemeStore();
 const range = ref<RangeKey>('7D');
 
 const current = computed(() => ANALYTICS_DATA.ranges[range.value]);
@@ -87,7 +86,6 @@ const activityFeed = [
 
 const exportReport = () => {
   exportToCsv(`vexa-telemetry-${range.value.toLowerCase()}.csv`, current.value.series);
-  toast.success(`Exported ${range.value} telemetry report`);
 };
 
 const velocityOption = computed<EChartsCoreOption>(() => {

@@ -3,7 +3,7 @@ import { computed, ref } from 'vue';
 import type { EChartsCoreOption } from 'echarts/core';
 import { ECOMMERCE_DATA } from '@/data';
 import { getChartPalette } from '@/utils/theme';
-import { useTheme } from '@/composables/useTheme';
+import { useThemeStore } from '@/stores';
 import VBadge from '@/components/ui/primitives/VBadge.vue';
 import VCard from '@/components/ui/primitives/VCard.vue';
 import VEChart from '@/components/ui/widgets/VEChart.vue';
@@ -12,7 +12,7 @@ import VSegmented from '@/components/ui/navigation/VSegmented.vue';
 import VStatCard from '@/components/ui/widgets/VStatCard.vue';
 import { ShoppingBag, DollarSign, PackageCheck, Repeat } from '@lucide/vue';
 
-const { theme } = useTheme();
+const { theme } = useThemeStore();
 const kpiIcons = [DollarSign, ShoppingBag, PackageCheck, Repeat];
 
 type OrderFilter = 'All' | 'Delivered' | 'Shipped' | 'Processing';

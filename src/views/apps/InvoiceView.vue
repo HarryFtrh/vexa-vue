@@ -13,7 +13,7 @@ import {
   VSelect,
   VStatCard
 } from '@/components/ui';
-import { toast } from '@/composables/useToast';
+import { dialog } from '@/composables/useDialog';
 import {
   AlertCircle,
   ArrowLeft,
@@ -82,7 +82,6 @@ const statusColor = (status: InvoiceRecord['status']) => {
 const markPaid = (inv: InvoiceRecord) => {
   inv.status = 'Paid';
   inv.balance = 0;
-  toast.success(`${inv.id} marked as Paid`, { description: `${inv.company} settled in full.` });
 };
 
 const addLineItem = () => {
@@ -96,7 +95,7 @@ const removeLineItem = (idx: number) => {
 
 const createInvoice = () => {
   if (!draft.value.client.trim() || !draft.value.company.trim()) {
-    toast.warning('Client & company name are required');
+    dialog.warning('Missing required fields', 'Client & company name are required.');
     return;
   }
   const nextNum = 5040 + invoices.value.length;
@@ -128,8 +127,11 @@ const createInvoice = () => {
       { name: 'Enterprise SaaS License', description: 'Annual workspace seat pack', qty: 1, price: 1200 }
     ]
   };
-  toast.success(`Invoice ${newInv.id} created`, {
-    description: `Total $${newInv.total.toLocaleString()} (incl. 11% tax).`
+  dialog.alert({
+    title: `Invoice ${newInv.id} created`,
+    description: `Total $${newInv.total.toLocaleString()} (incl. 11% tax).`,
+    tone: 'success',
+    timer: 2000
   });
 };
 

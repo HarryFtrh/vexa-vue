@@ -16,6 +16,7 @@ import {
   VStepper
 } from '@/components/ui';
 import type { DateRangeValue } from '@/utils/theme';
+import { dialog } from '@/composables/useDialog';
 import { vexaClient } from '@/sdk/instance';
 
 const handleUpload = async (file: File, onProgress: (pct: number) => void) => {
@@ -81,6 +82,12 @@ const nextStep = () => {
 
 const finish = () => {
   submitted.value = true;
+  void dialog.alert({
+    title: 'Onboarding Complete',
+    description: 'Your workspace is ready to use.',
+    tone: 'success',
+    timer: 1800
+  });
 };
 </script>
 

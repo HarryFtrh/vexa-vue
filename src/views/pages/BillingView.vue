@@ -25,7 +25,6 @@ import {
   VStatCard,
   VSwitch
 } from '@/components/ui';
-import { toast } from '@/composables/useToast';
 import { dialog } from '@/composables/useDialog';
 import {
   CheckCircle2,
@@ -93,16 +92,13 @@ const filteredInvoices = computed(() => {
 
 const setDefaultCard = (id: string) => {
   cards.value = cards.value.map((c) => ({ ...c, isDefault: c.id === id }));
-  toast.success('Default payment method updated');
 };
 
 const removeCard = async (id: string) => {
   const target = cards.value.find((c) => c.id === id);
   if (!target) return;
   if (target.isDefault) {
-    toast.warning('Cannot remove default card', {
-      description: 'Set another card as default first.'
-    });
+    dialog.warning('Cannot remove default card', 'Set another card as default first.');
     return;
   }
   const ok = await dialog.confirm({
@@ -113,13 +109,12 @@ const removeCard = async (id: string) => {
   });
   if (!ok) return;
   cards.value = cards.value.filter((c) => c.id !== id);
-  toast.info(`Removed ${target.brand} •••• ${target.last4}`);
 };
 
 const saveNewCard = () => {
   const digits = newCard.value.number.replace(/\D/g, '');
   if (!newCard.value.holder.trim() || digits.length < 4) {
-    toast.error('Please enter cardholder name and valid card digits');
+    dialog.error('Invalid card details', 'Please enter cardholder name and valid card digits.');
     return;
   }
   const last4 = digits.slice(-4);
@@ -136,7 +131,12 @@ const saveNewCard = () => {
   });
   addCardOpen.value = false;
   newCard.value = { holder: '', number: '', expiry: '', cvc: '', brand: 'Visa', setDefault: true };
-  toast.success('Payment method added', { description: `Card ending in ${last4} is ready for billing.` });
+  dialog.alert({
+    title: 'Payment method added',
+    description: `Card ending in ${last4} is ready for billing.`,
+    tone: 'success',
+    timer: 2000
+  });
 };
 
 const exportHistory = () => {
@@ -151,13 +151,9 @@ const exportHistory = () => {
       Status: i.status
     }))
   );
-  toast.success('Billing history exported as CSV');
 };
 
-const downloadReceipt = (inv: BillingInvoice) => {
-  toast.info(`Opening print / PDF view for ${inv.id}`, {
-    description: `${inv.description} · $${inv.amount}.00`
-  });
+const downloadReceipt = () => {
   window.print();
 };
 </script>
@@ -230,23 +226,21 @@ const downloadReceipt = (inv: BillingInvoice) => {
           </div>
 
           <div class="mt-4 flex flex-wrap items-center justify-between gap-3 pt-2">
-            <VSwitch
-              v-model="autoRenew"
-              label="Automatic renewal on 1st of month"
-              @update:model-value="
-                (v) =>
-                  toast.info(v ? 'Auto-renewal enabled' : 'Auto-renewal paused', {
-                    description: v
-                      ? 'Your subscription will renew on Dec 01, 2026.'
-                      : 'Workspace will downgrade at cycle end.'
-                  })
-              "
-            />
+            <VSwitch v-model="autoRenew" label="Automatic renewal on 1st of month" />
             <div class="flex items-center gap-2">
               <VButton variant="secondary" size="sm" @click="router.push('/pages/pricing')">
                 Change Plan
               </VButton>
-              <VButton variant="ghost" size="sm" @click="toast.info('Enterprise add-on calculator opened')">
+              <VButton
+                variant="ghost"
+                size="sm"
+                @click="
+                  dialog.info(
+                    'Enterprise Seat Add-ons',
+                    'Add extra workspace seats starting at $12/seat/month.'
+                  )
+                "
+              >
                 Add Seats
               </VButton>
             </div>
@@ -373,10 +367,8 @@ const downloadReceipt = (inv: BillingInvoice) => {
         <template #cell-status="{ value }">
           <VBadge :variant="value === 'Paid' ? 'success' : 'info'">{{ value }}</VBadge>
         </template>
-        <template #cell-actions="{ row }">
-          <VButton variant="ghost" size="xs" @click="downloadReceipt(row as BillingInvoice)">
-            <Download :size="13" /> PDF
-          </VButton>
+        <template #cell-actions>
+          <VButton variant="ghost" size="xs" @click="downloadReceipt"> <Download :size="13" /> PDF </VButton>
         </template>
       </VDataTable>
     </VCard>

@@ -4,7 +4,7 @@ import { createPinia } from 'pinia';
 import piniaPluginPersistedstate from 'pinia-plugin-persistedstate';
 import { VueQueryPlugin, type VueQueryPluginOptions } from '@tanstack/vue-query';
 import { abilitiesPlugin } from '@casl/vue';
-import { appAbility } from './composables/useAbility';
+import { appAbility } from './stores/ability';
 import App from './App.vue';
 import router from './router';
 import './styles/main.css';

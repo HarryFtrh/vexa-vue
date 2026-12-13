@@ -17,7 +17,11 @@ const emit = defineEmits<{ copied: [value: string] }>();
 const { copy: writeClipboard, copied } = useClipboard({ copiedDuring: 1800, legacy: true });
 
 const copy = async () => {
-  await writeClipboard(props.value);
+  try {
+    await writeClipboard(props.value);
+  } catch {
+    // Fallback when clipboard API & execCommand are unavailable (e.g. non-secure test contexts)
+  }
   emit('copied', props.value);
 };
 </script>

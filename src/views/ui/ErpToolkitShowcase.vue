@@ -18,7 +18,6 @@ import {
 import type { AsyncSelectOption } from '@/components/ui/widgets/VAsyncSelect.vue';
 import type { ErpLineItem } from '@/components/ui/widgets/VLineItemsGrid.vue';
 import type { TreeNode } from '@/components/ui/widgets/VTreeView.vue';
-import { toast } from '@/composables/useToast';
 
 const docStep = ref('approved');
 const docSteps = [
@@ -140,12 +139,7 @@ const lineItems = ref<ErpLineItem[]>([
         <VTreeView
           :nodes="accountTree"
           :selected-id="selectedAccount"
-          @select="
-            (node) => {
-              selectedAccount = node.id;
-              toast.info(`Selected ${node.code} ${node.label}`);
-            }
-          "
+          @select="(node) => (selectedAccount = node.id)"
         />
         <VAuditDiffViewer
           title="Audit Trail Snapshot"
@@ -167,10 +161,7 @@ const lineItems = ref<ErpLineItem[]>([
           <span class="text-foreground text-xs font-semibold">GS1 DataMatrix 2D</span>
           <VDataMatrix value="(01)08991234567891(17)271231(10)B2608" label="GTIN · EXP 2027-12 · LOT B2608" />
         </div>
-        <VBarcodeScanner
-          label="Camera & USB Scanner"
-          @scan="(code) => toast.success('Barcode scanned', { description: code })"
-        />
+        <VBarcodeScanner label="Camera & USB Scanner" />
       </div>
     </div>
   </VCard>

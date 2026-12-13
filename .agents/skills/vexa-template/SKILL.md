@@ -38,6 +38,7 @@ src/
 │   │   └── shells/              # 2 page shells (VAuthShell, VErrorPage)
 │   ├── map/                     # IndonesiaMapCanvas (Leaflet)
 │   └── tables/                  # MemberInspectDrawer, VirtualEventFeed
+├── stores/                      # Pinia 4 persisted stores: useAbilityStore, useNavigationStore, useThemeStore, useTenantStore
 ├── composables/                 # useAbility, useDialog, useToast, useTheme, useTenant, useSessionGuard, useUnsavedGuard
 ├── sdk/                         # vexaClient (http.ts + client.ts), ability.ts, cache.ts, export.ts, schemas.ts, tenant.ts, enterprise.ts
 ├── data/                        # navigation.ts, dashboards.ts, apps/{users,invoices,workspace,schedule}.ts, enterprise.ts, saas.ts, wilayah.ts
@@ -66,10 +67,13 @@ Import from `@/components/ui` (or directly from subfolder for minimal bundle chu
   - `const val = await dialog.prompt({ title, defaultValue, confirmText })`
 - **Toasts (`@/composables/useToast`)**: `toast.success(...)`, `toast.error(...)`, `toast.warning(...)`, `toast.info(...)`
   - _Prefer inline feedback (`VButton :state`, `VStatusBar`, `VAlert`) for form saves; use `toast` for quick non-blocking notices and `dialog.confirm` for destructive actions._
-- **RBAC / ABAC (`@/composables/useAbility` + `@casl/vue`)**:
-  - `const { can, cannot, casl, applyRole, setPermissions } = useAbility()`
-  - Supports both CASL syntax `can('delete', 'users')` and RBAC syntax `can('users:delete')`, plus inverted rules `!users:delete`.
-  - In templates, `$can('create', 'users')` and `<Can I="create" a="users">` from `@casl/vue` are also available globally via `abilitiesPlugin` in `src/main.ts`.
+- **Pinia 4 Stores (`@/stores`)**:
+  - `useAbilityStore`: persisted CASL 7 ability state synced to `@casl/vue` (`$can`, `<Can>`).
+  - `useNavigationStore`: CASL-filtered `visibleNavGroups` & `allRoutes`, persisted `expandedGroups` & `locale`, overlay toggles.
+  - `useThemeStore` & `useTenantStore`: persisted theme and multi-tenant context.
+- **RBAC / ABAC (`@/stores/ability` + `@casl/vue`)**:
+  - `const ability = useAbilityStore()` (or `useAbility()` thin wrapper).
+  - Guarded routes use Vue Router `meta: { action: 'view', subject: 'users' }` checked by `router.beforeEach` via `useAbilityStore().can(action, subject)`.
 - **Theme (`@/composables/useTheme`)**: Dark/light mode, 8 color presets, 4 visual styles (`modern`, `material`, `minimal`, `glass`), RTL/LTR, density, sidebar collapse.
 - **Multi-Tenant (`@/composables/useTenant`)**: Active workspace/tenant context automatically injected into `vexaClient` headers.
 - **Guards**: `useSessionGuard` (idle timeout) · `useUnsavedGuard` (dirty form navigation prompt).

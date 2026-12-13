@@ -4,14 +4,13 @@ import { useRouter } from 'vue-router';
 import { VexaValidationError } from '@/sdk';
 import { vexaClient } from '@/sdk/instance';
 import { validateLogin } from '@/utils/validation';
-import { useAbility } from '@/composables/useAbility';
-import { toast } from '@/composables/useToast';
+import { useAbilityStore } from '@/stores';
 import { Command, Fingerprint } from '@lucide/vue';
 import { VAlert, VButton, VCheckbox, VInput } from '@/components/ui';
 
 const router = useRouter();
 const baseUrl = import.meta.env.BASE_URL;
-const { setPermissions } = useAbility();
+const { setPermissions } = useAbilityStore();
 const email = ref('harry@vexa.dev');
 const password = ref('secret123');
 const rememberMe = ref(true);
@@ -55,17 +54,11 @@ const loginOAuth = (provider: 'google' | 'github') => {
     return;
   }
   window.localStorage.setItem('vexa-auth-token', `mock-oauth-${provider}-token`);
-  toast.success(`Signed in with ${provider === 'google' ? 'Google' : 'GitHub'}`, {
-    description: 'OAuth2 PKCE authentication flow simulated.'
-  });
   router.push('/dashboards/analytics');
 };
 
 const loginPasskey = () => {
   window.localStorage.setItem('vexa-auth-token', 'mock-webauthn-passkey-token');
-  toast.success('Passkey assertion verified', {
-    description: 'Authenticated passwordlessly via WebAuthn Passkey.'
-  });
   router.push('/dashboards/analytics');
 };
 </script>

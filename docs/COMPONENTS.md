@@ -198,6 +198,54 @@ const columns = [
 
 ---
 
+## 6. Vuetify-Style Tabs (`VTabs`)
+
+Supports smooth GPU-animated sliding indicators (`variant="pill"` or `variant="underline"`), optional `icon`, `grow` full-width layout, `orientation="vertical"`, and WAI-ARIA keyboard navigation (`ArrowLeft`/`ArrowRight`/`ArrowUp`/`ArrowDown`/`Home`/`End`).
+
+```vue
+<script setup lang="ts">
+import { ref } from 'vue';
+import { Bell, Shield, User } from '@lucide/vue';
+import { VTabs } from '@/components/ui';
+
+const tab = ref('profile');
+const items = [
+  { value: 'profile', label: 'Profile', icon: User },
+  { value: 'security', label: 'Security', icon: Shield, badge: 2 },
+  { value: 'alerts', label: 'Alerts', icon: Bell }
+];
+</script>
+
+<template>
+  <VTabs v-model="tab" :items="items" variant="pill" />
+  <VTabs v-model="tab" :items="items" variant="underline" grow />
+  <VTabs v-model="tab" :items="items" variant="underline" orientation="vertical" />
+</template>
+```
+
+---
+
+## 7. RBAC / ABAC Permissions (`@casl/ability` 7 + `@casl/vue` 3)
+
+```vue
+<script setup lang="ts">
+import { Can } from '@casl/vue';
+import { useAbility } from '@/composables/useAbility';
+
+const { can, cannot, casl } = useAbility();
+// Supports both CASL syntax can('delete', 'users') and RBAC syntax can('users:delete')
+</script>
+
+<template>
+  <VButton v-if="can('create', 'invoices')">New Invoice</VButton>
+  <Can I="delete" a="users">
+    <VButton variant="danger">Delete User</VButton>
+  </Can>
+</template>
+```
+
+---
+
 ## Component Layers Overview
 
 | Layer          | Directory                       | Examples                                                                                                                                                                         |

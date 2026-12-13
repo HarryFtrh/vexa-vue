@@ -2,7 +2,7 @@
 import { computed, ref } from 'vue';
 import { INITIAL_CHATS, type ChatContact } from '@/data';
 import { VAvatar, VBadge, VButton, VDescriptionList, VSearchInput } from '@/components/ui';
-import { toast } from '@/composables/useToast';
+import { dialog } from '@/composables/useDialog';
 import { Info, Phone, Send, Video } from '@lucide/vue';
 
 const contacts = ref<ChatContact[]>(
@@ -103,16 +103,14 @@ const statusDotClass: Record<ChatContact['status'], string> = {
           <VButton
             variant="ghost"
             size="xs"
-            @click="
-              toast.info(`Calling ${activeChat.name}...`, { description: 'WebRTC voice channel ready.' })
-            "
+            @click="dialog.info(`Calling ${activeChat.name}...`, 'WebRTC voice channel ready.')"
           >
             <Phone :size="14" />
           </VButton>
           <VButton
             variant="ghost"
             size="xs"
-            @click="toast.info(`Starting video huddle with ${activeChat.name}...`)"
+            @click="dialog.info(`Starting video huddle with ${activeChat.name}...`)"
           >
             <Video :size="14" />
           </VButton>

@@ -1,7 +1,6 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue';
-import { useTenant } from '@/composables/useTenant';
-import { useTheme } from '@/composables/useTheme';
+import { useTenantStore, useThemeStore } from '@/stores';
 import { vexaClient } from '@/sdk/instance';
 import VBadge from '@/components/ui/primitives/VBadge.vue';
 import { Building2, ChevronDown } from '@lucide/vue';
@@ -14,8 +13,8 @@ withDefaults(
   { variant: 'sidebar', collapsed: false }
 );
 
-const { theme } = useTheme();
-const { tenant, tenants, selectTenant, selectBranch } = useTenant();
+const { theme } = useThemeStore();
+const { tenant, tenants, selectTenant, selectBranch } = useTenantStore();
 const open = ref(false);
 const currentTenantObj = computed(() => tenants.find((t) => t.id === tenant.tenantId) ?? tenants[0]);
 </script>

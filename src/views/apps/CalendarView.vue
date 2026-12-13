@@ -15,8 +15,8 @@ import {
   VSegmented,
   VSelect
 } from '@/components/ui';
-import { toast } from '@/composables/useToast';
 import { validateCalendarEvent } from '@/utils/validation';
+import { dialog } from '@/composables/useDialog';
 import { ChevronLeft, ChevronRight, Plus, Trash2 } from '@lucide/vue';
 
 const events = ref<CalendarEvent[]>(INITIAL_CALENDAR_EVENTS.map((e) => ({ ...e })));
@@ -153,22 +153,20 @@ const addEvent = () => {
     category: form.value.category,
     location: form.value.location
   });
-  toast.success('Event scheduled', { description: `${res.data.title} · ${res.data.date}` });
   modalOpen.value = false;
+  dialog.alert({
+    title: 'Event Created',
+    description: `"${res.data.title}" scheduled for ${res.data.date}.`,
+    tone: 'success',
+    timer: 1800
+  });
 };
 
 const deleteEvent = (id: string) => {
-  const removed = events.value.find((e) => e.id === id);
   events.value = events.value.filter((e) => e.id !== id);
   if (selectedEvent.value?.id === id) {
     detailOpen.value = false;
     selectedEvent.value = null;
-  }
-  if (removed) {
-    toast.show('Event deleted', {
-      description: removed.title,
-      action: { label: 'Undo', onClick: () => events.value.push(removed) }
-    });
   }
 };
 </script>

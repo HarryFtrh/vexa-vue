@@ -1,12 +1,12 @@
 <script setup lang="ts">
 import { ref } from 'vue';
-import { toast } from '@/composables/useToast';
 import { dialog } from '@/composables/useDialog';
 import { VBadge, VButton, VCopyButton, VInput } from '@/components/ui';
 import { Fingerprint, KeyRound, Plus, ShieldCheck } from '@lucide/vue';
 
 const currentPassword = ref('');
 const newPassword = ref('');
+const passwordState = ref<'idle' | 'success'>('idle');
 const totpEnabled = ref(true);
 const totpSecret = ref('JBSW Y3DP EHPK 3PXP');
 const passkeys = ref([
@@ -17,7 +17,16 @@ const passkeys = ref([
 const updatePassword = () => {
   currentPassword.value = '';
   newPassword.value = '';
-  toast.success('Password updated', { description: 'Security credentials persisted.' });
+  passwordState.value = 'success';
+  dialog.alert({
+    title: 'Password Updated',
+    description: 'Your account password has been changed.',
+    tone: 'success',
+    timer: 1800
+  });
+  setTimeout(() => {
+    passwordState.value = 'idle';
+  }, 2000);
 };
 
 const toggleTotp = async () => {
@@ -31,9 +40,6 @@ const toggleTotp = async () => {
     if (!ok) return;
   }
   totpEnabled.value = !totpEnabled.value;
-  toast.success(totpEnabled.value ? 'TOTP 2FA enabled' : 'TOTP 2FA disabled', {
-    description: 'Updated TOTP Authenticator configuration.'
-  });
 };
 
 const registerPasskey = () => {
@@ -43,9 +49,6 @@ const registerPasskey = () => {
     addedAt: new Date().toISOString().slice(0, 10)
   };
   passkeys.value = [item, ...passkeys.value];
-  toast.success('Passkey registered', {
-    description: `${item.name} registered via WebAuthn Passkey.`
-  });
 };
 </script>
 
@@ -59,7 +62,15 @@ const registerPasskey = () => {
       <form class="space-y-4" @submit.prevent="updatePassword">
         <VInput v-model="currentPassword" label="Current Password" type="password" placeholder="••••••••" />
         <VInput v-model="newPassword" label="New Password" type="password" placeholder="Minimum 8 chars" />
-        <VButton type="submit" variant="primary" size="md">Update Password</VButton>
+        <VButton
+          type="submit"
+          variant="primary"
+          size="md"
+          :state="passwordState"
+          state-label="Password Updated"
+        >
+          Update Password
+        </VButton>
       </form>
     </div>
 
@@ -79,13 +90,7 @@ const registerPasskey = () => {
         </p>
         <div class="bg-subtle border-border flex items-center justify-between rounded-lg border px-3 py-2">
           <code class="font-mono text-xs font-semibold">{{ totpSecret }}</code>
-          <VCopyButton
-            :value="totpSecret"
-            label="Copy Key"
-            size="xs"
-            variant="ghost"
-            @copied="toast.success('TOTP secret copied')"
-          />
+          <VCopyButton :value="totpSecret" label="Copy Key" size="xs" variant="ghost" />
         </div>
         <div class="flex items-center gap-3 pt-1">
           <VButton variant="secondary" size="sm" @click="toggleTotp">

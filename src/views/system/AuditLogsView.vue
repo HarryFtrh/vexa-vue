@@ -2,7 +2,7 @@
 import { onMounted, ref, watch } from 'vue';
 import type { AuditLogEntry } from '@/data';
 import { vexaClient } from '@/sdk/instance';
-import { useTenant } from '@/composables/useTenant';
+import { useTenantStore } from '@/stores';
 import {
   VAuditDiffViewer,
   VBadge,
@@ -15,7 +15,7 @@ import {
 } from '@/components/ui';
 import { ScrollText, Eye } from '@lucide/vue';
 
-const { tenant } = useTenant();
+const { tenant } = useTenantStore();
 
 const logs = ref<AuditLogEntry[]>([]);
 const search = ref('');

@@ -1,10 +1,9 @@
 <script setup lang="ts">
 import { PRIMITIVE_PALETTE, THEME_PRESETS, tokens } from '@/utils/theme';
 import { VBadge, VCard, VCopyButton, VPageHeader } from '@/components/ui';
-import { useTheme } from '@/composables/useTheme';
-import { toast } from '@/composables/useToast';
+import { useThemeStore } from '@/stores';
 
-const { theme } = useTheme();
+const { theme } = useThemeStore();
 
 const semanticSwatches = [
   { name: 'Primary', cssVar: tokens.primary },
@@ -64,7 +63,6 @@ const shadows = [
           @click="
             theme.customColor = '';
             theme.preset = p.id;
-            toast.success(`Palette switched to ${p.label}`);
           "
         >
           <span class="h-7 w-7 shrink-0 rounded-lg" :style="{ background: p.gradient }" />

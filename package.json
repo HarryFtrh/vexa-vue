@@ -1,6 +1,6 @@
 {
   "name": "vexa-vue",
-  "version": "2.24.0",
+  "version": "2.25.0",
   "private": true,
   "type": "module",
   "description": "Standalone Vue 3 + Vite 8 + Tailwind CSS v4 Enterprise SaaS Admin Dashboard Template",
@@ -21,7 +21,12 @@
     "admin-dashboard",
     "typescript",
     "tanstack-table",
-    "echarts"
+    "echarts",
+    "pinia",
+    "vueuse",
+    "casl",
+    "erp",
+    "ui-components"
   ],
   "scripts": {
     "dev": "vite --port 5173",

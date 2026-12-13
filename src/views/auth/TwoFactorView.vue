@@ -4,7 +4,6 @@ import { useRouter } from 'vue-router';
 import { VexaValidationError } from '@/sdk';
 import { vexaClient } from '@/sdk/instance';
 import { validateTwoFactor } from '@/utils/validation';
-import { toast } from '@/composables/useToast';
 import { ShieldCheck } from '@lucide/vue';
 import { VAlert, VAuthShell, VButton, VInput, VOtpInput, VQrCode } from '@/components/ui';
 
@@ -34,7 +33,6 @@ const verify = async () => {
     await vexaClient.auth.verifyTwoFactor(
       useRecovery.value ? { recovery_code: recoveryCode.value } : { code: otpCode.value }
     );
-    toast.success('2FA verified', { description: 'TOTP challenge verified successfully.' });
     router.push('/dashboards/analytics');
   } catch (err) {
     errorMsg.value = err instanceof VexaValidationError ? err.message : 'Verification failed.';

@@ -2,11 +2,11 @@
 import { computed, onMounted, onUnmounted, ref, watch } from 'vue';
 import { INITIAL_NOTIFICATIONS, type NotificationItem } from '@/data';
 import { vexaClient } from '@/sdk/instance';
-import { useTenant } from '@/composables/useTenant';
-import { toast } from '@/composables/useToast';
+import { useTenantStore } from '@/stores';
+import { dialog } from '@/composables/useDialog';
 import { Bell, CreditCard, LogOut, Palette, Settings, User } from '@lucide/vue';
 
-const { tenant } = useTenant();
+const { tenant } = useTenantStore();
 
 const emit = defineEmits<{
   navigate: [to: string];
@@ -54,7 +54,7 @@ const connectNotifications = () => {
       read: false
     };
     notifications.value = [item, ...notifications.value].slice(0, 20);
-    toast.info(title, { description: subtitle });
+    dialog.info(title, subtitle);
   });
 };
 

@@ -35,20 +35,21 @@ A modern, standalone **Vue 3 + Vite 8 + Tailwind CSS v4** enterprise SaaS & ERP 
 - **Smooth Micro-Interactions** — `@formkit/auto-animate` for Kanban cards & toast stacks, 60fps GPU-composited route transitions, hover route chunk prefetching, and focus-trapped modals/drawers.
 - **Production-Ready Pages (30+)** — Analytics, CRM, eCommerce, Users, Roles & Permissions, Kanban, Calendar, Email, Chat, Invoice, File Manager, Indonesia Map (Leaflet), Billing, Pricing, Settings, Profile, API Keys, Audit Logs, Feature Flags, Queues Health, Auth Suite (Login with Zod v4 validation, Register, Forgot/Reset Password, 2FA), and Error Pages (`403`, `404`, `500`, `503`).
 - **Hardened Quality, A11y & Testing** — `0` dependency CVEs (`npm audit`), CSP-safe HTML, `cn()` Tailwind v4 class-merge utility, default live blur validation in `VInput`, WCAG ARIA-labeled focus-trapped modals/drawers, keyboard-navigable dropdowns, and Vitest + `@vue/test-utils` component test suite.
-- **Dual-Mode SDK & i18n** — built-in mock/live SDK architecture, RBAC ability guards, multi-tenant switcher, and EN/ID auto-translation.
+- **Dual-Mode SDK, CASL 7 RBAC & i18n** — built-in mock/live SDK architecture, `@casl/ability 7` + `@casl/vue 3` (`$can`, `<Can>`) permission guards, multi-tenant switcher, and EN/ID auto-translation.
+- **Vuetify-Style `VTabs` & AI-Ready Docs** — smooth GPU sliding active indicator (`pill`/`underline`, `icon`, `grow`, `vertical`, keyboard nav) plus `AGENTS.md` & `.agents/skills/vexa-template/SKILL.md` so AI coding agents immediately understand all 65 components and semantic tokens.
 
 ---
 
 ## Tech Stack
 
-| Layer             | Technology                                                               |
-| ----------------- | ------------------------------------------------------------------------ |
-| Framework         | Vue 3 (`<script setup>`, Composition API) + Vue Router 5                 |
-| Build & Styling   | Vite 8, Tailwind CSS v4, Self-hosted `@fontsource-variable/public-sans`  |
-| Data & Tables     | `@tanstack/vue-table` v9, `zod` v4, `dayjs`                              |
-| Overlays & Motion | `@floating-ui/dom`, `@formkit/auto-animate`, Native View Transitions API |
-| Visualization     | Apache ECharts 6 (tree-shaken lazy chunks), Leaflet                      |
-| Icons & Quality   | `@lucide/vue`, TypeScript (`vue-tsc`), ESLint, Prettier, Vitest          |
+| Layer             | Technology                                                                                               |
+| ----------------- | -------------------------------------------------------------------------------------------------------- |
+| Framework         | Vue 3 (`<script setup>`, Composition API), Pinia 4, Vue Router 5, `@vueuse/core` 15                      |
+| Build & Styling   | Vite 8, Tailwind CSS v4, Self-hosted `@fontsource-variable/public-sans`                                  |
+| Data & Auth       | `@tanstack/vue-table` v9, `@tanstack/vue-query` v5, `@casl/ability` 7 + `@casl/vue` 3, `zod` v4, `dayjs` |
+| Overlays & Motion | `@floating-ui/dom`, `@formkit/auto-animate`, Native View Transitions API                                 |
+| Visualization     | Apache ECharts 6 (tree-shaken lazy chunks), Leaflet                                                      |
+| Icons & Quality   | `@lucide/vue`, TypeScript (`vue-tsc`), ESLint, Prettier, Vitest                                          |
 
 ---
 
@@ -103,7 +104,7 @@ Copy `.env.example` to `.env` to connect the SDK to your own REST backend:
 cp .env.example .env
 ```
 
-Leave `VITE_API_BASE_URL` empty to run in built-in **mock mode** (zero backend required), or point it to your REST/Laravel/Go/Rust API (`VITE_API_BASE_URL=https://api.example.com`).
+Leave `VITE_API_URL` empty to run in built-in **mock mode** (zero backend required), or point it to your REST/Laravel/Go/Rust API (`VITE_API_URL=https://api.example.com`).
 
 ---
 

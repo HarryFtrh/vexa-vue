@@ -2,7 +2,6 @@
 import { ref } from 'vue';
 import { useRouter } from 'vue-router';
 import { validateRegister } from '@/utils/validation';
-import { toast } from '@/composables/useToast';
 import { VAuthShell, VButton, VInput } from '@/components/ui';
 
 const router = useRouter();
@@ -18,7 +17,6 @@ const register = () => {
     fieldErrors.value = check.errors;
     return;
   }
-  toast.success('Workspace created', { description: `Welcome aboard, ${check.data.name}.` });
   router.push('/dashboards/analytics');
 };
 </script>

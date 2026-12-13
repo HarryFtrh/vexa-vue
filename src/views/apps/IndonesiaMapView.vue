@@ -12,7 +12,7 @@ import {
   type WilayahItem
 } from '@/data';
 import { getChartPalette } from '@/utils/theme';
-import { useTheme } from '@/composables/useTheme';
+import { useThemeStore } from '@/stores';
 import {
   VBadge,
   VButton,
@@ -28,7 +28,7 @@ import {
 import IndonesiaMapCanvas from '@/components/map/IndonesiaMapCanvas.vue';
 import { RotateCcw, MapPin, Loader2, Globe, Building2, Layers, Compass } from '@lucide/vue';
 
-const { theme } = useTheme();
+const { theme } = useThemeStore();
 
 const TOP_PROVINCES = [
   { id: '31', name: 'DKI Jakarta', volume: 412, outlets: 318 },

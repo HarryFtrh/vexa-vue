@@ -17,7 +17,7 @@ import {
   VTabs,
   VTextarea
 } from '@/components/ui';
-import { toast } from '@/composables/useToast';
+import { dialog } from '@/composables/useDialog';
 import { CheckCircle2, FileSpreadsheet, Play, Upload } from '@lucide/vue';
 
 type PreviewRow = {
@@ -93,7 +93,7 @@ const previewCols = [
 
 const runBatchImport = async () => {
   if (validCount.value === 0) {
-    toast.error('No valid rows to import');
+    dialog.error('Nothing to import', 'No valid rows to import.');
     return;
   }
   importing.value = true;
@@ -105,9 +105,6 @@ const runBatchImport = async () => {
   }
   importing.value = false;
   importDone.value = true;
-  toast.success(`Imported ${validCount.value} records`, {
-    description: errorCount.value > 0 ? `${errorCount.value} invalid row(s) skipped.` : 'All rows committed.'
-  });
 };
 
 // Dynamic Schema Form Builder state
@@ -138,6 +135,13 @@ const formState = ref<Record<string, string | number | boolean>>({
 });
 
 const outputJson = computed(() => JSON.stringify(formState.value, null, 2));
+const schemaState = ref<'idle' | 'success'>('idle');
+const validateSchemaForm = () => {
+  schemaState.value = 'success';
+  setTimeout(() => {
+    schemaState.value = 'idle';
+  }, 2000);
+};
 </script>
 
 <template>
@@ -293,7 +297,9 @@ const outputJson = computed(() => JSON.stringify(formState.value, null, 2));
             <VButton
               variant="primary"
               size="sm"
-              @click="toast.success('Schema payload validated', { description: 'Ready for API submission.' })"
+              :state="schemaState"
+              state-label="Schema Validated"
+              @click="validateSchemaForm"
             >
               <Play :size="13" /> Validate &amp; Submit
             </VButton>

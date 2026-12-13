@@ -4,7 +4,6 @@ import { useRoute, useRouter } from 'vue-router';
 import { VexaValidationError } from '@/sdk';
 import { vexaClient } from '@/sdk/instance';
 import { validateResetPassword } from '@/utils/validation';
-import { toast } from '@/composables/useToast';
 import { KeyRound } from '@lucide/vue';
 import { VAlert, VAuthShell, VButton, VInput } from '@/components/ui';
 
@@ -41,7 +40,6 @@ const submitReset = async () => {
       password: check.data.password,
       password_confirmation: check.data.confirm
     });
-    toast.success('Password updated', { description: 'You can now sign in with your new password.' });
     router.push('/auth/login');
   } catch (err) {
     if (err instanceof VexaValidationError) {

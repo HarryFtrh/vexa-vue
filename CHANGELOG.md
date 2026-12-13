@@ -5,6 +5,24 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.25.0] - 2026-12-13
+
+### Added
+
+- **Pinia 4 Persisted Stores (`src/stores/`)**: Added `useAbilityStore`, `useNavigationStore`, `useThemeStore`, and `useTenantStore` with `pinia-plugin-persistedstate` and migrated all layout/view/component consumers to idiomatic Pinia 4 stores.
+- **CASL 7 & `@casl/vue` 3 + `@vueuse/core` 15**: Powered RBAC/ABAC with `@casl/ability` 7 (`createMongoAbility`, inverted `!subject:action` rules, `route.meta: { action, subject }` guards, global `$can`/`<Can>`), and adopted `@vueuse/core` 15 (`useOnline`, `useTimeoutFn`, `useClipboard`, `useResizeObserver`).
+- **AI-Ready Template Docs**: Added `AGENTS.md` and `.agents/skills/vexa-template/SKILL.md` so AI coding agents immediately discover all 65 `V*` components, stores, SDK helpers, and semantic CSS tokens.
+- **Expanded Showcase & Tests (36/36 Suites)**: Added interactive `VTabs` (`pill` + `icon`, `grow`, `vertical`) showcase card in `UiComponentsView`, plus 5 new Vitest suites (`VCurrencyInput`, `VOtpInput`, `VCopyButton`, `VDocStatusBar`, and Pinia `stores.test.ts`).
+
+### Changed
+
+- **SweetAlert-First Feedback Across All Views**: Eliminated noisy corner `toast.*` calls across all 27 app views, `VFileUpload`, and `TopbarMenus` in favor of centered SweetAlert `dialog.alert({ tone: 'success', timer })` / `dialog.error` / `dialog.confirm` and inline `VButton :state` feedback (keeping `VToaster` in `UiOverlaysTab` showcase).
+- **CI Format Gate & Docs Sync**: Added `npm run format:check` to `.github/workflows/ci.yml`, fixed `VITE_API_URL` env var name in `README.md`, and added `VTabs` & CASL 7 recipes to `docs/COMPONENTS.md`.
+
+### Fixed
+
+- **VTabs Sliding Pill Alignment**: Aligned horizontal/vertical `variant="pill"` sliding indicator with both `offsetLeft` and `offsetTop`.
+
 ## [2.24.0] - 2026-12-07
 
 ### Added

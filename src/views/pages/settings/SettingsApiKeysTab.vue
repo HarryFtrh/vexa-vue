@@ -3,7 +3,6 @@ import { onMounted, ref } from 'vue';
 import type { ApiTokenItem, WebhookEndpointItem } from '@/data';
 import { VexaValidationError } from '@/sdk';
 import { vexaClient } from '@/sdk/instance';
-import { toast } from '@/composables/useToast';
 import { dialog } from '@/composables/useDialog';
 import { VBadge, VButton, VCodeBlock, VCopyButton, VInput } from '@/components/ui';
 import { Trash2, Webhook } from '@lucide/vue';
@@ -16,6 +15,7 @@ const availableScopes = ['users:read', 'queue:write', 'metrics:read', 'cache:flu
 const plainTextToken = ref('');
 
 const newWebhookUrl = ref('');
+const webhookBtnState = ref<'idle' | 'success'>('idle');
 const webhookEvents = ref<string[]>(['invoice.paid', 'queue.dlq_alert']);
 const availableEvents = ['invoice.paid', 'user.created', 'subscription.updated', 'queue.dlq_alert'];
 
@@ -39,17 +39,21 @@ const toggleEvent = (ev: string) => {
 
 const createToken = async () => {
   try {
+    const tokenName = newTokenName.value.trim();
     const res = await vexaClient.tokens.create(newTokenName.value, selectedScopes.value);
     plainTextToken.value = res.data.plainTextToken;
     newTokenName.value = '';
     await loadDeveloperSettings();
-    toast.success('Bearer API token generated', {
-      description: 'Copy your secret token now — it will not be shown again.'
+    dialog.alert({
+      title: 'API Token Created',
+      description: tokenName
+        ? `Token "${tokenName}" has been generated.`
+        : 'Your new API bearer token has been generated.',
+      tone: 'success',
+      timer: 1800
     });
   } catch (err) {
-    toast.error('Failed to create API token', {
-      description: err instanceof VexaValidationError ? err.message : undefined
-    });
+    dialog.error('Failed to create API token', err instanceof VexaValidationError ? err.message : undefined);
   }
 };
 
@@ -63,21 +67,32 @@ const revokeToken = async (id: string) => {
   if (!ok) return;
   await vexaClient.tokens.revoke(id);
   await loadDeveloperSettings();
-  toast.success('API token revoked');
+  dialog.alert({
+    title: 'API Token Revoked',
+    description: 'The bearer token has been revoked immediately.',
+    tone: 'success',
+    timer: 1800
+  });
 };
 
 const addWebhook = async () => {
   try {
+    const url = newWebhookUrl.value.trim();
     await vexaClient.tokens.createWebhook(newWebhookUrl.value, webhookEvents.value);
     newWebhookUrl.value = '';
     await loadDeveloperSettings();
-    toast.success('Webhook endpoint registered', {
-      description: 'Payloads will be signed with HMAC-SHA256 (`X-Vexa-Signature`).'
+    webhookBtnState.value = 'success';
+    dialog.alert({
+      title: 'Webhook Created',
+      description: `Endpoint ${url} has been registered.`,
+      tone: 'success',
+      timer: 1800
     });
+    setTimeout(() => {
+      webhookBtnState.value = 'idle';
+    }, 2000);
   } catch (err) {
-    toast.error('Invalid webhook URL', {
-      description: err instanceof VexaValidationError ? err.message : undefined
-    });
+    dialog.error('Invalid webhook URL', err instanceof VexaValidationError ? err.message : undefined);
   }
 };
 
@@ -188,7 +203,15 @@ onMounted(loadDeveloperSettings);
             {{ ev }}
           </button>
         </div>
-        <VButton type="submit" variant="primary" size="md">Add Endpoint</VButton>
+        <VButton
+          type="submit"
+          variant="primary"
+          size="md"
+          :state="webhookBtnState"
+          state-label="Endpoint Added"
+        >
+          Add Endpoint
+        </VButton>
       </form>
 
       <div class="border-border divide-y rounded-lg border">

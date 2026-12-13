@@ -5,6 +5,7 @@ import AppearanceStudio from '@/components/layout/AppearanceStudio.vue';
 import SettingsSecurityTab from './settings/SettingsSecurityTab.vue';
 import SettingsApiKeysTab from './settings/SettingsApiKeysTab.vue';
 import { VButton, VInput, VPageHeader, VStatusBar, VSwitch, VTabs } from '@/components/ui';
+import { dialog } from '@/composables/useDialog';
 
 type SettingsTab = 'account' | 'appearance' | 'security' | 'api-keys' | 'notifications';
 
@@ -50,6 +51,12 @@ const save = () => {
     saveBtnState.value = 'success';
     saveStatus.value = 'saved';
     lastSavedAt.value = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+    dialog.alert({
+      title: 'Changes Saved',
+      description: 'Your account profile has been updated.',
+      tone: 'success',
+      timer: 1800
+    });
     setTimeout(() => {
       saveBtnState.value = 'idle';
     }, 1800);

@@ -2,11 +2,11 @@
 import { computed } from 'vue';
 import type { EChartsCoreOption } from 'echarts/core';
 import { getChartPalette } from '@/utils/theme';
-import { useTheme } from '@/composables/useTheme';
+import { useThemeStore } from '@/stores';
 import VEChart from '@/components/ui/widgets/VEChart.vue';
 import VBadge from '@/components/ui/primitives/VBadge.vue';
 
-const { theme } = useTheme();
+const { theme } = useThemeStore();
 const palette = computed(() => getChartPalette(theme.mode, theme.preset));
 
 const areaOption = computed<EChartsCoreOption>(() => {
