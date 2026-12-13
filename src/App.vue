@@ -7,9 +7,9 @@ import DashboardLayout from '@/layouts/DashboardLayout.vue';
 import VDialogHost from '@/components/ui/overlays/VDialogHost.vue';
 import VNetworkBanner from '@/components/ui/overlays/VNetworkBanner.vue';
 import VToaster from '@/components/ui/overlays/VToaster.vue';
-import { useTheme } from '@/composables/useTheme';
+import { useThemeStore } from '@/stores';
 
-useTheme();
+useThemeStore();
 const route = useRoute();
 const isBlank = computed(() => route.meta.layout === 'blank');
 

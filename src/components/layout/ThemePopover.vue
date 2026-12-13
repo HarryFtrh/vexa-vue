@@ -7,14 +7,14 @@ import {
   type ThemeMode,
   type ThemePreset
 } from '@/utils/theme';
-import { useTheme } from '@/composables/useTheme';
+import { useThemeStore } from '@/stores';
 import { Check, Moon, RotateCcw, SlidersHorizontal, Sun, SunMoon } from '@lucide/vue';
 
 const emit = defineEmits<{
   navigate: [to: string];
 }>();
 
-const { theme, resetTheme } = useTheme();
+const { theme, resetTheme } = useThemeStore();
 const open = ref(false);
 const rootEl = ref<HTMLElement | null>(null);
 

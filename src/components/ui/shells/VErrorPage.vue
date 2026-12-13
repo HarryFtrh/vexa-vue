@@ -29,6 +29,12 @@ const toneClass = computed(() => {
   if (props.tone === 'warning') return 'bg-warning-soft text-warning';
   return 'bg-primary-soft text-primary';
 });
+
+const resolvedIllustration = computed(() =>
+  props.illustration.startsWith('/')
+    ? `${import.meta.env.BASE_URL}${props.illustration.slice(1)}`
+    : props.illustration
+);
 </script>
 
 <template>
@@ -57,7 +63,7 @@ const toneClass = computed(() => {
         >
           <img
             v-if="illustration"
-            :src="illustration"
+            :src="resolvedIllustration"
             :alt="illustrationAlt || title"
             class="aspect-[4/3] h-full w-full object-cover"
           />

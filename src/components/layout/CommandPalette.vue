@@ -2,7 +2,7 @@
 import { computed, nextTick, ref, watch } from 'vue';
 import type { GlobalSearchHit } from '@/sdk';
 import { vexaClient } from '@/sdk/instance';
-import { useTheme } from '@/composables/useTheme';
+import { useThemeStore } from '@/stores';
 import { Search, X } from '@lucide/vue';
 
 interface PaletteRoute {
@@ -24,7 +24,7 @@ const emit = defineEmits<{
   (e: 'open-customizer'): void;
 }>();
 
-const { theme, cycleMode, toggleSidebar } = useTheme();
+const { theme, cycleMode, toggleSidebar } = useThemeStore();
 const searchQuery = ref('');
 const searchHits = ref<GlobalSearchHit[]>([]);
 const paletteIndex = ref(0);

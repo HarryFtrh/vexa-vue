@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { onUnmounted, ref } from 'vue';
 import { UploadCloud, FileText, CheckCircle2, AlertCircle, X, RotateCcw, Loader2 } from '@lucide/vue';
-import { toast } from '@/composables/useToast';
+import { dialog } from '@/composables/useDialog';
 import { compressImageFile } from '@/utils/image';
 import { validateUploadFile } from '@/utils/uploadValidation';
 
@@ -66,11 +66,16 @@ const startUpload = async (entry: UploadEntry) => {
       entry.progress = 100;
       entry.status = 'done';
       emit('uploaded', entry.file);
-      toast.success('Upload complete', { description: entry.name });
+      dialog.alert({
+        title: 'Upload Complete',
+        description: entry.name,
+        tone: 'success',
+        timer: 1600
+      });
     } catch (err) {
       entry.status = 'error';
       entry.error = err instanceof Error ? err.message : 'Upload failed';
-      toast.error('Upload failed', { description: entry.name });
+      dialog.error('Upload failed', entry.name);
     }
     return;
   }
@@ -84,7 +89,12 @@ const startUpload = async (entry: UploadEntry) => {
       timers.delete(entry.id);
       entry.status = 'done';
       emit('uploaded', entry.file);
-      toast.success('File uploaded', { description: `${entry.name} (${formatBytes(entry.size)})` });
+      dialog.alert({
+        title: 'File Uploaded',
+        description: `${entry.name} (${formatBytes(entry.size)})`,
+        tone: 'success',
+        timer: 1600
+      });
     }
   }, 180);
   timers.set(entry.id, timer);
@@ -98,7 +108,7 @@ const addFiles = async (fileList: FileList | null) => {
     if (props.maxFiles !== undefined && activeCount >= props.maxFiles) {
       const reason = `Maximum ${props.maxFiles} file${props.maxFiles > 1 ? 's' : ''} allowed`;
       emit('rejected', { file: rawFile, reason });
-      toast.error('File limit reached', { description: `${rawFile.name}: ${reason}.` });
+      dialog.error('File limit reached', `${rawFile.name}: ${reason}.`);
       continue;
     }
 
@@ -122,7 +132,7 @@ const addFiles = async (fileList: FileList | null) => {
         error: reason
       });
       emit('rejected', { file: rawFile, reason });
-      toast.error('File rejected', { description: `${rawFile.name} — ${reason}.` });
+      dialog.error('File rejected', `${rawFile.name} — ${reason}.`);
       continue;
     }
 

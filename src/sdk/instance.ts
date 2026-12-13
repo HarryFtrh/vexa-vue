@@ -1,14 +1,12 @@
 import { createVexaClient, loadLocale } from '@/sdk';
-import { useTenant } from '@/composables/useTenant';
+import { useTenantStore } from '@/stores/tenant';
 import router from '@/router';
-
-const { tenant } = useTenant();
 
 export const vexaClient = createVexaClient({
   baseUrl: import.meta.env.VITE_API_URL || '',
   apiPrefix: import.meta.env.VITE_API_PREFIX,
   authPrefix: import.meta.env.VITE_AUTH_PREFIX,
-  getTenant: () => ({ ...tenant }),
+  getTenant: () => ({ ...useTenantStore().tenant }),
   getToken: () => (typeof window !== 'undefined' ? window.localStorage.getItem('vexa-auth-token') : null),
   getLocale: () => loadLocale(),
   onHttpError: (status) => {

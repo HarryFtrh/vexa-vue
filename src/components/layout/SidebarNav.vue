@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { useRouter } from 'vue-router';
 import type { NavGroup } from '@/data';
-import { useTheme } from '@/composables/useTheme';
+import { useThemeStore } from '@/stores';
 import Icon from '@/components/Icon.vue';
 import TenantSwitcher from '@/components/layout/TenantSwitcher.vue';
 import { ChevronRight, Command, PanelLeftClose, PanelLeftOpen } from '@lucide/vue';
@@ -19,7 +19,7 @@ const emit = defineEmits<{
 }>();
 
 const router = useRouter();
-const { theme, toggleSidebar } = useTheme();
+const { theme, toggleSidebar } = useThemeStore();
 const prefetched = new Set<string>();
 
 const prefetchRoute = (to?: string) => {

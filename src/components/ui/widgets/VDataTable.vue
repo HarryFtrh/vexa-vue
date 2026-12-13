@@ -17,41 +17,16 @@ import {
   type ColumnVisibilityState,
   type SortingState
 } from '@tanstack/vue-table';
-import {
-  AlignJustify,
-  ArrowDown,
-  ArrowUp,
-  ArrowUpDown,
-  Bookmark,
-  Check,
-  Columns3,
-  Download,
-  FileSpreadsheet,
-  List,
-  Minus,
-  Plus,
-  RotateCcw,
-  Rows3,
-  Trash2,
-  X
-} from '@lucide/vue';
+import { AlignJustify, ArrowDown, ArrowUp, ArrowUpDown, Check, List, Minus, Rows3, X } from '@lucide/vue';
 import { exportToCsv, exportToExcel } from '@/sdk/export';
 import VSkeleton from '../primitives/VSkeleton.vue';
 import VEmptyState from './VEmptyState.vue';
-import VPopover from '../overlays/VPopover.vue';
-import VCheckbox from '../primitives/VCheckbox.vue';
 import VSearchInput from './VSearchInput.vue';
 import VPagination from '../navigation/VPagination.vue';
-
-interface VDataColumn {
-  key: string;
-  label: string;
-  sortable?: boolean;
-  align?: 'left' | 'center' | 'right';
-  width?: string;
-}
-
-type DensityMode = 'compact' | 'comfortable' | 'spacious';
+import VDataTableViewsPopover from './table/VDataTableViewsPopover.vue';
+import VDataTableExportPopover from './table/VDataTableExportPopover.vue';
+import VDataTableColumnsPopover from './table/VDataTableColumnsPopover.vue';
+import type { DensityMode, SavedTableView, VDataColumn } from './table/tableTypes';
 
 const props = withDefaults(
   defineProps<{
@@ -394,15 +369,6 @@ const densityModes: { id: DensityMode; label: string; icon: typeof List }[] = [
   { id: 'spacious', label: 'Relaxed', icon: Rows3 }
 ];
 
-interface SavedTableView {
-  id: string;
-  name: string;
-  query: string;
-  sorting: SortingState;
-  columnVisibility: ColumnVisibilityState;
-  density: DensityMode;
-}
-
 const viewsStorageKey = computed(() => `vexa:table:views:${props.storageKey || 'default'}`);
 const loadSavedViews = (): SavedTableView[] => {
   if (!props.savedViews || typeof localStorage === 'undefined') return [];
@@ -416,7 +382,6 @@ const loadSavedViews = (): SavedTableView[] => {
 
 const views = ref<SavedTableView[]>(loadSavedViews());
 const activeViewId = ref<string>('');
-const newViewName = ref('');
 
 const persistViews = () => {
   if (typeof localStorage === 'undefined') return;
@@ -427,8 +392,8 @@ const persistViews = () => {
   }
 };
 
-const saveCurrentView = () => {
-  const name = newViewName.value.trim();
+const saveCurrentView = (rawName: string) => {
+  const name = rawName.trim();
   if (!name) return;
   const view: SavedTableView = {
     id: `v-${Date.now()}`,
@@ -440,7 +405,6 @@ const saveCurrentView = () => {
   };
   views.value = [view, ...views.value.filter((v) => v.name.toLowerCase() !== name.toLowerCase())];
   activeViewId.value = view.id;
-  newViewName.value = '';
   persistViews();
 };
 
@@ -562,179 +526,36 @@ const runExport = (format: 'csv' | 'excel') => {
             </button>
           </div>
 
-          <!-- Saved Views -->
-          <VPopover v-if="savedViews" title="Saved Views" width="16.5rem" align="right">
-            <template #trigger>
-              <button
-                type="button"
-                class="vexa-btn-press bg-card border-border text-secondary shadow-subtle inline-flex h-7 cursor-pointer items-center gap-1.5 rounded-lg border px-2.5 text-[11px] font-medium transition hover:opacity-90"
-              >
-                <Bookmark class="text-primary" :size="12" />
-                <span>Views</span>
-                <span
-                  v-if="views.length > 0"
-                  class="font-mono-num bg-subtle text-muted rounded px-1 py-0.5 text-[10px]"
-                >
-                  {{ views.length }}
-                </span>
-              </button>
-            </template>
-            <template #default="{ close }">
-              <div class="space-y-2.5">
-                <form class="flex items-center gap-1.5" @submit.prevent="saveCurrentView">
-                  <input
-                    v-model="newViewName"
-                    type="text"
-                    placeholder="Save current view..."
-                    class="vexa-input h-7 min-w-0 flex-1 rounded-md px-2 text-xs"
-                  />
-                  <button
-                    type="submit"
-                    :disabled="!newViewName.trim()"
-                    aria-label="Save view"
-                    class="vexa-btn-primary inline-flex h-7 w-7 shrink-0 cursor-pointer items-center justify-center rounded-md disabled:cursor-not-allowed disabled:opacity-45"
-                  >
-                    <Plus :size="13" />
-                  </button>
-                </form>
+          <VDataTableViewsPopover
+            v-if="savedViews"
+            :views="views"
+            :active-view-id="activeViewId"
+            @save="saveCurrentView"
+            @apply="applyView"
+            @delete="deleteView"
+            @reset="resetViewState"
+          />
 
-                <div v-if="views.length > 0" class="max-h-44 space-y-1 overflow-y-auto">
-                  <div
-                    v-for="view in views"
-                    :key="view.id"
-                    class="flex items-center justify-between gap-1 rounded-md px-2 py-1.5 text-xs transition"
-                    :class="activeViewId === view.id ? 'bg-primary-soft text-primary' : 'vexa-table-row'"
-                  >
-                    <button
-                      type="button"
-                      class="min-w-0 flex-1 cursor-pointer truncate text-left font-medium"
-                      @click="
-                        applyView(view);
-                        close();
-                      "
-                    >
-                      {{ view.name }}
-                    </button>
-                    <button
-                      type="button"
-                      aria-label="Delete view"
-                      class="text-muted hover:text-danger shrink-0 cursor-pointer p-0.5"
-                      @click.stop="deleteView(view.id)"
-                    >
-                      <Trash2 :size="11" />
-                    </button>
-                  </div>
-                </div>
-                <p v-else class="text-muted py-1 text-[11px]">
-                  Save your current search, sort, density, and visible columns.
-                </p>
+          <VDataTableExportPopover
+            v-if="exportable"
+            :columns="columns"
+            :target-row-count="exportTargetRows.length"
+            :has-selection="internalSelected.length > 0"
+            :exportable-count="exportColumns.length"
+            :is-column-checked="isExportColumnChecked"
+            @toggle-column="toggleExportColumn"
+            @export="runExport"
+          />
 
-                <div class="border-border border-t pt-2">
-                  <button
-                    type="button"
-                    class="text-muted hover:text-foreground inline-flex cursor-pointer items-center gap-1 text-[11px] font-medium"
-                    @click="
-                      resetViewState();
-                      close();
-                    "
-                  >
-                    <RotateCcw :size="11" /> Reset table state
-                  </button>
-                </div>
-              </div>
-            </template>
-          </VPopover>
-
-          <!-- Custom Export Builder -->
-          <VPopover v-if="exportable" title="Export Data" width="15.5rem" align="right">
-            <template #trigger>
-              <button
-                type="button"
-                class="vexa-btn-press bg-card border-border text-secondary shadow-subtle inline-flex h-7 cursor-pointer items-center gap-1.5 rounded-lg border px-2.5 text-[11px] font-medium transition hover:opacity-90"
-              >
-                <Download class="text-primary" :size="12" />
-                <span>Export</span>
-              </button>
-            </template>
-            <template #default="{ close }">
-              <div class="space-y-3">
-                <div class="text-muted flex items-center justify-between text-[11px]">
-                  <span>Columns to include</span>
-                  <span class="font-mono-num font-semibold">
-                    {{ exportTargetRows.length }}
-                    {{ internalSelected.length > 0 ? 'selected' : 'rows' }}
-                  </span>
-                </div>
-                <div class="flex max-h-40 flex-col gap-2 overflow-y-auto">
-                  <VCheckbox
-                    v-for="col in columns"
-                    :key="`exp-${col.key}`"
-                    :model-value="isExportColumnChecked(col.key)"
-                    :label="col.label"
-                    @update:model-value="toggleExportColumn(col.key, $event)"
-                  />
-                </div>
-                <div class="border-border grid grid-cols-2 gap-1.5 border-t pt-2.5">
-                  <button
-                    type="button"
-                    :disabled="exportColumns.length === 0 || exportTargetRows.length === 0"
-                    class="vexa-btn-primary inline-flex cursor-pointer items-center justify-center gap-1.5 rounded-md px-2.5 py-1.5 text-[11px] font-semibold disabled:cursor-not-allowed disabled:opacity-45"
-                    @click="
-                      runExport('csv');
-                      close();
-                    "
-                  >
-                    <Download :size="12" /> CSV
-                  </button>
-                  <button
-                    type="button"
-                    :disabled="exportColumns.length === 0 || exportTargetRows.length === 0"
-                    class="border-border bg-subtle text-foreground hover:bg-card inline-flex cursor-pointer items-center justify-center gap-1.5 rounded-md border px-2.5 py-1.5 text-[11px] font-semibold transition disabled:cursor-not-allowed disabled:opacity-45"
-                    @click="
-                      runExport('excel');
-                      close();
-                    "
-                  >
-                    <FileSpreadsheet :size="12" /> Excel
-                  </button>
-                </div>
-              </div>
-            </template>
-          </VPopover>
-
-          <!-- Column Visibility -->
-          <VPopover v-if="columnToggle" title="Visible Columns" width="14rem" align="right">
-            <template #trigger>
-              <button
-                type="button"
-                class="vexa-btn-press bg-card border-border text-secondary shadow-subtle inline-flex h-7 cursor-pointer items-center gap-1.5 rounded-lg border px-2.5 text-[11px] font-medium transition hover:opacity-90"
-              >
-                <Columns3 class="text-primary" :size="12" />
-                <span>Columns</span>
-                <span class="font-mono-num bg-subtle text-muted rounded px-1 py-0.5 text-[10px]">
-                  {{ visibleColumns.length }}/{{ columns.length }}
-                </span>
-              </button>
-            </template>
-            <div class="flex flex-col gap-2">
-              <VCheckbox
-                v-for="col in columns"
-                :key="col.key"
-                :model-value="isColumnVisible(col.key)"
-                :label="col.label"
-                @update:model-value="toggleColumn(col.key, $event)"
-              />
-              <div v-if="hiddenCount > 0" class="border-border border-t pt-2">
-                <button
-                  type="button"
-                  class="text-primary inline-flex cursor-pointer items-center gap-1 text-[11px] font-medium transition hover:opacity-80"
-                  @click="resetColumns"
-                >
-                  <RotateCcw :size="11" /> Show all columns
-                </button>
-              </div>
-            </div>
-          </VPopover>
+          <VDataTableColumnsPopover
+            v-if="columnToggle"
+            :columns="columns"
+            :visible-count="visibleColumns.length"
+            :hidden-count="hiddenCount"
+            :is-column-visible="isColumnVisible"
+            @toggle-column="toggleColumn"
+            @reset="resetColumns"
+          />
         </div>
       </div>
 

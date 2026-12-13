@@ -70,4 +70,36 @@ describe('VTabs', () => {
     expect(activeTab?.classes()).toContain('border-primary');
     expect(activeTab?.classes()).toContain('text-primary');
   });
+
+  it('supports ArrowRight keyboard navigation and skips disabled tabs', async () => {
+    const wrapper = mount(VTabs, {
+      props: {
+        modelValue: 'overview',
+        items: ITEMS
+      }
+    });
+
+    const tabs = wrapper.findAll('button[role="tab"]');
+    await tabs[0]?.trigger('keydown', { key: 'ArrowRight' });
+    expect(wrapper.emitted('update:modelValue')).toEqual([['analytics']]);
+  });
+
+  it('supports vertical orientation with ArrowDown navigation and grow mode', async () => {
+    const vertical = mount(VTabs, {
+      props: {
+        modelValue: 'overview',
+        items: ITEMS,
+        orientation: 'vertical',
+        variant: 'underline'
+      }
+    });
+    expect(vertical.get('[role="tablist"]').attributes('aria-orientation')).toBe('vertical');
+    await vertical.findAll('button[role="tab"]')[0]?.trigger('keydown', { key: 'ArrowDown' });
+    expect(vertical.emitted('update:modelValue')).toEqual([['analytics']]);
+
+    const grown = mount(VTabs, {
+      props: { modelValue: 'overview', items: ITEMS, grow: true }
+    });
+    expect(grown.findAll('button[role="tab"]')[0]?.classes()).toContain('flex-1');
+  });
 });

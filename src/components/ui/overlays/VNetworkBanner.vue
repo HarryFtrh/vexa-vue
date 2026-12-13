@@ -1,36 +1,28 @@
 <script setup lang="ts">
-import { onMounted, onUnmounted, ref } from 'vue';
+import { computed, ref, watch } from 'vue';
+import { useOnline, useTimeoutFn } from '@vueuse/core';
 import { Wifi, WifiOff } from '@lucide/vue';
 
-const isOffline = ref(false);
+const online = useOnline();
+const isOffline = computed(() => !online.value);
 const reconnected = ref(false);
-let timer: ReturnType<typeof setTimeout> | null = null;
 
-const handleOffline = () => {
-  isOffline.value = true;
-  reconnected.value = false;
-};
-
-const handleOnline = () => {
-  if (!isOffline.value) return;
-  isOffline.value = false;
-  reconnected.value = true;
-  if (timer) clearTimeout(timer);
-  timer = setTimeout(() => {
+const { start: startHideTimer, stop: stopHideTimer } = useTimeoutFn(
+  () => {
     reconnected.value = false;
-  }, 3000);
-};
+  },
+  3000,
+  { immediate: false }
+);
 
-onMounted(() => {
-  isOffline.value = typeof navigator !== 'undefined' ? !navigator.onLine : false;
-  window.addEventListener('offline', handleOffline);
-  window.addEventListener('online', handleOnline);
-});
-
-onUnmounted(() => {
-  window.removeEventListener('offline', handleOffline);
-  window.removeEventListener('online', handleOnline);
-  if (timer) clearTimeout(timer);
+watch(online, (nowOnline, wasOnline) => {
+  if (!nowOnline) {
+    stopHideTimer();
+    reconnected.value = false;
+  } else if (wasOnline === false) {
+    reconnected.value = true;
+    startHideTimer();
+  }
 });
 </script>
 
