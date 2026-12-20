@@ -9,7 +9,10 @@ const props = withDefaults(
     label?: string;
     placeholder?: string;
     error?: string;
+    required?: boolean;
     disabled?: boolean;
+    floating?: boolean;
+    id?: string;
   }>(),
   {
     currency: 'USD',
@@ -17,7 +20,10 @@ const props = withDefaults(
     label: '',
     placeholder: '0',
     error: '',
-    disabled: false
+    required: false,
+    disabled: false,
+    floating: true,
+    id: ''
   }
 );
 
@@ -70,6 +76,7 @@ function parseToCanonical(input: string): string {
 
 const displayValue = ref(formatDisplay(props.modelValue));
 const focused = ref(false);
+const useFloating = computed(() => props.floating && Boolean(props.label));
 
 watch(
   () => props.modelValue,
@@ -98,27 +105,49 @@ function onFocus() {
 
 <template>
   <div class="flex flex-col gap-1.5">
-    <label v-if="label" class="text-foreground text-xs font-medium">{{ label }}</label>
-    <div
-      class="bg-input rounded-control flex items-center overflow-hidden border transition-colors"
-      :class="error ? 'border-danger' : 'border-border focus-within:border-primary'"
-    >
-      <span
-        class="border-border bg-subtle text-muted border-r px-3 py-2 font-mono text-xs font-semibold select-none"
+    <label v-if="!useFloating && label" :for="id || undefined" class="text-foreground text-xs font-medium">
+      {{ label }}
+      <span v-if="required" class="text-danger">*</span>
+    </label>
+    <div class="relative">
+      <div
+        class="bg-input rounded-control flex items-center overflow-hidden border transition-colors"
+        :class="
+          error ? 'border-danger' : focused ? 'border-primary' : 'border-border focus-within:border-primary'
+        "
       >
-        {{ prefix }}
-      </span>
-      <input
-        :value="displayValue"
-        type="text"
-        inputmode="decimal"
-        :placeholder="placeholder"
-        :disabled="disabled"
-        class="text-foreground w-full bg-transparent px-3 py-2 text-right font-mono text-sm outline-none disabled:cursor-not-allowed disabled:opacity-50"
-        @input="onInput"
-        @focus="onFocus"
-        @blur="onBlur"
-      />
+        <span
+          class="border-border bg-subtle text-muted border-r px-3 font-mono text-xs font-semibold select-none"
+          :class="useFloating ? 'py-2.5' : 'py-2'"
+        >
+          {{ prefix }}
+        </span>
+        <input
+          :id="id || undefined"
+          :value="displayValue"
+          type="text"
+          inputmode="decimal"
+          :placeholder="placeholder"
+          :required="required"
+          :disabled="disabled"
+          class="text-foreground w-full bg-transparent px-3 text-right font-mono text-xs outline-none disabled:cursor-not-allowed disabled:opacity-50"
+          :class="useFloating ? 'py-2.5' : 'py-2'"
+          @input="onInput"
+          @focus="onFocus"
+          @blur="onBlur"
+        />
+      </div>
+      <label
+        v-if="useFloating"
+        :for="id || undefined"
+        class="vexa-floating-label"
+        data-floated="true"
+        :data-focused="focused ? 'true' : 'false'"
+        :data-error="error ? 'true' : 'false'"
+      >
+        {{ label }}
+        <span v-if="required" class="text-danger">*</span>
+      </label>
     </div>
     <p v-if="error" class="text-danger text-xs">{{ error }}</p>
   </div>

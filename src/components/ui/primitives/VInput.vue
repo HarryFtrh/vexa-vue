@@ -31,7 +31,7 @@ const props = withDefaults(
     mask: '',
     required: false,
     disabled: false,
-    floating: false,
+    floating: true,
     validateOnBlur: true,
     validator: undefined,
     id: ''

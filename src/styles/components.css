@@ -149,6 +149,7 @@
     pointer-events: none;
     transition:
       top 0.16s cubic-bezier(0.16, 1, 0.3, 1),
+      left 0.16s cubic-bezier(0.16, 1, 0.3, 1),
       transform 0.16s cubic-bezier(0.16, 1, 0.3, 1),
       font-size 0.16s cubic-bezier(0.16, 1, 0.3, 1),
       color 0.16s ease,
@@ -158,8 +159,15 @@
     top: 12px;
     transform: none;
   }
-  .vexa-input:focus ~ .vexa-floating-label,
-  .vexa-input:not(:placeholder-shown) ~ .vexa-floating-label {
+  .vexa-floating-label--with-icon {
+    left: 30px;
+  }
+  .vexa-floating-label--with-icon[data-floated='true'] {
+    left: 11px;
+  }
+  :is(input, textarea).vexa-input:focus ~ .vexa-floating-label,
+  :is(input, textarea).vexa-input:not(:placeholder-shown) ~ .vexa-floating-label,
+  .vexa-floating-label[data-floated='true'] {
     top: 0;
     transform: translateY(-50%);
     font-size: 10px;
@@ -167,10 +175,12 @@
     background-color: var(--bg-card);
     color: var(--text-secondary);
   }
-  .vexa-input:focus ~ .vexa-floating-label {
+  :is(input, textarea).vexa-input:focus ~ .vexa-floating-label,
+  .vexa-floating-label[data-focused='true'] {
     color: var(--primary);
   }
-  .vexa-input[data-error='true'] ~ .vexa-floating-label {
+  :is(input, textarea).vexa-input[data-error='true'] ~ .vexa-floating-label,
+  .vexa-floating-label[data-error='true'] {
     color: var(--danger);
   }
 

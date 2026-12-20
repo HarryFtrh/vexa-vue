@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { computed } from 'vue';
 import { nowInTimezone } from '@/utils/datetime';
 import VDatePicker from './VDatePicker.vue';
 
@@ -11,13 +12,27 @@ const props = withDefaults(
   defineProps<{
     modelValue: DateRangeValue;
     label?: string;
+    placeholder?: string;
+    error?: string | string[];
+    required?: boolean;
+    disabled?: boolean;
+    floating?: boolean;
     showPresets?: boolean;
+    id?: string;
   }>(),
   {
     label: '',
-    showPresets: true
+    placeholder: 'Select date range...',
+    error: '',
+    required: false,
+    disabled: false,
+    floating: true,
+    showPresets: true,
+    id: ''
   }
 );
+
+const useFloating = computed(() => props.floating && Boolean(props.label));
 
 const emit = defineEmits<{
   'update:modelValue': [value: DateRangeValue];
@@ -88,12 +103,21 @@ const presets: { key: PresetKey; label: string }[] = [
 
 <template>
   <div class="flex flex-col gap-2">
-    <label v-if="label" class="text-foreground text-xs font-medium">{{ label }}</label>
+    <label v-if="!useFloating && label" :for="id || undefined" class="text-foreground text-xs font-medium">
+      {{ label }}
+      <span v-if="required" class="text-danger">*</span>
+    </label>
     <div class="flex flex-wrap items-center gap-2">
       <VDatePicker
+        :id="id || undefined"
         mode="range"
         :model-value="props.modelValue"
-        placeholder="Select date range..."
+        :label="useFloating ? label : ''"
+        :placeholder="placeholder"
+        :error="error"
+        :required="required"
+        :disabled="disabled"
+        :floating="floating"
         @update:model-value="handlePickerUpdate"
       />
 

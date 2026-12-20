@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { onBeforeUnmount, onMounted, ref, watch } from 'vue';
+import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue';
 import { ChevronDown, Loader2, Search, X } from '@lucide/vue';
 
 export interface AsyncSelectOption {
@@ -18,6 +18,9 @@ const props = withDefaults(
     debounceMs?: number;
     error?: string;
     disabled?: boolean;
+    required?: boolean;
+    floating?: boolean;
+    id?: string;
   }>(),
   {
     label: '',
@@ -25,7 +28,10 @@ const props = withDefaults(
     initialLabel: '',
     debounceMs: 250,
     error: '',
-    disabled: false
+    disabled: false,
+    required: false,
+    floating: true,
+    id: ''
   }
 );
 
@@ -36,12 +42,18 @@ const emit = defineEmits<{
 
 const rootRef = ref<HTMLElement | null>(null);
 const open = ref(false);
+const focused = ref(false);
 const query = ref('');
 const selectedLabel = ref(props.initialLabel);
 const options = ref<AsyncSelectOption[]>([]);
 const loading = ref(false);
 const activeIndex = ref(0);
 let timer: ReturnType<typeof setTimeout> | null = null;
+
+const useFloating = computed(() => props.floating && Boolean(props.label));
+const hasValue = computed(() => Boolean(selectedLabel.value || props.modelValue));
+const isFloated = computed(() => open.value || hasValue.value);
+const isFocused = computed(() => open.value || focused.value);
 
 watch(
   () => props.initialLabel,
@@ -127,31 +139,61 @@ onBeforeUnmount(() => {
 
 <template>
   <div ref="rootRef" class="relative flex flex-col gap-1.5" @keydown="onKeydown">
-    <label v-if="label" class="text-foreground text-xs font-medium">{{ label }}</label>
-    <div
-      class="bg-input rounded-control flex items-center justify-between gap-2 border px-3 py-2 text-sm transition-colors"
-      :class="error ? 'border-danger' : 'border-border focus-within:border-primary'"
-    >
-      <button
-        type="button"
-        :disabled="disabled"
-        class="flex flex-1 items-center justify-between text-left outline-none disabled:opacity-50"
-        @click="open ? (open = false) : openMenu()"
+    <label v-if="!useFloating && label" :for="id || undefined" class="text-foreground text-xs font-medium">
+      {{ label }}
+      <span v-if="required" class="text-danger">*</span>
+    </label>
+    <div class="relative">
+      <div
+        class="bg-input rounded-control flex items-center justify-between gap-2 border px-3 text-xs transition-colors"
+        :class="[
+          useFloating ? 'py-2.5' : 'py-2',
+          error ? 'border-danger' : open ? 'border-primary' : 'border-border focus-within:border-primary'
+        ]"
       >
-        <span :class="selectedLabel ? 'text-foreground' : 'text-muted'">
-          {{ selectedLabel || placeholder }}
-        </span>
-      </button>
-      <button
-        v-if="modelValue && !disabled"
-        type="button"
-        aria-label="Clear selection"
-        class="text-muted hover:text-foreground"
-        @click.stop="clearSelection"
+        <button
+          :id="id || undefined"
+          type="button"
+          :disabled="disabled"
+          class="flex flex-1 items-center justify-between text-left outline-none disabled:opacity-50"
+          @click="open ? (open = false) : openMenu()"
+          @focus="focused = true"
+          @blur="focused = false"
+        >
+          <span
+            :class="
+              selectedLabel
+                ? 'text-foreground'
+                : useFloating && !isFloated
+                  ? 'opacity-0 select-none'
+                  : 'text-muted'
+            "
+          >
+            {{ selectedLabel || (useFloating && !isFloated ? '\u00A0' : placeholder) }}
+          </span>
+        </button>
+        <button
+          v-if="modelValue && !disabled"
+          type="button"
+          aria-label="Clear selection"
+          class="text-muted hover:text-foreground"
+          @click.stop="clearSelection"
+        >
+          <X class="h-3.5 w-3.5" />
+        </button>
+        <ChevronDown class="text-muted h-4 w-4 shrink-0" />
+      </div>
+      <label
+        v-if="useFloating"
+        :for="id || undefined"
+        class="vexa-floating-label"
+        :data-floated="isFloated ? 'true' : 'false'"
+        :data-focused="isFocused ? 'true' : 'false'"
+        :data-error="error ? 'true' : 'false'"
       >
-        <X class="h-3.5 w-3.5" />
-      </button>
-      <ChevronDown class="text-muted h-4 w-4" />
+        {{ label }}
+        <span v-if="required" class="text-danger">*</span>
+      </label>
     </div>
 
     <div

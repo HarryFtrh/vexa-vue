@@ -11,9 +11,25 @@ const props = withDefaults(
   defineProps<{
     mode?: PickerMode;
     modelValue?: string | DateRangeValue;
+    label?: string;
     placeholder?: string;
+    error?: string | string[];
+    required?: boolean;
+    disabled?: boolean;
+    floating?: boolean;
+    id?: string;
   }>(),
-  { mode: 'single', modelValue: '', placeholder: 'Select date...' }
+  {
+    mode: 'single',
+    modelValue: '',
+    label: '',
+    placeholder: 'Select date...',
+    error: '',
+    required: false,
+    disabled: false,
+    floating: true,
+    id: ''
+  }
 );
 
 const emit = defineEmits<{
@@ -24,6 +40,7 @@ const rootEl = ref<HTMLDivElement | null>(null);
 const triggerEl = ref<HTMLButtonElement | null>(null);
 const panelEl = ref<HTMLDivElement | null>(null);
 const open = ref(false);
+const focused = ref(false);
 let stopFloating: (() => void) | null = null;
 
 watch(open, async (isOpen) => {
@@ -113,6 +130,11 @@ const displayText = computed(() => {
   return '';
 });
 
+const errorMessage = computed(() => (Array.isArray(props.error) ? (props.error[0] ?? '') : props.error));
+const useFloating = computed(() => props.floating && Boolean(props.label));
+const isFloated = computed(() => open.value || Boolean(displayText.value));
+const isFocused = computed(() => open.value || focused.value);
+
 const yearDecadeStart = computed(() => Math.floor(viewYear.value / 12) * 12);
 const yearGrid = computed(() => Array.from({ length: 12 }, (_, i) => yearDecadeStart.value + i));
 
@@ -141,6 +163,7 @@ const syncViewToValue = () => {
 };
 
 const toggleOpen = () => {
+  if (props.disabled) return;
   open.value = !open.value;
   hoverIso.value = '';
   if (open.value) {
@@ -287,21 +310,56 @@ onUnmounted(() => {
 
 <template>
   <div ref="rootEl" class="relative inline-block w-full">
-    <button
-      ref="triggerEl"
-      type="button"
-      class="vexa-input flex w-full cursor-pointer items-center justify-between gap-2 px-3 py-2 text-left text-xs"
-      @click="toggleOpen"
-    >
-      <span class="flex items-center gap-2 truncate">
-        <Calendar class="text-muted" :size="14" :stroke-width="1.75" />
-        <span v-if="displayText" class="font-mono font-medium">{{ displayText }}</span>
-        <span class="text-muted" v-else>{{ placeholder }}</span>
-      </span>
-      <span v-if="displayText" class="text-muted rounded p-0.5 hover:opacity-80" @click.stop="clearVal">
-        <X :size="12" />
-      </span>
-    </button>
+    <label v-if="!useFloating && label" :for="id || undefined" class="mb-1.5 block text-xs font-semibold">
+      {{ label }}
+      <span v-if="required" class="text-danger">*</span>
+    </label>
+    <div class="relative">
+      <button
+        :id="id || undefined"
+        ref="triggerEl"
+        type="button"
+        :disabled="disabled"
+        class="vexa-input flex w-full cursor-pointer items-center justify-between gap-2 px-3 text-left text-xs disabled:cursor-not-allowed disabled:opacity-50"
+        :class="[
+          useFloating ? 'py-2.5' : 'py-2',
+          errorMessage
+            ? 'border-danger ring-danger-soft ring-3'
+            : open
+              ? 'border-primary ring-primary/30 ring-3'
+              : ''
+        ]"
+        @click="toggleOpen"
+        @focus="focused = true"
+        @blur="focused = false"
+      >
+        <span class="flex items-center gap-2 truncate">
+          <Calendar class="text-muted shrink-0" :size="14" :stroke-width="1.75" />
+          <span v-if="displayText" class="font-mono font-medium">{{ displayText }}</span>
+          <span v-else :class="useFloating && !isFloated ? 'opacity-0 select-none' : 'text-muted'">
+            {{ useFloating && !isFloated ? '\u00A0' : placeholder }}
+          </span>
+        </span>
+        <span
+          v-if="displayText && !disabled"
+          class="text-muted rounded p-0.5 hover:opacity-80"
+          @click.stop="clearVal"
+        >
+          <X :size="12" />
+        </span>
+      </button>
+      <label
+        v-if="useFloating"
+        :for="id || undefined"
+        class="vexa-floating-label vexa-floating-label--with-icon"
+        :data-floated="isFloated ? 'true' : 'false'"
+        :data-focused="isFocused ? 'true' : 'false'"
+        :data-error="errorMessage ? 'true' : 'false'"
+      >
+        {{ label }}
+        <span v-if="required" class="text-danger">*</span>
+      </label>
+    </div>
 
     <div
       v-if="open"
@@ -468,5 +526,9 @@ onUnmounted(() => {
         </div>
       </template>
     </div>
+
+    <p v-if="errorMessage" class="text-danger mt-1 text-[11px] font-medium">
+      {{ errorMessage }}
+    </p>
   </div>
 </template>
