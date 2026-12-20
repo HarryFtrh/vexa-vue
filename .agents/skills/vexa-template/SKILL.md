@@ -43,7 +43,7 @@ src/
 ├── sdk/                         # vexaClient (http.ts + client.ts), ability.ts, cache.ts, export.ts, schemas.ts, tenant.ts, enterprise.ts
 ├── data/                        # navigation.ts, dashboards.ts, apps/{users,invoices,workspace,schedule}.ts, enterprise.ts, saas.ts, wilayah.ts
 ├── utils/                       # cn, validation, indoValidation, decimal, datetime, auditDiff, offlineQueue, uploadValidation, pdf, image, xmlZip, echarts, floating, focusTrap, tour, telemetry, theme/{tokens,presets}
-├── styles/                      # main.css, tokens.css, presets.css, keyframes.css, motion.css, components.css, leaflet.css, print.css
+├── styles/                      # main.css, tokens.css, presets.css, components.css, ergonomics.css, leaflet.css, keyframes.css, motion.css, print.css
 └── views/                       # dashboards/, apps/, system/, pages/, ui/, auth/, errors/
 ```
 
@@ -99,7 +99,10 @@ Import from `@/components/ui` (or directly from subfolder for minimal bundle chu
   - Text: `text-foreground`, `text-secondary`, `text-muted`, `text-primary`, `text-primary-foreground`
   - Borders & Brand: `border-border`, `bg-primary-gradient`, `bg-primary-soft`, `shadow-brand`, `shadow-subtle`
   - Status: `text-success`, `text-warning`, `text-danger`, `border-warning`, `bg-success/10`
-- **Utility classes** (`src/styles/components.css` & `motion.css`): `.vexa-focus-ring`, `.vexa-btn-press`, `.vexa-no-scrollbar`, `.vexa-kbd`, `.vexa-no-print`, `.vexa-route-enter`, `.vexa-banner-glow`.
+- **Ergonomic Shorthands & Utilities** (`src/styles/ergonomics.css`, `components.css`, `motion.css`):
+  - **Layout**: `.vexa-page`, `.vexa-stack`, `.vexa-row`, `.vexa-between`, `.vexa-kpi-grid`, `.vexa-grid-2`, `.vexa-grid-3`, `.vexa-toolbar`, `.vexa-row-item`, `.vexa-surface-subtle`, `.vexa-divider`, `.vexa-subgrid-card`, `.vexa-cq`
+  - **Typography & Controls**: `.vexa-label`, `.vexa-kpi-value`, `.vexa-icon-btn`, `.vexa-field` (smart `:has()` focus/error label), `.vexa-autogrow`, `.vexa-truncate-2`, `.vexa-break-anywhere`
+  - **Motion, Scroll & A11y**: `.vexa-morph-pill`, `.vexa-scroll-shadow`, `.vexa-safe-bottom`, `.vexa-cv-auto`, `.vexa-reveal-on-scroll`, `.vexa-focus-ring`, `.vexa-btn-press`, `.vexa-no-scrollbar`, `.vexa-kbd`, `.vexa-no-print`, `.vexa-skip-link`
 - **Prefer `@vueuse/core` 15** (`useOnline`, `useClipboard`, `useResizeObserver`, `useDebounceFn`, `onClickOutside`, `useMediaQuery`) over manual DOM listeners.
 
 ## 7. Recipe: Adding a New CRUD Page

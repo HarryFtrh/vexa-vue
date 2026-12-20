@@ -139,6 +139,48 @@
     animation-delay: 335ms;
   }
 
+  /* Shared GPU-Composited Spring Morph Indicator (VTabs & VSegmented) */
+  .vexa-morph-pill {
+    transition:
+      transform 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+      width 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+      height 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: transform, width, height;
+  }
+
+  /* Symmetrical Overlay Enter / Leave Morph Transitions (VModal & VDrawer) */
+  .vexa-overlay-enter-active,
+  .vexa-overlay-leave-active {
+    transition: opacity 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .vexa-overlay-enter-from,
+  .vexa-overlay-leave-to {
+    opacity: 0;
+  }
+  .vexa-overlay-leave-active .vexa-modal-in {
+    transition:
+      transform 0.18s cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 0.18s ease;
+  }
+  .vexa-overlay-leave-to .vexa-modal-in {
+    opacity: 0;
+    transform: translate3d(0, 6px, 0) scale(0.97);
+  }
+  .vexa-overlay-leave-active .vexa-drawer-in,
+  .vexa-overlay-leave-active .vexa-drawer-in-left {
+    transition:
+      transform 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 0.2s ease;
+  }
+  .vexa-overlay-leave-to .vexa-drawer-in {
+    opacity: 0.4;
+    transform: translate3d(24px, 0, 0);
+  }
+  .vexa-overlay-leave-to .vexa-drawer-in-left {
+    opacity: 0.4;
+    transform: translate3d(-24px, 0, 0);
+  }
+
   .vexa-modal-in {
     animation: vexaModalIn 0.26s cubic-bezier(0.22, 1, 0.36, 1) both;
   }
@@ -203,10 +245,20 @@
     .vexa-drawer-in,
     .vexa-drawer-in-left,
     .vexa-dropdown-in,
+    .vexa-backdrop-in,
     .vexa-toast-in,
+    .vexa-swal-icon,
+    .vexa-morph-pill,
+    .vexa-skeleton,
+    .vexa-overlay-enter-active,
+    .vexa-overlay-leave-active,
     .vexa-progress-fill::after {
       animation: none !important;
       transition: none !important;
+    }
+    ::view-transition-old(root),
+    ::view-transition-new(root) {
+      animation: none !important;
     }
   }
 
@@ -268,4 +320,11 @@
   .vexa-swal-icon {
     animation: vexaSwalPop 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
   }
+}
+
+/* Native View Transitions API Theme Morph (Light <-> Dark) */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.3s;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
 }

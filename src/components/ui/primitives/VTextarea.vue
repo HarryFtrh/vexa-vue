@@ -57,7 +57,7 @@ const useFloating = computed(() => props.floating && Boolean(props.label));
         :disabled="disabled"
         :required="required"
         :data-error="errorText ? 'true' : undefined"
-        class="vexa-input w-full resize-y px-3 text-xs leading-relaxed disabled:cursor-not-allowed disabled:opacity-55"
+        class="vexa-input vexa-autogrow w-full resize-y px-3 text-xs leading-relaxed disabled:cursor-not-allowed disabled:opacity-55"
         :class="[useFloating ? 'py-2.5' : 'py-2', errorText ? 'border-danger ring-danger-soft ring-3' : '']"
         @input="emit('update:modelValue', ($event.target as HTMLTextAreaElement).value)"
       />

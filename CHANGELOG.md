@@ -5,6 +5,19 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.26.0] - 2026-12-20
+
+### Added
+
+- **Modern CSS Complete & Ergonomic Shorthands (`src/styles/ergonomics.css`)**: Added 17+ modern CSS standards (`::selection`, `accent-color`/`caret-color`, dark-mode autofill fix, `scroll-behavior` + `scroll-margin-top`, mobile tap polish, Firefox thin scrollbars, `prefers-contrast: more`, `forced-colors: active`, `interpolate-size`, `field-sizing: content` in `VTextarea`, `:has()` smart `.vexa-field`, RTL logical properties, named `@container`, CSS subgrid, `oklch` relative colors, `@starting-style`, scroll-driven reveal) plus 16 short-write ergonomic classes (`.vexa-page`, `.vexa-stack`, `.vexa-row`, `.vexa-between`, `.vexa-kpi-grid`, `.vexa-grid-2`, `.vexa-grid-3`, `.vexa-label`, `.vexa-kpi-value`, `.vexa-toolbar`, `.vexa-row-item`, `.vexa-icon-btn`, `.vexa-surface-subtle`, `.vexa-divider`, `.vexa-truncate-2`, `.vexa-break-anywhere`).
+- **Frontend Craftsmanship & A11y**: Added pure-CSS horizontal table scroll shadows (`.vexa-scroll-shadow` in `VDataTable`), `overscroll-contain` on modals/drawers/sidebar, mobile safe-area bottom insets (`.vexa-safe-bottom`), `scrollbar-gutter: stable`, `text-wrap: balance/pretty`, Skip-to-Main-Content link (`.vexa-skip-link`), and `aria-live="polite"` table pagination summary.
+
+### Changed
+
+- **Morph & Motion Physics**: Added GPU-composited sliding morph pill to `VSegmented` (matching `VTabs` via shared `.vexa-morph-pill`), symmetrical `<Transition name="vexa-overlay">` enter/leave morph for `VModal` & `VDrawer`, refined View Transitions Theme Morph (`::view-transition-old/new(root)`), tactile card hover lift (`@media (hover: hover)`), and complete `prefers-reduced-motion` coverage.
+- **Responsive Hardening**: Upgraded `VModal` (`max-h-[90dvh]` + scrollable body), `VDrawer` (`h-dvh max-w-[92vw]`), `VPageHeader` (`min-w-0` + responsive scale), `VStickyActionBar` (`vexa-no-print` + mobile button wrap), and `VSegmented` (single-row scroll).
+- **Safe Dependency Updates (`0 vulnerabilities`)**: Updated `vue 3.5.48`, `vue-router 5.7.6`, `pinia 4.1.1`, `vite 8.4.4`, `vue-tsc 3.4.3`, `@lucide/vue 1.94.0`, TanStack, Floating UI, ESLint, Prettier, and Playwright.
+
 ## [2.25.0] - 2026-12-13
 
 ### Added

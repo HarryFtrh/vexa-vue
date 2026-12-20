@@ -591,7 +591,7 @@ const runExport = (format: 'csv' | 'excel') => {
     </div>
 
     <!-- Scrollable Table Surface -->
-    <div class="overflow-x-auto">
+    <div class="vexa-scroll-shadow overflow-x-auto">
       <table class="w-full text-left text-xs" :class="{ 'vexa-table-striped': striped }">
         <thead class="vexa-table-thead text-2xs sticky top-0 z-10 uppercase">
           <tr>
@@ -719,7 +719,11 @@ const runExport = (format: 'csv' | 'excel') => {
     </div>
 
     <!-- Built-in Pagination or Custom Footer -->
-    <div v-if="pageSize > 0 && sortedRows.length > 0" class="border-border bg-subtle/35 border-t px-4 py-3">
+    <div
+      v-if="pageSize > 0 && sortedRows.length > 0"
+      aria-live="polite"
+      class="border-border bg-subtle/35 border-t px-4 py-3"
+    >
       <VPagination
         v-model:page="page"
         :total-pages="totalPages"

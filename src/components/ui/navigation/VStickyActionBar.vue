@@ -43,16 +43,16 @@ onBeforeUnmount(() => {
 
 <template>
   <div
-    class="no-print border-border bg-card/95 rounded-panel sticky bottom-0 z-30 flex flex-wrap items-center justify-between gap-3 border px-4 py-3 shadow-lg backdrop-blur"
+    class="vexa-no-print vexa-safe-bottom border-border bg-card/95 rounded-panel sticky bottom-0 z-30 flex flex-wrap items-center justify-between gap-3 border px-4 py-3 shadow-lg backdrop-blur"
   >
-    <div class="flex items-center gap-2 text-xs">
-      <span class="h-2 w-2 rounded-full" :class="dirty ? 'bg-warning' : 'bg-success'" />
+    <div class="flex min-w-0 items-center gap-2 text-xs">
+      <span class="h-2 w-2 shrink-0 rounded-full" :class="dirty ? 'bg-warning' : 'bg-success'" />
       <span class="text-muted">
         {{ statusText || (dirty ? 'Unsaved changes — press Ctrl+S to save' : 'All changes saved') }}
       </span>
     </div>
 
-    <div class="flex flex-wrap items-center gap-2">
+    <div class="flex w-full flex-wrap items-center justify-end gap-2 sm:w-auto">
       <slot name="left" />
       <button
         type="button"
