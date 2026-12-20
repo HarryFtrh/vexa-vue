@@ -80,7 +80,7 @@ const isGroupActive = (path: string, children?: Array<{ to: string }>) =>
     <TenantSwitcher variant="sidebar" :collapsed="theme.sidebarCollapsed" />
 
     <!-- Collapsible Tree Navigation -->
-    <nav class="flex-1 space-y-4 overflow-y-auto px-2.5 py-3">
+    <nav class="flex-1 space-y-4 overflow-y-auto overscroll-contain px-2.5 py-3">
       <div v-for="(group, gIdx) in groups" :key="gIdx" class="space-y-0.5">
         <div
           v-if="group.heading && !theme.sidebarCollapsed"

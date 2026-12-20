@@ -51,47 +51,49 @@ onUnmounted(() => {
 
 <template>
   <Teleport to="body">
-    <div
-      v-if="open"
-      role="dialog"
-      aria-modal="true"
-      :aria-labelledby="titleId"
-      :aria-describedby="description ? descId : undefined"
-      class="vexa-backdrop-in fixed inset-0 z-50 flex items-center justify-center bg-black/45 p-4 backdrop-blur-[2px]"
-      @click.self="close"
-    >
+    <Transition name="vexa-overlay">
       <div
-        ref="panelEl"
-        tabindex="-1"
-        class="vexa-modal-in bg-card text-foreground border-border shadow-popover w-[92vw] overflow-hidden rounded-xl border focus:outline-none"
-        :style="{ maxWidth: resolvedWidth }"
+        v-if="open"
+        role="dialog"
+        aria-modal="true"
+        :aria-labelledby="titleId"
+        :aria-describedby="description ? descId : undefined"
+        class="vexa-backdrop-in fixed inset-0 z-50 flex items-center justify-center bg-black/45 p-3 backdrop-blur-[2px] sm:p-4"
+        @click.self="close"
       >
-        <div class="border-border flex items-start justify-between gap-4 border-b px-5 py-4">
-          <div>
-            <h3 :id="titleId" class="text-sm font-semibold tracking-tight">{{ title }}</h3>
-            <p v-if="description" :id="descId" class="text-muted mt-0.5 text-xs">
-              {{ description }}
-            </p>
-          </div>
-          <button
-            type="button"
-            aria-label="Close dialog"
-            class="vexa-table-row vexa-focus-ring text-muted flex h-7 w-7 shrink-0 cursor-pointer items-center justify-center rounded-md"
-            @click="close"
-          >
-            <X :size="15" />
-          </button>
-        </div>
-        <div class="px-5 py-4">
-          <slot />
-        </div>
         <div
-          v-if="$slots.footer"
-          class="border-border bg-subtle flex items-center justify-end gap-2 border-t px-5 py-3.5"
+          ref="panelEl"
+          tabindex="-1"
+          class="vexa-modal-in bg-card text-foreground border-border shadow-popover flex max-h-[90dvh] w-[92vw] flex-col overflow-hidden rounded-xl border focus:outline-none"
+          :style="{ maxWidth: resolvedWidth }"
         >
-          <slot name="footer" />
+          <div class="border-border flex shrink-0 items-start justify-between gap-4 border-b px-5 py-4">
+            <div class="min-w-0">
+              <h3 :id="titleId" class="text-sm font-semibold tracking-tight">{{ title }}</h3>
+              <p v-if="description" :id="descId" class="text-muted mt-0.5 text-xs">
+                {{ description }}
+              </p>
+            </div>
+            <button
+              type="button"
+              aria-label="Close dialog"
+              class="vexa-table-row vexa-focus-ring text-muted flex h-7 w-7 shrink-0 cursor-pointer items-center justify-center rounded-md"
+              @click="close"
+            >
+              <X :size="15" />
+            </button>
+          </div>
+          <div class="min-h-0 flex-1 overflow-y-auto overscroll-contain px-5 py-4">
+            <slot />
+          </div>
+          <div
+            v-if="$slots.footer"
+            class="border-border bg-subtle flex shrink-0 flex-wrap items-center justify-end gap-2 border-t px-5 py-3.5"
+          >
+            <slot name="footer" />
+          </div>
         </div>
       </div>
-    </div>
+    </Transition>
   </Teleport>
 </template>

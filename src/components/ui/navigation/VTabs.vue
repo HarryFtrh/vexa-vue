@@ -126,7 +126,7 @@ const onKeydown = (e: KeyboardEvent, currentIdx: number) => {
     <span
       v-if="indicatorReady"
       aria-hidden="true"
-      class="pointer-events-none absolute transition-all duration-200 ease-out"
+      class="vexa-morph-pill pointer-events-none absolute"
       :class="
         variant === 'underline'
           ? orientation === 'vertical'

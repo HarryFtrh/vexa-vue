@@ -108,6 +108,7 @@ onUnmounted(() => window.removeEventListener('keydown', handleKeydown));
 </script>
 
 <template>
+  <a href="#vexa-main-content" class="vexa-skip-link">Skip to main content</a>
   <div v-if="showRouteBar" :key="navTick" class="vexa-route-bar" @animationend="showRouteBar = false" />
   <div class="text-foreground flex min-h-screen">
     <!-- Mobile Backdrop -->
@@ -214,7 +215,7 @@ onUnmounted(() => window.removeEventListener('keydown', handleKeydown));
         </div>
       </header>
 
-      <main class="@container flex-1 p-4 lg:p-6">
+      <main id="vexa-main-content" tabindex="-1" class="@container flex-1 p-4 focus:outline-none lg:p-6">
         <div
           :key="route.path"
           class="vexa-route-enter"

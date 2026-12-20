@@ -58,50 +58,52 @@ onBeforeUnmount(() => {
 
 <template>
   <Teleport to="body">
-    <div
-      v-if="open"
-      role="dialog"
-      aria-modal="true"
-      :aria-labelledby="titleId"
-      :aria-describedby="description ? descId : undefined"
-      class="fixed inset-0 z-50 flex"
-      :class="side === 'right' ? 'justify-end' : 'justify-start'"
-    >
-      <div class="vexa-backdrop-in fixed inset-0 bg-black/45 backdrop-blur-[2px]" @click="close" />
-      <aside
-        ref="panelEl"
-        tabindex="-1"
-        class="bg-card border-border text-foreground relative z-10 flex h-full w-full flex-col shadow-2xl focus:outline-none"
-        :class="[widthClass, side === 'left' ? 'vexa-drawer-in-left border-r' : 'vexa-drawer-in border-l']"
+    <Transition name="vexa-overlay">
+      <div
+        v-if="open"
+        role="dialog"
+        aria-modal="true"
+        :aria-labelledby="titleId"
+        :aria-describedby="description ? descId : undefined"
+        class="fixed inset-0 z-50 flex"
+        :class="side === 'right' ? 'justify-end' : 'justify-start'"
       >
-        <div class="border-border flex items-start justify-between gap-3 border-b px-5 py-4">
-          <div class="min-w-0">
-            <h3 :id="titleId" class="text-sm font-semibold tracking-tight">{{ title }}</h3>
-            <p v-if="description" :id="descId" class="text-muted mt-0.5 text-xs">
-              {{ description }}
-            </p>
-          </div>
-          <button
-            type="button"
-            class="vexa-table-row text-muted flex h-7 w-7 shrink-0 cursor-pointer items-center justify-center rounded-md"
-            aria-label="Close drawer"
-            @click="close"
-          >
-            <X :size="15" />
-          </button>
-        </div>
-
-        <div class="flex-1 overflow-y-auto px-5 py-4">
-          <slot />
-        </div>
-
-        <div
-          v-if="$slots.footer"
-          class="border-border bg-subtle flex items-center justify-end gap-2 border-t px-5 py-3.5"
+        <div class="vexa-backdrop-in fixed inset-0 bg-black/45 backdrop-blur-[2px]" @click="close" />
+        <aside
+          ref="panelEl"
+          tabindex="-1"
+          class="bg-card border-border text-foreground relative z-10 flex h-dvh w-full max-w-[92vw] flex-col shadow-2xl focus:outline-none"
+          :class="[widthClass, side === 'left' ? 'vexa-drawer-in-left border-r' : 'vexa-drawer-in border-l']"
         >
-          <slot name="footer" />
-        </div>
-      </aside>
-    </div>
+          <div class="border-border flex items-start justify-between gap-3 border-b px-5 py-4">
+            <div class="min-w-0">
+              <h3 :id="titleId" class="text-sm font-semibold tracking-tight">{{ title }}</h3>
+              <p v-if="description" :id="descId" class="text-muted mt-0.5 text-xs">
+                {{ description }}
+              </p>
+            </div>
+            <button
+              type="button"
+              class="vexa-table-row text-muted flex h-7 w-7 shrink-0 cursor-pointer items-center justify-center rounded-md"
+              aria-label="Close drawer"
+              @click="close"
+            >
+              <X :size="15" />
+            </button>
+          </div>
+
+          <div class="flex-1 overflow-y-auto overscroll-contain px-5 py-4">
+            <slot />
+          </div>
+
+          <div
+            v-if="$slots.footer"
+            class="vexa-safe-bottom border-border bg-subtle flex shrink-0 flex-wrap items-center justify-end gap-2 border-t px-5 py-3.5"
+          >
+            <slot name="footer" />
+          </div>
+        </aside>
+      </div>
+    </Transition>
   </Teleport>
 </template>

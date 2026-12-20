@@ -1,0 +1,314 @@
+/* ==========================================================================
+   VEXA MODERN CSS COMPLETE (2024-2026) & ERGONOMIC SHORTHANDS
+   Zero-JS progressive enhancements, accessibility, RTL logical properties,
+   and concise utility classes so UI authoring stays short and consistent.
+   ========================================================================== */
+
+@layer base {
+  :root {
+    interpolate-size: allow-keywords;
+    accent-color: var(--primary);
+    caret-color: var(--primary);
+    font-synthesis: none;
+    text-rendering: optimizeLegibility;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    scrollbar-width: thin;
+    scrollbar-color: var(--border-strong) transparent;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
+  /* Offset anchor jumps below the sticky 55px topbar */
+  [id] {
+    scroll-margin-top: 72px;
+  }
+
+  /* Brand-aware text selection */
+  ::selection {
+    background-color: var(--primary-soft);
+    color: var(--primary);
+  }
+
+  /* Crisp mobile tap feel (no 300ms zoom delay, no harsh tap flash) */
+  button,
+  a,
+  [role='button'],
+  [role='tab'] {
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  /* Fix Chrome/Edge dark-mode autofill turning inputs bright white/blue */
+  input:-webkit-autofill,
+  input:-webkit-autofill:hover,
+  input:-webkit-autofill:focus,
+  textarea:-webkit-autofill,
+  select:-webkit-autofill {
+    -webkit-text-fill-color: var(--text-primary);
+    box-shadow: 0 0 0 1000px var(--bg-input) inset;
+    transition: background-color 9999s ease-out 0s;
+  }
+
+  /* macOS / iOS / Android Increase Contrast preference */
+  @media (prefers-contrast: more) {
+    :root {
+      --border-color: var(--border-strong);
+      --text-muted: var(--text-secondary);
+    }
+  }
+
+  /* Windows High Contrast / Forced Colors Mode (WCAG AAA) */
+  @media (forced-colors: active) {
+    .vexa-card,
+    .vexa-card-interactive,
+    .vexa-card-hero,
+    .vexa-input,
+    .vexa-btn-primary,
+    .vexa-focus-ring:focus-visible {
+      forced-color-adjust: auto;
+      outline: 1px solid CanvasText;
+    }
+  }
+
+  /* Progressive OKLCH relative color enhancement for perceptually uniform custom accents */
+  @supports (color: oklch(from red l c h)) {
+    [data-preset='custom'] {
+      --primary-hover: oklch(from var(--primary) calc(l - 0.06) c h);
+    }
+  }
+}
+
+@layer components {
+  /* ========================================================================
+     1. ERGONOMIC LAYOUT & SURFACE SHORTHANDS (Logical RTL-ready properties)
+     ======================================================================== */
+  .vexa-page {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    animation: vexaFadeUp 0.2s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  .vexa-route-enter .vexa-page {
+    animation: none;
+  }
+
+  .vexa-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .vexa-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.625rem;
+  }
+
+  .vexa-between {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+  }
+
+  .vexa-kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(1, minmax(0, 1fr));
+    gap: 1rem;
+  }
+  @media (min-width: 640px) {
+    .vexa-kpi-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @media (min-width: 1280px) {
+    .vexa-kpi-grid {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+
+  .vexa-grid-2 {
+    display: grid;
+    grid-template-columns: repeat(1, minmax(0, 1fr));
+    gap: 1rem;
+  }
+  @media (min-width: 1024px) {
+    .vexa-grid-2 {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  .vexa-grid-3 {
+    display: grid;
+    grid-template-columns: repeat(1, minmax(0, 1fr));
+    gap: 1rem;
+  }
+  @media (min-width: 768px) {
+    .vexa-grid-3 {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @media (min-width: 1280px) {
+    .vexa-grid-3 {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  .vexa-label {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
+
+  .vexa-kpi-value {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+    font-size: 1.25rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+
+  .vexa-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding-block: 0.875rem;
+    padding-inline: 1rem;
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  .vexa-row-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding-block: 0.875rem;
+    padding-inline: 0.875rem;
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+  }
+
+  .vexa-icon-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2rem;
+    height: 2rem;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border-color);
+    background-color: var(--bg-card);
+    color: var(--text-secondary);
+    cursor: pointer;
+    transition:
+      transform 0.1s cubic-bezier(0.16, 1, 0.3, 1),
+      background-color 0.14s ease,
+      color 0.14s ease,
+      border-color 0.14s ease;
+  }
+  .vexa-icon-btn:hover:not(:disabled) {
+    background-color: var(--bg-subtle);
+    color: var(--text-primary);
+    border-color: var(--border-strong);
+  }
+  .vexa-icon-btn:active:not(:disabled) {
+    transform: scale(0.96);
+  }
+  .vexa-icon-btn:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 3px var(--primary-ring);
+  }
+
+  .vexa-surface-subtle {
+    border: 1px solid var(--border-color);
+    background-color: var(--bg-subtle);
+    border-radius: var(--radius-md);
+    padding: 0.875rem;
+  }
+
+  .vexa-divider {
+    border-top: 1px solid var(--border-color);
+    margin-block: 1rem;
+  }
+
+  .vexa-truncate-2 {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    overflow: hidden;
+  }
+
+  .vexa-break-anywhere {
+    overflow-wrap: anywhere;
+  }
+
+  /* ========================================================================
+     2. MODERN CSS INTERACTIVE & CONTAINER PRIMITIVES
+     ======================================================================== */
+
+  /* Smart :has() form field — label automatically tracks focus & error states */
+  .vexa-field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.375rem;
+  }
+  .vexa-field > label {
+    transition: color 0.14s ease;
+  }
+  .vexa-field:has(:focus-visible) > label {
+    color: var(--primary);
+  }
+  .vexa-field:has([aria-invalid='true'], [data-error='true']) > label {
+    color: var(--danger);
+  }
+
+  /* Auto-growing textarea (CSS 2025 field-sizing with graceful fallback) */
+  .vexa-autogrow {
+    field-sizing: content;
+    min-height: 84px;
+    max-height: 280px;
+  }
+
+  /* Named card container query & CSS Subgrid alignment */
+  .vexa-cq {
+    container-type: inline-size;
+    container-name: vexa-card;
+  }
+
+  .vexa-subgrid-card {
+    display: grid;
+    grid-template-rows: subgrid;
+    grid-row: span 3;
+  }
+
+  /* Native @starting-style progressive entry enhancement for dropdowns/popovers */
+  @starting-style {
+    .vexa-dropdown-in {
+      opacity: 0;
+      transform: translate3d(0, -4px, 0) scale(0.98);
+    }
+  }
+
+  /* Progressive Scroll-Driven Reveal (zero JS IntersectionObserver) */
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .vexa-reveal-on-scroll {
+        animation: vexaFadeUp linear both;
+        animation-timeline: view();
+        animation-range: entry 0% cover 24%;
+      }
+    }
+  }
+}

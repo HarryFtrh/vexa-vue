@@ -2,6 +2,7 @@
 @import './tokens.css';
 @import './presets.css';
 @import './components.css';
+@import './ergonomics.css';
 @import './leaflet.css';
 @import './keyframes.css';
 @import './motion.css';

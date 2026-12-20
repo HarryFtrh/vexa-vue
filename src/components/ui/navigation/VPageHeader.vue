@@ -12,9 +12,9 @@ withDefaults(
 
 <template>
   <div class="flex flex-wrap items-end justify-between gap-3">
-    <div>
-      <div class="flex items-center gap-2">
-        <h1 class="text-xl font-bold tracking-tight">{{ title }}</h1>
+    <div class="min-w-0">
+      <div class="flex flex-wrap items-center gap-2">
+        <h1 class="text-lg font-bold tracking-tight sm:text-xl">{{ title }}</h1>
         <span
           v-if="badge"
           class="inline-flex items-center gap-1.5 rounded-full px-2 py-0.5 text-[10px] font-medium"
