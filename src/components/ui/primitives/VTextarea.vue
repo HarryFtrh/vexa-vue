@@ -24,7 +24,7 @@ const props = withDefaults(
     maxlength: undefined,
     disabled: false,
     required: false,
-    floating: false,
+    floating: true,
     id: undefined
   }
 );

@@ -17,14 +17,20 @@ const props = withDefaults(
     placeholder?: string;
     searchable?: boolean;
     disabled?: boolean;
+    required?: boolean;
+    floating?: boolean;
     error?: string;
+    id?: string;
   }>(),
   {
     label: '',
     placeholder: 'Select items...',
     searchable: true,
     disabled: false,
-    error: ''
+    required: false,
+    floating: true,
+    error: '',
+    id: ''
   }
 );
 
@@ -33,6 +39,7 @@ const emit = defineEmits<{
 }>();
 
 const open = ref(false);
+const focused = ref(false);
 const query = ref('');
 const rootEl = ref<HTMLElement | null>(null);
 const triggerEl = ref<HTMLElement | null>(null);
@@ -69,6 +76,9 @@ const filtered = computed(() => {
 });
 
 const selectedOptions = computed(() => normalized.value.filter((o) => props.modelValue.includes(o.value)));
+const useFloating = computed(() => props.floating && Boolean(props.label));
+const isFloated = computed(() => open.value || selectedOptions.value.length > 0);
+const isFocused = computed(() => open.value || focused.value);
 
 const toggleOption = (val: string) => {
   if (props.modelValue.includes(val)) {
@@ -124,46 +134,76 @@ onUnmounted(() => {
 
 <template>
   <div ref="rootEl" class="relative space-y-1.5">
-    <label v-if="label" class="text-secondary block text-xs font-medium">
+    <label
+      v-if="!useFloating && label"
+      :for="id || undefined"
+      class="text-secondary block text-xs font-medium"
+    >
       {{ label }}
+      <span v-if="required" class="text-danger">*</span>
     </label>
 
-    <button
-      ref="triggerEl"
-      type="button"
-      :disabled="disabled"
-      :aria-expanded="open"
-      aria-haspopup="listbox"
-      class="vexa-focus-ring bg-card text-foreground flex min-h-[36px] w-full cursor-pointer items-center justify-between gap-2 rounded-lg border px-2.5 py-1.5 text-left text-xs transition disabled:cursor-not-allowed disabled:opacity-50"
-      :class="error ? 'border-danger' : open ? 'border-primary' : 'border-border'"
-      @click="open = !open"
-    >
-      <div class="flex flex-1 flex-wrap items-center gap-1">
-        <template v-if="selectedOptions.length > 0">
-          <span
-            v-for="item in selectedOptions"
-            :key="item.value"
-            class="bg-primary-soft text-primary inline-flex items-center gap-1 rounded-md px-1.5 py-0.5 text-[11px] font-medium"
-          >
-            {{ item.label }}
+    <div class="relative">
+      <button
+        :id="id || undefined"
+        ref="triggerEl"
+        type="button"
+        :disabled="disabled"
+        :aria-expanded="open"
+        aria-haspopup="listbox"
+        class="vexa-focus-ring bg-card text-foreground flex w-full cursor-pointer items-center justify-between gap-2 rounded-lg border text-left text-xs transition disabled:cursor-not-allowed disabled:opacity-50"
+        :class="[
+          useFloating ? 'min-h-[40px] px-3 py-2' : 'min-h-[36px] px-2.5 py-1.5',
+          error ? 'border-danger' : open ? 'border-primary' : 'border-border'
+        ]"
+        @click="open = !open"
+        @focus="focused = true"
+        @blur="focused = false"
+      >
+        <div class="flex flex-1 flex-wrap items-center gap-1">
+          <template v-if="selectedOptions.length > 0">
             <span
-              role="button"
-              tabindex="-1"
-              class="cursor-pointer rounded hover:opacity-70"
-              @click.stop="removeTag(item.value)"
+              v-for="item in selectedOptions"
+              :key="item.value"
+              class="bg-primary-soft text-primary inline-flex items-center gap-1 rounded-md px-1.5 py-0.5 text-[11px] font-medium"
             >
-              <X :size="11" />
+              {{ item.label }}
+              <span
+                role="button"
+                tabindex="-1"
+                class="cursor-pointer rounded hover:opacity-70"
+                @click.stop="removeTag(item.value)"
+              >
+                <X :size="11" />
+              </span>
             </span>
+          </template>
+          <span
+            v-else
+            class="px-0.5"
+            :class="useFloating && !isFloated ? 'opacity-0 select-none' : 'text-muted'"
+          >
+            {{ useFloating && !isFloated ? '\u00A0' : placeholder }}
           </span>
-        </template>
-        <span v-else class="text-muted px-0.5">{{ placeholder }}</span>
-      </div>
-      <ChevronDown
-        :size="14"
-        class="text-muted shrink-0 transition-transform"
-        :class="open ? 'rotate-180' : ''"
-      />
-    </button>
+        </div>
+        <ChevronDown
+          :size="14"
+          class="text-muted shrink-0 transition-transform"
+          :class="open ? 'rotate-180' : ''"
+        />
+      </button>
+      <label
+        v-if="useFloating"
+        :for="id || undefined"
+        class="vexa-floating-label"
+        :data-floated="isFloated ? 'true' : 'false'"
+        :data-focused="isFocused ? 'true' : 'false'"
+        :data-error="error ? 'true' : 'false'"
+      >
+        {{ label }}
+        <span v-if="required" class="text-danger">*</span>
+      </label>
+    </div>
 
     <div
       v-if="open"

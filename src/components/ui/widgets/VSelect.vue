@@ -14,6 +14,8 @@ const props = withDefaults(
     error?: string | string[];
     disabled?: boolean;
     searchable?: boolean;
+    required?: boolean;
+    floating?: boolean;
     id?: string;
   }>(),
   {
@@ -22,6 +24,8 @@ const props = withDefaults(
     error: '',
     disabled: false,
     searchable: false,
+    required: false,
+    floating: true,
     id: ''
   }
 );
@@ -29,6 +33,7 @@ const props = withDefaults(
 const emit = defineEmits<{ (e: 'update:modelValue', val: string): void }>();
 
 const open = ref(false);
+const focused = ref(false);
 const query = ref('');
 const rootRef = ref<HTMLElement | null>(null);
 const triggerRef = ref<HTMLElement | null>(null);
@@ -64,6 +69,9 @@ const selectedOption = computed(() =>
 );
 
 const errorMessage = computed(() => (Array.isArray(props.error) ? (props.error[0] ?? '') : props.error));
+const useFloating = computed(() => props.floating && Boolean(props.label));
+const isFloated = computed(() => open.value || Boolean(selectedOption.value));
+const isFocused = computed(() => open.value || focused.value);
 
 const toggle = () => {
   if (props.disabled) return;
@@ -105,34 +113,62 @@ onBeforeUnmount(() => {
 
 <template>
   <div ref="rootRef" class="relative">
-    <label v-if="label" :for="id || undefined" class="mb-1.5 block text-xs font-semibold">{{ label }}</label>
-    <button
-      :id="id || undefined"
-      ref="triggerRef"
-      type="button"
-      role="combobox"
-      :aria-expanded="open"
-      aria-haspopup="listbox"
-      :disabled="disabled"
-      class="vexa-input vexa-focus-ring flex w-full cursor-pointer items-center justify-between gap-2 px-3 py-2 text-left text-xs disabled:cursor-not-allowed disabled:opacity-50"
-      :class="
-        errorMessage
-          ? 'border-danger ring-danger-soft ring-3'
-          : open
-            ? 'border-primary ring-primary/30 ring-3'
-            : ''
-      "
-      @click="toggle"
-    >
-      <span class="truncate" :class="selectedOption ? 'text-foreground' : 'text-muted'">
-        {{ selectedOption ? selectedOption.label : placeholder }}
-      </span>
-      <ChevronDown
-        :size="14"
-        class="text-muted shrink-0 transition-transform duration-150"
-        :class="open ? 'rotate-180' : ''"
-      />
-    </button>
+    <label v-if="!useFloating && label" :for="id || undefined" class="mb-1.5 block text-xs font-semibold">
+      {{ label }}
+      <span v-if="required" class="text-danger">*</span>
+    </label>
+    <div class="relative">
+      <button
+        :id="id || undefined"
+        ref="triggerRef"
+        type="button"
+        role="combobox"
+        :aria-expanded="open"
+        aria-haspopup="listbox"
+        :disabled="disabled"
+        class="vexa-input vexa-focus-ring flex w-full cursor-pointer items-center justify-between gap-2 px-3 text-left text-xs disabled:cursor-not-allowed disabled:opacity-50"
+        :class="[
+          useFloating ? 'py-2.5' : 'py-2',
+          errorMessage
+            ? 'border-danger ring-danger-soft ring-3'
+            : open
+              ? 'border-primary ring-primary/30 ring-3'
+              : ''
+        ]"
+        @click="toggle"
+        @focus="focused = true"
+        @blur="focused = false"
+      >
+        <span
+          class="truncate"
+          :class="
+            selectedOption
+              ? 'text-foreground'
+              : useFloating && !isFloated
+                ? 'opacity-0 select-none'
+                : 'text-muted'
+          "
+        >
+          {{ selectedOption ? selectedOption.label : useFloating && !isFloated ? '\u00A0' : placeholder }}
+        </span>
+        <ChevronDown
+          :size="14"
+          class="text-muted shrink-0 transition-transform duration-150"
+          :class="open ? 'rotate-180' : ''"
+        />
+      </button>
+      <label
+        v-if="useFloating"
+        :for="id || undefined"
+        class="vexa-floating-label"
+        :data-floated="isFloated ? 'true' : 'false'"
+        :data-focused="isFocused ? 'true' : 'false'"
+        :data-error="errorMessage ? 'true' : 'false'"
+      >
+        {{ label }}
+        <span v-if="required" class="text-danger">*</span>
+      </label>
+    </div>
 
     <div
       v-if="open"

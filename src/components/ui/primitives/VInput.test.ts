@@ -3,28 +3,40 @@ import { mount } from '@vue/test-utils';
 import VInput from './VInput.vue';
 
 describe('VInput', () => {
-  it('renders label, placeholder, hint, and required indicator', () => {
-    const wrapper = mount(VInput, {
+  it('renders floating label by default and supports static label with placeholder when floating is false', () => {
+    const floatingWrapper = mount(VInput, {
       props: {
-        id: 'email-field',
+        id: 'float-email',
         modelValue: '',
         label: 'Email Address',
-        placeholder: 'you@example.com',
         hint: 'We never share your email.',
         required: true
       }
     });
 
-    const label = wrapper.get('label');
-    expect(label.attributes('for')).toBe('email-field');
-    expect(label.text()).toContain('Email Address');
-    expect(label.text()).toContain('*');
+    const floatLabel = floatingWrapper.get('label');
+    expect(floatLabel.classes()).toContain('vexa-floating-label');
+    expect(floatLabel.attributes('for')).toBe('float-email');
+    expect(floatLabel.text()).toContain('Email Address');
+    expect(floatLabel.text()).toContain('*');
+    expect(floatingWrapper.get('input').attributes('placeholder')).toBe(' ');
+    expect(floatingWrapper.text()).toContain('We never share your email.');
 
-    const input = wrapper.get('input');
+    const staticWrapper = mount(VInput, {
+      props: {
+        id: 'email-field',
+        modelValue: '',
+        label: 'Email Address',
+        placeholder: 'you@example.com',
+        floating: false,
+        required: true
+      }
+    });
+
+    const input = staticWrapper.get('input');
     expect(input.attributes('id')).toBe('email-field');
     expect(input.attributes('placeholder')).toBe('you@example.com');
     expect(input.attributes('required')).toBeDefined();
-    expect(wrapper.text()).toContain('We never share your email.');
   });
 
   it('emits update:modelValue on input', async () => {
