@@ -61,17 +61,15 @@ onUnmounted(() => {
   <div ref="rootEl" class="relative">
     <button
       type="button"
-      class="flex cursor-pointer items-center gap-1.5 rounded-md border p-1.5 transition hover:opacity-85"
-      :class="
-        open ? 'border-primary text-primary bg-primary-soft' : 'border-border text-secondary bg-transparent'
-      "
+      class="vexa-focus-ring flex h-9 w-9 cursor-pointer items-center justify-center rounded-full transition"
+      :class="open ? 'bg-primary-soft text-primary' : 'text-secondary hover:bg-subtle hover:text-foreground'"
       aria-label="Theme & Palette"
       :aria-expanded="open"
       @click="open = !open"
     >
-      <Sun v-if="theme.mode === 'light'" :size="15" />
-      <Moon v-else-if="theme.mode === 'dark'" :size="15" />
-      <SunMoon v-else :size="15" />
+      <Sun v-if="theme.mode === 'light'" :size="18" />
+      <Moon v-else-if="theme.mode === 'dark'" :size="18" />
+      <SunMoon v-else :size="18" />
     </button>
 
     <div
