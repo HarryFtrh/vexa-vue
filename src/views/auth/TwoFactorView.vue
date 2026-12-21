@@ -5,9 +5,10 @@ import { VexaValidationError } from '@/sdk';
 import { vexaClient } from '@/sdk/instance';
 import { validateTwoFactor } from '@/utils/validation';
 import { ShieldCheck } from '@lucide/vue';
-import { VAlert, VAuthShell, VButton, VInput, VOtpInput, VQrCode } from '@/components/ui';
+import { VAlert, VAuthShell, VButton, VCopyButton, VInput, VOtpInput, VQrCode } from '@/components/ui';
 
 const router = useRouter();
+const totpSecret = 'JBSWY3DPEHPK3PXP';
 const useRecovery = ref(false);
 const otpCode = ref('');
 const recoveryCode = ref('');
@@ -53,20 +54,25 @@ const verify = async () => {
     brand-label="Vexa"
   >
     <template #logo-icon>
-      <ShieldCheck :size="16" />
+      <ShieldCheck :size="17" />
     </template>
 
     <VAlert v-if="errorMsg" variant="danger" :description="errorMsg" />
 
     <div
       v-if="!useRecovery"
-      class="border-border bg-subtle flex flex-col items-center gap-2 rounded-xl border p-4"
+      class="border-border/80 bg-card flex flex-col items-center gap-3 rounded-2xl border p-5 shadow-xs"
     >
-      <VQrCode
-        value="otpauth://totp/Vexa:harry@vexa.dev?secret=JBSWY3DPEHPK3PXP&issuer=Vexa"
-        :size="124"
-        caption="Secret: JBSW Y3DP EHPK 3PXP"
-      />
+      <VQrCode :value="`otpauth://totp/Vexa:harry@vexa.dev?secret=${totpSecret}&issuer=Vexa`" :size="128" />
+      <div
+        class="border-border/80 bg-subtle/70 flex w-full items-center justify-between gap-2 rounded-xl border px-3 py-2"
+      >
+        <div class="min-w-0">
+          <p class="text-muted text-[10px] font-semibold tracking-wider uppercase">TOTP Secret Key</p>
+          <p class="font-mono-num text-foreground truncate text-xs font-semibold">JBSW Y3DP EHPK 3PXP</p>
+        </div>
+        <VCopyButton :value="totpSecret" label="Copy" copied-label="Copied" />
+      </div>
     </div>
 
     <form class="space-y-4" novalidate @submit.prevent="verify">
@@ -100,7 +106,9 @@ const verify = async () => {
         >
           {{ useRecovery ? 'Use 6-digit authenticator code' : 'Use a recovery code instead' }}
         </button>
-        <router-link class="text-muted" to="/auth/login">Cancel</router-link>
+        <router-link class="text-muted hover:text-foreground transition-colors" to="/auth/login">
+          Cancel
+        </router-link>
       </div>
     </template>
   </VAuthShell>

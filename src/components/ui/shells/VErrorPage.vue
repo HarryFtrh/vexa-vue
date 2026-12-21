@@ -25,9 +25,9 @@ const props = withDefaults(
 );
 
 const toneClass = computed(() => {
-  if (props.tone === 'danger') return 'bg-danger-soft text-danger';
-  if (props.tone === 'warning') return 'bg-warning-soft text-warning';
-  return 'bg-primary-soft text-primary';
+  if (props.tone === 'danger') return 'bg-danger-soft text-danger border border-danger/20';
+  if (props.tone === 'warning') return 'bg-warning-soft text-warning border border-warning/20';
+  return 'bg-primary-soft text-primary border border-primary/20';
 });
 
 const resolvedIllustration = computed(() =>
@@ -38,28 +38,32 @@ const resolvedIllustration = computed(() =>
 </script>
 
 <template>
-  <div class="bg-body text-foreground flex min-h-screen flex-col items-center justify-center p-6 sm:p-10">
+  <div
+    class="vexa-auth-mesh text-foreground flex min-h-screen flex-col items-center justify-center p-6 sm:p-10"
+  >
     <div class="vexa-page-enter w-full max-w-4xl space-y-5">
       <!-- Quiet Top Brand Bar -->
       <div class="flex items-center justify-between px-1">
-        <router-link to="/dashboards/analytics" class="inline-flex items-center gap-2">
+        <router-link to="/dashboards/analytics" class="inline-flex items-center gap-2.5">
           <span
-            class="bg-primary text-primary-foreground flex h-7 w-7 items-center justify-center rounded-lg"
+            class="bg-primary-gradient text-primary-foreground shadow-brand flex h-8 w-8 items-center justify-center rounded-xl"
           >
-            <Command :size="14" />
+            <Command :size="15" />
           </span>
           <span class="text-sm font-bold tracking-tight">Vexa</span>
         </router-link>
-        <span class="text-muted font-mono text-[11px]">
+        <span
+          class="border-border/80 bg-card/80 text-muted rounded-full border px-2.5 py-1 font-mono text-[11px] backdrop-blur-sm"
+        >
           HTTP {{ code }}<template v-if="badge"> &middot; {{ badge }}</template>
         </span>
       </div>
 
       <!-- Editorial 2-Column Studio Card -->
-      <div class="vexa-card grid grid-cols-1 overflow-hidden md:grid-cols-12">
+      <div class="vexa-card grid grid-cols-1 overflow-hidden rounded-2xl shadow-2xl md:grid-cols-12">
         <!-- Left Artwork Panel -->
         <div
-          class="border-border bg-subtle relative flex items-center justify-center border-b md:col-span-6 md:border-r md:border-b-0"
+          class="border-border/70 bg-subtle/60 relative flex items-center justify-center border-b md:col-span-6 md:border-r md:border-b-0"
         >
           <img
             v-if="illustration"
@@ -85,7 +89,9 @@ const resolvedIllustration = computed(() =>
             <span>{{ badge }}</span>
           </div>
 
-          <p class="font-mono-num mt-4 text-5xl leading-none font-bold tracking-tight">
+          <p
+            class="font-mono-num text-foreground mt-4 text-5xl leading-none font-extrabold tracking-tight sm:text-6xl"
+          >
             {{ code }}
           </p>
           <h1 class="mt-3 text-xl font-bold tracking-tight">{{ title }}</h1>
@@ -99,9 +105,9 @@ const resolvedIllustration = computed(() =>
             <router-link
               v-if="actionLabel"
               :to="actionTo"
-              class="vexa-btn-primary inline-flex items-center gap-2 rounded-lg px-4 py-2.5 text-xs font-semibold"
+              class="vexa-btn-primary inline-flex h-11 items-center gap-2 rounded-xl px-5 text-sm font-semibold"
             >
-              <ArrowLeft :size="14" /> {{ actionLabel }}
+              <ArrowLeft :size="15" /> {{ actionLabel }}
             </router-link>
             <slot name="actions" />
           </div>

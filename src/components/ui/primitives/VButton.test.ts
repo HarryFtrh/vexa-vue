@@ -23,7 +23,8 @@ describe('VButton', () => {
     expect(secondary.get('button').attributes('type')).toBe('submit');
     expect(secondary.get('button').classes()).toContain('bg-card');
     expect(secondary.get('button').classes()).toContain('w-full');
-    expect(secondary.get('button').classes()).toContain('px-4');
+    expect(secondary.get('button').classes()).toContain('px-5');
+    expect(secondary.get('button').classes()).toContain('rounded-xl');
 
     const danger = mount(VButton, {
       props: { variant: 'danger', size: 'xs' },
