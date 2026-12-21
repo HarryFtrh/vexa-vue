@@ -2,11 +2,12 @@
 import { computed, onMounted, onUnmounted, ref, watch } from 'vue';
 import { INITIAL_NOTIFICATIONS, type NotificationItem } from '@/data';
 import { vexaClient } from '@/sdk/instance';
-import { useTenantStore } from '@/stores';
+import { useAbilityStore, useTenantStore } from '@/stores';
 import { dialog } from '@/composables/useDialog';
 import { Bell, CreditCard, Lock, LogOut, Palette, Settings, User } from '@lucide/vue';
 
 const { tenant } = useTenantStore();
+const abilityStore = useAbilityStore();
 
 const emit = defineEmits<{
   navigate: [to: string];
@@ -89,15 +90,21 @@ onUnmounted(() => {
   <div class="relative">
     <button
       type="button"
-      class="border-border text-secondary relative cursor-pointer rounded-md border p-1.5 transition hover:opacity-80"
+      class="vexa-focus-ring relative flex h-9 w-9 cursor-pointer items-center justify-center rounded-full transition"
+      :class="
+        notifOpen ? 'bg-primary-soft text-primary' : 'text-secondary hover:bg-subtle hover:text-foreground'
+      "
       aria-label="Notifications"
       @click="
         notifOpen = !notifOpen;
         profileOpen = false;
       "
     >
-      <Bell :size="15" />
-      <span v-if="unreadCount > 0" class="bg-primary absolute -top-0.5 -right-0.5 h-2 w-2 rounded-full" />
+      <Bell :size="18" />
+      <span
+        v-if="unreadCount > 0"
+        class="bg-danger ring-card absolute top-1.5 right-1.5 h-2 w-2 rounded-full ring-2"
+      />
     </button>
 
     <div v-if="notifOpen" class="fixed inset-0 z-40" @click="notifOpen = false" />
@@ -144,22 +151,28 @@ onUnmounted(() => {
     </div>
   </div>
 
+  <span class="bg-border/70 mx-1 hidden h-5 w-px sm:inline-block" aria-hidden="true" />
+
   <!-- Profile Menu -->
   <div class="relative">
     <button
       type="button"
-      class="border-border flex cursor-pointer items-center gap-2 rounded-md border px-2 py-1 text-xs font-medium transition"
+      class="vexa-focus-ring hover:bg-subtle flex cursor-pointer items-center gap-2.5 rounded-full py-1 pr-2 pl-1 transition"
       @click="
         profileOpen = !profileOpen;
         notifOpen = false;
       "
     >
       <span
-        class="bg-primary text-primary-foreground flex h-5 w-5 items-center justify-center rounded font-mono text-[10px] font-bold"
+        class="bg-primary-gradient text-primary-foreground relative flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-xs font-bold shadow-xs"
       >
         HA
+        <span class="bg-success ring-card absolute right-0 bottom-0 h-2.5 w-2.5 rounded-full ring-2" />
       </span>
-      <span class="hidden md:inline">Harry</span>
+      <span class="hidden text-left leading-tight md:block">
+        <span class="text-foreground block text-xs font-semibold">Harry</span>
+        <span class="text-muted block text-[10px]">{{ abilityStore.activeRoleName }}</span>
+      </span>
     </button>
 
     <div v-if="profileOpen" class="fixed inset-0 z-40" @click="profileOpen = false" />
