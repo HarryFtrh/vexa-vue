@@ -374,7 +374,7 @@ const printInvoice = () => window.print();
           <div
             v-for="(item, idx) in draft.items"
             :key="idx"
-            class="border-border bg-subtle grid grid-cols-1 items-end gap-2 rounded-lg border p-2.5 sm:grid-cols-12"
+            class="border-border/80 bg-card grid grid-cols-1 items-center gap-2.5 rounded-xl border p-3 sm:grid-cols-12"
           >
             <div class="sm:col-span-5">
               <VInput v-model="item.name" label="Item" placeholder="Service or SKU" />
@@ -385,14 +385,14 @@ const printInvoice = () => window.print();
             <div class="sm:col-span-4">
               <VInput v-model="item.price" label="Unit Price ($)" type="number" />
             </div>
-            <div class="flex justify-end pb-1 sm:col-span-1">
+            <div class="flex justify-end sm:col-span-1">
               <VButton
                 variant="ghost"
                 size="xs"
                 :disabled="draft.items.length <= 1"
                 @click="removeLineItem(idx)"
               >
-                <Trash2 :size="13" />
+                <Trash2 :size="14" />
               </VButton>
             </div>
           </div>
