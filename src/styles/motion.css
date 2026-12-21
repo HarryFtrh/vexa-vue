@@ -303,13 +303,14 @@
     border-bottom: none;
   }
   tr.vexa-table-row:hover {
-    background-color: var(--bg-hover);
+    background-color: color-mix(in srgb, var(--primary-soft) 24%, var(--bg-hover));
   }
   tr.vexa-table-row-selected {
     background-color: color-mix(in srgb, var(--primary-soft) 55%, transparent) !important;
+    box-shadow: inset 3px 0 0 var(--primary);
   }
   tr.vexa-table-row-selected td:first-child {
-    box-shadow: inset 2.5px 0 0 var(--primary);
+    box-shadow: inset 3px 0 0 var(--primary);
   }
   .vexa-row-actions {
     opacity: 0.72;
