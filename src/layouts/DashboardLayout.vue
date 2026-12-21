@@ -11,6 +11,7 @@ import TenantSwitcher from '@/components/layout/TenantSwitcher.vue';
 import CommandPalette from '@/components/layout/CommandPalette.vue';
 import TopbarMenus from '@/components/layout/TopbarMenus.vue';
 import ThemePopover from '@/components/layout/ThemePopover.vue';
+import SessionLockModal from '@/components/layout/SessionLockModal.vue';
 import { Command, Menu, Search } from '@lucide/vue';
 
 const route = useRoute();
@@ -131,7 +132,11 @@ onUnmounted(() => window.removeEventListener('keydown', handleKeydown));
 
     <!-- Main Column -->
     <div class="flex min-w-0 flex-1 flex-col">
-      <header data-vexa-topbar class="bg-card border-border sticky top-0 z-30 border-b">
+      <header
+        data-vexa-topbar
+        data-vexa-shell-topbar
+        class="bg-card border-border sticky top-0 z-30 border-b"
+      >
         <div
           class="flex h-[55px] items-center justify-between gap-2 px-4 lg:px-6"
           :class="theme.contentWidth === 'boxed' ? 'mx-auto max-w-[1360px]' : ''"
@@ -235,5 +240,6 @@ onUnmounted(() => window.removeEventListener('keydown', handleKeydown));
       @open-customizer="navigateTo('/pages/settings?tab=appearance')"
     />
     <VShortcutsModal v-model:open="shortcutsOpen" />
+    <SessionLockModal />
   </div>
 </template>

@@ -17,7 +17,8 @@ const variantTextClass: Record<ToastVariant, string> = {
 <template>
   <div
     v-auto-animate="{ duration: 180 }"
-    class="pointer-events-none fixed right-4 bottom-4 left-4 z-[100] flex flex-col gap-2 sm:right-5 sm:bottom-5 sm:left-auto sm:w-[340px]"
+    aria-live="polite"
+    class="vexa-toast-stack pointer-events-none fixed right-4 bottom-4 left-4 z-[100] flex flex-col gap-2 sm:right-5 sm:bottom-5 sm:left-auto sm:w-[340px]"
   >
     <div
       v-for="item in toasts"

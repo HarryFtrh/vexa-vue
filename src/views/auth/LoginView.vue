@@ -1,16 +1,26 @@
 <script setup lang="ts">
 import { ref } from 'vue';
-import { useRouter } from 'vue-router';
+import { useRoute, useRouter } from 'vue-router';
 import { VexaValidationError } from '@/sdk';
 import { vexaClient } from '@/sdk/instance';
 import { validateLogin } from '@/utils/validation';
 import { useAbilityStore } from '@/stores';
-import { Command, Fingerprint } from '@lucide/vue';
+import { Command, Fingerprint, ShieldCheck } from '@lucide/vue';
 import { VAlert, VButton, VCheckbox, VInput } from '@/components/ui';
 
+const route = useRoute();
 const router = useRouter();
 const baseUrl = import.meta.env.BASE_URL;
 const { setPermissions } = useAbilityStore();
+
+const resolveSafeRedirect = (): string => {
+  const raw = route.query.redirect;
+  const candidate = Array.isArray(raw) ? raw[0] : raw;
+  if (typeof candidate === 'string' && /^\/(?!\/)/.test(candidate)) {
+    return candidate;
+  }
+  return '/dashboards/analytics';
+};
 const email = ref('harry@vexa.dev');
 const password = ref('secret123');
 const rememberMe = ref(true);
@@ -35,7 +45,7 @@ const login = async () => {
     if (res.data.user.permissions) {
       setPermissions(res.data.user.permissions, res.data.user.role);
     }
-    router.push('/dashboards/analytics');
+    router.push(resolveSafeRedirect());
   } catch (err) {
     if (err instanceof VexaValidationError) {
       errorMsg.value = err.message;
@@ -54,12 +64,12 @@ const loginOAuth = (provider: 'google' | 'github') => {
     return;
   }
   window.localStorage.setItem('vexa-auth-token', `mock-oauth-${provider}-token`);
-  router.push('/dashboards/analytics');
+  router.push(resolveSafeRedirect());
 };
 
 const loginPasskey = () => {
   window.localStorage.setItem('vexa-auth-token', 'mock-webauthn-passkey-token');
-  router.push('/dashboards/analytics');
+  router.push(resolveSafeRedirect());
 };
 </script>
 

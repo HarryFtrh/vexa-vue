@@ -142,7 +142,7 @@ const printInvoice = () => window.print();
   <div class="vexa-page-enter space-y-5">
     <!-- Invoice Detail Preview -->
     <template v-if="selected">
-      <div class="no-print flex flex-wrap items-center justify-between gap-2">
+      <div class="no-print vexa-no-print flex flex-wrap items-center justify-between gap-2">
         <VButton variant="secondary" size="sm" @click="selected = null">
           <ArrowLeft :size="14" /> Back to Invoices
         </VButton>
@@ -161,7 +161,7 @@ const printInvoice = () => window.print();
         </div>
       </div>
 
-      <div class="vexa-card space-y-6 p-4 sm:p-8">
+      <div class="vexa-card vexa-print-sheet space-y-6 p-4 sm:p-8">
         <div class="border-border flex flex-wrap justify-between gap-4 border-b pb-6">
           <div>
             <h2 class="text-primary text-xl font-bold tracking-tight">Vexa Studio</h2>
