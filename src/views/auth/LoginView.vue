@@ -1,16 +1,26 @@
 <script setup lang="ts">
 import { ref } from 'vue';
-import { useRouter } from 'vue-router';
+import { useRoute, useRouter } from 'vue-router';
 import { VexaValidationError } from '@/sdk';
 import { vexaClient } from '@/sdk/instance';
 import { validateLogin } from '@/utils/validation';
-import { useAbility } from '@/composables/useAbility';
-import { toast } from '@/composables/useToast';
-import { Command, Fingerprint } from '@lucide/vue';
+import { useAbilityStore } from '@/stores';
+import { Command, Fingerprint, ShieldCheck } from '@lucide/vue';
 import { VAlert, VButton, VCheckbox, VInput } from '@/components/ui';
 
+const route = useRoute();
 const router = useRouter();
-const { setPermissions } = useAbility();
+const baseUrl = import.meta.env.BASE_URL;
+const { setPermissions } = useAbilityStore();
+
+const resolveSafeRedirect = (): string => {
+  const raw = route.query.redirect;
+  const candidate = Array.isArray(raw) ? raw[0] : raw;
+  if (typeof candidate === 'string' && /^\/(?!\/)/.test(candidate)) {
+    return candidate;
+  }
+  return '/dashboards/analytics';
+};
 const email = ref('harry@vexa.dev');
 const password = ref('secret123');
 const rememberMe = ref(true);
@@ -35,7 +45,7 @@ const login = async () => {
     if (res.data.user.permissions) {
       setPermissions(res.data.user.permissions, res.data.user.role);
     }
-    router.push('/dashboards/analytics');
+    router.push(resolveSafeRedirect());
   } catch (err) {
     if (err instanceof VexaValidationError) {
       errorMsg.value = err.message;
@@ -54,18 +64,12 @@ const loginOAuth = (provider: 'google' | 'github') => {
     return;
   }
   window.localStorage.setItem('vexa-auth-token', `mock-oauth-${provider}-token`);
-  toast.success(`Signed in with ${provider === 'google' ? 'Google' : 'GitHub'}`, {
-    description: 'OAuth2 PKCE authentication flow simulated.'
-  });
-  router.push('/dashboards/analytics');
+  router.push(resolveSafeRedirect());
 };
 
 const loginPasskey = () => {
   window.localStorage.setItem('vexa-auth-token', 'mock-webauthn-passkey-token');
-  toast.success('Passkey assertion verified', {
-    description: 'Authenticated passwordlessly via WebAuthn Passkey.'
-  });
-  router.push('/dashboards/analytics');
+  router.push(resolveSafeRedirect());
 };
 </script>
 
@@ -95,7 +99,7 @@ const loginPasskey = () => {
       <div class="mx-auto my-auto w-full max-w-lg space-y-6 py-8">
         <div class="border-border bg-card overflow-hidden rounded-2xl border">
           <img
-            src="/illustrations/auth-showcase.webp"
+            :src="`${baseUrl}illustrations/auth-showcase.webp`"
             alt="Vexa architectural workspace sculpture"
             class="aspect-[4/3] w-full object-cover"
           />

@@ -16,6 +16,8 @@ export interface VexaClientOptions {
   timeoutMs?: number;
   getTenant?: () => TenantContext;
   getToken?: () => string | null;
+  /** Optional single-flight silent token refresh handler invoked once on concurrent 401 responses. */
+  refreshToken?: () => Promise<string | null>;
   getLocale?: () => string;
   /** Optional global handler invoked on 401/403/503 responses in live mode (e.g. redirect to /auth/login or /errors/*). */
   onHttpError?: (status: number, message: string, path: string) => void;
@@ -70,6 +72,12 @@ export function createHttpTransport(options: VexaClientOptions = {}) {
   const authPrefix = normalizePrefix(options.authPrefix, '/auth');
   const timeoutMs = options.timeoutMs ?? 15_000;
   const mode: 'live' | 'mock' = baseUrl ? 'live' : 'mock';
+  let activeRefresh: Promise<string | null> | null = null;
+
+  const isAuthRefreshPath = (path: string): boolean => {
+    const refreshEndpoint = authPrefix ? `${authPrefix}/refresh` : '/refresh';
+    return path === refreshEndpoint || path.endsWith('/refresh');
+  };
 
   const getHeaders = (method = 'GET'): Record<string, string> => {
     const tenant = options.getTenant ? options.getTenant() : DEFAULT_TENANT_CONTEXT;
@@ -95,7 +103,7 @@ export function createHttpTransport(options: VexaClientOptions = {}) {
     return headers;
   };
 
-  async function request<T>(path: string, init: RequestInit = {}): Promise<T> {
+  async function request<T>(path: string, init: RequestInit = {}, retried = false): Promise<T> {
     const method = init.method ?? 'GET';
     const signal =
       init.signal ??
@@ -111,6 +119,28 @@ export function createHttpTransport(options: VexaClientOptions = {}) {
         ...(init.headers as Record<string, string> | undefined)
       }
     });
+
+    if (res.status === 401 && options.refreshToken && !retried && !isAuthRefreshPath(path)) {
+      if (!activeRefresh) {
+        activeRefresh = Promise.resolve()
+          .then(() => options.refreshToken!())
+          .catch(() => null)
+          .finally(() => {
+            activeRefresh = null;
+          });
+      }
+      const newToken = await activeRefresh;
+      if (newToken) {
+        if (typeof window !== 'undefined') {
+          window.localStorage.setItem('vexa-auth-token', newToken);
+        }
+        const retryHeaders: Record<string, string> = {
+          ...(init.headers as Record<string, string> | undefined),
+          Authorization: `Bearer ${newToken}`
+        };
+        return request<T>(path, { ...init, headers: retryHeaders }, true);
+      }
+    }
 
     if (res.status === 422) {
       const body = (await res.json().catch(() => ({

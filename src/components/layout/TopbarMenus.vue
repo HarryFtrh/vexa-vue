@@ -4,7 +4,7 @@ import { INITIAL_NOTIFICATIONS, type NotificationItem } from '@/data';
 import { vexaClient } from '@/sdk/instance';
 import { useTenantStore } from '@/stores';
 import { dialog } from '@/composables/useDialog';
-import { Bell, CreditCard, LogOut, Palette, Settings, User } from '@lucide/vue';
+import { Bell, CreditCard, Lock, LogOut, Palette, Settings, User } from '@lucide/vue';
 
 const { tenant } = useTenantStore();
 
@@ -26,6 +26,12 @@ const go = (to: string) => {
   notifOpen.value = false;
   profileOpen.value = false;
   emit('navigate', to);
+};
+
+const lockScreen = () => {
+  notifOpen.value = false;
+  profileOpen.value = false;
+  window.dispatchEvent(new CustomEvent('vexa:session-lock'));
 };
 
 const onKeydown = (e: KeyboardEvent) => {
@@ -194,6 +200,13 @@ onUnmounted(() => {
         <CreditCard :size="14" /> Billing &amp; Usage
       </button>
       <div class="border-border my-1 border-t" />
+      <button
+        type="button"
+        class="vexa-table-row flex w-full cursor-pointer items-center gap-2 rounded-md px-2.5 py-1.5 text-xs"
+        @click="lockScreen"
+      >
+        <Lock :size="14" /> Lock Screen
+      </button>
       <button
         type="button"
         class="vexa-table-row text-danger flex w-full cursor-pointer items-center gap-2 rounded-md px-2.5 py-1.5 text-xs font-medium"
