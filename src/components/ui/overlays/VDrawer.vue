@@ -23,9 +23,9 @@ const panelEl = ref<HTMLElement | null>(null);
 let releaseTrap: (() => void) | null = null;
 
 const widthClass = computed(() => {
-  if (props.size === 'sm') return 'max-w-xs';
-  if (props.size === 'lg') return 'max-w-xl';
-  return 'max-w-md';
+  if (props.size === 'sm') return 'w-[min(92vw,20rem)]';
+  if (props.size === 'lg') return 'w-[min(92vw,36rem)]';
+  return 'w-[min(92vw,28rem)]';
 });
 
 const close = () => emit('update:open', false);
@@ -72,7 +72,7 @@ onBeforeUnmount(() => {
         <aside
           ref="panelEl"
           tabindex="-1"
-          class="bg-card border-border text-foreground relative z-10 flex h-dvh w-full max-w-[92vw] flex-col shadow-2xl focus:outline-none"
+          class="bg-card border-border text-foreground relative z-10 flex h-dvh flex-col shadow-2xl focus:outline-none"
           :class="[widthClass, side === 'left' ? 'vexa-drawer-in-left border-r' : 'vexa-drawer-in border-l']"
         >
           <div class="border-border flex items-start justify-between gap-3 border-b px-5 py-4">
@@ -84,11 +84,11 @@ onBeforeUnmount(() => {
             </div>
             <button
               type="button"
-              class="vexa-table-row text-muted flex h-7 w-7 shrink-0 cursor-pointer items-center justify-center rounded-md"
+              class="text-muted hover:bg-subtle hover:text-foreground flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-full transition-colors"
               aria-label="Close drawer"
               @click="close"
             >
-              <X :size="15" />
+              <X :size="16" />
             </button>
           </div>
 
