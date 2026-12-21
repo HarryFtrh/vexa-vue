@@ -65,7 +65,7 @@ onBeforeUnmount(() => {
         aria-modal="true"
         :aria-labelledby="titleId"
         :aria-describedby="description ? descId : undefined"
-        class="fixed inset-0 z-50 flex"
+        class="fixed inset-0 z-[60] flex"
         :class="side === 'right' ? 'justify-end' : 'justify-start'"
       >
         <div class="vexa-backdrop-in fixed inset-0 bg-black/45 backdrop-blur-[2px]" @click="close" />
