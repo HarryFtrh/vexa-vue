@@ -8,11 +8,33 @@ const props = withDefaults(
     totalPages: number;
     showing?: number;
     totalItems?: number;
+    pageSize?: number;
+    pageSizeOptions?: number[];
   }>(),
-  { showing: undefined, totalItems: undefined }
+  {
+    showing: undefined,
+    totalItems: undefined,
+    pageSize: undefined,
+    pageSizeOptions: () => [10, 25, 50]
+  }
 );
 
-const emit = defineEmits<{ (e: 'update:page', val: number): void }>();
+const emit = defineEmits<{
+  (e: 'update:page', val: number): void;
+  (e: 'update:pageSize', val: number): void;
+}>();
+
+const hasRange = computed(() => props.pageSize !== undefined && props.pageSize > 0);
+
+const rangeStart = computed(() => {
+  if (!hasRange.value || !props.totalItems) return 0;
+  return (props.page - 1) * (props.pageSize as number) + 1;
+});
+
+const rangeEnd = computed(() => {
+  if (!hasRange.value || !props.totalItems || props.showing === undefined) return 0;
+  return Math.min(props.totalItems, rangeStart.value + props.showing - 1);
+});
 
 const pageItems = computed<(number | '...')[]>(() => {
   const total = props.totalPages;
@@ -30,47 +52,68 @@ const pageItems = computed<(number | '...')[]>(() => {
 </script>
 
 <template>
-  <div class="text-secondary flex flex-wrap items-center justify-between gap-2 text-xs">
-    <div class="flex items-center gap-2">
+  <div class="text-secondary flex flex-wrap items-center justify-between gap-3 text-xs">
+    <div class="flex flex-wrap items-center gap-3">
       <span v-if="showing !== undefined && totalItems !== undefined" class="tabular-nums">
-        Showing <strong class="text-foreground">{{ showing }}</strong> of
-        <strong class="text-foreground">{{ totalItems }}</strong> entries
+        <template v-if="hasRange">
+          Showing <strong class="text-foreground">{{ rangeStart }}–{{ rangeEnd }}</strong> of
+          <strong class="text-foreground">{{ totalItems }}</strong> entries
+        </template>
+        <template v-else>
+          Showing <strong class="text-foreground">{{ showing }}</strong> of
+          <strong class="text-foreground">{{ totalItems }}</strong> entries
+        </template>
       </span>
       <span v-else class="font-mono-num text-[11px]">Page {{ page }} / {{ totalPages }}</span>
+
+      <select
+        v-if="hasRange && pageSizeOptions.length > 0"
+        aria-label="Rows per page"
+        :value="pageSize"
+        class="vexa-focus-ring border-border/80 bg-card text-foreground hover:border-border-strong h-8 cursor-pointer rounded-lg border px-2 text-xs font-medium transition-colors"
+        @change="emit('update:pageSize', Number(($event.target as HTMLSelectElement).value))"
+      >
+        <option v-for="opt in pageSizeOptions" :key="opt" :value="opt">{{ opt }} / page</option>
+      </select>
     </div>
 
-    <div class="flex items-center gap-1.5">
+    <div class="flex items-center gap-1">
       <button
         type="button"
         aria-label="Previous page"
-        class="vexa-btn-press vexa-focus-ring hover:border-border-strong border-border bg-card shadow-subtle flex h-7 w-7 cursor-pointer items-center justify-center rounded-lg border transition-colors disabled:cursor-not-allowed disabled:opacity-35"
+        class="vexa-btn-press vexa-focus-ring border-border/80 bg-card hover:bg-subtle hover:border-border-strong flex h-8 w-8 cursor-pointer items-center justify-center rounded-lg border transition-colors disabled:cursor-not-allowed disabled:opacity-35"
         :disabled="page <= 1"
         @click="emit('update:page', page - 1)"
       >
         <ChevronLeft :size="14" />
       </button>
 
-      <div class="border-border bg-subtle flex items-center gap-0.5 rounded-lg border p-0.5">
-        <template v-for="(item, idx) in pageItems" :key="`${item}-${idx}`">
-          <span v-if="item === '...'" class="text-muted px-1.5 text-[11px] select-none"> &hellip; </span>
-          <button
-            v-else
-            type="button"
-            class="vexa-btn-press vexa-focus-ring font-mono-num h-6 min-w-6 cursor-pointer rounded-md px-2 text-[11px] font-semibold transition-all"
-            :class="
-              page === item ? 'bg-primary-gradient text-primary-foreground shadow-brand' : 'text-secondary'
-            "
-            @click="emit('update:page', item)"
-          >
-            {{ item }}
-          </button>
-        </template>
-      </div>
+      <template v-for="(item, idx) in pageItems" :key="`${item}-${idx}`">
+        <span
+          v-if="item === '...'"
+          class="text-muted inline-flex h-8 min-w-6 items-center justify-center text-xs select-none"
+        >
+          &hellip;
+        </span>
+        <button
+          v-else
+          type="button"
+          class="vexa-btn-press vexa-focus-ring font-mono-num inline-flex h-8 min-w-8 cursor-pointer items-center justify-center rounded-lg px-2.5 text-xs font-semibold transition-all"
+          :class="
+            page === item
+              ? 'bg-primary-gradient text-primary-foreground shadow-brand'
+              : 'text-secondary hover:bg-subtle hover:text-foreground'
+          "
+          @click="emit('update:page', item)"
+        >
+          {{ item }}
+        </button>
+      </template>
 
       <button
         type="button"
         aria-label="Next page"
-        class="vexa-btn-press vexa-focus-ring hover:border-border-strong border-border bg-card shadow-subtle flex h-7 w-7 cursor-pointer items-center justify-center rounded-lg border transition-colors disabled:cursor-not-allowed disabled:opacity-35"
+        class="vexa-btn-press vexa-focus-ring border-border/80 bg-card hover:bg-subtle hover:border-border-strong flex h-8 w-8 cursor-pointer items-center justify-center rounded-lg border transition-colors disabled:cursor-not-allowed disabled:opacity-35"
         :disabled="page >= totalPages"
         @click="emit('update:page', page + 1)"
       >

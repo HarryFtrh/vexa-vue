@@ -31,9 +31,9 @@ const onSubmit = () => {
     <template #trigger>
       <button
         type="button"
-        class="vexa-btn-press bg-card border-border text-secondary shadow-subtle inline-flex h-7 cursor-pointer items-center gap-1.5 rounded-lg border px-2.5 text-[11px] font-medium transition hover:opacity-90"
+        class="vexa-btn-press border-border/80 bg-card hover:bg-subtle text-secondary hover:text-foreground inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-lg border px-2.5 text-xs font-medium transition-colors"
       >
-        <Bookmark class="text-primary" :size="12" />
+        <Bookmark class="text-primary" :size="13" />
         <span>Views</span>
         <span
           v-if="views.length > 0"

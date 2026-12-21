@@ -17,7 +17,18 @@ import {
   type ColumnVisibilityState,
   type SortingState
 } from '@tanstack/vue-table';
-import { AlignJustify, ArrowDown, ArrowUp, ArrowUpDown, Check, List, Minus, Rows3, X } from '@lucide/vue';
+import {
+  AlignJustify,
+  ArrowDown,
+  ArrowUp,
+  ArrowUpDown,
+  Check,
+  List,
+  Minus,
+  RotateCcw,
+  Rows3,
+  X
+} from '@lucide/vue';
 import { exportToCsv, exportToExcel } from '@/sdk/export';
 import VSkeleton from '../primitives/VSkeleton.vue';
 import VEmptyState from './VEmptyState.vue';
@@ -120,6 +131,26 @@ const query = ref('');
 const density = ref<DensityMode>(props.compact ? 'compact' : 'comfortable');
 const internalSelected = ref<string[]>([...props.selectedKeys]);
 const page = ref(1);
+const currentPageSize = ref(props.pageSize);
+
+watch(
+  () => props.pageSize,
+  (v) => {
+    currentPageSize.value = v;
+  }
+);
+
+watch(currentPageSize, () => {
+  page.value = 1;
+});
+
+const resolvedPageSizeOptions = computed(() => {
+  const base = [10, 25, 50];
+  if (props.pageSize > 0 && !base.includes(props.pageSize)) {
+    return [...base, props.pageSize].sort((a, b) => a - b);
+  }
+  return base;
+});
 
 watch(
   columnVisibility,
@@ -135,13 +166,13 @@ watch(
 );
 
 let queryTimer: ReturnType<typeof setTimeout> | null = null;
-watch([page, sorting, query], () => {
+watch([page, currentPageSize, sorting, query], () => {
   if (!props.serverSide) return;
   if (queryTimer) clearTimeout(queryTimer);
   queryTimer = setTimeout(() => {
     emit('queryChange', {
       page: page.value,
-      pageSize: props.pageSize || 25,
+      pageSize: currentPageSize.value || 25,
       sortBy: sorting.value[0]?.id ?? '',
       sortDir: sorting.value[0]?.desc ? 'desc' : 'asc',
       query: query.value
@@ -184,8 +215,8 @@ const tableState = shallowRef({
   globalFilter: query.value,
   columnVisibility: columnVisibility.value,
   pagination: {
-    pageIndex: props.pageSize > 0 ? Math.max(0, page.value - 1) : 0,
-    pageSize: props.pageSize > 0 ? props.pageSize : Math.max(props.rows.length, 1)
+    pageIndex: currentPageSize.value > 0 ? Math.max(0, page.value - 1) : 0,
+    pageSize: currentPageSize.value > 0 ? currentPageSize.value : Math.max(props.rows.length, 1)
   }
 });
 
@@ -205,15 +236,15 @@ watch(
 );
 
 watch(
-  [sorting, query, columnVisibility, page, () => props.pageSize, () => props.rows.length],
+  [sorting, query, columnVisibility, page, currentPageSize, () => props.rows.length],
   () => {
     tableState.value = {
       sorting: sorting.value,
       globalFilter: query.value,
       columnVisibility: columnVisibility.value,
       pagination: {
-        pageIndex: props.pageSize > 0 ? Math.max(0, page.value - 1) : 0,
-        pageSize: props.pageSize > 0 ? props.pageSize : Math.max(props.rows.length, 1)
+        pageIndex: currentPageSize.value > 0 ? Math.max(0, page.value - 1) : 0,
+        pageSize: currentPageSize.value > 0 ? currentPageSize.value : Math.max(props.rows.length, 1)
       }
     };
   },
@@ -280,9 +311,9 @@ const toggleSort = (col: VDataColumn) => {
 const sortedRows = computed<T[]>(() => table.getSortedRowModel().rows.map((r) => r.original));
 
 const totalPages = computed(() => {
-  if (props.pageSize <= 0) return 1;
+  if (currentPageSize.value <= 0) return 1;
   if (props.serverSide) {
-    return Math.max(1, Math.ceil((props.totalRows || 0) / props.pageSize));
+    return Math.max(1, Math.ceil((props.totalRows || 0) / currentPageSize.value));
   }
   return Math.max(1, table.getPageCount());
 });
@@ -300,7 +331,7 @@ watch(
 
 const displayedRows = computed<T[]>(() => {
   if (props.serverSide) return props.rows;
-  return (props.pageSize > 0 ? table.getRowModel().rows : table.getSortedRowModel().rows).map(
+  return (currentPageSize.value > 0 ? table.getRowModel().rows : table.getSortedRowModel().rows).map(
     (r) => r.original
   );
 });
@@ -344,14 +375,14 @@ const toggleSelectRow = (id: string) => {
 
 const headPadClass = computed(() => {
   if (density.value === 'compact') return 'px-3.5 py-2';
-  if (density.value === 'spacious') return 'px-4 py-3.5';
-  return 'px-4 py-2.5';
+  if (density.value === 'spacious') return 'px-5 py-3.5';
+  return 'px-4 py-3';
 });
 
 const cellPadClass = computed(() => {
   if (density.value === 'compact') return 'px-3.5 py-2';
-  if (density.value === 'spacious') return 'px-4 py-4';
-  return 'px-4 py-3';
+  if (density.value === 'spacious') return 'px-5 py-4';
+  return 'px-4 py-3.5';
 });
 
 const alignClass = (align?: 'left' | 'center' | 'right') => {
@@ -478,7 +509,7 @@ const runExport = (format: 'csv' | 'excel') => {
         exportable ||
         $slots.toolbar
       "
-      class="vexa-no-print border-border bg-subtle/45 space-y-2.5 border-b px-4 py-3"
+      class="vexa-no-print bg-card space-y-3 px-5 py-4"
     >
       <!-- Row 1: Title / Search + Table Controls -->
       <div
@@ -488,14 +519,16 @@ const runExport = (format: 'csv' | 'excel') => {
         <div class="flex min-w-0 flex-1 flex-wrap items-center gap-2.5">
           <div v-if="title || subtitle" class="mr-1 min-w-0">
             <div class="flex items-center gap-2">
-              <h3 v-if="title" class="truncate text-xs font-semibold tracking-tight">{{ title }}</h3>
+              <h3 v-if="title" class="text-foreground truncate text-sm font-semibold tracking-tight">
+                {{ title }}
+              </h3>
               <span
-                class="font-mono-num border-border bg-card text-muted rounded-full border px-2 py-0.5 text-[10px] font-semibold"
+                class="bg-primary-soft text-primary rounded-full px-2.5 py-0.5 text-[11px] font-semibold tabular-nums"
               >
                 {{ query ? `${sortedRows.length} / ${rows.length}` : rows.length }}
               </span>
             </div>
-            <p v-if="subtitle" class="text-muted mt-0.5 truncate text-[11px]">
+            <p v-if="subtitle" class="text-muted mt-0.5 truncate text-xs">
               {{ subtitle }}
             </p>
           </div>
@@ -509,7 +542,7 @@ const runExport = (format: 'csv' | 'excel') => {
           <!-- Density Switcher -->
           <div
             v-if="densityToggle"
-            class="border-border bg-card inline-flex items-center rounded-lg border p-0.5"
+            class="bg-subtle/80 border-border/70 inline-flex h-8 items-center rounded-lg border p-0.5"
             role="group"
             aria-label="Row density"
           >
@@ -518,11 +551,13 @@ const runExport = (format: 'csv' | 'excel') => {
               :key="mode.id"
               type="button"
               :title="`${mode.label} density`"
-              class="flex h-6 w-6 cursor-pointer items-center justify-center rounded-md transition-all"
-              :class="density === mode.id ? 'bg-primary-soft text-primary' : 'text-muted'"
+              class="flex h-7 w-7 cursor-pointer items-center justify-center rounded-md transition-all"
+              :class="
+                density === mode.id ? 'bg-card text-primary shadow-xs' : 'text-muted hover:text-foreground'
+              "
               @click="density = mode.id"
             >
-              <component :is="mode.icon" :size="12" />
+              <component :is="mode.icon" :size="13" />
             </button>
           </div>
 
@@ -568,7 +603,7 @@ const runExport = (format: 'csv' | 'excel') => {
     <!-- Animated Bulk Selection Bar -->
     <div
       v-if="selectable && internalSelected.length > 0"
-      class="vexa-table-bulk-bar vexa-no-print flex flex-wrap items-center justify-between gap-2 px-4 py-2 text-xs"
+      class="vexa-table-bulk-bar vexa-no-print flex flex-wrap items-center justify-between gap-2.5 px-5 py-2.5 text-xs"
     >
       <div class="flex items-center gap-2">
         <span
@@ -592,8 +627,10 @@ const runExport = (format: 'csv' | 'excel') => {
 
     <!-- Scrollable Table Surface -->
     <div class="vexa-scroll-shadow overflow-x-auto">
-      <table class="w-full text-left text-xs" :class="{ 'vexa-table-striped': striped }">
-        <thead class="vexa-table-thead text-2xs sticky top-0 z-10 uppercase">
+      <table class="w-full text-left text-[13px]" :class="{ 'vexa-table-striped': striped }">
+        <thead
+          class="vexa-table-thead bg-subtle/60 border-border/80 text-muted sticky top-0 z-10 border-y text-[11px] font-semibold tracking-wider uppercase"
+        >
           <tr>
             <th v-if="selectable" class="w-11" :class="headPadClass">
               <button
@@ -720,18 +757,20 @@ const runExport = (format: 'csv' | 'excel') => {
 
     <!-- Built-in Pagination or Custom Footer -->
     <div
-      v-if="pageSize > 0 && sortedRows.length > 0"
+      v-if="currentPageSize > 0 && sortedRows.length > 0"
       aria-live="polite"
-      class="border-border bg-subtle/35 border-t px-4 py-3"
+      class="border-border/80 bg-card border-t px-5 py-3.5"
     >
       <VPagination
         v-model:page="page"
+        v-model:page-size="currentPageSize"
         :total-pages="totalPages"
         :showing="displayedRows.length"
-        :total-items="sortedRows.length"
+        :total-items="serverSide ? totalRows : sortedRows.length"
+        :page-size-options="resolvedPageSizeOptions"
       />
     </div>
-    <div v-else-if="$slots.footer" class="border-border bg-subtle/35 border-t px-4 py-3">
+    <div v-else-if="$slots.footer" class="border-border/80 bg-card border-t px-5 py-3.5">
       <slot name="footer" />
     </div>
   </div>

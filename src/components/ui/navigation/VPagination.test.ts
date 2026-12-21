@@ -65,4 +65,22 @@ describe('VPagination', () => {
     expect(pageButtons.map((b) => b.text())).toEqual(['1', '4', '5', '6', '12']);
     expect(wrapper.text()).toContain('…');
   });
+
+  it('displays start-end range and emits update:pageSize when pageSize is provided', async () => {
+    const wrapper = mount(VPagination, {
+      props: {
+        page: 2,
+        totalPages: 5,
+        showing: 10,
+        totalItems: 48,
+        pageSize: 10,
+        pageSizeOptions: [10, 25, 50]
+      }
+    });
+
+    expect(wrapper.text()).toContain('Showing 11–20 of 48 entries');
+    const select = wrapper.get('select[aria-label="Rows per page"]');
+    await select.setValue('25');
+    expect(wrapper.emitted('update:pageSize')).toEqual([[25]]);
+  });
 });

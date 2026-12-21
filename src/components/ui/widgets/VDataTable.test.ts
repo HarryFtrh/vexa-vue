@@ -148,4 +148,38 @@ describe('VDataTable', () => {
     expect(wrapper.text()).toContain('1 rows');
     wrapper.unmount();
   });
+
+  it('supports pagination range display and rows-per-page switching', async () => {
+    const manyRows: UserRow[] = Array.from({ length: 15 }, (_, i) => ({
+      id: String(i + 1),
+      name: `User ${i + 1}`,
+      role: 'Member',
+      score: 50 + i
+    }));
+
+    const wrapper = mount(VDataTable<UserRow>, {
+      props: {
+        columns: COLUMNS,
+        rows: manyRows,
+        pageSize: 5
+      }
+    });
+
+    expect(wrapper.findAll('tbody tr')).toHaveLength(5);
+    expect(wrapper.text()).toContain('Showing 1–5 of 15 entries');
+
+    // Navigate to page 2
+    const page2Btn = wrapper.findAll('button').find((b) => b.text().trim() === '2');
+    await page2Btn!.trigger('click');
+    expect(wrapper.text()).toContain('Showing 6–10 of 15 entries');
+
+    // Switch page size to 10 (should reset to page 1 and show 10 rows)
+    const select = wrapper.get('select[aria-label="Rows per page"]');
+    const optionValues = select.findAll('option').map((o) => o.attributes('value'));
+    expect(optionValues).toEqual(['5', '10', '25', '50']);
+
+    await select.setValue('10');
+    expect(wrapper.findAll('tbody tr')).toHaveLength(10);
+    expect(wrapper.text()).toContain('Showing 1–10 of 15 entries');
+  });
 });
