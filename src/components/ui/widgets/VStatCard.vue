@@ -38,17 +38,20 @@ const onMove = (e: MouseEvent) => {
 
 <template>
   <div :class="hero ? 'vexa-card-hero p-5' : 'vexa-card-interactive p-5'" @mousemove="onMove">
-    <div class="flex items-center justify-between gap-2">
-      <div class="flex min-w-0 items-center gap-2">
-        <span
-          v-if="$slots.icon"
-          class="flex h-7 w-7 shrink-0 items-center justify-center rounded-md"
-          :class="iconClass"
-        >
-          <slot name="icon" />
-        </span>
-        <span class="text-secondary truncate text-xs font-medium">{{ label }}</span>
-      </div>
+    <div class="flex items-start justify-between gap-3">
+      <span class="text-secondary truncate pt-0.5 text-xs font-medium">{{ label }}</span>
+      <span
+        v-if="$slots.icon"
+        class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl"
+        :class="iconClass"
+      >
+        <slot name="icon" />
+      </span>
+    </div>
+    <p class="font-mono-num text-foreground mt-4 text-[26px] leading-none font-bold tracking-tight">
+      {{ value }}
+    </p>
+    <div v-if="delta || subtitle" class="mt-3 flex items-center justify-between gap-2">
       <VBadge v-if="delta" :variant="trend === 'down' ? 'danger' : 'success'">
         <span class="inline-flex items-center gap-0.5">
           <ArrowDownRight v-if="trend === 'down'" :size="11" />
@@ -56,8 +59,7 @@ const onMove = (e: MouseEvent) => {
           {{ delta }}
         </span>
       </VBadge>
+      <p v-if="subtitle" class="text-muted truncate text-[11px]">{{ subtitle }}</p>
     </div>
-    <p class="font-mono-num mt-3.5 text-2xl font-bold tracking-tight">{{ value }}</p>
-    <p v-if="subtitle" class="text-muted mt-1 text-[11px]">{{ subtitle }}</p>
   </div>
 </template>

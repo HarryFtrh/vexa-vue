@@ -32,10 +32,10 @@ const props = withDefaults(
 const isLoading = computed(() => props.loading || props.state === 'loading');
 
 const sizeClass = computed(() => {
-  if (props.size === 'xs') return 'px-2.5 py-1 text-2xs gap-1';
-  if (props.size === 'md') return 'px-4 py-2 text-xs gap-1.5';
-  if (props.size === 'lg') return 'px-4 py-2.5 text-sm gap-2';
-  return 'px-3.5 py-1.5 text-xs gap-1.5';
+  if (props.size === 'xs') return 'h-7 px-2.5 text-2xs gap-1';
+  if (props.size === 'md') return 'h-9 px-4 text-xs gap-1.5';
+  if (props.size === 'lg') return 'h-11 px-5 text-sm gap-2';
+  return 'h-8 px-3.5 text-xs gap-1.5';
 });
 
 const variantClass = computed(() => {
@@ -47,17 +47,18 @@ const variantClass = computed(() => {
   }
   if (props.variant === 'primary') return 'vexa-btn-primary';
   if (props.variant === 'secondary') {
-    return 'vexa-table-row border border-border bg-card text-foreground shadow-subtle';
+    return 'border border-border/90 bg-card text-foreground shadow-subtle hover:bg-subtle hover:border-border-strong';
   }
   if (props.variant === 'danger') {
     return 'border border-danger/30 bg-danger-soft text-danger hover:opacity-85';
   }
-  return 'vexa-table-row text-secondary';
+  return 'text-secondary hover:bg-subtle hover:text-foreground';
 });
 
 const buttonClass = computed(() =>
   cn(
-    'vexa-btn-press vexa-focus-ring inline-flex cursor-pointer items-center justify-center rounded-md font-semibold whitespace-nowrap transition-colors disabled:cursor-not-allowed disabled:opacity-50',
+    'vexa-btn-press vexa-focus-ring inline-flex cursor-pointer items-center justify-center font-semibold whitespace-nowrap transition-colors disabled:cursor-not-allowed disabled:opacity-50',
+    props.size === 'lg' ? 'rounded-xl' : 'rounded-lg',
     sizeClass.value,
     variantClass.value,
     props.block && 'w-full',

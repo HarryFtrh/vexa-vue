@@ -21,7 +21,8 @@ const cardClass = computed(() => {
     : props.interactive
       ? 'vexa-card-interactive'
       : 'vexa-card';
-  const padClass = props.padding === 'none' ? 'overflow-hidden' : props.padding === 'sm' ? 'p-4' : 'p-5';
+  const padClass =
+    props.padding === 'none' ? 'overflow-hidden' : props.padding === 'sm' ? 'p-4' : 'p-5 sm:p-6';
   return cn(surfaceClass, padClass, props.class);
 });
 </script>
@@ -30,10 +31,10 @@ const cardClass = computed(() => {
   <div :class="cardClass">
     <div
       v-if="title || $slots.actions"
-      class="border-border/85 mb-4 flex flex-wrap items-center justify-between gap-2 border-b pb-3.5"
+      class="border-border/60 mb-4 flex flex-wrap items-center justify-between gap-2 border-b pb-3.5"
     >
       <div>
-        <h2 v-if="title" class="text-sm font-semibold tracking-tight">{{ title }}</h2>
+        <h2 v-if="title" class="text-foreground text-[15px] font-semibold tracking-tight">{{ title }}</h2>
         <p v-if="subtitle" class="text-muted mt-0.5 text-xs">{{ subtitle }}</p>
       </div>
       <div v-if="$slots.actions" class="flex max-w-full flex-wrap items-center gap-2">

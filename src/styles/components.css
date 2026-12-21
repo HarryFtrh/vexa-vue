@@ -46,23 +46,24 @@
   .vexa-card {
     background-color: var(--bg-card);
     border-radius: var(--radius-lg);
-    border: 1px solid var(--border-color);
+    border: 1px solid color-mix(in srgb, var(--border-color) 85%, transparent);
     box-shadow: var(--shadow-card);
     transition:
-      border-color 0.16s ease,
-      box-shadow 0.16s ease;
+      border-color 0.18s ease,
+      box-shadow 0.18s ease;
   }
 
   .vexa-card-interactive {
     position: relative;
+    overflow: hidden;
     background-color: var(--bg-card);
     border-radius: var(--radius-lg);
-    border: 1px solid var(--border-color);
+    border: 1px solid color-mix(in srgb, var(--border-color) 85%, transparent);
     box-shadow: var(--shadow-card);
     transition:
-      border-color 0.16s ease,
-      box-shadow 0.18s ease,
-      transform 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+      border-color 0.18s ease,
+      box-shadow 0.2s ease,
+      transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
   }
   .vexa-card-interactive:hover {
     border-color: var(--border-strong);
@@ -72,41 +73,85 @@
   /* Highlighted Metric Card (Restrained Accent Border, Zero Neon Glow) */
   .vexa-card-hero {
     position: relative;
+    overflow: hidden;
     background-color: var(--bg-card);
     border-radius: var(--radius-lg);
     border: 1px solid color-mix(in srgb, var(--primary) 32%, var(--border-color));
     box-shadow: var(--shadow-card);
     transition:
-      border-color 0.16s ease,
-      box-shadow 0.18s ease,
-      transform 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+      border-color 0.18s ease,
+      box-shadow 0.2s ease,
+      transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
   }
   .vexa-card-hero:hover {
     border-color: color-mix(in srgb, var(--primary) 48%, var(--border-color));
     box-shadow: var(--shadow-card-hover);
   }
+
+  .vexa-card-interactive::after,
+  .vexa-card-hero::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    border-radius: inherit;
+    opacity: 0;
+    transition: opacity 0.22s ease;
+    background: radial-gradient(
+      240px circle at var(--mx, 50%) var(--my, 50%),
+      color-mix(in srgb, var(--primary) 11%, transparent),
+      transparent 65%
+    );
+  }
+  .vexa-card-interactive:hover::after,
+  .vexa-card-hero:hover::after {
+    opacity: 1;
+  }
+
   @media (hover: hover) and (prefers-reduced-motion: no-preference) {
     .vexa-card-interactive:hover,
     .vexa-card-hero:hover {
-      transform: translateY(-1px);
+      transform: translateY(-2px);
     }
   }
 
   /* Clean Tactile Primary Button */
   .vexa-btn-primary {
     background-color: var(--primary);
+    background-image: var(--primary-gradient);
     color: var(--primary-foreground);
     box-shadow: var(--shadow-primary);
     transition:
       transform 0.12s cubic-bezier(0.22, 1, 0.36, 1),
-      background-color 0.14s ease,
-      filter 0.14s ease;
+      box-shadow 0.16s ease,
+      filter 0.16s ease;
   }
   .vexa-btn-primary:hover {
-    background-color: var(--primary-hover);
+    filter: brightness(1.05);
   }
   .vexa-btn-primary:active {
-    transform: scale(0.985);
+    transform: scale(0.975);
+  }
+
+  /* Atmospheric Radial Mesh + Architectural Dot Grid (Auth & Error Backdrops) */
+  .vexa-auth-mesh {
+    background-color: var(--bg-subtle);
+    background-image:
+      radial-gradient(
+        circle at 14% 16%,
+        color-mix(in srgb, var(--primary) 16%, transparent) 0%,
+        transparent 46%
+      ),
+      radial-gradient(
+        circle at 86% 84%,
+        color-mix(in srgb, var(--primary) 12%, transparent) 0%,
+        transparent 48%
+      ),
+      radial-gradient(color-mix(in srgb, var(--text-primary) 9%, transparent) 1px, transparent 1px);
+    background-size:
+      100% 100%,
+      100% 100%,
+      22px 22px;
   }
 
   /* Crisp Input (Linear / Vercel tactile field) */
