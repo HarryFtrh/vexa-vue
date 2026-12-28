@@ -1,6 +1,9 @@
 <script setup lang="ts">
-import { RotateCw, ServerCrash } from '@lucide/vue';
-import { VErrorPage } from '@/components/ui';
+import { useRouter } from 'vue-router';
+import { VButton, VCopyButton, VErrorPage } from '@/components/ui';
+
+const router = useRouter();
+const errorId = `ERR-${Math.random().toString(16).slice(2, 8).toUpperCase().padEnd(6, '0')}`;
 
 const reload = () => {
   window.location.reload();
@@ -10,25 +13,26 @@ const reload = () => {
 <template>
   <VErrorPage
     code="500"
-    badge="Server Error"
-    tone="danger"
-    illustration="/illustrations/error-500.webp"
-    illustration-alt="Server error illustration"
-    title="Internal server error"
-    description="Something went wrong on our end. Please try again in a moment."
+    action-label=""
+    title="Something went wrong"
+    description="An unexpected error happened on our side. It has been logged automatically."
   >
-    <template #icon>
-      <ServerCrash :size="13" :stroke-width="2" />
-    </template>
+    <div
+      class="border-border flex items-center justify-between gap-3 rounded-lg border px-3.5 py-2.5 text-xs"
+    >
+      <span class="text-secondary">
+        Error ID <strong class="font-mono-num text-foreground">{{ errorId }}</strong>
+      </span>
+      <VCopyButton :value="errorId" label="Copy" variant="ghost" />
+    </div>
+
     <template #actions>
-      <button
-        type="button"
-        class="vexa-table-row border-border inline-flex cursor-pointer items-center gap-1.5 rounded-lg border px-4 py-2.5 text-xs font-semibold"
-        @click="reload"
-      >
-        <RotateCw :size="13" />
-        Try again
-      </button>
+      <VButton variant="primary" size="md" @click="reload">Try again</VButton>
+      <VButton variant="secondary" size="md" @click="router.push('/dashboard')"> Back to dashboard </VButton>
+    </template>
+
+    <template #footer>
+      <a href="mailto:support@vexa.dev" class="hover:underline">Contact support</a>
     </template>
   </VErrorPage>
 </template>

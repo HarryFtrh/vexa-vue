@@ -4,7 +4,6 @@ import { useRouter } from 'vue-router';
 import { VexaValidationError } from '@/sdk';
 import { vexaClient } from '@/sdk/instance';
 import { validateTwoFactor } from '@/utils/validation';
-import { ShieldCheck } from '@lucide/vue';
 import { VAlert, VAuthShell, VButton, VCopyButton, VInput, VOtpInput, VQrCode } from '@/components/ui';
 
 const router = useRouter();
@@ -45,27 +44,22 @@ const verify = async () => {
 
 <template>
   <VAuthShell
-    title="Two-Factor Authentication"
+    title="Two-factor authentication"
     :subtitle="
       useRecovery
         ? 'Enter one of your emergency 10-character recovery codes to regain access.'
         : 'Open your authenticator app and enter the 6-digit RFC 6238 TOTP code.'
     "
-    brand-label="Vexa"
   >
-    <template #logo-icon>
-      <ShieldCheck :size="17" />
-    </template>
-
     <VAlert v-if="errorMsg" variant="danger" :description="errorMsg" />
 
     <div
       v-if="!useRecovery"
-      class="border-border/80 bg-card flex flex-col items-center gap-3 rounded-2xl border p-5 shadow-xs"
+      class="border-border bg-body/50 flex flex-col items-center gap-3 rounded-xl border p-4"
     >
       <VQrCode :value="`otpauth://totp/Vexa:harry@vexa.dev?secret=${totpSecret}&issuer=Vexa`" :size="128" />
       <div
-        class="border-border/80 bg-subtle/70 flex w-full items-center justify-between gap-2 rounded-xl border px-3 py-2"
+        class="border-border bg-card flex w-full items-center justify-between gap-2 rounded-lg border px-3 py-2"
       >
         <div class="min-w-0">
           <p class="text-muted text-[10px] font-semibold tracking-wider uppercase">TOTP Secret Key</p>
@@ -77,19 +71,21 @@ const verify = async () => {
 
     <form class="space-y-4" novalidate @submit.prevent="verify">
       <div v-if="!useRecovery" class="flex flex-col items-center gap-2">
-        <span class="text-secondary text-xs font-medium"> 6-Digit Authenticator Code </span>
+        <span class="text-secondary text-xs font-medium">6-Digit Authenticator Code</span>
         <VOtpInput v-model="otpCode" :error="fieldErrors.code?.[0] ?? ''" @complete="verify" />
       </div>
       <VInput
         v-else
+        id="two-factor-recovery"
         v-model="recoveryCode"
         label="Emergency Recovery Code"
+        autocomplete="one-time-code"
         floating
         required
         :error="fieldErrors.recovery"
       />
       <VButton type="submit" variant="primary" size="lg" block :loading="loading">
-        {{ loading ? 'Verifying...' : 'Verify & Continue' }}
+        {{ loading ? 'Verifying...' : 'Verify & continue' }}
       </VButton>
     </form>
 
@@ -97,7 +93,7 @@ const verify = async () => {
       <div class="flex items-center justify-between">
         <button
           type="button"
-          class="text-primary cursor-pointer font-semibold"
+          class="text-primary cursor-pointer font-medium hover:underline"
           @click="
             useRecovery = !useRecovery;
             errorMsg = '';

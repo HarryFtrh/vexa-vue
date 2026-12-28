@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue';
-import { ArrowLeft, MailCheck, RefreshCw, Sparkles } from '@lucide/vue';
+import { ArrowLeft, MailCheck, RefreshCw } from '@lucide/vue';
 import { validateForgotPassword } from '@/utils/validation';
 import { VAuthShell, VButton, VInput } from '@/components/ui';
 
@@ -28,20 +28,16 @@ const resend = () => {
 
 <template>
   <VAuthShell
-    title="Forgot Password?"
+    title="Forgot password?"
     subtitle="Enter your email and we'll send you instructions to reset your password."
   >
-    <template #logo-icon>
-      <Sparkles :size="17" />
-    </template>
-
     <div
       v-if="sent"
-      class="border-success/30 bg-success-soft/50 space-y-3 rounded-2xl border p-4"
+      class="border-success/30 bg-success-soft/50 space-y-3 rounded-xl border p-4"
       role="status"
     >
       <div class="flex items-start gap-3">
-        <div class="bg-success/15 text-success flex h-9 w-9 shrink-0 items-center justify-center rounded-xl">
+        <div class="bg-success/15 text-success flex h-9 w-9 shrink-0 items-center justify-center rounded-lg">
           <MailCheck :size="18" />
         </div>
         <div class="min-w-0 space-y-0.5">
@@ -67,16 +63,25 @@ const resend = () => {
     </div>
 
     <form class="space-y-4" novalidate @submit.prevent="submit">
-      <VInput v-model="email" label="Work Email" type="email" floating required :error="fieldErrors.email" />
-      <VButton type="submit" variant="primary" size="lg" block>Send Reset Link</VButton>
+      <VInput
+        id="forgot-email"
+        v-model="email"
+        label="Work Email"
+        type="email"
+        autocomplete="email"
+        floating
+        required
+        :error="fieldErrors.email"
+      />
+      <VButton type="submit" variant="primary" size="lg" block>Send reset link</VButton>
     </form>
 
     <template #footer>
       <router-link
         to="/auth/login"
-        class="text-primary inline-flex items-center justify-center gap-1.5 font-medium"
+        class="text-primary inline-flex items-center justify-center gap-1.5 font-medium hover:underline"
       >
-        <ArrowLeft :size="14" /> Back to login
+        <ArrowLeft :size="14" /> Back to sign in
       </router-link>
     </template>
   </VAuthShell>

@@ -15,6 +15,8 @@ const props = withDefaults(
     hint?: string;
     error?: string | string[];
     mask?: string;
+    autocomplete?: string;
+    revealable?: boolean;
     required?: boolean;
     disabled?: boolean;
     floating?: boolean;
@@ -29,6 +31,8 @@ const props = withDefaults(
     hint: '',
     error: '',
     mask: '',
+    autocomplete: undefined,
+    revealable: true,
     required: false,
     disabled: false,
     floating: true,
@@ -38,7 +42,11 @@ const props = withDefaults(
   }
 );
 
-const emit = defineEmits<{ (e: 'update:modelValue', val: string): void }>();
+const emit = defineEmits<{
+  (e: 'update:modelValue', val: string): void;
+  (e: 'keydown', event: KeyboardEvent): void;
+  (e: 'keyup', event: KeyboardEvent): void;
+}>();
 const showPassword = ref(false);
 const touched = ref(false);
 const liveError = ref('');
@@ -61,8 +69,9 @@ const computeLiveError = (raw: string): string => {
 
 const externalError = computed(() => (Array.isArray(props.error) ? (props.error[0] ?? '') : props.error));
 const errorMessage = computed(() => externalError.value || (props.validateOnBlur ? liveError.value : ''));
+const canReveal = computed(() => props.type === 'password' && props.revealable);
 const resolvedType = computed(() =>
-  props.type === 'password' ? (showPassword.value ? 'text' : 'password') : props.type
+  canReveal.value ? (showPassword.value ? 'text' : 'password') : props.type
 );
 const useFloating = computed(() => props.floating && Boolean(props.label));
 const masker = computed(() => (props.mask ? new Mask({ mask: props.mask }) : null));
@@ -103,6 +112,7 @@ const onBlur = (event: Event) => {
         :value="modelValue"
         :type="resolvedType"
         :placeholder="useFloating ? ' ' : placeholder"
+        :autocomplete="autocomplete"
         :required="required"
         :disabled="disabled"
         :data-error="errorMessage ? 'true' : undefined"
@@ -110,20 +120,23 @@ const onBlur = (event: Event) => {
         class="vexa-input w-full px-3 text-xs disabled:cursor-not-allowed disabled:opacity-50"
         :class="[
           useFloating ? 'py-2.5' : 'py-2',
-          type === 'password' ? 'pr-9' : '',
+          canReveal ? 'pr-9' : '',
           errorMessage ? 'border-danger ring-danger-soft ring-3' : ''
         ]"
         @input="onInput"
         @blur="onBlur"
+        @keydown="emit('keydown', $event)"
+        @keyup="emit('keyup', $event)"
       />
       <label v-if="useFloating" :for="id || undefined" class="vexa-floating-label">
         {{ label }}
         <span class="text-danger" v-if="required">*</span>
       </label>
       <button
-        v-if="type === 'password'"
+        v-if="canReveal"
         type="button"
-        class="vexa-table-row vexa-focus-ring text-muted absolute top-1/2 right-2 -translate-y-1/2 cursor-pointer rounded p-1"
+        class="vexa-focus-ring text-muted hover:bg-subtle hover:text-foreground absolute top-1/2 right-2 -translate-y-1/2 cursor-pointer rounded p-1 transition-colors"
+        :aria-label="showPassword ? 'Hide password' : 'Show password'"
         :title="showPassword ? 'Hide password' : 'Show password'"
         @click="showPassword = !showPassword"
       >
