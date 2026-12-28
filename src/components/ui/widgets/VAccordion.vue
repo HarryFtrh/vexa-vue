@@ -47,7 +47,7 @@ const toggle = (idx: number) => {
       <button
         type="button"
         :aria-expanded="isOpen(idx)"
-        class="vexa-table-row flex w-full cursor-pointer items-center justify-between gap-3 px-3.5 py-2.5 text-left text-xs font-semibold"
+        class="hover:bg-subtle flex w-full cursor-pointer items-center justify-between gap-3 px-3.5 py-2.5 text-left text-xs font-semibold transition-colors"
         @click="toggle(idx)"
       >
         <span>{{ item.title }}</span>

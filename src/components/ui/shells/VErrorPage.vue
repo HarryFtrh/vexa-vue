@@ -31,7 +31,7 @@ const isDark = computed(() => themeStore.theme.mode === 'dark');
 
 <template>
   <div
-    class="bg-body text-foreground relative flex min-h-screen flex-col items-center justify-center px-6 py-10"
+    class="bg-body text-foreground relative flex min-h-dvh flex-col items-center justify-center px-6 py-10 pt-16 sm:pt-10"
   >
     <!-- Top-Left Brand Mark -->
     <router-link to="/dashboards/analytics" class="absolute top-5 left-6 inline-flex items-center gap-2">

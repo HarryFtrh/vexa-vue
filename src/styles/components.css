@@ -88,26 +88,6 @@
     box-shadow: var(--shadow-card-hover);
   }
 
-  .vexa-card-interactive::after,
-  .vexa-card-hero::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    border-radius: inherit;
-    opacity: 0;
-    transition: opacity 0.22s ease;
-    background: radial-gradient(
-      240px circle at var(--mx, 50%) var(--my, 50%),
-      color-mix(in srgb, var(--primary) 11%, transparent),
-      transparent 65%
-    );
-  }
-  .vexa-card-interactive:hover::after,
-  .vexa-card-hero:hover::after {
-    opacity: 1;
-  }
-
   @media (hover: hover) and (prefers-reduced-motion: no-preference) {
     .vexa-card-interactive:hover,
     .vexa-card-hero:hover {
@@ -131,27 +111,6 @@
   }
   .vexa-btn-primary:active {
     transform: scale(0.975);
-  }
-
-  /* Atmospheric Radial Mesh + Architectural Dot Grid (Auth & Error Backdrops) */
-  .vexa-auth-mesh {
-    background-color: var(--bg-subtle);
-    background-image:
-      radial-gradient(
-        circle at 14% 16%,
-        color-mix(in srgb, var(--primary) 16%, transparent) 0%,
-        transparent 46%
-      ),
-      radial-gradient(
-        circle at 86% 84%,
-        color-mix(in srgb, var(--primary) 12%, transparent) 0%,
-        transparent 48%
-      ),
-      radial-gradient(color-mix(in srgb, var(--text-primary) 9%, transparent) 1px, transparent 1px);
-    background-size:
-      100% 100%,
-      100% 100%,
-      22px 22px;
   }
 
   /* Crisp Input (Linear / Vercel tactile field) */

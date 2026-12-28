@@ -14,7 +14,7 @@ import {
   VStatusBar,
   VTooltip
 } from '@/components/ui';
-import { ChevronDown, Sparkles } from '@lucide/vue';
+import { ChevronDown } from '@lucide/vue';
 
 const confirmOpen = ref(false);
 const dropdownItems = [
@@ -122,7 +122,7 @@ const runInlineSave = (shouldFail = false) => {
           </VButton>
         </div>
         <div class="flex flex-wrap gap-2">
-          <VButton size="sm" @click="runConfirmDialog"> <Sparkles :size="13" /> Confirm Dialog </VButton>
+          <VButton size="sm" @click="runConfirmDialog">Confirm Dialog</VButton>
           <VButton variant="secondary" size="sm" @click="runPromptDialog">Prompt Dialog</VButton>
           <VButton variant="danger" size="sm" @click="runDangerDialog">Typed Guard</VButton>
           <VButton variant="ghost" size="sm" @click="toast.success('Changes saved')">Quick Toast</VButton>

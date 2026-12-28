@@ -186,28 +186,28 @@ onUnmounted(() => {
       </div>
       <button
         type="button"
-        class="vexa-table-row flex w-full cursor-pointer items-center gap-2 rounded-md px-2.5 py-1.5 text-xs"
+        class="hover:bg-subtle hover:text-foreground flex w-full cursor-pointer items-center gap-2 rounded-md px-2.5 py-1.5 text-xs transition-colors"
         @click="go('/pages/profile')"
       >
         <User :size="14" /> Profile
       </button>
       <button
         type="button"
-        class="vexa-table-row flex w-full cursor-pointer items-center gap-2 rounded-md px-2.5 py-1.5 text-xs"
+        class="hover:bg-subtle hover:text-foreground flex w-full cursor-pointer items-center gap-2 rounded-md px-2.5 py-1.5 text-xs transition-colors"
         @click="go('/pages/settings')"
       >
         <Settings :size="14" /> Settings
       </button>
       <button
         type="button"
-        class="vexa-table-row flex w-full cursor-pointer items-center gap-2 rounded-md px-2.5 py-1.5 text-xs"
+        class="hover:bg-subtle hover:text-foreground flex w-full cursor-pointer items-center gap-2 rounded-md px-2.5 py-1.5 text-xs transition-colors"
         @click="go('/pages/settings?tab=appearance')"
       >
         <Palette :size="14" /> Appearance &amp; Theme
       </button>
       <button
         type="button"
-        class="vexa-table-row flex w-full cursor-pointer items-center gap-2 rounded-md px-2.5 py-1.5 text-xs"
+        class="hover:bg-subtle hover:text-foreground flex w-full cursor-pointer items-center gap-2 rounded-md px-2.5 py-1.5 text-xs transition-colors"
         @click="go('/pages/billing')"
       >
         <CreditCard :size="14" /> Billing &amp; Usage
@@ -215,14 +215,14 @@ onUnmounted(() => {
       <div class="border-border my-1 border-t" />
       <button
         type="button"
-        class="vexa-table-row flex w-full cursor-pointer items-center gap-2 rounded-md px-2.5 py-1.5 text-xs"
+        class="hover:bg-subtle hover:text-foreground flex w-full cursor-pointer items-center gap-2 rounded-md px-2.5 py-1.5 text-xs transition-colors"
         @click="lockScreen"
       >
         <Lock :size="14" /> Lock Screen
       </button>
       <button
         type="button"
-        class="vexa-table-row text-danger flex w-full cursor-pointer items-center gap-2 rounded-md px-2.5 py-1.5 text-xs font-medium"
+        class="hover:bg-subtle text-danger flex w-full cursor-pointer items-center gap-2 rounded-md px-2.5 py-1.5 text-xs font-medium transition-colors"
         @click="go('/auth/login')"
       >
         <LogOut :size="14" /> Sign out

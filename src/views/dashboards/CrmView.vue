@@ -87,7 +87,7 @@ const velocityOption = computed<EChartsCoreOption>(() => {
       <template #actions>
         <router-link
           to="/apps/invoice"
-          class="vexa-table-row border-border bg-card rounded-md border px-3 py-1.5 text-xs font-medium"
+          class="border-border bg-card hover:bg-subtle rounded-md border px-3 py-1.5 text-xs font-medium transition-colors"
         >
           Billing Ledger
         </router-link>

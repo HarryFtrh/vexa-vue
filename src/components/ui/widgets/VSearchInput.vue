@@ -30,7 +30,7 @@ const emit = defineEmits<{ (e: 'update:modelValue', val: string): void }>();
       v-if="modelValue"
       type="button"
       aria-label="Clear search"
-      class="vexa-table-row vexa-focus-ring text-muted absolute top-1/2 right-2 -translate-y-1/2 cursor-pointer rounded p-1"
+      class="hover:bg-subtle hover:text-foreground vexa-focus-ring text-muted absolute top-1/2 right-2 -translate-y-1/2 cursor-pointer rounded p-1 transition-colors"
       @click="emit('update:modelValue', '')"
     >
       <X :size="12" />

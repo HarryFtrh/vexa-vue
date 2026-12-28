@@ -27,17 +27,10 @@ const toneClassMap: Record<'primary' | 'success' | 'warning' | 'danger' | 'info'
 const iconClass = computed(() =>
   props.hero ? 'bg-primary-gradient text-primary-foreground shadow-brand' : toneClassMap[props.tone]
 );
-
-const onMove = (e: MouseEvent) => {
-  const el = e.currentTarget as HTMLElement;
-  const r = el.getBoundingClientRect();
-  el.style.setProperty('--mx', `${e.clientX - r.left}px`);
-  el.style.setProperty('--my', `${e.clientY - r.top}px`);
-};
 </script>
 
 <template>
-  <div :class="hero ? 'vexa-card-hero p-5' : 'vexa-card-interactive p-5'" @mousemove="onMove">
+  <div :class="hero ? 'vexa-card-hero p-5' : 'vexa-card-interactive p-5'">
     <div class="flex items-start justify-between gap-3">
       <span class="text-secondary truncate pt-0.5 text-xs font-medium">{{ label }}</span>
       <span

@@ -5,7 +5,7 @@ import { dialog } from '@/composables/useDialog';
 import VBadge from '@/components/ui/primitives/VBadge.vue';
 import VButton from '@/components/ui/primitives/VButton.vue';
 import VSwitch from '@/components/ui/primitives/VSwitch.vue';
-import { Check, Sparkles } from '@lucide/vue';
+import { Check } from '@lucide/vue';
 
 const annual = ref(true);
 
@@ -26,12 +26,6 @@ const selectPlan = (name: string, price: number) => {
 <template>
   <div class="vexa-page-enter space-y-8">
     <div class="mx-auto max-w-xl space-y-3 pt-2 text-center">
-      <div
-        class="border-border bg-card text-secondary inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-[11px] font-medium"
-      >
-        <Sparkles class="text-primary" :size="12" />
-        Transparent SaaS Licensing
-      </div>
       <h1 class="text-2xl font-bold tracking-tight sm:text-3xl">Pricing Plans</h1>
       <p class="text-secondary text-xs sm:text-sm">
         All plans include full Vue 3 + TypeScript source access, semantic design tokens, and lifetime updates.

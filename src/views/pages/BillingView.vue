@@ -34,7 +34,6 @@ import {
   Plus,
   Receipt,
   ShieldCheck,
-  Sparkles,
   Trash2
 } from '@lucide/vue';
 
@@ -208,10 +207,8 @@ const downloadReceipt = () => {
           <div class="flex flex-wrap items-start justify-between gap-4">
             <div class="space-y-1.5">
               <div class="flex items-center gap-2">
-                <VBadge variant="primary" solid>
-                  <Sparkles :size="11" class="mr-1 inline" /> Enterprise Plan
-                </VBadge>
-                <VBadge variant="success">SLA 99.99%</VBadge>
+                <VBadge variant="primary" solid>Enterprise Plan</VBadge>
+                <VBadge variant="success">Active</VBadge>
               </div>
               <h2 class="text-lg font-bold tracking-tight">Vexa Cloud Enterprise Workspace</h2>
               <p class="text-secondary max-w-lg text-xs leading-relaxed">

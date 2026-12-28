@@ -78,7 +78,7 @@ export const ANALYTICS_DATA = {
           value: '39 ms',
           delta: '-11.2%',
           positive: true,
-          sub: '99.99% uptime',
+          sub: 'Last 30 days',
           spark: 'M0 8 L18 11 L36 13 L54 15 L72 19 L90 22 L108 25'
         }
       ],
@@ -120,7 +120,7 @@ export const ANALYTICS_DATA = {
           value: '37 ms',
           delta: '-14.0%',
           positive: true,
-          sub: '99.99% uptime',
+          sub: 'Last 30 days',
           spark: 'M0 6 L18 10 L36 14 L54 16 L72 20 L90 23 L108 26'
         }
       ],
@@ -333,7 +333,7 @@ export const CRM_DATA = {
     {
       title: 'Security questionnaire approved',
       time: '2h ago',
-      desc: 'SOC 2 Type II report shared with Northstar Fintech',
+      desc: 'Monthly audit report exported for Northstar Fintech',
       color: 'primary' as const
     },
     {

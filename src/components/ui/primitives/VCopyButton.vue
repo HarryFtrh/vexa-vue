@@ -29,7 +29,7 @@ const copy = async () => {
 <template>
   <button
     type="button"
-    class="vexa-btn-press vexa-focus-ring vexa-table-row inline-flex cursor-pointer items-center gap-1.5 rounded-md font-semibold"
+    class="vexa-btn-press vexa-focus-ring hover:bg-subtle inline-flex cursor-pointer items-center gap-1.5 rounded-md font-semibold transition-colors"
     :class="[
       size === 'xs' ? 'px-2 py-1 text-[11px]' : 'px-3 py-1.5 text-xs',
       variant === 'secondary'

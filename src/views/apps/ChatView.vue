@@ -48,7 +48,7 @@ const statusDotClass: Record<ChatContact['status'], string> = {
 
 <template>
   <div
-    class="vexa-page-enter vexa-card grid grid-cols-1 overflow-hidden lg:h-[calc(100vh-160px)] lg:min-h-[540px] lg:grid-cols-12"
+    class="vexa-page-enter vexa-card grid grid-cols-1 overflow-hidden lg:h-[calc(100dvh-160px)] lg:min-h-[540px] lg:grid-cols-12"
   >
     <!-- Contacts Sidebar -->
     <div
@@ -148,7 +148,7 @@ const statusDotClass: Record<ChatContact['status'], string> = {
             v-for="qr in quickReplies"
             :key="qr"
             type="button"
-            class="vexa-btn-press vexa-table-row border-border text-secondary cursor-pointer rounded-full border px-2.5 py-1 text-[11px]"
+            class="vexa-btn-press border-border text-secondary hover:bg-subtle hover:text-foreground cursor-pointer rounded-full border px-2.5 py-1 text-[11px] transition-colors"
             @click="sendMessage(qr)"
           >
             {{ qr }}

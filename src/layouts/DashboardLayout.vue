@@ -111,7 +111,7 @@ onUnmounted(() => window.removeEventListener('keydown', handleKeydown));
 <template>
   <a href="#vexa-main-content" class="vexa-skip-link">Skip to main content</a>
   <div v-if="showRouteBar" :key="navTick" class="vexa-route-bar" @animationend="showRouteBar = false" />
-  <div class="text-foreground flex min-h-screen">
+  <div class="text-foreground flex min-h-dvh">
     <!-- Mobile Backdrop -->
     <div
       v-if="mobileMenuOpen"
