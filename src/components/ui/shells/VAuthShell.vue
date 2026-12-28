@@ -17,65 +17,41 @@ withDefaults(
     subtitle: '',
     brandLabel: 'Vexa',
     illustration: '',
-    headline: 'Billing, analytics, and your team in one workspace.',
-    caption: 'Used by finance and operations teams across Indonesia.',
+    headline: 'Billing, analytics, and your team in one calm workspace.',
+    caption: 'Built for finance and operations teams who value speed and clarity.',
     maxWidth: 'sm'
   }
 );
 
 const themeStore = useThemeStore();
 const isDark = computed(() => themeStore.theme.mode === 'dark');
-
-const kpis = [
-  { label: 'Revenue', value: '$84.2k' },
-  { label: 'Invoices', value: '1,284' },
-  { label: 'Overdue', value: '$3.1k' }
-];
-
-const chartBars = [38, 52, 44, 68, 58, 80, 72, 92, 66, 84];
 </script>
 
 <template>
   <div class="text-foreground grid min-h-screen md:grid-cols-2">
-    <!-- Left Product Preview Panel -->
-    <aside class="border-border bg-body hidden flex-col justify-between border-r p-8 md:flex lg:p-10">
-      <div class="flex items-center gap-2">
-        <div class="bg-primary text-primary-foreground grid h-7 w-7 place-items-center rounded-lg">
+    <!-- Left Editorial Panel -->
+    <aside
+      class="hidden flex-col justify-between border-r border-white/10 bg-[#181b28] p-10 text-[#eef0fa] md:flex lg:p-14"
+    >
+      <div class="flex items-center gap-2.5">
+        <div class="bg-primary text-primary-foreground grid h-8 w-8 place-items-center rounded-lg">
           <slot name="logo-icon">
-            <Command :size="15" />
+            <Command :size="16" />
           </slot>
         </div>
-        <span class="text-[15px] font-bold tracking-tight">{{ brandLabel }}</span>
+        <span class="text-base font-bold tracking-tight text-white">{{ brandLabel }}</span>
       </div>
 
-      <div class="flex justify-center" aria-hidden="true">
-        <div class="border-border bg-card shadow-surface w-full max-w-md overflow-hidden rounded-xl border">
-          <div class="border-border flex items-center justify-between border-b px-4 py-2.5 text-xs">
-            <span class="font-semibold">Analytics</span>
-            <span class="text-muted">Last 30 days</span>
-          </div>
-          <div class="grid grid-cols-3 gap-3 p-4">
-            <div v-for="item in kpis" :key="item.label" class="border-border rounded-lg border p-2.5">
-              <p class="text-muted text-xs">{{ item.label }}</p>
-              <p class="font-mono-num mt-1 text-[15px] font-bold">{{ item.value }}</p>
-            </div>
-          </div>
-          <div class="flex h-24 items-end gap-1.5 px-4 pb-4">
-            <div
-              v-for="(height, idx) in chartBars"
-              :key="idx"
-              class="bg-primary flex-1 rounded-t"
-              :class="idx === 7 ? 'opacity-100' : 'opacity-35'"
-              :style="{ height: `${height}%` }"
-            />
-          </div>
-        </div>
+      <div class="max-w-md space-y-4">
+        <blockquote class="text-2xl leading-snug font-semibold tracking-tight text-white lg:text-[28px]">
+          &ldquo;{{ headline }}&rdquo;
+        </blockquote>
+        <p v-if="caption" class="text-sm leading-relaxed text-white/60">
+          {{ caption }}
+        </p>
       </div>
 
-      <div>
-        <p class="text-[17px] font-semibold tracking-tight">{{ headline }}</p>
-        <p v-if="caption" class="text-muted mt-1.5 text-xs">{{ caption }}</p>
-      </div>
+      <p class="text-xs text-white/40">&copy; 2026 {{ brandLabel }}</p>
     </aside>
 
     <!-- Right Form Panel -->
