@@ -77,10 +77,10 @@ onUnmounted(() => {
             <button
               type="button"
               aria-label="Close dialog"
-              class="vexa-table-row vexa-focus-ring text-muted flex h-7 w-7 shrink-0 cursor-pointer items-center justify-center rounded-md"
+              class="text-muted hover:bg-subtle hover:text-foreground vexa-focus-ring flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-full transition-colors"
               @click="close"
             >
-              <X :size="15" />
+              <X :size="16" />
             </button>
           </div>
           <div class="min-h-0 flex-1 overflow-y-auto overscroll-contain px-5 py-4">

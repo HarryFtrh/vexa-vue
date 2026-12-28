@@ -12,7 +12,7 @@ import VBadge from '@/components/ui/primitives/VBadge.vue';
 import VButton from '@/components/ui/primitives/VButton.vue';
 import VCard from '@/components/ui/primitives/VCard.vue';
 import VProgress from '@/components/ui/primitives/VProgress.vue';
-import { Check, Palette, RotateCcw, Sparkles } from '@lucide/vue';
+import { Check, Palette, RotateCcw } from '@lucide/vue';
 
 const { theme, resetTheme } = useThemeStore();
 
@@ -318,9 +318,7 @@ const handleReset = () => {
       <div class="vexa-card-hero flex flex-col justify-between gap-4 p-5 lg:col-span-5">
         <div class="space-y-3">
           <div class="flex items-center justify-between">
-            <VBadge variant="primary" solid>
-              <Sparkles :size="11" class="mr-1 inline" /> Live Preview
-            </VBadge>
+            <VBadge variant="primary" solid>Live Preview</VBadge>
             <span class="text-muted font-mono text-[11px]">
               {{ theme.mode }} · {{ theme.customColor || theme.preset }}
             </span>

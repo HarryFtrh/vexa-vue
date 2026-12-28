@@ -104,7 +104,7 @@ const triggerItem = (item: VDropdownItem) => {
       <slot name="trigger" :open="open">
         <button
           type="button"
-          class="vexa-table-row border-border bg-card inline-flex cursor-pointer items-center gap-1.5 rounded-md border px-2.5 py-1.5 text-xs font-semibold"
+          class="hover:bg-subtle border-border bg-card inline-flex cursor-pointer items-center gap-1.5 rounded-md border px-2.5 py-1.5 text-xs font-semibold transition-colors"
           :aria-expanded="open"
           aria-haspopup="menu"
         >
@@ -126,7 +126,7 @@ const triggerItem = (item: VDropdownItem) => {
           type="button"
           role="menuitem"
           :disabled="item.disabled"
-          class="vexa-table-row flex w-full cursor-pointer flex-col rounded-md px-2.5 py-1.5 text-left text-xs transition disabled:cursor-not-allowed disabled:opacity-45"
+          class="hover:bg-subtle flex w-full cursor-pointer flex-col rounded-md px-2.5 py-1.5 text-left text-xs transition-colors disabled:cursor-not-allowed disabled:opacity-45"
           :class="item.danger ? 'text-danger' : 'text-foreground'"
           @click="triggerItem(item)"
         >

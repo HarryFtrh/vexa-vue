@@ -250,7 +250,7 @@ onUnmounted(() => {
           type="button"
           role="option"
           :aria-selected="modelValue.includes(opt.value)"
-          class="vexa-table-row flex w-full cursor-pointer items-center justify-between gap-2 rounded-md px-2.5 py-1.5 text-left text-xs transition"
+          class="hover:bg-subtle flex w-full cursor-pointer items-center justify-between gap-2 rounded-md px-2.5 py-1.5 text-left text-xs transition-colors"
           @click="toggleOption(opt.value)"
         >
           <div class="min-w-0">

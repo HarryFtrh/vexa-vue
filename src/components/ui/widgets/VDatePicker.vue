@@ -370,7 +370,7 @@ onUnmounted(() => {
       <div class="border-border flex flex-wrap gap-1 border-b pb-2.5">
         <button
           type="button"
-          class="vexa-table-row bg-subtle cursor-pointer rounded px-2 py-1 text-[11px] font-medium"
+          class="bg-subtle hover:text-foreground cursor-pointer rounded px-2 py-1 text-[11px] font-medium transition-opacity hover:opacity-80"
           @click="applyPreset(0)"
         >
           {{ mode === 'year' ? 'This Year' : mode === 'month' ? 'This Month' : 'Today' }}
@@ -378,21 +378,21 @@ onUnmounted(() => {
         <template v-if="mode === 'range'">
           <button
             type="button"
-            class="vexa-table-row bg-subtle cursor-pointer rounded px-2 py-1 text-[11px] font-medium"
+            class="bg-subtle hover:text-foreground cursor-pointer rounded px-2 py-1 text-[11px] font-medium transition-opacity hover:opacity-80"
             @click="applyPreset(6)"
           >
             7D
           </button>
           <button
             type="button"
-            class="vexa-table-row bg-subtle cursor-pointer rounded px-2 py-1 text-[11px] font-medium"
+            class="bg-subtle hover:text-foreground cursor-pointer rounded px-2 py-1 text-[11px] font-medium transition-opacity hover:opacity-80"
             @click="applyPreset(29)"
           >
             30D
           </button>
           <button
             type="button"
-            class="vexa-table-row bg-subtle cursor-pointer rounded px-2 py-1 text-[11px] font-medium"
+            class="bg-subtle hover:text-foreground cursor-pointer rounded px-2 py-1 text-[11px] font-medium transition-opacity hover:opacity-80"
             @click="applyPreset('month')"
           >
             This Month

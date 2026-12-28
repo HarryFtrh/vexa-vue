@@ -28,7 +28,7 @@ const isDark = computed(() => themeStore.theme.mode === 'dark');
 </script>
 
 <template>
-  <div class="text-foreground grid min-h-screen md:grid-cols-2">
+  <div class="text-foreground grid min-h-dvh md:grid-cols-2">
     <!-- Left Editorial Panel -->
     <aside
       class="hidden flex-col justify-between border-r border-white/10 bg-[#181b28] p-10 text-[#eef0fa] md:flex lg:p-14"
@@ -55,7 +55,7 @@ const isDark = computed(() => themeStore.theme.mode === 'dark');
     </aside>
 
     <!-- Right Form Panel -->
-    <main class="bg-card relative flex items-center justify-center px-6 py-10">
+    <main class="bg-card relative flex items-center justify-center px-6 py-10 pt-16 md:pt-10">
       <button
         type="button"
         class="vexa-btn-press vexa-focus-ring text-muted hover:bg-subtle hover:text-foreground absolute top-5 right-5 flex h-9 w-9 cursor-pointer items-center justify-center rounded-full transition-colors"

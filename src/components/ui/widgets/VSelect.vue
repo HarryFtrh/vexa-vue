@@ -193,7 +193,7 @@ onBeforeUnmount(() => {
           type="button"
           role="option"
           :aria-selected="String(opt.value) === String(modelValue)"
-          class="vexa-table-row flex w-full cursor-pointer items-center justify-between gap-2 rounded-md px-2.5 py-1.5 text-left text-xs transition"
+          class="hover:bg-subtle flex w-full cursor-pointer items-center justify-between gap-2 rounded-md px-2.5 py-1.5 text-left text-xs transition-colors"
           :class="
             String(opt.value) === String(modelValue)
               ? 'bg-primary-soft text-primary font-semibold'

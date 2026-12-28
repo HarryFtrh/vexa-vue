@@ -112,7 +112,7 @@ onUnmounted(() => {
       <div class="flex items-center gap-1">
         <button
           type="button"
-          class="vexa-table-row border-border text-secondary inline-flex cursor-pointer items-center gap-1 rounded border px-2 py-1 text-[11px] font-medium disabled:opacity-40"
+          class="border-border text-secondary hover:bg-subtle hover:text-foreground inline-flex cursor-pointer items-center gap-1 rounded border px-2 py-1 text-[11px] font-medium transition-colors disabled:opacity-40"
           :disabled="isEmpty || disabled"
           @click="undo"
         >
@@ -120,7 +120,7 @@ onUnmounted(() => {
         </button>
         <button
           type="button"
-          class="vexa-table-row border-border text-secondary inline-flex cursor-pointer items-center gap-1 rounded border px-2 py-1 text-[11px] font-medium disabled:opacity-40"
+          class="border-border text-secondary hover:bg-subtle hover:text-foreground inline-flex cursor-pointer items-center gap-1 rounded border px-2 py-1 text-[11px] font-medium transition-colors disabled:opacity-40"
           :disabled="isEmpty || disabled"
           @click="clear"
         >
@@ -128,7 +128,7 @@ onUnmounted(() => {
         </button>
         <button
           type="button"
-          class="vexa-table-row border-border text-secondary inline-flex cursor-pointer items-center gap-1 rounded border px-2 py-1 text-[11px] font-medium disabled:opacity-40"
+          class="border-border text-secondary hover:bg-subtle hover:text-foreground inline-flex cursor-pointer items-center gap-1 rounded border px-2 py-1 text-[11px] font-medium transition-colors disabled:opacity-40"
           :disabled="isEmpty || disabled"
           @click="downloadPng"
         >
