@@ -1,33 +1,44 @@
 <script setup lang="ts">
 import { useRouter } from 'vue-router';
-import { ShieldAlert } from '@lucide/vue';
-import { VErrorPage } from '@/components/ui';
+import { dialog } from '@/composables/useDialog';
+import { useAbilityStore } from '@/stores';
+import { VButton, VErrorPage } from '@/components/ui';
 
 const router = useRouter();
-const goBack = () => router.back();
+const abilityStore = useAbilityStore();
+
+const requestAccess = () => {
+  void dialog.alert({
+    title: 'Access request sent',
+    description: 'A workspace administrator will review your request shortly.',
+    tone: 'success'
+  });
+};
 </script>
 
 <template>
   <VErrorPage
     code="403"
-    badge="Forbidden"
-    tone="danger"
-    illustration="/illustrations/error-403.webp"
-    illustration-alt="Restricted access illustration"
-    title="Access denied"
-    description="You don't have permission to view this page. Contact your administrator if you think this is a mistake."
+    action-label=""
+    title="You don't have access to this page"
+    description="This area is limited to Admin and Finance roles. Ask a workspace admin to grant access."
   >
-    <template #icon>
-      <ShieldAlert :size="13" :stroke-width="2" />
-    </template>
-    <template #actions>
-      <button
-        type="button"
-        class="vexa-table-row border-border cursor-pointer rounded-lg border px-4 py-2.5 text-xs font-semibold"
-        @click="goBack"
+    <div
+      class="border-border text-secondary flex flex-wrap items-center justify-between gap-2 rounded-lg border px-3.5 py-2.5 text-xs"
+    >
+      <span>Signed in as <strong class="text-foreground">harry@vexa.dev</strong></span>
+      <span
+        >Role: <strong class="text-foreground">{{ abilityStore.activeRoleName || 'Viewer' }}</strong></span
       >
-        Go back
-      </button>
+    </div>
+
+    <template #actions>
+      <VButton variant="primary" size="md" @click="requestAccess">Request access</VButton>
+      <VButton variant="secondary" size="md" @click="router.push('/auth/login')">Switch account</VButton>
+    </template>
+
+    <template #footer>
+      <router-link to="/dashboards/analytics" class="hover:underline">Back to dashboard</router-link>
     </template>
   </VErrorPage>
 </template>

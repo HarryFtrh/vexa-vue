@@ -114,4 +114,24 @@ describe('VInput', () => {
     expect(wrapper.text()).not.toContain('Please enter a valid email address.');
     expect(input.attributes('aria-invalid')).toBeUndefined();
   });
+
+  it('forwards autocomplete and keydown/keyup events and respects revealable=false', async () => {
+    const wrapper = mount(VInput, {
+      props: {
+        modelValue: 'secret',
+        type: 'password',
+        autocomplete: 'current-password',
+        revealable: false
+      }
+    });
+
+    const input = wrapper.get('input');
+    expect(input.attributes('autocomplete')).toBe('current-password');
+    expect(wrapper.find('button[type="button"]').exists()).toBe(false);
+
+    await input.trigger('keydown', { key: 'A' });
+    await input.trigger('keyup', { key: 'A' });
+    expect(wrapper.emitted('keydown')).toHaveLength(1);
+    expect(wrapper.emitted('keyup')).toHaveLength(1);
+  });
 });

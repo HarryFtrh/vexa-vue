@@ -4,7 +4,7 @@ import { useRoute, useRouter } from 'vue-router';
 import { VexaValidationError } from '@/sdk';
 import { vexaClient } from '@/sdk/instance';
 import { validateResetPassword } from '@/utils/validation';
-import { CheckCircle2, KeyRound, Pencil } from '@lucide/vue';
+import { CheckCircle2, Pencil } from '@lucide/vue';
 import { VAlert, VAuthShell, VButton, VInput } from '@/components/ui';
 
 const route = useRoute();
@@ -73,24 +73,24 @@ const submitReset = async () => {
 </script>
 
 <template>
-  <VAuthShell
-    title="Set new password"
-    subtitle="Minimum 8 characters with uppercase, number, and symbol"
-    brand-label="Vexa"
-  >
-    <template #logo-icon>
-      <KeyRound :size="17" />
-    </template>
-
+  <VAuthShell title="Set new password" subtitle="Minimum 8 characters with uppercase, number, and symbol.">
     <VAlert v-if="errorMsg" variant="danger" :description="errorMsg" />
 
     <form class="space-y-4" novalidate @submit.prevent="submitReset">
-      <VInput v-model="email" label="Account Email" type="email" floating required />
+      <VInput
+        id="reset-email"
+        v-model="email"
+        label="Account Email"
+        type="email"
+        autocomplete="email"
+        floating
+        required
+      />
 
       <!-- Compact Verified Token Pill + Collapsible Editor -->
       <div class="space-y-2.5">
         <div
-          class="border-border/80 bg-subtle/60 flex items-center justify-between gap-2 rounded-xl border px-3.5 py-2.5 text-xs"
+          class="border-border bg-subtle/60 flex items-center justify-between gap-2 rounded-lg border px-3.5 py-2.5 text-xs"
         >
           <div class="flex min-w-0 items-center gap-2">
             <CheckCircle2 class="text-success shrink-0" :size="15" />
@@ -106,14 +106,24 @@ const submitReset = async () => {
           </button>
         </div>
 
-        <VInput v-if="showTokenEditor" v-model="token" label="Reset Token" floating required />
+        <VInput
+          v-if="showTokenEditor"
+          id="reset-token"
+          v-model="token"
+          label="Reset Token"
+          floating
+          required
+        />
       </div>
 
       <div class="space-y-2">
         <VInput
+          id="reset-password"
           v-model="password"
           label="New Password (min. 8 chars)"
           type="password"
+          revealable
+          autocomplete="new-password"
           floating
           required
           :error="fieldErrors.password"
@@ -139,20 +149,25 @@ const submitReset = async () => {
       </div>
 
       <VInput
+        id="reset-password-confirm"
         v-model="passwordConfirmation"
         label="Confirm New Password"
         type="password"
+        revealable
+        autocomplete="new-password"
         floating
         required
         :error="fieldErrors.password_confirmation"
       />
       <VButton type="submit" variant="primary" size="lg" block :loading="loading">
-        {{ loading ? 'Updating password...' : 'Reset Password' }}
+        {{ loading ? 'Updating password...' : 'Reset password' }}
       </VButton>
     </form>
 
     <template #footer>
-      <router-link to="/auth/login" class="text-primary font-semibold"> Back to sign in </router-link>
+      <router-link to="/auth/login" class="text-primary font-medium hover:underline"
+        >Back to sign in</router-link
+      >
     </template>
   </VAuthShell>
 </template>

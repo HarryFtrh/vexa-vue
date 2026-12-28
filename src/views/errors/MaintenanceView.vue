@@ -1,34 +1,30 @@
 <script setup lang="ts">
-import { RotateCw, Wrench } from '@lucide/vue';
-import { VErrorPage } from '@/components/ui';
+import { dialog } from '@/composables/useDialog';
+import { VButton, VErrorPage } from '@/components/ui';
 
 const reload = () => {
   window.location.reload();
+};
+
+const openStatus = () => {
+  void dialog.info('System Status', 'All database shards are upgrading normally.');
 };
 </script>
 
 <template>
   <VErrorPage
     code="503"
-    badge="Maintenance"
-    tone="warning"
-    illustration="/illustrations/error-503.svg"
-    illustration-alt="Service maintenance illustration"
-    title="Service unavailable"
-    description="We're temporarily down for maintenance. Please check back shortly."
+    action-label=""
+    title="Scheduled maintenance"
+    description="We're upgrading our database to make Vexa faster. Your data is safe."
   >
-    <template #icon>
-      <Wrench :size="13" :stroke-width="2" />
-    </template>
+    <div class="border-border text-secondary rounded-lg border px-3.5 py-2.5 text-xs">
+      Expected back online: <strong class="text-foreground">14:30 WIB</strong> (about 25 minutes)
+    </div>
+
     <template #actions>
-      <button
-        type="button"
-        class="vexa-table-row border-border inline-flex cursor-pointer items-center gap-1.5 rounded-lg border px-4 py-2.5 text-xs font-semibold"
-        @click="reload"
-      >
-        <RotateCw :size="13" />
-        Refresh
-      </button>
+      <VButton variant="primary" size="md" @click="reload">Refresh</VButton>
+      <VButton variant="secondary" size="md" @click="openStatus">Status page</VButton>
     </template>
   </VErrorPage>
 </template>
