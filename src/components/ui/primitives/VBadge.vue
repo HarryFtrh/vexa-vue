@@ -24,22 +24,22 @@ const SOLID_CLASSES: Record<Exclude<BadgeVariant, 'neutral'>, string> = {
 };
 
 const SOFT_CLASSES: Record<Exclude<BadgeVariant, 'neutral'>, string> = {
-  primary: 'border border-primary/25 bg-primary-soft text-primary',
-  success: 'border border-success/25 bg-success-soft text-success',
-  warning: 'border border-warning/25 bg-warning-soft text-warning',
-  danger: 'border border-danger/25 bg-danger-soft text-danger',
-  info: 'border border-info/25 bg-info-soft text-info'
+  primary: 'bg-primary-soft text-primary',
+  success: 'bg-success-soft text-success',
+  warning: 'bg-warning-soft text-warning',
+  danger: 'bg-danger-soft text-danger',
+  info: 'bg-info-soft text-info'
 };
 
 const badgeClass = computed(() => {
   const variantClass =
     props.variant === 'neutral'
-      ? 'border border-border bg-subtle text-secondary'
+      ? 'bg-subtle text-secondary'
       : props.solid
         ? SOLID_CLASSES[props.variant]
         : SOFT_CLASSES[props.variant];
   return cn(
-    'inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-2xs leading-4 font-medium whitespace-nowrap',
+    'inline-flex items-center gap-1.5 rounded-md px-2 py-0.5 text-[11px] leading-4 font-medium whitespace-nowrap',
     variantClass,
     props.class
   );
