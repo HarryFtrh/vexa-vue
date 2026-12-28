@@ -18,7 +18,7 @@ const resolveSafeRedirect = (): string => {
   if (typeof candidate === 'string' && /^\/(?!\/)/.test(candidate)) {
     return candidate;
   }
-  return '/dashboards/analytics';
+  return '/dashboard';
 };
 
 const email = ref('harry@vexa.dev');

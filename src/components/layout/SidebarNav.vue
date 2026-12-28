@@ -57,7 +57,7 @@ const isGroupActive = (path: string, children?: Array<{ to: string }>) =>
       :class="theme.sidebarCollapsed ? 'justify-center gap-0.5 px-1' : 'justify-between px-4'"
     >
       <router-link
-        to="/dashboards/analytics"
+        to="/dashboard"
         class="flex items-center gap-2.5 overflow-hidden"
         :title="theme.sidebarCollapsed ? 'Vexa' : undefined"
       >
@@ -193,7 +193,7 @@ const isGroupActive = (path: string, children?: Array<{ to: string }>) =>
         class="bg-sidebar-hover/60 flex items-center gap-2.5 rounded-lg px-2.5 py-2"
       >
         <router-link
-          to="/pages/profile"
+          to="/settings"
           class="flex min-w-0 flex-1 items-center gap-2.5 transition hover:opacity-90"
           title="Harry · Profile"
           @click="emit('closeMobile')"
@@ -213,7 +213,7 @@ const isGroupActive = (path: string, children?: Array<{ to: string }>) =>
           </span>
         </router-link>
         <router-link
-          to="/pages/settings"
+          to="/settings"
           class="text-sidebar-muted hover:bg-sidebar-hover hover:text-sidebar-text flex h-7 w-7 shrink-0 items-center justify-center rounded-full transition"
           title="Workspace Settings"
           aria-label="Workspace Settings"
@@ -224,7 +224,7 @@ const isGroupActive = (path: string, children?: Array<{ to: string }>) =>
       </div>
       <router-link
         v-else
-        to="/pages/profile"
+        to="/settings"
         class="flex items-center justify-center py-0.5 transition hover:opacity-90"
         title="Harry · Profile"
         aria-label="Harry · Profile"

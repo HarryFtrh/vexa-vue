@@ -12,7 +12,7 @@ withDefaults(
     homeTo?: string;
     showHome?: boolean;
   }>(),
-  { homeTo: '/dashboards/analytics', showHome: true }
+  { homeTo: '/dashboard', showHome: true }
 );
 </script>
 

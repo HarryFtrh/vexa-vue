@@ -4,7 +4,7 @@ import { INITIAL_NOTIFICATIONS, type NotificationItem } from '@/data';
 import { vexaClient } from '@/sdk/instance';
 import { useAbilityStore, useTenantStore } from '@/stores';
 import { dialog } from '@/composables/useDialog';
-import { Bell, CreditCard, Lock, LogOut, Palette, Settings, User } from '@lucide/vue';
+import { Bell, Lock, LogOut, Palette, Settings, User } from '@lucide/vue';
 
 const { tenant } = useTenantStore();
 const abilityStore = useAbilityStore();
@@ -143,7 +143,7 @@ onUnmounted(() => {
         <button
           type="button"
           class="text-primary cursor-pointer text-xs font-medium hover:underline"
-          @click="go('/pages/notifications')"
+          @click="go('/settings')"
         >
           View all notifications →
         </button>
@@ -187,30 +187,23 @@ onUnmounted(() => {
       <button
         type="button"
         class="vexa-table-row flex w-full cursor-pointer items-center gap-2 rounded-md px-2.5 py-1.5 text-xs"
-        @click="go('/pages/profile')"
+        @click="go('/settings')"
       >
         <User :size="14" /> Profile
       </button>
       <button
         type="button"
         class="vexa-table-row flex w-full cursor-pointer items-center gap-2 rounded-md px-2.5 py-1.5 text-xs"
-        @click="go('/pages/settings')"
+        @click="go('/settings')"
       >
         <Settings :size="14" /> Settings
       </button>
       <button
         type="button"
         class="vexa-table-row flex w-full cursor-pointer items-center gap-2 rounded-md px-2.5 py-1.5 text-xs"
-        @click="go('/pages/settings?tab=appearance')"
+        @click="go('/settings?tab=appearance')"
       >
         <Palette :size="14" /> Appearance &amp; Theme
-      </button>
-      <button
-        type="button"
-        class="vexa-table-row flex w-full cursor-pointer items-center gap-2 rounded-md px-2.5 py-1.5 text-xs"
-        @click="go('/pages/billing')"
-      >
-        <CreditCard :size="14" /> Billing &amp; Usage
       </button>
       <div class="border-border my-1 border-t" />
       <button

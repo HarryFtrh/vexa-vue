@@ -52,39 +52,38 @@ describe('Pinia stores', () => {
 
     it('applies a RoleDefinition matrix via applyRole and updates appAbility', async () => {
       const store = useAbilityStore();
-      const restrictedRole = INITIAL_ROLES[INITIAL_ROLES.length - 1];
+      const restrictedRole = {
+        id: 'role-viewer',
+        name: 'Viewer',
+        badgeVariant: 'info' as const,
+        membersCount: 1,
+        description: 'Read-only access.',
+        permissions: [{ module: 'Users & Teams', view: true, create: false, edit: false, delete: false }]
+      };
 
       store.applyRole(restrictedRole);
       await nextTick();
 
       expect(store.activeRoleId).toBe(restrictedRole.id);
       expect(store.activeRoleName).toBe(restrictedRole.name);
+      expect(store.can('view', 'users')).toBe(true);
       expect(store.can('delete', 'users')).toBe(false);
       expect(appAbility.can('delete', 'users')).toBe(false);
     });
   });
 
   describe('useNavigationStore', () => {
-    it('filters visibleNavGroups and allRoutes when ability permissions change', async () => {
+    it('exposes starter routes in visibleNavGroups and allRoutes', async () => {
       const abilityStore = useAbilityStore();
       const navStore = useNavigationStore();
 
       abilityStore.setPermissions(['*']);
       await nextTick();
 
-      expect(navStore.allRoutes.some((r) => r.to === '/apps/users')).toBe(true);
-      expect(navStore.allRoutes.some((r) => r.to === '/system/audit-logs')).toBe(true);
-
-      // Restrict to only users:view (removes invoices, api-keys, audit-logs, features, queues)
-      abilityStore.setPermissions(['users:view']);
-      await nextTick();
-
-      expect(navStore.allRoutes.some((r) => r.to === '/apps/users')).toBe(true);
-      expect(navStore.allRoutes.some((r) => r.to === '/apps/invoice')).toBe(false);
-      expect(navStore.allRoutes.some((r) => r.to === '/system/audit-logs')).toBe(false);
-
-      const workspaceGroup = navStore.visibleNavGroups.find((g) => g.heading === 'WORKSPACE');
-      expect(workspaceGroup?.items.some((item) => item.title === 'Operations')).toBe(false);
+      expect(navStore.allRoutes.some((r) => r.to === '/dashboard')).toBe(true);
+      expect(navStore.allRoutes.some((r) => r.to === '/settings')).toBe(true);
+      expect(navStore.allRoutes.some((r) => r.to === '/auth/login')).toBe(true);
+      expect(navStore.visibleNavGroups.some((g) => g.heading === 'Account')).toBe(true);
     });
 
     it('toggles expandedGroups and switches locale', () => {

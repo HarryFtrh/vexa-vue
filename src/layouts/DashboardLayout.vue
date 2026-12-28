@@ -28,11 +28,8 @@ const navTick = ref(0);
 const showRouteBar = ref(false);
 
 const SECTION_ROOT: Record<string, string> = {
-  dashboards: '/dashboards/analytics',
-  apps: '/apps/users',
-  system: '/system/audit-logs',
-  ui: '/ui/components',
-  pages: '/pages/profile'
+  dashboard: '/dashboard',
+  settings: '/settings'
 };
 
 const breadcrumbItems = computed(() => {
@@ -154,7 +151,7 @@ onUnmounted(() => window.removeEventListener('keydown', handleKeydown));
 
               <router-link
                 v-if="theme.layout === 'horizontal'"
-                to="/dashboards/analytics"
+                to="/dashboard"
                 class="mr-1 flex shrink-0 items-center gap-2 text-sm font-bold"
               >
                 <span
@@ -245,7 +242,7 @@ onUnmounted(() => window.removeEventListener('keydown', handleKeydown));
       :locale="locale"
       @navigate="navigateTo"
       @toggle-locale="toggleLocale"
-      @open-customizer="navigateTo('/pages/settings?tab=appearance')"
+      @open-customizer="navigateTo('/settings?tab=appearance')"
     />
     <VShortcutsModal v-model:open="shortcutsOpen" />
     <SessionLockModal />

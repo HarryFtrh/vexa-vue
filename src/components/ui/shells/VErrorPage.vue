@@ -20,7 +20,7 @@ const props = withDefaults(
     illustrationAlt: '',
     tone: 'primary',
     actionLabel: 'Back to Dashboard',
-    actionTo: '/dashboards/analytics'
+    actionTo: '/dashboard'
   }
 );
 
@@ -42,7 +42,7 @@ const resolvedIllustration = computed(() =>
     <div class="vexa-page-enter w-full max-w-4xl space-y-5">
       <!-- Quiet Top Brand Bar -->
       <div class="flex items-center justify-between px-1">
-        <router-link to="/dashboards/analytics" class="inline-flex items-center gap-2.5">
+        <router-link to="/dashboard" class="inline-flex items-center gap-2.5">
           <span
             class="bg-primary-gradient text-primary-foreground shadow-brand flex h-8 w-8 items-center justify-center rounded-xl"
           >

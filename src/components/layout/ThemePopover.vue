@@ -35,7 +35,7 @@ const onCustomColor = (e: Event) => {
 
 const openFullSettings = () => {
   open.value = false;
-  emit('navigate', '/pages/settings?tab=appearance');
+  emit('navigate', '/settings?tab=appearance');
 };
 
 const onOutside = (e: MouseEvent) => {
