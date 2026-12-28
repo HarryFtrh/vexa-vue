@@ -523,7 +523,7 @@ const runExport = (format: 'csv' | 'excel') => {
                 {{ title }}
               </h3>
               <span
-                class="bg-primary-soft text-primary rounded-full px-2.5 py-0.5 text-[11px] font-semibold tabular-nums"
+                class="bg-primary-soft text-primary rounded-md px-2 py-0.5 text-[11px] font-semibold tabular-nums"
               >
                 {{ query ? `${sortedRows.length} / ${rows.length}` : rows.length }}
               </span>

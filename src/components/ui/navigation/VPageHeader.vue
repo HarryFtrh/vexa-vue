@@ -17,7 +17,7 @@ withDefaults(
         <h1 class="text-lg font-bold tracking-tight sm:text-xl">{{ title }}</h1>
         <span
           v-if="badge"
-          class="inline-flex items-center gap-1.5 rounded-full px-2 py-0.5 text-[10px] font-medium"
+          class="inline-flex items-center gap-1.5 rounded-md px-2 py-0.5 text-[11px] font-medium"
           :class="live ? 'bg-success-soft text-success' : 'bg-primary-soft text-primary'"
         >
           <span v-if="live" class="vexa-pulse-dot h-1.5 w-1.5" />

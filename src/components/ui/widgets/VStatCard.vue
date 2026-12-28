@@ -43,7 +43,7 @@ const sparkPath = computed(() => {
       .join(' ');
   }
 
-  if (!props.delta) return '';
+  if (!/^[+-]/.test(props.delta.trim())) return '';
 
   const base = props.trend === 'down' ? [6, 9, 8, 15, 13, 20, 24] : [22, 19, 21, 13, 15, 7, 4];
   const seed = props.label.length % 3;
