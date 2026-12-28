@@ -14,18 +14,7 @@ import VPageHeader from '@/components/ui/navigation/VPageHeader.vue';
 import VProgress from '@/components/ui/primitives/VProgress.vue';
 import VSegmented from '@/components/ui/navigation/VSegmented.vue';
 import VTimeline from '@/components/ui/widgets/VTimeline.vue';
-import {
-  ArrowUpRight,
-  ArrowDownRight,
-  CheckCircle2,
-  Circle,
-  DollarSign,
-  Download,
-  Layers,
-  TrendingUp,
-  X,
-  Zap
-} from '@lucide/vue';
+import { CheckCircle2, Circle, DollarSign, Download, Layers, TrendingUp, X, Zap } from '@lucide/vue';
 
 const ONBOARDING_KEY = 'vexa-onboarding-dismissed-v1';
 const onboardingDismissed = ref(
@@ -233,34 +222,31 @@ const velocityOption = computed<EChartsCoreOption>(() => {
         class="flex flex-col justify-between gap-3 p-5"
       >
         <div class="flex items-center justify-between gap-2">
-          <div class="flex items-center gap-2">
-            <span
-              class="flex h-7 w-7 items-center justify-center rounded-md"
-              :class="kIdx === 0 ? 'bg-primary text-primary-foreground' : 'bg-primary-soft text-primary'"
-            >
-              <component :is="kpiIcons[kIdx]" :size="14" />
-            </span>
-            <span class="text-secondary text-xs font-medium">{{ kpi.label }}</span>
-          </div>
-          <VBadge :variant="kpi.positive ? 'success' : 'danger'">{{ kpi.delta }}</VBadge>
+          <span class="text-secondary truncate text-xs font-medium">{{ kpi.label }}</span>
+          <span
+            class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg"
+            :class="kIdx === 0 ? 'bg-primary text-primary-foreground' : 'bg-primary-soft text-primary'"
+          >
+            <component :is="kpiIcons[kIdx]" :size="14" />
+          </span>
         </div>
         <div class="flex items-end justify-between gap-3">
-          <div>
-            <p class="font-mono-num text-2xl font-bold tracking-[-0.03em]">{{ kpi.value }}</p>
-            <p class="text-muted mt-1 text-[11px]">{{ kpi.sub }}</p>
+          <div class="min-w-0">
+            <p class="font-mono-num text-2xl leading-none font-bold tracking-[-0.03em]">{{ kpi.value }}</p>
+            <p class="mt-2 flex items-center gap-1.5 text-xs">
+              <span
+                class="font-mono-num shrink-0 font-semibold"
+                :class="kpi.positive ? 'text-success' : 'text-danger'"
+              >
+                {{ kpi.delta }}
+              </span>
+              <span class="text-muted truncate">{{ kpi.sub }}</span>
+            </p>
           </div>
-          <svg viewBox="0 0 112 30" class="h-9 w-24 shrink-0 overflow-visible">
-            <defs>
-              <linearGradient :id="`spark-vue-${kIdx}`" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stop-color="var(--primary)" stop-opacity="0.32" />
-                <stop offset="100%" stop-color="var(--primary)" stop-opacity="0" />
-              </linearGradient>
-            </defs>
-            <path :d="`${kpi.spark} L108 30 L0 30 Z`" :fill="`url(#spark-vue-${kIdx})`" />
+          <svg viewBox="0 0 112 30" fill="none" class="h-8 w-20 shrink-0 overflow-visible" aria-hidden="true">
             <path
               :d="kpi.spark"
-              fill="none"
-              stroke="var(--primary)"
+              :stroke="kpi.positive ? 'var(--success)' : 'var(--danger)'"
               stroke-width="2"
               stroke-linecap="round"
               stroke-linejoin="round"
@@ -334,11 +320,9 @@ const velocityOption = computed<EChartsCoreOption>(() => {
             <div class="text-right">
               <p class="font-mono-num text-xs font-semibold">{{ r.volume }}</p>
               <span
-                class="inline-flex items-center font-mono text-[10px]"
+                class="font-mono-num text-[11px] font-medium"
                 :class="r.positive ? 'text-success' : 'text-danger'"
               >
-                <ArrowUpRight v-if="r.positive" :size="11" />
-                <ArrowDownRight v-else :size="11" />
                 {{ r.delta }}
               </span>
             </div>
