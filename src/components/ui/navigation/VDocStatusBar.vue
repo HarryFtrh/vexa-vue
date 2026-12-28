@@ -55,7 +55,7 @@ function stepState(index: number): 'done' | 'current' | 'upcoming' {
       <ol class="flex flex-wrap items-center gap-1.5">
         <li v-for="(step, idx) in steps" :key="step.key" class="flex items-center gap-1.5 text-xs">
           <span
-            class="inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 font-medium transition-colors"
+            class="inline-flex items-center gap-1 rounded-md px-2 py-0.5 font-medium transition-colors"
             :class="{
               'bg-success-soft text-success': stepState(idx) === 'done',
               'bg-primary text-primary-foreground': stepState(idx) === 'current' && !voided,
