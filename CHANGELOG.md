@@ -5,6 +5,21 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.27.0] - 2027-01-01
+
+### Added
+
+- **Consistent Floating Notched-Border Labels**: Enabled `floating = true` by default across all 9 form controls (`VInput`, `VTextarea`, `VSelect`, `VMultiSelect`, `VAsyncSelect`, `VDatePicker`, `VDateRangePicker`, `VCurrencyInput`, `VNumberInput`), plus `revealable` password toggle & `autocomplete` support in `VInput`.
+- **Production Auth, Print & PWA Lifecycle**: Added single-flight silent `refreshToken` queue for concurrent `401` responses in `src/sdk/http.ts` (+ unit tests), safe internal `?redirect=` login flow, `SessionLockModal` (`vexa:session-lock`), `@media print` A4 stylesheet, zero-dependency production PWA service worker (`public/sw.js`), and Playwright `e2e/critical-flows.spec.ts`.
+- **Full-Page 2-Column Invoice Builder**: Replaced the cramped drawer in `InvoiceView` with a full-page 2-column Invoice Builder featuring `VDatePicker`, dynamic line items, and sticky live tax summary.
+
+### Changed
+
+- **Floating Glass Shell & Breathable Sidebar**: Redesigned `DashboardLayout`, `SidebarNav`, `ThemePopover`, and `TopbarMenus` with a floating glassmorphic topbar, left-aligned Spotlight Search `⌘K`, borderless circular ghost buttons, circular avatar with online dot, and functional User/Role footer card.
+- **DataTable, KPI Cards & Badges**: Overhauled `VDataTable` + `VPagination` (clean `bg-card` header, `13px` typography, `3px` selected-row accent, range display, rows-per-page `10/25/50`), unified `VStatCard` & `AnalyticsView` with Style #3 mini SVG sparklines for numeric trends, and refined `VBadge` to clean borderless `rounded-md` chips.
+- **Split Editorial Auth & Calm Error Pages**: Redesigned `VAuthShell` (2-column split editorial left panel + flat email-first form with Caps Lock warning) and `VErrorPage` (`403`/`404`/`500`/`503` centered flat layout with copyable Error ID on `500`), removed unused AI illustrations/slop, and hardened mobile `dvh` viewports.
+- **Safe Dependency Updates (`0 vulnerabilities`)**: Updated `vite 8.4.6`, `vue-router 5.7.7`, `vue-tsc 3.4.5`, `@lucide/vue 1.98.0`, `@tanstack/vue-table 9.3.8`, `@tanstack/vue-query 5.109.0`, `@tanstack/vue-virtual 3.14.7`, `@sentry/vue 11.30.0`, `typescript-eslint 8.79.0`, `eslint-plugin-vue 10.14.0`, and `maska 3.3.1`.
+
 ## [2.26.0] - 2026-12-20
 
 ### Added
