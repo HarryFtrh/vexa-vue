@@ -1,10 +1,10 @@
 ---
-name: vexa-template
+name: vexa-vue
 description: >-
-  Complete developer and AI reference for the Vexa Vue 3 Enterprise Admin Dashboard template.
-  Activate whenever building new pages, CRUD modules, forms, tables, dialogs, charts, ERP
-  workflows, RBAC permissions, or styling inside this repository so you reuse existing V* UI
-  components, composables, SDK utilities, and semantic CSS tokens instead of reinventing them.
+  Complete developer and AI reference for the Vexa Vue 3 Enterprise Admin Dashboard template
+  (https://github.com/HarryFtrh/vexa-vue). Activate whenever scaffolding, building, debugging,
+  or extending a Vexa Vue 3 project (main or starter branch) so you reuse all 65 V* UI components,
+  Pinia 4 stores, CASL 7 RBAC, SweetAlert dialog.*(), SDK refresh queue, and semantic CSS tokens.
 ---
 
 # Vexa Vue — Template Reference Skill
